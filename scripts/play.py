@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "neoforge-26.3"
 TOOLS = Path.home() / ".claude" / "tools"
 BASH = r"C:\Program Files\Git\usr\bin\bash.exe"
+# bash started directly, as from PowerShell, does not have its own tools on the path
+os.environ["PATH"] = str(Path(BASH).parent) + os.pathsep + os.environ["PATH"]
 
 
 def built(folder):
