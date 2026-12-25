@@ -254,6 +254,7 @@ public final class Tour {
         then(2, () -> onServer(player -> {
             player.level().setBlockAndUpdate(new BlockPos(-3, g, 25), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
             Searches.putContainer(player.level(), "locker", "house", new BlockPos(-3, g, 25), Direction.NORTH, true);
+            player.level().setBlockAndUpdate(new BlockPos(-3, g, 23), OeContent.RADIO.defaultBlockState());
         }));
         then(10, Tour::weaponUse);
     }
@@ -274,9 +275,12 @@ public final class Tour {
             boolean takes = (boolean) canUse.invoke(null, minecraft);
             minecraft.hitResult = new BlockHitResult(Vec3.atCenterOf(locker), Direction.NORTH, locker, false);
             boolean searches = (boolean) canUse.invoke(null, minecraft);
+            BlockPos radio = new BlockPos(-3, g, 23);
+            minecraft.hitResult = new BlockHitResult(Vec3.atCenterOf(radio), Direction.NORTH, radio, false);
+            boolean calls = (boolean) canUse.invoke(null, minecraft);
             minecraft.hitResult = new BlockHitResult(Vec3.atCenterOf(locker.below()), Direction.UP, locker.below(), false);
             boolean floor = (boolean) canUse.invoke(null, minecraft);
-            System.out.println("OE-TOUR " + (takes && searches && !floor ? "good" : "FAILED") + ": with a weapon loot " + takes + ", furniture " + searches + ", floor " + floor);
+            System.out.println("OE-TOUR " + (takes && searches && calls && !floor ? "good" : "FAILED") + ": with a weapon loot " + takes + ", furniture " + searches + ", radio " + calls + ", floor " + floor);
         } catch (ReflectiveOperationException e) {
             System.out.println("OE-TOUR FAILED: " + e);
         } finally {

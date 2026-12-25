@@ -1,5 +1,6 @@
 package com.itmecasey.oe.client;
 
+import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.find.FindEntity;
 import com.itmecasey.oe.find.Searches;
 import com.mojang.logging.LogUtils;
@@ -12,7 +13,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.slf4j.Logger;
 
-/** With a weapon of Operator's Armory in the hand the use button aims. This tells it that loot and furniture come first. */
+/** With a weapon of Operator's Armory in the hand the use button aims. This tells it that loot, furniture and the radio come first. */
 final class WeaponUse {
     private static final Logger LOG = LogUtils.getLogger();
 
@@ -31,6 +32,6 @@ final class WeaponUse {
     private static boolean isOurs(HitResult hit) {
         Minecraft minecraft = Minecraft.getInstance();
         return hit instanceof EntityHitResult entity && entity.getEntity() instanceof FindEntity
-            || hit instanceof BlockHitResult block && !minecraft.player.isSecondaryUseActive() && Searches.isFurniture(minecraft.level, block.getBlockPos());
+            || hit instanceof BlockHitResult block && !minecraft.player.isSecondaryUseActive() && (Searches.isFurniture(minecraft.level, block.getBlockPos()) || minecraft.level.getBlockState(block.getBlockPos()).getBlock() instanceof RadioBlock);
     }
 }
