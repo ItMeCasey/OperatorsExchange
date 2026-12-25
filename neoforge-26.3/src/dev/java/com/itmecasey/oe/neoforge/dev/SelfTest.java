@@ -242,6 +242,7 @@ public final class SelfTest {
         shown = deal(player, PEDDLER, Map.of(0, 8), Map.of());
         // 6 6 6 6 6 5 5 5: 6 less 2% for every one before it
         same("eight mugs", 45L, money(player));
+        same("the screen hears that it is done", TradePayload.State.DONE, shown.state());
         check("the mugs are gone", has(player, item("mug")) == 0);
         same("standing", 45L, trader(shown, PEDDLER).standing());
         same("the money on the screen", 45L, shown.money());

@@ -9,6 +9,7 @@ import com.itmecasey.oe.block.CrateBlock;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.deal.Ledgers;
 import com.itmecasey.oe.deal.Trading;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -116,6 +117,7 @@ public final class Tour {
     private static void shot(int delay, String name) {
         then(delay, () -> {
             Minecraft minecraft = Minecraft.getInstance();
+            minecraft.gui.toastManager().clear();
             Screenshot.grab(minecraft.gameDirectory, "oe_" + name + ".png", minecraft.gameRenderer.mainRenderTarget(), 1, message -> {
             });
             System.out.println("OE-TOUR shot " + name + " gui scale " + minecraft.getWindow().getGuiScale() + " window " + minecraft.getWindow().getWidth() + "x" + minecraft.getWindow().getHeight());
@@ -143,9 +145,9 @@ public final class Tour {
     /** Where the pointer would be, through the screen's own handlers. The real one is never touched. */
     private static void click(int x, int y, int button) {
         Screen screen = Minecraft.getInstance().gui.screen();
-        int left = (screen.width - 412) / 2;
+        int left = (screen.width - 426) / 2;
         int top = (screen.height - 238) / 2;
-        MouseButtonEvent event = new MouseButtonEvent(left + x, top + y, new MouseButtonInfo(button, 0));
+        MouseButtonEvent event = new MouseButtonEvent(left + x, top + y, new MouseButtonInfo(button == 0 ? InputConstants.MOUSE_BUTTON_LEFT : InputConstants.MOUSE_BUTTON_RIGHT, 0));
         screen.mouseClicked(event, false);
         screen.mouseReleased(event);
     }
@@ -162,6 +164,7 @@ public final class Tour {
             command("weather clear");
             command("fill -8 " + (g - 1) + " -8 8 " + (g - 1) + " 8 minecraft:smooth_stone");
             command("fill -8 " + g + " 4 8 " + (g + 5) + " 4 minecraft:light_gray_concrete");
+            command("recipe give @s *");
             command("tp @s 0.5 " + g + " 0.5 0 0");
         });
         then(10, () -> onServer(player -> {
@@ -224,13 +227,13 @@ public final class Tour {
         then(10, () -> onServer(player -> Trading.open(player, new BlockPos(0, g, 3))));
         shot(15, "trade_peddler");
         then(2, () -> {
-            click(275, 45, 0);
-            click(275, 45, 0);
-            click(310, 45, 0);
+            click(292, 45, 0);
+            click(292, 45, 0);
+            click(326, 45, 0);
             click(140, 50, 0);
         });
         shot(5, "trade_picked");
-        then(2, () -> click(372, 202, 0));
+        then(2, () -> click(386, 202, 0));
         shot(10, "trade_dealt");
         then(2, () -> onServer(player -> {
             Ledgers ledgers = Ledgers.of(player.level().getServer());
@@ -252,18 +255,18 @@ public final class Tour {
         then(2, () -> click(60, 40 + 3 * 38, 0));
         then(2, () -> {
             Screen screen = Minecraft.getInstance().gui.screen();
-            screen.mouseScrolled((screen.width - 412) / 2 + 150, (screen.height - 238) / 2 + 100, 0, -8);
+            screen.mouseScrolled((screen.width - 426) / 2 + 150, (screen.height - 238) / 2 + 100, 0, -8);
         });
         shot(5, "trade_scrolled");
         then(2, () -> {
             click(140, 60, 0);
-            click(372, 202, 0);
         });
+        then(3, () -> click(386, 202, 0));
         then(5, () -> {
             scale(4);
             Minecraft.getInstance().gui.setScreen(null);
         });
-        shot(40, "delivered");
+        shot(60, "delivered");
         then(2, () -> onServer(player -> {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos pos = new BlockPos(0, g, 3).relative(side);

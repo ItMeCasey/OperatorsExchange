@@ -28,16 +28,16 @@ import net.minecraft.world.item.ItemStack;
 
 /** Pick what to sell and what to take, then deal. The server decides everything; this shows what it last said and adds up with the same rules. */
 public final class TradeScreen extends CoreScreen {
-    private static final int WIDTH = 412;
+    private static final int WIDTH = 426;
     private static final int HEIGHT = 238;
     private static final int LEFT = 8;
     private static final int LIST_TOP = 20;
-    private static final int LIST_WIDTH = 108;
+    private static final int LIST_WIDTH = 112;
     private static final int TOP = 32;
-    private static final int GOODS = LEFT + LIST_WIDTH + 6;
+    private static final int GOODS = LEFT + LIST_WIDTH + 5;
     private static final int BOTTOM = 188;
     private static final int GRID = 4 * Cells.CELL + 8;
-    private static final int OWN = GOODS + GRID + 6;
+    private static final int OWN = GOODS + GRID + 5;
     private static final int SUMS = 194;
     private static final int LINE = 11;
     private static final int BUTTON = 62;
@@ -63,9 +63,18 @@ public final class TradeScreen extends CoreScreen {
         Minecraft minecraft = Minecraft.getInstance();
         TradeScreen screen = minecraft.gui.screen() instanceof TradeScreen open ? open : null;
         switch (payload.state()) {
-            case OPEN -> minecraft.gui.setScreen(new TradeScreen(payload));
-            case UPDATE -> {
+            case OPEN -> {
                 if (screen != null) {
+                    screen.closed = true; // or its goodbye would end what was just opened
+                }
+                minecraft.gui.setScreen(new TradeScreen(payload));
+            }
+            case UPDATE, DONE -> {
+                if (screen != null) {
+                    if (payload.state() == TradePayload.State.DONE) {
+                        screen.sell.clear();
+                        screen.take.clear();
+                    }
                     screen.update(payload);
                 }
             }

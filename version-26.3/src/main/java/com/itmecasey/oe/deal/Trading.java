@@ -220,7 +220,8 @@ public final class Trading {
         } else if (deal.revision() != session.revision || changed(player, session)) {
             send(player, session, TradePayload.State.UPDATE, "");
         } else {
-            send(player, session, TradePayload.State.UPDATE, deal(player, session, deal));
+            String problem = deal(player, session, deal);
+            send(player, session, problem.isEmpty() ? TradePayload.State.DONE : TradePayload.State.UPDATE, problem);
         }
     }
 

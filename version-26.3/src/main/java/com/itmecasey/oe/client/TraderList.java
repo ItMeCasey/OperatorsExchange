@@ -47,7 +47,7 @@ final class TraderList extends CoreWidget implements HoverInfo {
             if (i == picked.getAsInt()) {
                 canvas.outline(x, y, width, ROW - 2, canvas.color(Color.ACCENT));
             }
-            canvas.image(trader.id().getNamespace(), "textures/gui/trader/" + trader.id().getPath() + ".png", x + 2, y + 2, PICTURE, PICTURE, 64, 64);
+            canvas.image(trader.id().getNamespace(), "textures/gui/trader/" + trader.id().getPath() + ".png", x + 2, y + 2, PICTURE, PICTURE, 64, -1);
             if (!trader.answers()) {
                 canvas.fill(x + 2, y + 2, x + 2 + PICTURE, y + 2 + PICTURE, 0xB0000000);
             }

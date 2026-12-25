@@ -42,6 +42,11 @@ neoForge {
         }
         client {
             client()
+            if (System.getenv('OE_TOUR')) {
+                programArguments.addAll '--width', '1920', '--height', '1080'
+                // its own folder: a game started from the launcher locks the shared one
+                systemProperty 'org.lwjgl.system.SharedLibraryExtractPath', layout.buildDirectory.dir('lwjgl').get().asFile.path
+            }
         }
         server {
             server()
@@ -56,7 +61,7 @@ neoForge {
 }
 
 configurations {
-    localRuntime { canBeConsumed = false; canBeResolved = false }
+    localRuntime
     runtimeClasspath.extendsFrom localRuntime
 }
 

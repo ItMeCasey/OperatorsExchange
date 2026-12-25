@@ -13,7 +13,9 @@ import net.minecraft.world.item.ItemStack;
 // core-bypass: the payload type BarelyCorePayloads takes
 public record TradePayload(State state, int revision, String problem, long money, int orders, int seconds, List<Slot> slots, List<Trader> traders) implements CustomPacketPayload {
     public enum State {
-        OPEN, UPDATE, CLOSE
+        OPEN, UPDATE,
+        /** The deal happened. */
+        DONE, CLOSE
     }
 
     /** Something in the inventory that some trader pays for. {@code value} is for one piece. */

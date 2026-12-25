@@ -7,7 +7,7 @@ iw4_stock_adjustable 110 iw4_stock_fixed 90 iw4_stock_precision 220 iw4_stock_sk
 zk47_receiver 650 zk47_barrel 350 zk47_gas_tube 50 zk47_handguard_wood 60 zk47_handguard_rail 130 zk47_cover 40 zk47_cover_rail 90 zk47_stock_wood 80 zk47_stock_folding 120 zk47_grip 35 zk47_magazine 100 zk47_drum 280 zk47_brake 60
 m9c_frame 220 m9c_slide 210 m9c_barrel 110 m9c_magazine 60 m9c_magazine_long 90
 r6_frame 320 r6_cylinder 160 r6_cylinder_heavy 200 r6_barrel_short 120 r6_barrel_medium 140 r6_barrel_long 170 r6_grip_wood 50 r6_grip_rubber 40
-g12_receiver 850 g12_barrel_short 260 g12_barrel_long 300 g12_pump_wood 60 g12_pump_poly 70 g12_pump_rail 130 g12_tube_standard 90 g12_tube_extended 150 g12_stock_adapter 50 g12_stock_wood 90 g12_stock_poly 100 g12_shell_carrier 80 g12_top_rail 90
+g12_receiver 900 g12_barrel_short 260 g12_barrel_long 300 g12_pump_wood 60 g12_pump_poly 70 g12_pump_rail 130 g12_tube_standard 90 g12_tube_extended 150 g12_stock_adapter 50 g12_stock_wood 90 g12_stock_poly 100 g12_shell_carrier 80 g12_top_rail 90
 m9k_receiver 920 m9k_barrel_short 240 m9k_barrel_long 280 m9k_barrel_silent 480 m9k_handguard_poly 80 m9k_handguard_slotted 110 m9k_handguard_quad 140 m9k_magazine 90 m9k_magazine_short 65 m9k_stock_adapter 50 m9k_stock_folding 110 m9k_stock_pdw 150
 ap30_action 1500 ap30_barrel_short 620 ap30_barrel_long 820 ap30_bolt 320 ap30_chassis 700 ap30_chassis_walnut 560 ap30_magazine 150 ap30_magazine_short 110 ap30_stock 260 ap30_stock_adapter 60
 iw10_lower 620 iw10_upper 520 iw10_barrel_short 420 iw10_barrel_long 520 iw10_handguard_slotted 160 iw10_handguard_quad 190 iw10_magazine 130 iw10_magazine_short 95

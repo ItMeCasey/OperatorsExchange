@@ -17,7 +17,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 
 ## Content
 - **67 loot items** in five kinds: household, electronics, valuables, military and collection. Values, rarity, weight and places are in `LOOT.md`.
-- **Money, called scrip:** coin (1), note (10), band (100), bundle (1,000). Items that are found, carried and lost like anything else. Ten of one craft into one of the next and back. Traders take any mix and give change.
+- **Money, called scrip:** coin (1), note (10), band (100), bundle (1,000). Items that are found, carried and lost like anything else. Ten of one become one of the next by using them in the hand (a crafting grid has only nine places); one becomes ten in the grid, or in the hand while sneaking. Traders take any mix and give change.
 - **Trader Radio** block, on and off.
 - **Delivery Crate**, closed, open and empty. It comes with an order and cannot be crafted.
 - **Collector's Shelf**, 2 x 2 blocks, with a place for each of the eight collection pieces.
@@ -69,6 +69,7 @@ The full trading loop on NeoForge 26.3: all loot and money, radio, crate, tradin
 - Recipe viewers and scripting (before the first release, after Casey has played).
 - The hideout telephone, hideout stock and Medical stock, once those mods exist.
 - Setting loot down in the world as 3D models, once Operator's Armory can do it. Sizes and positions for every item are ready.
+- Loot containers for raids (toolbox, crates, safe, bags, jacket, stash and so on, and the cabinets and lockers already on the maps), filled from this mod's loot places. Theater marks where they can stand in `data/ot/raid_loot/<map>.json` and hands over the spots a raid drew through `RaidLoot.onPlace(placer)`; the places "industrial" and "outdoors" need loot tables here. Written down in Theater's plan and reported by the session that builds the maps as Casey's decision of 2026-12-24; ask Casey before starting it.
 - Theater's van extract paid in scrip, and this mod's items in Theater's loot tables. Both are changes in Theater.
 - Sounds, picked by Casey. 26.4 and other loaders together with Armory and Theater.
 
