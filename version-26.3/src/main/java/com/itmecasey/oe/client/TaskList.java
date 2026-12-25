@@ -10,8 +10,10 @@ import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.TradePayload.Goal;
 import com.itmecasey.oe.deal.TradePayload.Task;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.Map;
+import java.util.function.ObjIntConsumer;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -23,16 +25,19 @@ final class TaskList extends CoreWidget implements HoverInfo {
     private static final int HEAD = 14;
     private static final int LINE = 10;
     private static final int REWARDS = 20;
+    private static final int CHOOSE = 40;
     private static final int BUTTON = 48;
     private static final int ITEM = 16;
 
     private final Supplier<List<Task>> tasks;
-    private final Consumer<String> handIn;
+    private final ObjIntConsumer<String> handIn;
+    /** What was picked from each task's choice. */
+    private final Map<String, Integer> picked = new HashMap<>();
     private final Scroller scroller;
     private int total;
     private boolean dragging;
 
-    TaskList(int x, int y, int width, int height, Component name, Supplier<List<Task>> tasks, Consumer<String> handIn) {
+    TaskList(int x, int y, int width, int height, Component name, Supplier<List<Task>> tasks, ObjIntConsumer<String> handIn) {
         super(x, y, width, height, name);
         this.tasks = tasks;
         this.handIn = handIn;
@@ -41,7 +46,28 @@ final class TaskList extends CoreWidget implements HoverInfo {
     }
 
     private static int height(Task task) {
-        return HEAD + 3 + task.goals().size() * LINE + REWARDS;
+        return HEAD + 3 + task.goals().size() * LINE + (task.rewards().isEmpty() ? 0 : REWARDS) + (task.choice().isEmpty() ? 0 : REWARDS) + LINE + 4;
+    }
+
+    private boolean ready(Task task) {
+        Integer choice = picked.get(task.id());
+        return task.ready() && (task.choice().isEmpty() || choice != null && choice < task.choice().size());
+    }
+
+    private static int rewardsTop(Task task, int top) {
+        return top + HEAD + 3 + task.goals().size() * LINE;
+    }
+
+    private static int choiceTop(Task task, int top) {
+        return rewardsTop(task, top) + (task.rewards().isEmpty() ? 0 : REWARDS);
+    }
+
+    /** Which of the choice is at this place, or -1. */
+    private int choiceAt(At at, double x, double y) {
+        int top = choiceTop(at.task, at.top);
+        double in = x - getX() - 9 - CHOOSE;
+        int index = (int) Math.floor(in / (ITEM + 4));
+        return in >= 0 && y >= top && y < top + ITEM && index < at.task.choice().size() ? index : -1;
     }
 
     void layout() {
@@ -75,7 +101,7 @@ final class TaskList extends CoreWidget implements HoverInfo {
     }
 
     private boolean onButton(At at, double x, double y) {
-        return at.task.ready() && x >= barLeft() - BUTTON - 3 && x < barLeft() - 3 && y >= at.top + 2 && y < at.top + 2 + HEAD;
+        return ready(at.task) && x >= barLeft() - BUTTON - 3 && x < barLeft() - 3 && y >= at.top + 2 && y < at.top + 2 + HEAD;
     }
 
     @Override
@@ -90,7 +116,7 @@ final class TaskList extends CoreWidget implements HoverInfo {
         for (Task task : tasks.get()) {
             int x = getX() + 5;
             canvas.text(Component.literal(task.title()), x, top + 5, canvas.color(Color.ACCENT));
-            if (task.ready()) {
+            if (ready(task)) {
                 int left = barLeft() - BUTTON - 3;
                 Panels.button(canvas, left, top + 2, BUTTON, HEAD, true, hovered != null && hovered.task == task && onButton(hovered, mouseX, mouseY));
                 Component label = Component.translatable("gui.oe.hand_in");
@@ -104,19 +130,31 @@ final class TaskList extends CoreWidget implements HoverInfo {
                 canvas.text(count, barLeft() - 5 - canvas.textWidth(count), y, canvas.color(done ? Color.ACCENT : Color.TEXT_MUTED));
                 y += LINE;
             }
-            int itemX = x + 4;
-            for (ItemStack reward : task.rewards()) {
-                canvas.item(reward, itemX, y);
-                canvas.itemDecorations(reward, itemX, y);
-                itemX += ITEM + 4;
+            if (!task.rewards().isEmpty()) {
+                int itemX = x + 4;
+                for (ItemStack reward : task.rewards()) {
+                    canvas.item(reward, itemX, y);
+                    canvas.itemDecorations(reward, itemX, y);
+                    itemX += ITEM + 4;
+                }
+                y += REWARDS;
             }
-            if (task.standing() > 0) {
-                Component standing = Component.translatable("gui.oe.task_standing", TradeScreen.number(task.standing()));
-                canvas.text(standing, itemX + 4, y + 4, canvas.color(Color.TEXT_MUTED));
-                itemX += canvas.textWidth(standing) + 10;
+            if (!task.choice().isEmpty()) {
+                canvas.text(Component.translatable("gui.oe.task_choose"), x + 4, y + 4, canvas.color(Color.TEXT_MUTED));
+                for (int i = 0; i < task.choice().size(); i++) {
+                    int itemX = x + 4 + CHOOSE + i * (ITEM + 4);
+                    if (Integer.valueOf(i).equals(picked.get(task.id()))) {
+                        canvas.outline(itemX - 1, y - 1, ITEM + 2, ITEM + 2, canvas.color(Color.ACCENT));
+                    }
+                    canvas.item(task.choice().get(i), itemX, y);
+                    canvas.itemDecorations(task.choice().get(i), itemX, y);
+                }
+                y += REWARDS;
             }
-            if (task.xp() > 0) {
-                canvas.text(Component.translatable("gui.oe.task_xp", TradeScreen.number(task.xp())), itemX + 4, y + 4, canvas.color(Color.TEXT_MUTED));
+            int textX = x + 4;
+            for (Component reward : words(task)) {
+                canvas.text(reward, textX, y, canvas.color(Color.TEXT_MUTED));
+                textX += canvas.textWidth(reward) + 10;
             }
             top += height(task);
             canvas.fill(getX() + 4, top - 2, barLeft() - 4, top - 1, canvas.color(Color.TRACK));
@@ -132,12 +170,32 @@ final class TaskList extends CoreWidget implements HoverInfo {
         if (at == null) {
             return List.of();
         }
-        int rewards = at.top + HEAD + 3 + at.task.goals().size() * LINE;
-        if (mouseY >= rewards && mouseY < rewards + ITEM) {
+        int choice = choiceAt(at, mouseX, mouseY);
+        if (choice >= 0) {
+            return new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), at.task.choice().get(choice)));
+        }
+        int rewards = rewardsTop(at.task, at.top);
+        if (!at.task.rewards().isEmpty() && mouseY >= rewards && mouseY < rewards + ITEM) {
             int index = (mouseX - getX() - 9) / (ITEM + 4);
             return mouseX >= getX() + 9 && index < at.task.rewards().size() ? new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), at.task.rewards().get(index))) : List.of();
         }
         return mouseY < at.top + HEAD && !onButton(at, mouseX, mouseY) ? lines(at.task.text()) : List.of();
+    }
+
+    /** The rewards that are no items. */
+    private static List<Component> words(Task task) {
+        List<Component> out = new ArrayList<>();
+        if (task.scrip() > 0) {
+            out.add(Component.translatable("gui.oe.task_scrip", TradeScreen.number(task.scrip())));
+        }
+        if (task.standing() > 0) {
+            out.add(Component.translatable("gui.oe.task_standing", TradeScreen.number(task.standing())));
+        }
+        if (task.xp() > 0) {
+            out.add(Component.translatable("gui.oe.task_xp", TradeScreen.number(task.xp())));
+        }
+        out.addAll(task.skills());
+        return out;
     }
 
     private static List<Component> lines(String text) {
@@ -164,8 +222,13 @@ final class TaskList extends CoreWidget implements HoverInfo {
             return true;
         }
         At at = at(x, y);
-        if (key == MouseKey.LEFT && at != null && onButton(at, x, y)) {
-            handIn.accept(at.task.id());
+        if (key == MouseKey.LEFT && at != null) {
+            int choice = choiceAt(at, x, y);
+            if (choice >= 0) {
+                picked.put(at.task.id(), choice);
+            } else if (onButton(at, x, y)) {
+                handIn.accept(at.task.id(), picked.getOrDefault(at.task.id(), 0));
+            }
         }
         return true;
     }

@@ -19,16 +19,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 4
-    },
-    {
      "item": "oa:box_58x21_fmj",
      "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "negotiator": 40
+   },
+   "scrip": 400
   },
   {
    "id": "importer_2",
@@ -46,16 +50,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 4
-    },
-    {
      "item": "oa:lm92_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "negotiator": 40
+   },
+   "scrip": 400
   },
   {
    "id": "importer_3",
@@ -73,16 +81,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:box_58_fmj",
      "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "endurance": 40
+   },
+   "scrip": 500
   },
   {
    "id": "importer_4",
@@ -106,16 +118,34 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 9
-    },
-    {
      "item": "oa:lm95_magazine",
      "count": 3
+    },
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 800
+   "standing": 800,
+   "skills": {
+    "fire_discipline": 40
+   },
+   "choice": [
+    {
+     "item": "oa:lm92_magazine",
+     "count": 3
+    },
+    {
+     "item": "oa:lm95_magazine",
+     "count": 2
+    }
+   ],
+   "scrip": 900
   },
   {
    "id": "importer_5",
@@ -133,20 +163,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
-    },
-    {
-     "item": "oe:notes",
-     "count": 8
-    },
-    {
      "item": "oa:box_58_tracer",
      "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "negotiator": 90
+   },
+   "scrip": 1800
   },
   {
    "id": "importer_6",
@@ -166,16 +196,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
+     "item": "oa:box_556_fmj",
+     "count": 3
+    },
+    {
+     "item": "oa:box_58_jhp",
      "count": 2
     },
     {
-     "item": "oa:box_556_fmj",
+     "item": "oi:pressure_bandage",
      "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "endurance": 90
+   },
+   "scrip": 2000
   },
   {
    "id": "importer_7",
@@ -198,20 +240,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 2
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:box_556_ap",
      "count": 1
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "negotiator": 90
+   },
+   "scrip": 2500
   },
   {
    "id": "importer_8",
@@ -230,16 +272,38 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
-    },
-    {
      "item": "oa:lm95_drum",
      "count": 1
+    },
+    {
+     "item": "oa:box_58_jhp",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 3500
+   "standing": 3500,
+   "skills": {
+    "fire_discipline": 90
+   },
+   "choice": [
+    {
+     "item": "oa:lm95_magazine",
+     "count": 4
+    },
+    {
+     "item": "oa:box_58x21_ap",
+     "count": 3
+    }
+   ],
+   "scrip": 4000
   },
   {
    "id": "importer_9",
@@ -257,20 +321,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:box_58_ap",
      "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "negotiator": 180
+   },
+   "scrip": 4500
   },
   {
    "id": "importer_10",
@@ -289,16 +353,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 6
-    },
-    {
      "item": "oa:box_58x21_ap",
      "count": 2
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "endurance": 180
+   },
+   "scrip": 6000
   },
   {
    "id": "importer_11",
@@ -316,12 +392,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 7
+     "item": "oi:morphine_pen",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "negotiator": 180
+   },
+   "scrip": 7000
   },
   {
    "id": "importer_12",
@@ -345,16 +425,652 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 12
-    },
-    {
      "item": "oa:box_556_ap",
      "count": 4
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 8000
+   "standing": 8000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "choice": [
+    {
+     "item": "oa:lm95_drum",
+     "count": 1
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 4
+    }
+   ],
+   "scrip": 12000
+  },
+  {
+   "id": "importer_s1",
+   "title": "Spare Rounds",
+   "text": "My pistol goes through ammunition. Try it on the locals.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 6,
+     "weapons": [
+      "oa:m9c_frame",
+      "oa:lm92_frame",
+      "oa:r6_frame"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58x21_fmj",
+     "count": 3
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "pistol": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "importer_s2",
+   "title": "Crate Stamps",
+   "text": "Patches from the men who stood on my crates.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:bandage",
+     "count": 3
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "negotiator": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "importer_s3",
+   "title": "Medical Manifest",
+   "text": "Customs took my aid cases. Replace a little.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:bandage",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oi:painkillers",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:lm92_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "pharmacy": 40
+   },
+   "choice": [
+    {
+     "item": "oa:lm92_magazine_long",
+     "count": 1
+    },
+    {
+     "item": "oa:box_58x21_jhp",
+     "count": 3
+    }
+   ],
+   "scrip": 200,
+   "with": [
+    "oi"
+   ]
+  },
+  {
+   "id": "importer_s4",
+   "title": "Demonstration",
+   "text": "Carry my rifle where the garrison can hear it.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 8,
+     "weapons": [
+      "oa:iw4_lower",
+      "oa:zk47_receiver",
+      "oa:dh2_receiver",
+      "oa:lm95_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_jhp",
+     "count": 3
+    },
+    {
+     "item": "oa:lm95_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "rifle": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "importer_s5",
+   "title": "Shipping Run",
+   "text": "Harbor and back. Weekly, daily, whenever.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor",
+     "group": "any",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:water_pouch",
+     "count": 3
+    }
+   ],
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "endurance": 45
+   },
+   "repeat_hours": 6.0,
+   "scrip": 200
+  },
+  {
+   "id": "importer_s6",
+   "title": "Intercepts",
+   "text": "Their code books, my translators.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:code_book",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:marked_map",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58x21_subsonic",
+     "count": 3
+    },
+    {
+     "item": "oi:splint",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "intel": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "importer_s7",
+   "title": "Returned Stock",
+   "text": "Those carbines left my depot unpaid.",
+   "after": [
+    "importer_s6"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:iw4_lower",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:lm95_magazine",
+     "count": 4
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "diplomat": 90
+   },
+   "choice": [
+    {
+     "item": "oa:box_556_ap",
+     "count": 2
+    },
+    {
+     "item": "oa:box_58_tracer",
+     "count": 4
+    }
+   ],
+   "scrip": 800
+  },
+  {
+   "id": "importer_s8",
+   "title": "Proof Load",
+   "text": "Armor piercing, against people wearing armor.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 10,
+     "weapons": [
+      "oa:iw4_lower",
+      "oa:zk47_receiver",
+      "oa:dh2_receiver",
+      "oa:lm95_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_ap",
+     "count": 3
+    },
+    {
+     "item": "oa:lm95_drum",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "rifle": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "importer_s9",
+   "title": "Depot Guard",
+   "text": "The quarry road is mine on paper. Make it true.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "quarry",
+     "group": "crows",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58x21_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "importer_s10",
+   "title": "Reorder",
+   "text": "Cards and seals. The bureaucrats want more.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:key_card",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:sealed_orders",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:clotting_pen",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "negotiator": 90
+   },
+   "repeat_hours": 20.0,
+   "scrip": 620
+  },
+  {
+   "id": "importer_s11",
+   "title": "Night Freight",
+   "text": "The metro line still runs on my schedule.",
+   "after": [
+    "importer_s9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "metro"
+    },
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "sneaking": 180
+   },
+   "choice": [
+    {
+     "item": "oa:lm95_drum",
+     "count": 1
+    },
+    {
+     "item": "oa:suppressor",
+     "count": 1
+    }
+   ],
+   "scrip": 2500
+  },
+  {
+   "id": "importer_s12",
+   "title": "Hostile Takeover",
+   "text": "The Conductor holds my last shipment.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:conductor",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 4
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "diplomat": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "importer_s13",
+   "title": "Audit",
+   "text": "Black coats asking about my books. End the audit.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 4,
+     "weapons": [
+      "oa:iw4_lower",
+      "oa:zk47_receiver",
+      "oa:dh2_receiver",
+      "oa:lm95_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_ap",
+     "count": 5
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "rifle": 300
+   },
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oa:heavy_helmet",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
+  },
+  {
+   "id": "importer_s14",
+   "title": "Standing Contract",
+   "text": "Crows on every route. Clear one, any one.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "group": "crows",
+     "kills": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 1
+    }
+   ],
+   "xp": 175,
+   "standing": 1000,
+   "skills": {
+    "endurance": 150
+   },
+   "repeat_hours": 20.0,
+   "scrip": 1250
+  },
+  {
+   "id": "importer_s15",
+   "title": "Black Cargo",
+   "text": "Sealed cases. Do not shake them.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:sealed_case",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:encrypted_drive",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:recovery_pen",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "negotiator": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "importer_s16",
+   "title": "Monopoly",
+   "text": "Every rival in one season.",
+   "after": [
+    "importer_s15"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:jack",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:powderman",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:conductor",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oa:lm95_drum",
+     "count": 2
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 6
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "toughness": 300
+   },
+   "choice": [
+    {
+     "item": "oa:assault_vest",
+     "count": 1
+    },
+    {
+     "item": "oa:siege_armored_rig",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
   }
  ]
 }

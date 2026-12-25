@@ -39,7 +39,8 @@ public final class ExchangeTasks {
                 List<Map<String, Object>> goals = task.goals().stream().map(goal -> Map.<String, Object>of("text", goal.label(), "have", goal.have(), "need", goal.need())).toList();
                 out.add(one(trader, name, task.id(), task.title(), task.text(), task.ready() ? "ready" : "open", goals));
             }
-            trader.tasks().stream().filter(task -> progress.done(player.getUUID(), task.id()))
+            // one that has come around again is listed as open only
+            trader.tasks().stream().filter(task -> progress.done(player.getUUID(), task.id()) && out.stream().noneMatch(listed -> listed.get("id").equals(task.id())))
                 .forEach(task -> out.add(one(trader, name, task.id(), task.title(), task.text(), "done", List.of())));
         }
         return out;

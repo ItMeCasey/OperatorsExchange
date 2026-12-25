@@ -19,20 +19,24 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 4
-    },
-    {
      "item": "oa:box_556_fmj",
      "count": 1
     },
     {
      "item": "oa:iw4_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 40
+   },
+   "scrip": 400
   },
   {
    "id": "quartermaster_2",
@@ -50,16 +54,24 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 4
-    },
-    {
      "item": "oa:box_762_fmj",
      "count": 1
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "fire_discipline": 40
+   },
+   "scrip": 400
   },
   {
    "id": "quartermaster_3",
@@ -82,20 +94,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 4
-    },
-    {
-     "item": "oe:note",
-     "count": 5
-    },
-    {
      "item": "oa:magazine_pouch",
      "count": 2
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 40
+   },
+   "scrip": 450
   },
   {
    "id": "quartermaster_4",
@@ -115,20 +127,38 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 9
-    },
-    {
      "item": "oa:soft_vest",
      "count": 1
     },
     {
      "item": "oa:bump_helmet",
      "count": 1
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 800
+   "standing": 800,
+   "skills": {
+    "endurance": 40
+   },
+   "choice": [
+    {
+     "item": "oa:foregrip",
+     "count": 1
+    },
+    {
+     "item": "oa:angled_grip",
+     "count": 1
+    }
+   ],
+   "scrip": 900
   },
   {
    "id": "quartermaster_5",
@@ -146,16 +176,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
+     "item": "oa:plate_steel",
      "count": 2
     },
     {
-     "item": "oa:plate_steel",
+     "item": "oa:box_762_jhp",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
      "count": 2
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "fire_discipline": 90
+   },
+   "scrip": 2000
   },
   {
    "id": "quartermaster_6",
@@ -178,20 +220,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
-    },
-    {
-     "item": "oe:notes",
-     "count": 8
-    },
-    {
      "item": "oa:plate_carrier",
      "count": 1
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "gunsmithing": 90
+   },
+   "scrip": 1800
   },
   {
    "id": "quartermaster_7",
@@ -210,20 +252,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 2
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:assault_rig",
      "count": 1
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "gunsmithing": 90
+   },
+   "scrip": 2500
   },
   {
    "id": "quartermaster_8",
@@ -247,16 +289,38 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
-    },
-    {
      "item": "oa:ballistic_helmet",
      "count": 1
+    },
+    {
+     "item": "oa:box_762_jhp",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 3500
+   "standing": 3500,
+   "skills": {
+    "fire_discipline": 90
+   },
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oa:assault_pack",
+     "count": 1
+    }
+   ],
+   "scrip": 4000
   },
   {
    "id": "quartermaster_9",
@@ -274,16 +338,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 5
-    },
-    {
      "item": "oa:plate_ceramic",
      "count": 2
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "scrip": 5000
   },
   {
    "id": "quartermaster_10",
@@ -306,16 +382,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 6
+     "item": "oa:assault_vest",
+     "count": 1
     },
     {
-     "item": "oa:assault_vest",
+     "item": "oi:morphine_pen",
      "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "gunsmithing": 180
+   },
+   "scrip": 6000
   },
   {
    "id": "quartermaster_11",
@@ -333,16 +413,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 9
-    },
-    {
      "item": "oa:plate_ceramic_heavy",
      "count": 2
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "scrip": 9000
   },
   {
    "id": "quartermaster_12",
@@ -366,16 +458,647 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 14
+     "item": "oa:secure_container",
+     "count": 1
     },
     {
-     "item": "oa:secure_container",
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
      "count": 1
     }
    ],
    "xp": 250,
-   "standing": 8000
+   "standing": 8000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oa:assault_vest",
+     "count": 1
+    }
+   ],
+   "scrip": 14000
+  },
+  {
+   "id": "quartermaster_s1",
+   "title": "Field Dressing",
+   "text": "A soldier without a bandage is a casualty waiting.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:bandage",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:splint",
+     "count": 1
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "first_aid": 40
+   },
+   "scrip": 200,
+   "with": [
+    "oi"
+   ]
+  },
+  {
+   "id": "quartermaster_s2",
+   "title": "Rifle Qualification",
+   "text": "Rifle. Locals. Count them.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 8,
+     "weapons": [
+      "oa:iw4_lower",
+      "oa:zk47_receiver",
+      "oa:dh2_receiver",
+      "oa:lm95_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:bandage",
+     "count": 3
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "rifle": 40
+   },
+   "choice": [
+    {
+     "item": "oa:angled_grip",
+     "count": 1
+    },
+    {
+     "item": "oa:stubby_grip",
+     "count": 1
+    },
+    {
+     "item": "oa:foregrip",
+     "count": 1
+    }
+   ],
+   "scrip": 200
+  },
+  {
+   "id": "quartermaster_s3",
+   "title": "Door Kicker",
+   "text": "Shotgun in, shotgun out.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 6,
+     "weapons": [
+      "oa:g12_receiver",
+      "oa:sg8_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_12_buck",
+     "count": 3
+    },
+    {
+     "item": "oa:shell_pouch",
+     "count": 1
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "shotgun": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "quartermaster_s4",
+   "title": "Patrol Duty",
+   "text": "Walk the factory and thin the deserters. Daily.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory",
+     "group": "wardens",
+     "kills": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "endurance": 45
+   },
+   "repeat_hours": 6.0,
+   "scrip": 200
+  },
+  {
+   "id": "quartermaster_s5",
+   "title": "Aid Station",
+   "text": "Splints and pills for men who are not coming. Humor me.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:splint",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oi:painkillers",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "first_aid": 90
+   },
+   "scrip": 800,
+   "with": [
+    "oi"
+   ]
+  },
+  {
+   "id": "quartermaster_s6",
+   "title": "Suppressing Fire",
+   "text": "Burst weapons. Keep their heads down for good.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 10,
+     "weapons": [
+      "oa:k9_receiver",
+      "oa:m9k_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_ap",
+     "count": 2
+    },
+    {
+     "item": "oa:k9_barrel_long",
+     "count": 1
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "fire_discipline": 90
+   },
+   "choice": [
+    {
+     "item": "oa:grenade_frag",
+     "count": 2
+    },
+    {
+     "item": "oa:grenade_flash",
+     "count": 3
+    }
+   ],
+   "scrip": 800
+  },
+  {
+   "id": "quartermaster_s7",
+   "title": "Armorer",
+   "text": "Their vests are my vests. Bring them in.",
+   "after": [
+    "quartermaster_s6"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:plate_carrier",
+     "count": 1,
+     "found": true
+    },
+    {
+     "type": "hand",
+     "item": "oa:ballistic_helmet",
+     "count": 1,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "quartermaster_s8",
+   "title": "Machine Gunnery",
+   "text": "A belt, a bipod, and the yard is yours.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 15,
+     "weapons": [
+      "oa:mg51_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:mg51_box",
+     "count": 3
+    },
+    {
+     "item": "oa:gunner_rig",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "machine_gun": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "quartermaster_s9",
+   "title": "Rotation",
+   "text": "Crows never stop coming. Neither do you.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "toughness": 90
+   },
+   "repeat_hours": 20.0,
+   "scrip": 620
+  },
+  {
+   "id": "quartermaster_s10",
+   "title": "Dam Watch",
+   "text": "Get on the dam, take four of his men, get off it.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam",
+     "group": "any",
+     "kills": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:plate_ceramic",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "recovery": 180
+   },
+   "choice": [
+    {
+     "item": "oa:heavy_helmet",
+     "count": 1
+    },
+    {
+     "item": "oa:assault_vest",
+     "count": 1
+    }
+   ],
+   "scrip": 2500
+  },
+  {
+   "id": "quartermaster_s11",
+   "title": "Powder Store",
+   "text": "The man in the quarry is sitting on my charges.",
+   "after": [
+    "quartermaster_s10"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:powderman",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:grenade_frag",
+     "count": 4
+    },
+    {
+     "item": "oa:grenade_heavy",
+     "count": 2
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "blast_footing": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "quartermaster_s12",
+   "title": "Purge",
+   "text": "Black coats. All of them you can find.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_ap",
+     "count": 4
+    },
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "toughness": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "quartermaster_s13",
+   "title": "Bosses on Rotation",
+   "text": "The big ones grow back. Cut the Colonel again.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 4
+    }
+   ],
+   "xp": 175,
+   "standing": 1000,
+   "skills": {
+    "rifle": 150
+   },
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oa:side_plates_ceramic",
+     "count": 2
+    }
+   ],
+   "repeat_hours": 20.0,
+   "scrip": 1250
+  },
+  {
+   "id": "quartermaster_s14",
+   "title": "Foreman's Ghost",
+   "text": "New man, same hammer. Meet him with a shotgun.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:foreman",
+     "count": 1,
+     "weapons": [
+      "oa:g12_receiver",
+      "oa:sg8_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_12_apslug",
+     "count": 4
+    },
+    {
+     "item": "oa:face_shield",
+     "count": 1
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "shotgun": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "quartermaster_s15",
+   "title": "Full Kit",
+   "text": "Strip an elite to the boots and carry it home.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:heavy_helmet",
+     "count": 1,
+     "found": true
+    },
+    {
+     "type": "hand",
+     "item": "oa:plate_carrier",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:bastion_helmet",
+     "count": 1
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "strength": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "quartermaster_s16",
+   "title": "Last Muster",
+   "text": "Every post has a man in it who is not mine. Visit them all.",
+   "after": [
+    "quartermaster_s15"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "metro",
+     "group": "boss",
+     "kills": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 3
+    },
+    {
+     "item": "oa:siege_armored_rig",
+     "count": 1
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "vitality": 300
+   },
+   "scrip": 5000
   }
  ]
 }

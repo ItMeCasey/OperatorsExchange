@@ -18,10 +18,11 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Which tasks each player has done, and how far they are with those that are counted as they happen. */
 public final class TaskProgress extends SavedData {
-    private record Entry(UUID player, List<String> done, Map<String, Integer> counts) {
+    private record Entry(UUID player, List<String> done, Map<String, Integer> counts, Map<String, Long> at) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
             UUIDUtil.CODEC.fieldOf("player").forGetter(Entry::player), Codec.STRING.listOf().fieldOf("done").forGetter(Entry::done),
-            Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("counts").forGetter(Entry::counts)).apply(i, Entry::new));
+            Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("counts").forGetter(Entry::counts),
+            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("at", Map.of()).forGetter(Entry::at)).apply(i, Entry::new));
     }
 
     private static final Codec<TaskProgress> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -31,6 +32,9 @@ public final class TaskProgress extends SavedData {
     private final Map<UUID, Set<String>> done = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> counts = new HashMap<>();
 
+    /** When each was last done, for those that come again. */
+    private final Map<UUID, Map<String, Long>> at = new HashMap<>();
+
     private TaskProgress() {
     }
 
@@ -38,6 +42,7 @@ public final class TaskProgress extends SavedData {
         entries.forEach(entry -> {
             done.put(entry.player, new HashSet<>(entry.done));
             counts.put(entry.player, new HashMap<>(entry.counts));
+            at.put(entry.player, new HashMap<>(entry.at));
         });
     }
 
@@ -45,7 +50,7 @@ public final class TaskProgress extends SavedData {
         Set<UUID> players = new HashSet<>(done.keySet());
         players.addAll(counts.keySet());
         List<Entry> out = new ArrayList<>();
-        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()))));
+        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()), at.getOrDefault(player, Map.of()))));
         return out;
     }
 
@@ -59,8 +64,14 @@ public final class TaskProgress extends SavedData {
 
     public void finish(UUID player, String task) {
         done.computeIfAbsent(player, id -> new HashSet<>()).add(task);
+        at.computeIfAbsent(player, id -> new HashMap<>()).put(task, System.currentTimeMillis());
         counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(key -> key.startsWith(task + "#"));
         setDirty();
+    }
+
+    /** Whether a task that comes again every so many hours has waited that long. */
+    boolean again(UUID player, String task, double hours) {
+        return hours > 0 && System.currentTimeMillis() - at.getOrDefault(player, Map.of()).getOrDefault(task, 0L) >= hours * 3_600_000;
     }
 
     int count(UUID player, String task, int goal) {

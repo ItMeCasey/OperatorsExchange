@@ -9,13 +9,14 @@ import net.minecraft.resources.Identifier;
 
 /** A player hands a task in to a trader. */
 // core-bypass: the payload type BarelyCorePayloads takes
-public record TaskPayload(int revision, String trader, String task) implements CustomPacketPayload {
+public record TaskPayload(int revision, String trader, String task, int choice) implements CustomPacketPayload {
     public static final Type<TaskPayload> TYPE = new Type<>(Ids.id("task"));
     public static final StreamCodec<RegistryFriendlyByteBuf, TaskPayload> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, TaskPayload::revision, ByteBufCodecs.stringUtf8(256), TaskPayload::trader,
-        ByteBufCodecs.stringUtf8(256), TaskPayload::task, TaskPayload::new);
+        ByteBufCodecs.stringUtf8(256), TaskPayload::task, ByteBufCodecs.VAR_INT, TaskPayload::choice, TaskPayload::new);
 
-    public static TaskPayload with(int revision, Identifier trader, String task) {
-        return new TaskPayload(revision, trader.toString(), task);
+    /** {@code choice} is which of the rewards to pick from, or 0 when there is nothing to pick. */
+    public static TaskPayload with(int revision, Identifier trader, String task, int choice) {
+        return new TaskPayload(revision, trader.toString(), task, choice);
     }
 
     @Override

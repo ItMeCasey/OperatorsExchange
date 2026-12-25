@@ -44,10 +44,11 @@ public record TradePayload(State state, int revision, String problem, long money
     }
 
     /** An open task. {@code ready} means it can be handed in. */
-    public record Task(String id, String title, String text, List<Goal> goals, List<ItemStack> rewards, int standing, int xp, boolean ready) {
+    public record Task(String id, String title, String text, List<Goal> goals, List<ItemStack> rewards, List<ItemStack> choice, int scrip, int standing, int xp, List<Component> skills, boolean ready) {
         static final StreamCodec<RegistryFriendlyByteBuf, Task> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Task::id, ByteBufCodecs.STRING_UTF8, Task::title,
             ByteBufCodecs.STRING_UTF8, Task::text, Goal.CODEC.apply(ByteBufCodecs.list()), Task::goals, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::rewards,
-            ByteBufCodecs.VAR_INT, Task::standing, ByteBufCodecs.VAR_INT, Task::xp, ByteBufCodecs.BOOL, Task::ready, Task::new);
+            ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::choice, ByteBufCodecs.VAR_INT, Task::scrip, ByteBufCodecs.VAR_INT, Task::standing, ByteBufCodecs.VAR_INT, Task::xp,
+            ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::skills, ByteBufCodecs.BOOL, Task::ready, Task::new);
     }
 
     /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */

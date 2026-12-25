@@ -83,26 +83,36 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
      * One thing to do: {@code hand} over items, {@code have} one, {@code kill} a kind of creature, or {@code extract} from a raid, on a {@code map} and
      * after {@code kills} of a {@code group} if those are given. {@code found} asks for what carries the found-in-raid mark.
      */
-    public record Goal(String type, Optional<Identifier> item, Optional<Identifier> entity, int count, String map, String group, int kills, boolean found) {
+    public record Goal(String type, Optional<Identifier> item, Optional<Identifier> entity, int count, String map, String group, int kills, boolean found, List<Identifier> weapons) {
         static final Codec<Goal> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("type").forGetter(Goal::type), Identifier.CODEC.optionalFieldOf("item").forGetter(Goal::item), Identifier.CODEC.optionalFieldOf("entity").forGetter(Goal::entity),
             Codec.intRange(1, 100_000).optionalFieldOf("count", 1).forGetter(Goal::count), Codec.STRING.optionalFieldOf("map", "").forGetter(Goal::map),
             Codec.STRING.optionalFieldOf("group", "any").forGetter(Goal::group), Codec.INT.optionalFieldOf("kills", 0).forGetter(Goal::kills),
-            Codec.BOOL.optionalFieldOf("found", false).forGetter(Goal::found)).apply(i, Goal::new));
+            Codec.BOOL.optionalFieldOf("found", false).forGetter(Goal::found),
+            Identifier.CODEC.listOf().optionalFieldOf("weapons", List.of()).forGetter(Goal::weapons)).apply(i, Goal::new));
     }
 
-    public record Reward(Identifier item, int count) {
+    public record Reward(Identifier item, int count, Optional<JsonElement> components) {
         static final Codec<Reward> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Identifier.CODEC.fieldOf("item").forGetter(Reward::item), Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Reward::count)).apply(i, Reward::new));
+            Identifier.CODEC.fieldOf("item").forGetter(Reward::item), Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Reward::count),
+            ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Reward::components)).apply(i, Reward::new));
     }
 
-    /** Open once every task in {@code after} is done. */
-    public record Task(String id, String title, String text, List<String> after, List<Goal> goals, List<Reward> items, int standing, int xp) {
+    /**
+     * Open once every task in {@code after} is done; one that is not there counts as done. A task with {@code with} is there only with those mods.
+     * {@code choice} is what one is picked from, and {@code skills} is experience for skills of Operator's Theater. With {@code repeatHours} it can be
+     * done again that long after it was.
+     */
+    public record Task(String id, String title, String text, List<String> after, List<Goal> goals, List<Reward> items, int standing, int xp, List<Reward> choice, int scrip,
+            Map<String, Integer> skills, double repeatHours, List<String> with) {
         static final Codec<Task> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("id").forGetter(Task::id), Codec.STRING.fieldOf("title").forGetter(Task::title), Codec.STRING.optionalFieldOf("text", "").forGetter(Task::text),
             Codec.STRING.listOf().optionalFieldOf("after", List.of()).forGetter(Task::after), Goal.CODEC.listOf().fieldOf("goals").forGetter(Task::goals),
             Reward.CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(Task::items), Codec.INT.optionalFieldOf("standing", 0).forGetter(Task::standing),
-            Codec.INT.optionalFieldOf("xp", 0).forGetter(Task::xp)).apply(i, Task::new));
+            Codec.INT.optionalFieldOf("xp", 0).forGetter(Task::xp), Reward.CODEC.listOf().optionalFieldOf("choice", List.of()).forGetter(Task::choice),
+            Codec.INT.optionalFieldOf("scrip", 0).forGetter(Task::scrip), Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("skills", Map.of()).forGetter(Task::skills),
+            Codec.doubleRange(0, 8760).optionalFieldOf("repeat_hours", 0.0).forGetter(Task::repeatHours),
+            Codec.STRING.listOf().optionalFieldOf("with", List.of()).forGetter(Task::with)).apply(i, Task::new));
     }
 
     record SwapFile(Identifier trader, List<Entry> swaps) {

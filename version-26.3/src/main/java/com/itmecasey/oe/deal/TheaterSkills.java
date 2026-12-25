@@ -17,6 +17,7 @@ public final class TheaterSkills {
     private static final Logger LOG = LogUtils.getLogger();
     private static @Nullable MethodHandle bonus;
     private static @Nullable MethodHandle addStat;
+    private static @Nullable MethodHandle train;
 
     private TheaterSkills() {
     }
@@ -32,6 +33,7 @@ public final class TheaterSkills {
             MethodHandle provides = lookup.findStatic(theater, "provides", MethodType.methodType(void.class, String.class));
             bonus = lookup.findStatic(theater, "bonus", MethodType.methodType(double.class, MinecraftServer.class, UUID.class, String.class));
             addStat = lookup.findStatic(theater, "addStat", MethodType.methodType(void.class, UUID.class, String.class, double.class));
+            train = lookup.findStatic(theater, "train", MethodType.methodType(void.class, MinecraftServer.class, UUID.class, String.class, double.class));
             provides.invoke(BUY);
             provides.invoke(SELL);
         } catch (ReflectiveOperationException e) {
@@ -45,6 +47,21 @@ public final class TheaterSkills {
     public static void searched(UUID player) {
         if (Zones.inRaid(player)) {
             addStat(player, "searched.containers", 1);
+        }
+    }
+
+    static boolean trains() {
+        return train != null;
+    }
+
+    static void train(MinecraftServer server, UUID player, String skill, int xp) {
+        if (train == null) {
+            return;
+        }
+        try {
+            train.invoke(server, player, skill, (double) xp);
+        } catch (Throwable e) {
+            LOG.error("Operator's Theater does not train {}", skill, e);
         }
     }
 

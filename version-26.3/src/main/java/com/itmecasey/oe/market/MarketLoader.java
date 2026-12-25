@@ -157,7 +157,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             });
             swaps.sort((a, b) -> Integer.compare(a.level(), b.level()));
             traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), levelNeeds(id, entry.getValue().levelNeeds()), goods, swaps,
-                files.tasks.values().stream().filter(file -> file.trader().equals(id) && file.with().stream().allMatch(BarelyCoreMods::isLoaded)).flatMap(file -> file.tasks().stream()).toList()));
+                files.tasks.values().stream().filter(file -> file.trader().equals(id) && file.with().stream().allMatch(BarelyCoreMods::isLoaded)).flatMap(file -> file.tasks().stream()).filter(task -> task.with().stream().allMatch(BarelyCoreMods::isLoaded)).toList()));
         });
         return new Market(values, traders, plain.rules());
     }
@@ -174,7 +174,8 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         return levels;
     }
 
-    private static ItemStack stack(Identifier id, Optional<JsonElement> components, int count, MinecraftServer server) {
+    /** Empty when the item is not there, as with a mod that is not installed. */
+    public static ItemStack stack(Identifier id, Optional<JsonElement> components, int count, MinecraftServer server) {
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(id);
         if (item.isEmpty()) {
             return ItemStack.EMPTY;

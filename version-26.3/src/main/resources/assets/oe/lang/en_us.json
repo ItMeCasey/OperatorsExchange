@@ -199,6 +199,11 @@
  "gui.oe.group.black_guard": "Black Guard",
  "gui.oe.group.hunters": "hunter",
  "gui.oe.group.boss": "boss",
+ "gui.oe.task_scrip": "%s scrip",
+ "gui.oe.task_skill": "%s %s XP",
+ "gui.oe.task_choose": "One of",
+ "gui.oe.goal.with": "%s with %s",
+ "message.oe.task_done": "Task done: %s",
  "command.oe.no_trader": "There is no trader %s",
  "command.oe.standing": "%s standing with %s for %s players"
 }

@@ -300,7 +300,7 @@ public final class Trading {
         }
         Account account = ledgers.account(player.getUUID(), trader.id());
         int level = Levels.of(server, account, player.getUUID(), trader, market.rules().levels());
-        String problem = task.revision() != session.revision ? "" : Tasks.handIn(player, trader, task.task());
+        String problem = task.revision() != session.revision ? "" : Tasks.handIn(player, trader, task.task(), task.choice());
         int reached = Levels.of(server, account, player.getUUID(), trader, market.rules().levels());
         if (reached > level) {
             ScriptEvents.fire("level_up", player.getGameProfile().name(), task.trader(), "", 0, reached);

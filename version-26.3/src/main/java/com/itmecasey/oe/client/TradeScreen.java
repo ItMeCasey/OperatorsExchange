@@ -244,9 +244,9 @@ public final class TradeScreen extends CoreScreen {
         }
     }
 
-    private void handIn(String task) {
+    private void handIn(String task, int choice) {
         if (trader() != null) {
-            BarelyCorePayloads.sendToServer(TaskPayload.with(now.revision(), trader().id(), task));
+            BarelyCorePayloads.sendToServer(TaskPayload.with(now.revision(), trader().id(), task, choice));
         }
     }
 

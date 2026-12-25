@@ -24,16 +24,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 3
-    },
-    {
      "item": "oa:weapon_light",
      "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "handiwork": 40
+   },
+   "scrip": 300
   },
   {
    "id": "technician_2",
@@ -51,16 +55,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 3
-    },
-    {
      "item": "oa:laser",
      "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "handiwork": 40
+   },
+   "scrip": 300
   },
   {
    "id": "technician_3",
@@ -78,20 +86,20 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 3
-    },
-    {
-     "item": "oe:note",
-     "count": 5
-    },
-    {
      "item": "oa:pistol_light",
      "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "handiwork": 40
+   },
+   "scrip": 350
   },
   {
    "id": "technician_4",
@@ -109,16 +117,34 @@
    ],
    "items": [
     {
-     "item": "oe:notes",
-     "count": 8
-    },
-    {
      "item": "oa:micro_dot",
      "count": 1
+    },
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 800
+   "standing": 800,
+   "skills": {
+    "endurance": 40
+   },
+   "choice": [
+    {
+     "item": "oa:rear_sight",
+     "count": 1
+    },
+    {
+     "item": "oa:front_sight",
+     "count": 1
+    }
+   ],
+   "scrip": 800
   },
   {
    "id": "technician_5",
@@ -141,20 +167,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
+     "item": "oa:tube_dot",
      "count": 1
     },
     {
-     "item": "oe:notes",
+     "item": "oa:box_556_tracer",
      "count": 2
     },
     {
-     "item": "oa:tube_dot",
-     "count": 1
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "stillness": 90
+   },
+   "scrip": 1200
   },
   {
    "id": "technician_6",
@@ -174,20 +208,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
-    },
-    {
-     "item": "oe:notes",
-     "count": 8
-    },
-    {
      "item": "oa:ear_protection",
      "count": 1
+    },
+    {
+     "item": "oa:box_556_tracer",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "endurance": 90
+   },
+   "scrip": 1800
   },
   {
    "id": "technician_7",
@@ -210,16 +252,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 2
-    },
-    {
      "item": "oa:holo_sight",
      "count": 1
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "handiwork": 90
+   },
+   "scrip": 2000
   },
   {
    "id": "technician_8",
@@ -243,20 +289,30 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 3
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:magnifier",
      "count": 1
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 3500
+   "standing": 3500,
+   "skills": {
+    "handiwork": 90
+   },
+   "choice": [
+    {
+     "item": "oa:holo_sight",
+     "count": 1
+    },
+    {
+     "item": "oa:tube_dot",
+     "count": 1
+    }
+   ],
+   "scrip": 3500
   },
   {
    "id": "technician_9",
@@ -279,16 +335,28 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
+     "item": "oa:prism_scope",
+     "count": 1
     },
     {
-     "item": "oa:prism_scope",
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
      "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "stillness": 180
+   },
+   "scrip": 4000
   },
   {
    "id": "technician_10",
@@ -306,16 +374,24 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
+     "item": "oa:box_556_ap",
+     "count": 3
     },
     {
-     "item": "oe:notes",
-     "count": 5
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "endurance": 180
+   },
+   "scrip": 4500
   },
   {
    "id": "technician_11",
@@ -338,16 +414,20 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 7
+     "item": "oa:scope",
+     "count": 1
     },
     {
-     "item": "oa:scope",
+     "item": "oi:morphine_pen",
      "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "handiwork": 180
+   },
+   "scrip": 7000
   },
   {
    "id": "technician_12",
@@ -371,16 +451,673 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 9
+     "item": "oa:night_vision",
+     "count": 1
     },
+    {
+     "item": "oa:box_556_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000,
+   "skills": {
+    "stillness": 180
+   },
+   "choice": [
+    {
+     "item": "oa:scope",
+     "count": 1
+    },
+    {
+     "item": "oa:prism_scope",
+     "count": 1
+    }
+   ],
+   "scrip": 9000
+  },
+  {
+   "id": "technician_s1",
+   "title": "Loose Wire",
+   "text": "Earphones. I need the copper, not the music.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:earphones",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:pistol_light",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "handiwork": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "technician_s2",
+   "title": "Play Once",
+   "text": "A tape machine. Heads intact.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:cassette_player",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:speaker",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "intel": 40
+   },
+   "choice": [
+    {
+     "item": "oa:rear_sight",
+     "count": 1
+    },
+    {
+     "item": "oa:front_sight",
+     "count": 1
+    }
+   ],
+   "scrip": 200
+  },
+  {
+   "id": "technician_s3",
+   "title": "Aim Small",
+   "text": "Take a pistol in and show me the light works.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 5,
+     "weapons": [
+      "oa:m9c_frame",
+      "oa:lm92_frame",
+      "oa:r6_frame"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oa:pistol_laser",
+     "count": 1
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "pistol": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "technician_s4",
+   "title": "Parts Run",
+   "text": "Boards and sticks. I am always short.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:memory_module",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:smartphone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:micro_dot",
+     "count": 1
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "handiwork": 45
+   },
+   "repeat_hours": 6.0,
+   "scrip": 200
+  },
+  {
+   "id": "technician_s5",
+   "title": "Dot Drill",
+   "text": "Glass on top, locals in front. Rifle only.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 12,
+     "weapons": [
+      "oa:iw4_lower",
+      "oa:zk47_receiver",
+      "oa:dh2_receiver",
+      "oa:lm95_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 3
+    },
+    {
+     "item": "oa:iw4_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "rifle": 90
+   },
+   "choice": [
+    {
+     "item": "oa:tube_dot",
+     "count": 1
+    },
+    {
+     "item": "oa:reflex_sight",
+     "count": 1
+    }
+   ],
+   "scrip": 800
+  },
+  {
+   "id": "technician_s6",
+   "title": "Server Room",
+   "text": "The factory kept records. Bring the machines that kept them.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 3
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:ear_protection",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "intel": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "technician_s7",
+   "title": "Close Band",
+   "text": "Their radios cut out near a burst. Use something that bursts.",
+   "after": [
+    "technician_s6"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 6,
+     "weapons": [
+      "oa:k9_receiver",
+      "oa:m9k_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_jhp",
+     "count": 3
+    },
+    {
+     "item": "oa:m9k_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "smg": 90
+   },
+   "choice": [
+    {
+     "item": "oa:laser_green",
+     "count": 1
+    },
+    {
+     "item": "oa:compensator",
+     "count": 1
+    }
+   ],
+   "scrip": 800
+  },
+  {
+   "id": "technician_s8",
+   "title": "Long Glass",
+   "text": "A marksman's rifle and patience. The dam has both kinds of target.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 8,
+     "weapons": [
+      "oa:iw10_lower"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_match",
+     "count": 2
+    },
+    {
+     "item": "oa:iw10_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "marksman": 180
+   },
+   "choice": [
+    {
+     "item": "oa:prism_scope",
+     "count": 1
+    },
+    {
+     "item": "oa:scope",
+     "count": 1
+    }
+   ],
+   "scrip": 2500
+  },
+  {
+   "id": "technician_s9",
+   "title": "Calibration",
+   "text": "Harbor, with every gadget on your head, and bring back a screen.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:laptop",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:game_handheld",
+     "count": 2
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    }
+   ],
+   "items": [
     {
      "item": "oa:night_vision",
      "count": 1
     }
    ],
-   "xp": 250,
-   "standing": 8000
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "intel": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "technician_s10",
+   "title": "Battery Farm",
+   "text": "Power is money and I have neither.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 12
+    },
+    {
+     "type": "hand",
+     "item": "oe:processor",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    },
+    {
+     "item": "oe:flip_phone",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   },
+   "repeat_hours": 20.0,
+   "scrip": 620
+  },
+  {
+   "id": "technician_s11",
+   "title": "One Shot",
+   "text": "Bolt gun. No wasted brass.",
+   "after": [
+    "technician_s9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 6,
+     "weapons": [
+      "oa:ap30_action"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_ap",
+     "count": 1
+    },
+    {
+     "item": "oa:ap30_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "sniper": 180
+   },
+   "choice": [
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    },
+    {
+     "item": "oa:bipod",
+     "count": 1
+    }
+   ],
+   "scrip": 2500
+  },
+  {
+   "id": "technician_s12",
+   "title": "Black Box",
+   "text": "Flight recorders do not lie. Mine will.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flight_recorder",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:encrypted_drive",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:night_vision",
+     "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "intel": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "technician_s13",
+   "title": "Signal Kill",
+   "text": "The man in the tunnel again. He came back, or somebody took his coat.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:conductor",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ],
+   "xp": 175,
+   "standing": 1000,
+   "skills": {
+    "stillness": 150
+   },
+   "choice": [
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    },
+    {
+     "item": "oa:suppressor",
+     "count": 1
+    }
+   ],
+   "repeat_hours": 20.0,
+   "scrip": 1250
+  },
+  {
+   "id": "technician_s14",
+   "title": "Dead Air",
+   "text": "Silence the horn's friends, scoped.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 3,
+     "weapons": [
+      "oa:iw10_lower"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "marksman": 300
+   },
+   "choice": [
+    {
+     "item": "oa:scope",
+     "count": 1
+    },
+    {
+     "item": "oa:prism_scope",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
+  },
+  {
+   "id": "technician_s15",
+   "title": "Fire Control",
+   "text": "A belt gun needs a tech who can read a barrel. Show me it runs.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 15,
+     "weapons": [
+      "oa:mg51_receiver",
+      "oa:iw60_receiver"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:mg51_box_large",
+     "count": 2
+    },
+    {
+     "item": "oa:box_762x51_ap",
+     "count": 3
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "machine_gun": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "technician_s16",
+   "title": "Archive",
+   "text": "Everything this region remembered, on my bench.",
+   "after": [
+    "technician_s15"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:graphics_card",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:processor",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:night_vision",
+     "count": 1
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "handiwork": 300
+   },
+   "choice": [
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    },
+    {
+     "item": "oa:heavy_helmet",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
   }
  ]
 }

@@ -26,12 +26,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "intel": 40
+   },
+   "scrip": 1000
   },
   {
    "id": "collector_2",
@@ -49,16 +53,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "intel": 40
+   },
+   "scrip": 1500
   },
   {
    "id": "collector_3",
@@ -76,16 +80,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 1
-    },
-    {
-     "item": "oe:notes",
-     "count": 8
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 400
+   "standing": 400,
+   "skills": {
+    "intel": 40
+   },
+   "scrip": 1800
   },
   {
    "id": "collector_4",
@@ -108,20 +112,34 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 2
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
-    },
-    {
      "item": "oa:r6_grip_wood",
      "count": 1
+    },
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
     }
    ],
    "xp": 40,
-   "standing": 800
+   "standing": 800,
+   "skills": {
+    "fire_discipline": 40
+   },
+   "choice": [
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2500
   },
   {
    "id": "collector_5",
@@ -139,16 +157,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 2
-    },
-    {
-     "item": "oe:notes",
-     "count": 5
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "intel": 90
+   },
+   "scrip": 2500
   },
   {
    "id": "collector_6",
@@ -166,12 +184,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
+     "item": "oi:pressure_bandage",
      "count": 3
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "intel": 90
+   },
+   "scrip": 3000
   },
   {
    "id": "collector_7",
@@ -189,12 +211,24 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 5
+     "item": "oa:box_762x51_match",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
     }
    ],
    "xp": 100,
-   "standing": 1500
+   "standing": 1500,
+   "skills": {
+    "fire_discipline": 90
+   },
+   "scrip": 5000
   },
   {
    "id": "collector_8",
@@ -216,16 +250,30 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 5
-    },
-    {
      "item": "minecraft:experience_bottle",
      "count": 16
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
     }
    ],
    "xp": 100,
-   "standing": 3500
+   "standing": 3500,
+   "skills": {
+    "intel": 90
+   },
+   "choice": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 5000
   },
   {
    "id": "collector_9",
@@ -243,12 +291,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 4
+     "item": "oi:morphine_pen",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "intel": 180
+   },
+   "scrip": 4000
   },
   {
    "id": "collector_10",
@@ -271,12 +323,16 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 8
+     "item": "oi:morphine_pen",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "intel": 180
+   },
+   "scrip": 8000
   },
   {
    "id": "collector_11",
@@ -294,12 +350,24 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 6
+     "item": "oa:box_762x51_ap",
+     "count": 3
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 1
     }
    ],
    "xp": 250,
-   "standing": 4000
+   "standing": 4000,
+   "skills": {
+    "fire_discipline": 180
+   },
+   "scrip": 6000
   },
   {
    "id": "collector_12",
@@ -318,16 +386,573 @@
    ],
    "items": [
     {
-     "item": "oe:bundle",
-     "count": 15
+     "item": "oa:secure_container",
+     "count": 1
     },
     {
-     "item": "oa:secure_container",
+     "item": "oi:morphine_pen",
      "count": 1
     }
    ],
    "xp": 250,
-   "standing": 8000
+   "standing": 8000,
+   "skills": {
+    "intel": 180
+   },
+   "choice": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 2
+    },
+    {
+     "item": "oi:recovery_pen",
+     "count": 3
+    }
+   ],
+   "scrip": 15000
+  },
+  {
+   "id": "collector_s1",
+   "title": "Small Proof",
+   "text": "A globe you can shake. Show me you can carry glass.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:bandage",
+     "count": 4
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "intel": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "collector_s2",
+   "title": "Read Matter",
+   "text": "Paperbacks with the covers on.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:paperback",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:painkillers",
+     "count": 3
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "intel": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "collector_s3",
+   "title": "Gallery Visit",
+   "text": "Walk the old town. Look up. Come back.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:splint",
+     "count": 2
+    },
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 1
+    }
+   ],
+   "xp": 30,
+   "standing": 100,
+   "skills": {
+    "sneaking": 40
+   },
+   "scrip": 200
+  },
+  {
+   "id": "collector_s4",
+   "title": "Small Acquisitions",
+   "text": "I pay for silver on any day of the week.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_spoons",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:candlestick",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "fence": 45
+   },
+   "repeat_hours": 20.0,
+   "scrip": 200
+  },
+  {
+   "id": "collector_s5",
+   "title": "Music Room",
+   "text": "Something that plays without a plug.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:recovery_pen",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "haggler": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "collector_s6",
+   "title": "Doors",
+   "text": "A store key from the factory. For the set.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_factory_store"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "quick_hands": 90
+   },
+   "scrip": 800
+  },
+  {
+   "id": "collector_s7",
+   "title": "Guard Dogs",
+   "text": "The garrison sits on a gallery. Move them.",
+   "after": [
+    "collector_s6"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ],
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "stillness": 90
+   },
+   "choice": [
+    {
+     "item": "oa:suppressor_compact",
+     "count": 1
+    },
+    {
+     "item": "oa:r6_grip_wood",
+     "count": 1
+    }
+   ],
+   "scrip": 800
+  },
+  {
+   "id": "collector_s8",
+   "title": "Medal Case",
+   "text": "Medals nobody earned.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:service_medal",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:clotting_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:antidote_pen",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "intel": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "collector_s9",
+   "title": "Harbor Keys",
+   "text": "Both harbor keys on one ring.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_harbor_store"
+    },
+    {
+     "type": "have",
+     "item": "ot:key_harbor_vault"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "quick_hands": 180
+   },
+   "scrip": 2500
+  },
+  {
+   "id": "collector_s10",
+   "title": "Hunting Trophy",
+   "text": "A man with a rifle watches from high places. I want him gone, quietly.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:hunter",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 2
+    }
+   ],
+   "xp": 200,
+   "standing": 1000,
+   "skills": {
+    "sniper": 180
+   },
+   "choice": [
+    {
+     "item": "oa:scope",
+     "count": 1
+    },
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    }
+   ],
+   "scrip": 2500
+  },
+  {
+   "id": "collector_s11",
+   "title": "Exhibit",
+   "text": "Fine things, on a steady schedule.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_watch",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:porcelain_vase",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:recovery_pen",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "fence": 90
+   },
+   "repeat_hours": 20.0,
+   "scrip": 620
+  },
+  {
+   "id": "collector_s12",
+   "title": "Curator",
+   "text": "Two of the rare ones at once. Vanity, I know.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:tin_robot",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:toy_locomotive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 2
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "negotiator": 300
+   },
+   "choice": [
+    {
+     "item": "oa:suppressor",
+     "count": 1
+    },
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
+  },
+  {
+   "id": "collector_s13",
+   "title": "Metro Keys",
+   "text": "The last doors in the dark.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_metro_vault"
+    },
+    {
+     "type": "have",
+     "item": "ot:key_quarry_vault"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:morphine_pen",
+     "count": 3
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "quick_hands": 300
+   },
+   "scrip": 5000
+  },
+  {
+   "id": "collector_s14",
+   "title": "Private War",
+   "text": "Four of the black coats, for no reason you need.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 3
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "toughness": 300
+   },
+   "choice": [
+    {
+     "item": "oa:bastion_helmet",
+     "count": 1
+    },
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    }
+   ],
+   "scrip": 5000
+  },
+  {
+   "id": "collector_s15",
+   "title": "Standing Commission",
+   "text": "Gems. Always gems.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gemstone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:recovery_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    }
+   ],
+   "xp": 175,
+   "standing": 1000,
+   "skills": {
+    "fence": 150
+   },
+   "repeat_hours": 20.0,
+   "scrip": 1250
+  },
+  {
+   "id": "collector_s16",
+   "title": "Full Cabinet",
+   "text": "King, ship, skull. Side by side, once.",
+   "after": [
+    "collector_s14"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:chess_king",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:ship_in_bottle",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:crystal_skull",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 3
+    }
+   ],
+   "xp": 350,
+   "standing": 2000,
+   "skills": {
+    "intel": 300
+   },
+   "choice": [
+    {
+     "item": "oa:night_vision",
+     "count": 1
+    },
+    {
+     "item": "oa:long_scope",
+     "count": 1
+    }
+   ],
+   "scrip": 5000
   }
  ]
 }
