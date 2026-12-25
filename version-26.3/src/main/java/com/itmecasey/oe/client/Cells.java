@@ -66,7 +66,7 @@ final class Cells extends CoreWidget implements HoverInfo {
         layout();
     }
 
-    /** Called before every frame, so that clicks meet what is on the screen. */
+    /** Called whenever something on the screen changed. */
     void layout() {
         List<Placed> out = new ArrayList<>();
         int column = 0;

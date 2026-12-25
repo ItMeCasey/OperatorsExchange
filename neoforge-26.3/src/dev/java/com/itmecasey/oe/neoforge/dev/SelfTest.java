@@ -269,7 +269,41 @@ public final class SelfTest {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item("coin"), 12));
         player.getMainHandItem().use(level, player, InteractionHand.MAIN_HAND);
         check("ten coins become a note", has(player, item("coin")) == 2 && has(player, item("note")) == 1);
+        for (int slot : new int[] {0, 1}) {
+            for (boolean full : new boolean[] {false, true}) {
+                changeAll(player, slot, full, "coin", 10, false, 10);
+                changeAll(player, slot, full, "bundle", 1, true, 1000);
+            }
+        }
+        player.getInventory().clearContent();
+        player.getInventory().setItem(net.minecraft.world.entity.player.Inventory.SLOT_OFFHAND, new ItemStack(item("note"), 3));
+        same("money in the off hand counts", 30L, open(player).money());
+        deal(player, PEDDLER, Map.of(), Map.of("apple", 1));
+        same("and pays", 5L, money(player));
+        shown = open(player);
+        give(player, 3, "mug", 1);
+        shown = open(player);
+        var factor = OeConfig.priceFactor;
+        OeConfig.priceFactor = () -> 2.0;
+        Trading.answer(player, DealPayload.with(shown.revision(), PEDDLER, Map.of(3, 1), Map.of()));
+        check("a deal at prices that changed meanwhile does nothing", money(player) == 5 && has(player, item("mug")) == 1);
+        OeConfig.priceFactor = factor;
         Trading.leave(player);
+    }
+
+    /** The way a player does it, through the game mode, which sets the hand afterwards. */
+    private static void changeAll(ServerPlayer player, int slot, boolean full, String id, int count, boolean sneak, long worth) {
+        player.getInventory().clearContent();
+        for (int i = 0; full && i < 36; i++) {
+            player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        }
+        player.getInventory().setSelectedSlot(slot);
+        give(player, slot, id, count);
+        player.setShiftKeyDown(sneak);
+        player.gameMode.useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(false);
+        player.getInventory().setSelectedSlot(0);
+        check(count + " " + id + " in slot " + slot + (full ? ", all others full," : "") + " keep their worth", money(player) == worth && has(player, item(id)) == 0);
     }
 
     private static void buying() {
@@ -480,7 +514,7 @@ public final class SelfTest {
         }
         check("all eight stand on it", shelf.pieces().size() == 8 && player.getMainHandItem().isEmpty());
         check("and light it", parts.stream().allMatch(pos -> level.getBlockState(pos).getValue(ShelfBlock.LIT)));
-        same("they count", 8, Ledgers.of(server).pieces(player.getUUID()));
+        same("they count", 8, Ledgers.of(server).pieces(server, player.getUUID()));
         give(player, 9, "teddy_bear", 1);
         player.teleportTo(RADIO.getX() + .5, RADIO.getY(), RADIO.getZ() + 3.5);
         same("traders pay 8% more", 1.08, trader(open(player), PEDDLER).offers().getFirst().share());
@@ -491,7 +525,7 @@ public final class SelfTest {
         level.getBlockState(clicked).useWithoutItem(level, thief, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
         same("others take nothing", 8, shelf.pieces().size());
         level.getBlockState(clicked).useWithoutItem(level, player, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
-        check("the owner takes the piece that was clicked", has(player, item("star_stone")) == 1 && !shelf.pieces().containsKey("star_stone") && Ledgers.of(server).pieces(player.getUUID()) == 7);
+        check("the owner takes the piece that was clicked", has(player, item("star_stone")) == 1 && !shelf.pieces().containsKey("star_stone") && Ledgers.of(server).pieces(server, player.getUUID()) == 7);
         check("the light goes out", parts.stream().noneMatch(pos -> level.getBlockState(pos).getValue(ShelfBlock.LIT)));
         BlockEntity copy = BlockEntity.loadStatic(base, level.getBlockState(base), shelf.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
         check("it is saved", copy instanceof ShelfBlockEntity saved && saved.pieces().size() == 7);
@@ -500,7 +534,10 @@ public final class SelfTest {
         check("all of it falls", parts.stream().allMatch(pos -> level.getBlockState(pos).isAir()));
         List<ItemStack> dropped = List.copyOf(DROPPED);
         same("one shelf and seven pieces drop", List.of(1L, 7L), List.of(dropped.stream().filter(stack -> stack.is(item("shelf"))).count(), dropped.stream().filter(stack -> !stack.is(item("shelf"))).count()));
-        same("they do not count any more", 0, Ledgers.of(server).pieces(player.getUUID()));
+        check("the radio is in the recipe book", player.getRecipeBook().contains(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, com.itmecasey.oe.Ids.id("radio"))));
+        Ledgers.of(server).shelf(net.minecraft.core.GlobalPos.of(level.dimension(), base), player.getUUID(), List.of("star_stone"));
+        same("a shelf that a command took away does not count", 0, Ledgers.of(server).pieces(server, player.getUUID()));
+        same("they do not count any more", 0, Ledgers.of(server).pieces(server, player.getUUID()));
         player.getInventory().clearContent();
     }
 

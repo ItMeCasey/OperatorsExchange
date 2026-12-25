@@ -1,7 +1,11 @@
 package com.itmecasey.oe.recipe;
 
+import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.OeConfig;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -16,6 +20,17 @@ import net.minecraft.world.level.Level;
 public record RadioRecipe(ShapedRecipe recipe) implements CraftingRecipe {
     public static final RecipeSerializer<RadioRecipe> SERIALIZER = new RecipeSerializer<>(
         ShapedRecipe.MAP_CODEC.xmap(RadioRecipe::new, RadioRecipe::recipe), ShapedRecipe.STREAM_CODEC.map(RadioRecipe::new, RadioRecipe::recipe));
+
+    /** In the recipe book only while it works. */
+    public static void show(ServerPlayer player) {
+        player.level().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Ids.id("radio"))).ifPresent(recipe -> {
+            if (OeConfig.radioWorks()) {
+                player.awardRecipes(List.of(recipe));
+            } else {
+                player.resetRecipes(List.of(recipe));
+            }
+        });
+    }
 
     @Override
     public boolean matches(CraftingInput input, Level level) {

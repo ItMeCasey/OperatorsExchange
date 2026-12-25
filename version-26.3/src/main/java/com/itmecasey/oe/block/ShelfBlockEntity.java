@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -100,7 +101,7 @@ public final class ShelfBlockEntity extends SyncedBlockEntity {
             Map<String, ItemStack> left = new LinkedHashMap<>(pieces);
             pieces.clear();
             remember(List.of());
-            left.values().forEach(stack -> Block.popResource(level, pos, stack));
+            left.values().forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
         }
     }
 

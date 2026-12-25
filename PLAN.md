@@ -21,27 +21,27 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - **Trader Radio** block, on and off.
 - **Delivery Crate**, closed, open and empty. It comes with an order and cannot be crafted.
 - **Collector's Shelf**, 2 x 2 blocks, with a place for each of the eight collection pieces.
-- **Railway Telephone**, for the hideout only. The model is in, it is used once the Hideout mod exists.
+- **Railway Telephone**, for the hideout only. The model is made (in `Loot-Assets`) and comes in with the Hideout mod.
 - **Trading screen:** the five traders with drawn portraits, level and standing on the left, stock and swaps in the middle, own things on the right, money and the total at the bottom.
 - **Five traders:** Peddler, Technician, Pawnbroker, Quartermaster, Collector. Each pays full value only for the kind they want.
 
 ## How it plays
 **Reaching the traders**
 - The radio is crafted from iron, copper, redstone, a note block and glass. Used, it opens the trading screen.
-- A server setting: automatic (on without Operator's Theater, off with it), always on, always off. While off it has no recipe and does not open.
+- A server setting: automatic (on without Operator's Theater, off with it), always on, always off. While off it cannot be crafted, is not in the recipe book and does not open.
 - With the Hideout mod, its telephone opens the same screen in the hideout, and orders are in the crate there at once.
 
 **Orders**
 - What is bought or swapped by radio arrives 5 minutes later (a setting) in a crate beside that radio. Never in the inventory, never at once.
 - Only the buyer can open the crate. Nobody can break it, explosions and pistons do nothing, and it is gone once empty. More orders to the same radio go into the same crate.
-- If the radio is gone or no place beside it is free, the order waits for the buyer's next radio. Time passes while the buyer is offline and while the chunk is not loaded.
+- If the radio is gone or no place beside it is free, the order waits for the buyer's next radio. Time is the world's own: it passes while the buyer is offline and while the chunk is not loaded, but not while the server is off or pauses because nobody is on it.
 
 **Never in a raid**
 - In a raid nobody can buy, sell, swap or collect. The server checks at every trade, not only when the screen opens. Operator's Theater says who is in a raid; a dimension tag does the same for other mods' maps.
 
 **Selling**
 - Only from the inventory. Each trader pays a part of an item's value by kind. Every sale lowers that player's price for that item with that trader: 2% common, 4% uncommon, 8% rare, 12% epic, never below half, back up 5% every real hour.
-- Used gear brings 40% of its price, less if worn.
+- Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine go with it and add nothing.
 
 **Buying**
 - Traders sell nearly everything of the mods that are installed: Operator's Armory now, Medical and Hideout parts once they exist. Without any of them they sell nothing and only buy loot.

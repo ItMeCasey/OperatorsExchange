@@ -44,9 +44,22 @@ public final class Trading {
         long time;
         int age;
         List<ItemStack> seen = List.of();
+        Terms terms;
 
         Session(GlobalPos radio) {
             this.radio = radio;
+        }
+    }
+
+    /** What the prices on the screen were made of. */
+    private record Terms(Market market, double factor, boolean drift, ShelfStep shelf) {
+        static Terms now(MinecraftServer server, UUID player) {
+            Market market = MarketLoader.get(server);
+            return new Terms(market, OeConfig.priceFactor.get(), OeConfig.pricesDrift.get(), ShelfStep.of(market.rules().shelf(), Ledgers.of(server).pieces(server, player)));
+        }
+
+        boolean same(Terms other) {
+            return other != null && market == other.market && factor == other.factor && drift == other.drift && shelf.equals(other.shelf);
         }
     }
 
@@ -113,11 +126,16 @@ public final class Trading {
 
     private static boolean changed(ServerPlayer player, Session session) {
         for (int i = 0; i < session.seen.size(); i++) {
-            if (!ItemStack.matches(session.seen.get(i), player.getInventory().getItem(i))) {
+            if (!ItemStack.matches(session.seen.get(i), at(player.getInventory(), i))) {
                 return true;
             }
         }
-        return false;
+        return !Terms.now(player.level().getServer(), player.getUUID()).same(session.terms);
+    }
+
+    /** The places of the inventory and, after them, the off hand, where change can end up. */
+    private static ItemStack at(Inventory inventory, int i) {
+        return inventory.getItem(i < Inventory.INVENTORY_SIZE ? i : Inventory.SLOT_OFFHAND);
     }
 
     private static long refillEvery() {
@@ -147,10 +165,10 @@ public final class Trading {
 
     private static int[] purse(Inventory inventory) {
         int[] have = new int[Money.KINDS];
-        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
-            int kind = OeContent.MONEY.indexOf(inventory.getItem(slot).getItem());
+        for (int slot = 0; slot <= Inventory.INVENTORY_SIZE; slot++) {
+            int kind = OeContent.MONEY.indexOf(at(inventory, slot).getItem());
             if (kind >= 0) {
-                have[kind] += inventory.getItem(slot).getCount();
+                have[kind] += at(inventory, slot).getCount();
             }
         }
         return have;
@@ -165,7 +183,8 @@ public final class Trading {
         Market market = MarketLoader.get(server);
         Ledgers ledgers = Ledgers.of(server);
         UUID id = player.getUUID();
-        ShelfStep shelf = ShelfStep.of(market.rules().shelf(), ledgers.pieces(id));
+        session.terms = Terms.now(server, id);
+        ShelfStep shelf = session.terms.shelf;
         session.revision++;
         session.age = 0;
         session.time = System.currentTimeMillis();
@@ -182,6 +201,7 @@ public final class Trading {
                 slots.add(new TradePayload.Slot(i, stack, value, rule(market, kind).perSale(), rule(market, kind).lowest()));
             }
         }
+        seen.add(at(player.getInventory(), Inventory.INVENTORY_SIZE).copy());
         session.seen = seen;
         List<TradePayload.Trader> traders = new ArrayList<>();
         for (Market.Trader trader : market.traders()) {
@@ -238,7 +258,7 @@ public final class Trading {
         }
         Inventory inventory = player.getInventory();
         Account account = ledgers.account(id, trader.id());
-        ShelfStep shelf = ShelfStep.of(market.rules().shelf(), ledgers.pieces(id));
+        ShelfStep shelf = session.terms.shelf;
         double back = back(market, shelf);
 
         Sale sale = new Sale(item -> account.part(item, session.time, back));
@@ -284,9 +304,9 @@ public final class Trading {
         }
         for (Map.Entry<Item, Integer> needed : give.entrySet()) {
             int have = 0;
-            for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
-                if (inventory.getItem(slot).is(needed.getKey())) {
-                    have += inventory.getItem(slot).getCount() - deal.sell().getOrDefault(slot, 0);
+            for (int slot = 0; slot <= Inventory.INVENTORY_SIZE; slot++) {
+                if (at(inventory, slot).is(needed.getKey())) {
+                    have += at(inventory, slot).getCount() - deal.sell().getOrDefault(slot, 0);
                 }
             }
             if (have < needed.getValue()) {
@@ -328,8 +348,8 @@ public final class Trading {
     }
 
     private static void take(Inventory inventory, Item item, int count) {
-        for (int slot = Inventory.INVENTORY_SIZE - 1; slot >= 0 && count > 0; slot--) {
-            ItemStack stack = inventory.getItem(slot);
+        for (int slot = Inventory.INVENTORY_SIZE; slot >= 0 && count > 0; slot--) {
+            ItemStack stack = at(inventory, slot);
             if (stack.is(item)) {
                 int now = Math.min(count, stack.getCount());
                 stack.shrink(now);

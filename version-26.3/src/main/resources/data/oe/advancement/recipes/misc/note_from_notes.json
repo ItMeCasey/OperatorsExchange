@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "oe:notes"
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "oe:note_from_notes"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "oe:note_from_notes"
+  ]
+ }
+}

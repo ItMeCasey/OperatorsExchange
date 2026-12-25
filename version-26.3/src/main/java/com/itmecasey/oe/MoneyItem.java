@@ -28,9 +28,14 @@ public final class MoneyItem extends Item {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
+            ItemStack made = new ItemStack(OeContent.MONEY.get(down ? kind - 1 : kind + 1), down ? STEP : 1);
             held.shrink(down ? 1 : STEP);
-            player.getInventory().placeItemBackInInventory(new ItemStack(OeContent.MONEY.get(down ? kind - 1 : kind + 1), down ? STEP : 1), Prediction.SERVER_ONLY);
             level.playSound(null, player.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, .6F, 1);
+            if (held.isEmpty()) {
+                // the game puts the result into the hand, over whatever was put there meanwhile
+                return InteractionResult.SUCCESS.heldItemTransformedTo(made);
+            }
+            player.getInventory().placeItemBackInInventory(made, Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

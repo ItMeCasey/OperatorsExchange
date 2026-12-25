@@ -1,0 +1,188 @@
+# Operator's Exchange: loot, money and selling
+
+Values come from `scripts/art/stats.py`. Chosen by Casey on 2026-12-24: money is paper notes and coins, prices drift, loot is mostly for selling, some of it can be bartered, and a few pieces can be collected. Every number is a first proposal.
+
+## Money
+
+Money is an item. It is found, carried, spent and lost like anything else. Its name is scrip.
+
+| Item | Worth | Stack | Weight |
+|---|---|---|---|
+| Scrip Coin | 1 | 64 | 0.005 kg |
+| Scrip Note | 10 | 64 | 0.001 kg |
+| Banded Notes | 100 | 64 | 0.02 kg |
+| Bundle of Notes | 1000 | 16 | 0.2 kg |
+
+Ten coins are a note, ten notes a band, ten bands a bundle, and back again. A trader takes any mix and gives change.
+
+## Selling
+
+Every item has one value. Each trader pays a part of it, all of it only for the kind they want.
+
+| Trader | Household | Electronics | Valuables | Military | Collection | |
+|---|---|---|---|---|---|---|
+| Peddler | 100% | 50% | 45% | 35% | 30% | Takes anything, pays well for everyday things only. |
+| Technician | 35% | 100% | 40% | 50% | 30% | Wants anything with a circuit in it. |
+| Pawnbroker | 40% | 50% | 100% | 40% | 75% | Weighs metal and stones, and knows a little about art. |
+| Quartermaster | 30% | 55% | 40% | 100% | 30% | Buys back what the army lost, and asks no questions. |
+| Collector | - | - | 85% | - | 100% | Buys only what is rare and beautiful. |
+
+### Prices drift
+
+Every one that is sold lowers what this trader pays for that item. Prices are kept for each player, so one player cannot spoil them for the rest.
+
+| Rarity | Each sale lowers it by | How often it turns up beside the others |
+|---|---|---|
+| common | 2% | 60 |
+| uncommon | 4% | 26 |
+| rare | 8% | 9 |
+| epic | 12% | 2 |
+
+It never falls below 50% and climbs 5% every real hour, also while nobody is online: from the lowest price it is back in 10 hours.
+
+Six lost wallets in a row bring 18, 18, 17, 17, 17, 16. Six laptops bring 380, 350, 319, 289, 258, 228.
+
+## Barter
+
+The same traders swap some loot for gear, without money.
+
+| Trader | Give | Loot value | Get |
+|---|---|---|---|
+| Peddler | 3 x Pack of Cigarettes | 60 | 4 x Field Bandage (`medical:bandage`) |
+| Peddler | 4 x Box of Matches, 4 x Batteries | 52 | Headlamp (`oa:headlamp`) |
+| Peddler | 2 x Teddy Bear, 2 x Toy Car | 98 | 2 x Field Ration (`medical:field_ration`) |
+| Peddler | 2 x Steel Lighter, 1 x Bottle of Perfume | 150 | Splint Kit (`medical:splint_kit`) |
+| Technician | 3 x Memory Stick, 4 x Batteries | 201 | Beacon Green Laser (`oa:laser_green`) |
+| Technician | 2 x Smartphone, 1 x Memory Module | 310 | ClearLine Holographic Sight (`oa:holo_sight`) |
+| Technician | 1 x Photo Camera, 2 x Pocket Calculator | 272 | ClearLine Flip Magnifier (`oa:magnifier`) |
+| Technician | 1 x Graphics Card, 1 x Processor | 1130 | Night Vision Goggles (`oa:night_vision`) |
+| Pawnbroker | 2 x Gold Ring | 260 | 2 x Morphine Pen (`medical:morphine_pen`) |
+| Pawnbroker | 3 x Wristwatch | 420 | ClearLine 1-6x Scope (`oa:scope`) |
+| Pawnbroker | 1 x Silver Bar, 1 x Gold Chain | 670 | ClearLine 4-16x Scope (`oa:long_scope`) |
+| Quartermaster | 5 x Dog Tags | 120 | Magazine Pouch (`oa:magazine_pouch`) |
+| Quartermaster | 4 x Unit Patch, 4 x Soldier's ID Card | 140 | 2 x MagCore IW-4 30-Round Magazine (`oa:iw4_magazine`) |
+| Quartermaster | 2 x Service Medal, 1 x Code Book | 360 | HushTech Suppressor (`oa:suppressor`) |
+| Quartermaster | 2 x Marked Map, 1 x Aerial Photos | 350 | 3 x Frag Grenade (`oa:grenade_frag`) |
+| Quartermaster | 1 x Sealed Orders, 1 x Security Key Card | 630 | 2 x Ceramic Plate (`oa:plate_ceramic`) |
+| Quartermaster | 2 x Encrypted Drive | 1040 | Heavy Helmet (`oa:heavy_helmet`) |
+| Quartermaster | 1 x Sealed Case | 1400 | 2 x Heavy Ceramic Plate (`oa:plate_ceramic_heavy`) |
+
+## Collector's Shelf
+
+The eight pieces of the collection can stand on a shelf in the hideout. The first of each counts. A piece that is taken down and sold takes its bonus along. It is lit once all eight stand on it. `shelf.json` has the place and size of each.
+
+| Pieces | What it does |
+|---|---|
+| 2 | Every trader pays 2% more. |
+| 4 | Every trader pays 4% more. |
+| 6 | Prices recover half again as fast. |
+| 8 | Every trader pays 8% more, and the shelf is lit. |
+
+## Where it is found
+
+| Place | An average find is worth | Best find |
+|---|---|---|
+| Shop | 31 | Gold Chain |
+| House | 37 | Gold Chain |
+| Checkpoint | 37 | Service Medal |
+| Crash Site | 43 | Star Stone |
+| Barracks | 44 | Service Medal |
+| Office | 45 | Laptop |
+| Bank | 103 | Crystal Skull |
+| Bunker | 143 | Crystal Skull |
+| Server Room | 161 | Graphics Card |
+| Manor | 184 | Crystal Skull |
+
+## Items
+
+### Household
+
+| Item | Value | Rarity | Weight | Stack | Found in |
+|---|---|---|---|---|---|
+| Box of Matches | 4 | common | 0.02 kg | 16 | house, shop |
+| Coffee Mug | 6 | common | 0.3 kg | 8 | house, shop |
+| Deck of Cards | 8 | common | 0.1 kg | 16 | house, shop |
+| Batteries | 9 | common | 0.05 kg | 16 | house, shop, office |
+| Toothpaste | 7 | common | 0.1 kg | 16 | house, shop |
+| Toilet Paper | 10 | common | 0.2 kg | 16 | house, shop |
+| Paperback Novel | 8 | common | 0.2 kg | 8 | house, office |
+| Rubber Duck | 12 | common | 0.1 kg | 8 | house, shop |
+| Lost Wallet | 18 | common | 0.1 kg | 8 | house, office, bank |
+| Toy Car | 14 | common | 0.1 kg | 8 | house, shop |
+| Pack of Cigarettes | 20 | common | 0.02 kg | 16 | house, shop, barracks |
+| Sunglasses | 32 | uncommon | 0.05 kg | 8 | house, shop |
+| Alarm Clock | 28 | uncommon | 0.4 kg | 4 | house, shop |
+| Teddy Bear | 35 | uncommon | 0.4 kg | 4 | house, shop |
+| Umbrella | 25 | uncommon | 0.5 kg | 2 | house, shop |
+| Snow Globe | 48 | uncommon | 0.6 kg | 4 | house, shop |
+| Bottle of Perfume | 60 | uncommon | 0.2 kg | 8 | house, shop |
+| Steel Lighter | 45 | uncommon | 0.06 kg | 8 | house, shop, barracks |
+
+### Electronics
+
+| Item | Value | Rarity | Weight | Stack | Found in |
+|---|---|---|---|---|---|
+| Pocket Calculator | 16 | common | 0.1 kg | 8 | office, bank |
+| Flip Phone | 30 | common | 0.1 kg | 8 | office, house |
+| Earphones | 22 | common | 0.05 kg | 8 | office, house |
+| Memory Stick | 55 | uncommon | 0.01 kg | 16 | office, server room |
+| Cassette Player | 50 | uncommon | 0.3 kg | 4 | house |
+| Portable Speaker | 65 | uncommon | 0.7 kg | 2 | house |
+| Memory Module | 90 | uncommon | 0.03 kg | 8 | office, server room |
+| Smartphone | 110 | uncommon | 0.2 kg | 4 | office, house |
+| Hard Drive | 120 | uncommon | 0.5 kg | 4 | office, server room |
+| Game Handheld | 190 | rare | 0.3 kg | 2 | house |
+| Photo Camera | 240 | rare | 0.8 kg | 1 | office, house |
+| Processor | 280 | rare | 0.03 kg | 8 | server room |
+| Laptop | 380 | rare | 1.8 kg | 1 | office |
+| Graphics Card | 850 | epic | 1.2 kg | 1 | server room |
+
+### Valuables
+
+| Item | Value | Rarity | Weight | Stack | Found in |
+|---|---|---|---|---|---|
+| Old Silver Coin | 26 | common | 0.02 kg | 16 | house, shop, manor, bank |
+| Silver Spoons | 75 | uncommon | 0.2 kg | 8 | house, manor |
+| Gold Ring | 130 | uncommon | 0.01 kg | 8 | house, shop, manor |
+| Silver Candlestick | 120 | uncommon | 0.8 kg | 2 | manor |
+| Wristwatch | 140 | uncommon | 0.1 kg | 4 | house, shop, manor |
+| Pearl Necklace | 260 | rare | 0.05 kg | 4 | house, shop, manor |
+| Gold Chain | 320 | rare | 0.08 kg | 4 | house, shop, manor |
+| Porcelain Vase | 300 | rare | 1.4 kg | 1 | manor |
+| Music Box | 270 | rare | 0.6 kg | 1 | house, manor |
+| Silver Bar | 350 | rare | 1 kg | 4 | bank, manor |
+| Small Oil Painting | 480 | rare | 1.6 kg | 1 | manor |
+| Cut Gemstone | 900 | epic | 0.01 kg | 4 | bank, manor |
+| Gold Watch | 1100 | epic | 0.15 kg | 1 | bank, manor |
+| Gold Bar | 1800 | epic | 1 kg | 4 | bank |
+
+### Military
+
+| Item | Value | Rarity | Weight | Stack | Found in |
+|---|---|---|---|---|---|
+| Unit Patch | 15 | common | 0.02 kg | 16 | barracks, checkpoint, crash site |
+| Dog Tags | 24 | common | 0.02 kg | 16 | barracks, checkpoint, bunker, crash site |
+| Soldier's ID Card | 20 | common | 0.01 kg | 16 | barracks, checkpoint, bunker, crash site |
+| Marked Map | 70 | uncommon | 0.05 kg | 4 | barracks, checkpoint |
+| Code Book | 110 | uncommon | 0.2 kg | 4 | barracks, bunker |
+| Service Medal | 125 | uncommon | 0.05 kg | 8 | barracks, checkpoint |
+| Film Canister | 95 | uncommon | 0.05 kg | 8 | barracks, bunker, crash site |
+| Aerial Photos | 210 | rare | 0.1 kg | 4 | bunker |
+| Sealed Orders | 290 | rare | 0.2 kg | 4 | bunker |
+| Security Key Card | 340 | rare | 0.01 kg | 4 | bunker |
+| Encrypted Drive | 520 | rare | 0.2 kg | 2 | bunker, server room |
+| Flight Recorder | 950 | epic | 4.5 kg | 1 | crash site, bunker |
+| Sealed Case | 1400 | epic | 3 kg | 1 | bunker |
+
+### Collection
+
+| Item | Value | Rarity | Weight | Stack | Found in |
+|---|---|---|---|---|---|
+| Golden Duck | 2200 | epic | 0.9 kg | 1 | manor, bank, bunker |
+| Tin Robot | 1300 | epic | 0.7 kg | 1 | manor, bank, bunker |
+| Ivory Chess King | 1200 | epic | 0.3 kg | 1 | manor, bank, bunker |
+| Ship in a Bottle | 1500 | epic | 0.8 kg | 1 | manor, bank, bunker |
+| Brass Globe | 1700 | epic | 2.2 kg | 1 | manor, bank, bunker |
+| Crystal Skull | 2500 | epic | 1.9 kg | 1 | manor, bank, bunker |
+| Toy Locomotive | 1600 | epic | 1.1 kg | 1 | manor, bank, bunker |
+| Star Stone | 2000 | epic | 1.4 kg | 1 | crash site |

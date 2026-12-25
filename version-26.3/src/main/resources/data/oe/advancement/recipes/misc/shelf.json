@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "oe:tin_robot",
+       "oe:brass_globe",
+       "oe:chess_king",
+       "oe:ship_in_bottle",
+       "oe:toy_locomotive",
+       "oe:golden_duck",
+       "oe:crystal_skull",
+       "oe:star_stone"
+      ]
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": "oe:shelf"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "oe:shelf"
+  ]
+ }
+}

@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * What one piece of a stack is worth. Operator's Armory's guns and armor are worth what their parts are worth, each less the more it is worn.
- * Their data is read by name, so that this mod runs without Armory. Something that still has things in it is worth nothing, so that nobody sells those by mistake.
+ * Their data is read by name, so that this mod runs without Armory. A bag that still has things in it is worth nothing, so that nobody sells those by mistake. The rounds in a gun or magazine go with it and add nothing.
  */
 public final class Appraisal {
     private static final String PARTS = "oa:parts";

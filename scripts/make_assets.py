@@ -193,9 +193,12 @@ def foot(i):
 def rest():
     write(f"assets/{ID}/lang/en_us.json", {"itemGroup.oe": "Operator's Exchange"} | {f"item.{ID}.{n}": x["title"] for n, x in (MONEY | ITEMS).items()} | {f"block.{ID}.radio": "Trader Radio", f"block.{ID}.shelf": "Collector's Shelf", f"block.{ID}.crate": "Delivery Crate"}
           | {f"trader.{ID}.{n}": t["title"] for n, t in TRADERS.items()} | json.loads((ROOT / "scripts/texts.json").read_text(encoding="utf-8")))
-    write(f"data/{ID}/recipe/radio.json", {"type": f"{ID}:radio", "category": "misc", "key": {"I": "minecraft:iron_ingot", "C": "minecraft:copper_ingot", "R": "minecraft:redstone", "N": "minecraft:note_block", "G": "minecraft:glass_pane"}, "pattern": ["  C", "INI", "GRI"], "result": {"id": f"{ID}:radio"}})
+    write(f"data/{ID}/recipe/radio.json", {"type": f"{ID}:radio", "category": "misc", "show_notification": False, "key": {"I": "minecraft:iron_ingot", "C": "minecraft:copper_ingot", "R": "minecraft:redstone", "N": "minecraft:note_block", "G": "minecraft:glass_pane"}, "pattern": ["  C", "INI", "GRI"], "result": {"id": f"{ID}:radio"}})
     for big, small in zip(list(MONEY)[1:], MONEY): write(f"data/{ID}/recipe/{small}_from_{big}.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [f"{ID}:{big}"], "result": {"id": f"{ID}:{small}", "count": 10}})
     write(f"data/{ID}/recipe/shelf.json", {"type": "minecraft:crafting_shaped", "category": "misc", "key": {"P": "#minecraft:planks", "W": "#minecraft:wool", "L": "minecraft:lantern"}, "pattern": ["PLP", "WWW", "PPP"], "result": {"id": f"{ID}:shelf"}})
+    for name, need in [(f"{small}_from_{big}", f"{ID}:{big}") for big, small in zip(list(MONEY)[1:], MONEY)] + [("shelf", [f"{ID}:{i}" for i in blocks.spots()])]:
+        write(f"data/{ID}/advancement/recipes/misc/{name}.json", {"parent": "minecraft:recipes/root", "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": need}]}},
+            "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": f"{ID}:{name}"}}}, "requirements": [["has_the_recipe", "has"]], "rewards": {"recipes": [f"{ID}:{name}"]}})
     write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{ID}:radio"]}); write("data/minecraft/tags/block/mineable/axe.json", {"values": [f"{ID}:shelf"]})
     for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:crate"]})
     write(f"data/{ID}/tags/dimension_type/no_trading.json", {"values": []})

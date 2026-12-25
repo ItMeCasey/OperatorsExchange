@@ -29,7 +29,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 
-/** What was bought by radio and is not in a crate yet. Time is the game time of the world, so it passes without the buyer and without the chunk. */
+/** What was bought by radio and is not in a crate yet. Time is the game time of the world, so it passes without the buyer and without the chunk, but not while the server is off or pauses because it is empty. */
 public final class Orders extends SavedData {
     private static final int EVERY = 20;
 
@@ -50,7 +50,8 @@ public final class Orders extends SavedData {
     }
 
     private Orders(List<Order> orders) {
-        this.orders.addAll(orders);
+        // the things of a mod that is gone are not read, which can leave an order with nothing in it
+        orders.stream().filter(order -> !order.items.isEmpty()).forEach(this.orders::add);
     }
 
     public static Orders of(MinecraftServer server) {

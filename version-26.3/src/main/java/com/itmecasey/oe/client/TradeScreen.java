@@ -49,6 +49,9 @@ public final class TradeScreen extends CoreScreen {
     private final Map<Integer, Integer> sell = new TreeMap<>();
     private final Map<String, Integer> take = new TreeMap<>();
     private boolean closed;
+    private boolean changed = true;
+    private long earned;
+    private long cost;
     private Cells goods;
     private Cells own;
     private TextButton deal;
@@ -91,6 +94,7 @@ public final class TradeScreen extends CoreScreen {
     private void update(TradePayload payload) {
         Map<Integer, ItemStack> before = new HashMap<>();
         now.slots().forEach(slot -> before.put(slot.index(), slot.stack()));
+        changed = true;
         now = payload;
         received = Util.getMillis();
         picked = Math.min(picked, Math.max(0, now.traders().size() - 1));
@@ -154,7 +158,8 @@ public final class TradeScreen extends CoreScreen {
     }
 
     /** Changes a count within 0 and {@code most}. */
-    private static <K> void add(Map<K, Integer> map, K key, int by, int most) {
+    private <K> void add(Map<K, Integer> map, K key, int by, int most) {
+        changed = true;
         int count = Math.clamp((long) map.getOrDefault(key, 0) + by, 0, Math.max(0, most));
         if (count == 0) {
             map.remove(key);
@@ -213,6 +218,7 @@ public final class TradeScreen extends CoreScreen {
     private void pick(int trader) {
         if (trader != picked) {
             picked = trader;
+            changed = true;
             sell.clear();
             take.clear();
             goods.toTop();
@@ -228,6 +234,7 @@ public final class TradeScreen extends CoreScreen {
 
     @Override
     protected void initWidgets() {
+        changed = true;
         int x = panelLeft();
         int y = panelTop();
         addRenderableWidget(new TraderList(x + LEFT, y + LIST_TOP, LIST_WIDTH, 5 * TraderList.ROW, title, () -> now.traders(), () -> picked, this::pick));
@@ -238,15 +245,21 @@ public final class TradeScreen extends CoreScreen {
         clear = addRenderableWidget(new TextButton(right, y + SUMS + TextButton.HEIGHT + 3, BUTTON, text("clear"), () -> {
             sell.clear();
             take.clear();
+            changed = true;
         }));
     }
 
     @Override
     protected void updateWidgets() {
-        goods.layout();
-        own.layout();
+        if (changed) {
+            changed = false;
+            earned = sale().earned();
+            cost = cost();
+            goods.layout();
+            own.layout();
+        }
         boolean any = !sell.isEmpty() || !take.isEmpty();
-        deal.active = any && now.money() + sale().earned() >= cost();
+        deal.active = any && now.money() + earned >= cost;
         clear.active = any;
     }
 
@@ -263,8 +276,6 @@ public final class TradeScreen extends CoreScreen {
             Component refill = text("refill", time(left(trader.refill())));
             canvas.text(refill, x + GOODS + GRID - canvas.textWidth(refill), y + TOP - 10, muted);
         }
-        long earned = sale().earned();
-        long cost = cost();
         long total = earned - cost;
         line(canvas, "money", number(now.money()), x + GOODS, y + SUMS, canvas.color(Color.TEXT));
         line(canvas, "earned", number(earned), x + GOODS, y + SUMS + LINE, canvas.color(Color.TEXT));

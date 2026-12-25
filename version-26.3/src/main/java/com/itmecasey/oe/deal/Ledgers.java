@@ -1,6 +1,7 @@
 package com.itmecasey.oe.deal;
 
 import com.itmecasey.oe.Ids;
+import com.itmecasey.oe.block.ShelfBlockEntity;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.trade.Account;
 import com.itmecasey.oe.trade.Drift;
@@ -13,10 +14,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -79,10 +82,17 @@ public final class Ledgers extends SavedData {
         setDirty();
     }
 
-    /** How many different pieces of the collection stand on this player's shelves. */
-    public int pieces(UUID owner) {
+    /** How many different pieces of the collection stand on this player's shelves. Commands can take a shelf away without a word, so the ones in loaded chunks are looked at. */
+    public int pieces(MinecraftServer server, UUID owner) {
+        if (shelves.keySet().removeIf(pos -> gone(server.getLevel(pos.dimension()), pos.pos()))) {
+            setDirty();
+        }
         Set<String> all = new HashSet<>();
         shelves.values().stream().filter(shelf -> shelf.owner.equals(owner)).forEach(shelf -> all.addAll(shelf.pieces));
         return all.size();
+    }
+
+    private static boolean gone(ServerLevel level, BlockPos pos) {
+        return level != null && level.isLoaded(pos) && !(level.getBlockEntity(pos) instanceof ShelfBlockEntity);
     }
 }

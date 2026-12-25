@@ -8,6 +8,7 @@ import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
 import com.itmecasey.oe.market.MarketLoader;
+import com.itmecasey.oe.recipe.RadioRecipe;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.resources.Identifier;
@@ -36,6 +37,7 @@ public final class OperatorsExchange {
             Orders.tick(server);
             Trading.tick(server);
         });
+        BarelyCoreEvents.playerJoin(RadioRecipe::show);
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
     }
