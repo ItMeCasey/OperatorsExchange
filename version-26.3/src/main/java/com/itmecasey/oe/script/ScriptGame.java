@@ -102,7 +102,7 @@ public final class ScriptGame implements OeApi.Game {
             return null;
         }
         Account account = Ledgers.of(server).account(found.getUUID(), of.id());
-        return Map.of("level", account.level(MarketLoader.get(server).rules().levels()), "standing", account.standing());
+        return Map.of("level", account.level(OeConfig.levels(MarketLoader.get(server).rules().levels())), "standing", account.standing());
     }
 
     @Override

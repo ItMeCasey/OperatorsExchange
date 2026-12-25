@@ -1,5 +1,6 @@
 package com.itmecasey.oe.deal;
 
+import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.trade.Account;
 import java.util.List;
@@ -16,7 +17,7 @@ public final class Levels {
         for (int level = 2; level <= reached; level++) {
             String task = trader.levelNeeds().get(level);
             // a task that is not there locks nothing
-            if (task != null && trader.tasks().stream().anyMatch(one -> one.id().equals(task) && one.rotation().isEmpty()) && !TaskProgress.of(server).done(player, task)) {
+            if (OeConfig.tasks.get() && OeConfig.levelsNeedTasks.get() && task != null && trader.tasks().stream().anyMatch(one -> one.id().equals(task) && one.rotation().isEmpty()) && !TaskProgress.of(server).done(player, task)) {
                 return level - 1;
             }
         }

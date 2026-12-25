@@ -60,7 +60,7 @@ public final class Trading {
     private record Terms(Market market, double factor, boolean drift, ShelfStep shelf, double haggle, double fence) {
         static Terms now(MinecraftServer server, UUID player) {
             Market market = MarketLoader.get(server);
-            return new Terms(market, OeConfig.priceFactor.get(), OeConfig.pricesDrift.get(), ShelfStep.of(market.rules().shelf(), Ledgers.of(server).pieces(server, player)),
+            return new Terms(market, OeConfig.sellPrices(), OeConfig.pricesDrift.get(), ShelfStep.of(market.rules().shelf(), Ledgers.of(server).pieces(server, player)),
                 Math.min(0.9, TheaterSkills.bonus(server, player, TheaterSkills.BUY)), TheaterSkills.bonus(server, player, TheaterSkills.SELL));
         }
 
@@ -150,11 +150,15 @@ public final class Trading {
     }
 
     private static double back(Market market, ShelfStep shelf) {
-        return OeConfig.pricesDrift.get() ? market.rules().backPerHour() * shelf.back() : 1e9;
+        return OeConfig.pricesDrift.get() ? market.rules().backPerHour() * shelf.back() * OeConfig.priceRecoveryFactor.get() : 1e9;
     }
 
     private static Drift.Rule rule(Market market, Market.Value value) {
-        return OeConfig.pricesDrift.get() ? market.rule(value) : Drift.Rule.NONE;
+        if (!OeConfig.pricesDrift.get()) {
+            return Drift.Rule.NONE;
+        }
+        Drift.Rule rule = market.rule(value);
+        return new Drift.Rule(Math.min(1, rule.perSale() * OeConfig.priceFallFactor.get()), rule.lowest());
     }
 
     private static double share(Market.Trader trader, Market.Value value, Terms terms) {
@@ -163,7 +167,7 @@ public final class Trading {
     }
 
     private static int price(Market.Good good) {
-        return (int) Math.clamp(Math.round(good.price() * OeConfig.priceFactor.get()), 1, 1_000_000_000);
+        return (int) Math.clamp(Math.round(good.price() * OeConfig.buyPrices()), 1, 1_000_000_000);
     }
 
     /** What this player pays: less for a haggler, but never less than the best any trader would give them for it, so that skills open no resale. */
@@ -183,7 +187,7 @@ public final class Trading {
     }
 
     static boolean answers(Ledgers ledgers, Market market, UUID player, Market.Trader trader) {
-        return trader.needs() == null || market.trader(trader.needs().trader()) == null || Levels.of(ledgers.server(), ledgers.account(player, trader.needs().trader()), player, market.trader(trader.needs().trader()), market.rules().levels()) >= trader.needs().level();
+        return trader.needs() == null || market.trader(trader.needs().trader()) == null || Levels.of(ledgers.server(), ledgers.account(player, trader.needs().trader()), player, market.trader(trader.needs().trader()), OeConfig.levels(market.rules().levels())) >= trader.needs().level();
     }
 
     private static int[] purse(Inventory inventory) {
@@ -221,7 +225,7 @@ public final class Trading {
         for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
             ItemStack stack = player.getInventory().getItem(i).copy();
             seen.add(stack);
-            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.priceFactor.get();
+            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.sellPrices();
             if (value > 0) {
                 Market.Value kind = market.value(stack);
                 values.add(kind);
@@ -235,7 +239,7 @@ public final class Trading {
             boolean answers = answers(ledgers, market, id, trader);
             Account account = ledgers.account(id, trader.id());
             account.refill(session.time, refillEvery());
-            int level = Levels.of(server, account, id, trader, market.rules().levels());
+            int level = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
             List<TradePayload.Offer> offers = new ArrayList<>();
             for (int i = 0; i < slots.size(); i++) {
                 offers.add(new TradePayload.Offer(answers ? share(trader, values.get(i), session.terms) : 0, account.part(Appraisal.key(slots.get(i).stack()), session.time, back(market, shelf))));
@@ -245,11 +249,13 @@ public final class Trading {
                 if (Kits.offered(server, trader.id())) {
                     goods.add(Kits.shown(account, session.time));
                 }
-                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(server, good, session.terms), good.level(), account.left(good.id(), good.stock()), 0)));
-                trader.swaps().forEach(swap -> goods.add(new TradePayload.Good(swap.id(), swap.give().entrySet().stream().map(e -> new ItemStack(e.getKey(), e.getValue())).toList(), swap.item(), 0,
-                    swap.level(), account.left(swap.id(), swap.stock()), 0)));
+                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(server, good, session.terms), good.level(), account.left(good.id(), OeConfig.scaled(good.stock(), OeConfig.stockFactor.get())), 0)));
+                if (OeConfig.swaps.get()) {
+                    trader.swaps().forEach(swap -> goods.add(new TradePayload.Good(swap.id(), swap.give().entrySet().stream().map(e -> new ItemStack(e.getKey(), e.getValue())).toList(), swap.item(), 0,
+                    swap.level(), account.left(swap.id(), OeConfig.scaled(swap.stock(), OeConfig.stockFactor.get())), 0)));
+                }
             }
-            int next = level <= market.rules().levels().size() ? market.rules().levels().get(level - 1) : 0;
+            int next = level <= OeConfig.levels(market.rules().levels()).size() ? OeConfig.levels(market.rules().levels()).get(level - 1) : 0;
             traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
                 (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of(), answers ? Insurance.view(player, market, trader) : TradePayload.Policy.NONE));
         }
@@ -299,9 +305,9 @@ public final class Trading {
             return;
         }
         Account account = ledgers.account(player.getUUID(), trader.id());
-        int level = Levels.of(server, account, player.getUUID(), trader, market.rules().levels());
+        int level = Levels.of(server, account, player.getUUID(), trader, OeConfig.levels(market.rules().levels()));
         String problem = task.revision() != session.revision ? "" : Tasks.handIn(player, trader, task.task(), task.choice());
-        int reached = Levels.of(server, account, player.getUUID(), trader, market.rules().levels());
+        int reached = Levels.of(server, account, player.getUUID(), trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {
             ScriptEvents.fire("level_up", player.getGameProfile().name(), task.trader(), "", 0, reached);
         }
@@ -331,7 +337,7 @@ public final class Trading {
         for (Map.Entry<Integer, Integer> lot : new TreeMap<>(deal.sell()).entrySet()) {
             int slot = lot.getKey();
             ItemStack stack = slot >= 0 && slot < Inventory.INVENTORY_SIZE ? inventory.getItem(slot) : ItemStack.EMPTY;
-            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.priceFactor.get();
+            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.sellPrices();
             double share = value > 0 ? share(trader, market.value(stack), session.terms) : 0;
             if (share <= 0 || lot.getValue() < 1 || lot.getValue() > stack.getCount()) {
                 return "goods";
@@ -343,7 +349,7 @@ public final class Trading {
             told.add(() -> ScriptEvents.fire("sell", buyer, deal.trader(), sold, lot.getValue(), paid));
         }
 
-        int level = Levels.of(server, account, id, trader, market.rules().levels());
+        int level = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
         long cost = 0;
         double swapped = 0;
         Map<Item, Integer> give = new LinkedHashMap<>();
@@ -351,7 +357,7 @@ public final class Trading {
         boolean kit = false;
         for (Map.Entry<String, Integer> pick : deal.take().entrySet()) {
             Market.Good good = trader.good(pick.getKey());
-            Market.Swap swap = good == null ? trader.swap(pick.getKey()) : null;
+            Market.Swap swap = good == null && OeConfig.swaps.get() ? trader.swap(pick.getKey()) : null;
             int count = pick.getValue();
             if (pick.getKey().equals(Kits.ID)) {
                 if (count != 1 || !Kits.offered(server, trader.id()) || account.untilKit(session.time, Kits.every()) > 0) {
@@ -366,14 +372,14 @@ public final class Trading {
             if ((good != null ? good.level() : swap.level()) > level) {
                 return "level";
             }
-            if (account.left(pick.getKey(), good != null ? good.stock() : swap.stock()) < count) {
+            if (account.left(pick.getKey(), OeConfig.scaled(good != null ? good.stock() : swap.stock(), OeConfig.stockFactor.get())) < count) {
                 return "stock";
             }
             if (good != null) {
                 cost += (long) price(server, good, session.terms) * count;
             } else {
                 swap.give().forEach((item, each) -> give.merge(item, each * count, Integer::sum));
-                swapped += swap.worth() * OeConfig.priceFactor.get() * count;
+                swapped += swap.worth() * OeConfig.sellPrices() * count;
             }
             ItemStack item = good != null ? good.item() : swap.item();
             String taken = id(item);
@@ -423,13 +429,13 @@ public final class Trading {
             account.takeKit(session.time);
         }
         account.sold(sale, session.time, back);
-        account.earn(sale.earned() + cost + Math.round(swapped));
+        account.earn(Math.round((sale.earned() + cost + swapped) * OeConfig.tradeStandingFactor.get()));
         ledgers.setDirty();
         TheaterSkills.addStat(id, "money.earned", sale.earned());
         TheaterSkills.addStat(id, "money.spent", cost);
         Orders.of(server).add(id, buyer, session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
         told.forEach(Runnable::run);
-        int reached = Levels.of(server, account, id, trader, market.rules().levels());
+        int reached = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {
             ScriptEvents.fire("level_up", buyer, deal.trader(), "", 0, reached);
         }

@@ -64,6 +64,11 @@ public final class Insurance {
         try {
             List<TradePayload.Cover> items = new ArrayList<>();
             Inventory inventory = player.getInventory();
+            List<ItemStack> returned = ((List<?>) ready.invoke(null, player)).stream().map(one -> ((ItemStack) one).copy()).toList();
+            // switched off, what has already come back is still handed over
+            if (!OeConfig.insurance.get()) {
+                return new TradePayload.Policy(!returned.isEmpty(), List.of(), returned);
+            }
             for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
                 offer(items, player, market, trader, slot, inventory.getItem(slot));
             }
@@ -73,7 +78,6 @@ public final class Insurance {
                     offer(items, player, market, trader, WORN + i, (ItemStack) pieces.get(i));
                 }
             }
-            List<ItemStack> returned = ((List<?>) ready.invoke(null, player)).stream().map(one -> ((ItemStack) one).copy()).toList();
             return new TradePayload.Policy(true, items, returned);
         } catch (ReflectiveOperationException e) {
             LOG.error("Operator's Theater did not answer about insurance", e);
@@ -82,9 +86,9 @@ public final class Insurance {
     }
 
     private static void offer(List<TradePayload.Cover> items, ServerPlayer player, Market market, Market.Trader trader, int slot, ItemStack stack) throws ReflectiveOperationException {
-        double value = stack.isEmpty() || Kits.marked(stack) ? 0 : Appraisal.value(market, stack, player.level().getServer().registryAccess()) * OeConfig.priceFactor.get();
+        double value = stack.isEmpty() || Kits.marked(stack) ? 0 : Appraisal.value(market, stack, player.level().getServer().registryAccess()) * OeConfig.buyPrices();
         if (value > 0 && insurable != null && (boolean) insurable.invoke(null, stack)) {
-            items.add(new TradePayload.Cover(slot, stack.copy(), (int) Math.max(1, Math.round(value * trader.insurance()))));
+            items.add(new TradePayload.Cover(slot, stack.copy(), (int) Math.max(1, Math.round(value * trader.insurance() * OeConfig.insurancePriceFactor.get()))));
         }
     }
 

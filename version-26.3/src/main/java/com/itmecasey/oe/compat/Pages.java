@@ -93,7 +93,7 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
         for (Market.Trader trader : market.traders()) {
             Component name = trader(trader.id());
             for (Market.Good good : trader.goods()) {
-                long price = Math.clamp(Math.round(good.price() * OeConfig.priceFactor.get()), 1, 1_000_000_000);
+                long price = Math.clamp(Math.round(good.price() * OeConfig.buyPrices()), 1, 1_000_000_000);
                 out.add(new Page(page("buy", trader.id(), good.id()), Kind.TRADE, money(price).stream().map(List::of).toList(), List.of(good.item()),
                     List.of(Component.translatable("recipe.oe.trader", name, good.level()), Component.translatable("gui.oe.price", number(price)))));
             }
@@ -112,7 +112,7 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
             for (Market.Trader trader : market.traders()) {
                 double share = trader.pays().getOrDefault(value.kind(), 0.0);
                 if (share > 0) {
-                    long pays = Math.round(value.value() * share * OeConfig.priceFactor.get());
+                    long pays = Math.round(value.value() * share * OeConfig.sellPrices());
                     best = Math.max(best, pays);
                     lines.add(Component.translatable("recipe.oe.pays", trader(trader.id()), number(pays)));
                 }

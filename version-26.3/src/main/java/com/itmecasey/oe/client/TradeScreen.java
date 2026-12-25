@@ -5,6 +5,7 @@ import com.itmecasey.barelycore.api.client.screen.CoreScreen;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.deal.DealPayload;
 import com.itmecasey.oe.deal.InsurePayload;
 import com.itmecasey.oe.deal.TradePayload.Cover;
@@ -336,6 +337,8 @@ public final class TradeScreen extends CoreScreen {
         covers.visible = insure.visible = collect.visible = insurance;
         insure.active = !cover.isEmpty() && now.money() >= premium();
         collect.active = !policy().returned().isEmpty();
+        tasks &= OeConfig.tasks.get();
+        view.visible = OeConfig.tasks.get();
         list.visible = tasks;
         goods.visible = own.visible = deal.visible = clear.visible = !tasks && !insurance;
         boolean any = !sell.isEmpty() || !take.isEmpty();

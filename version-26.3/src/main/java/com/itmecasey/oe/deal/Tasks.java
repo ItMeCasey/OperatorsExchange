@@ -2,6 +2,7 @@ package com.itmecasey.oe.deal;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.trade.Money;
 import com.itmecasey.oe.market.Market;
@@ -44,9 +45,6 @@ import org.slf4j.Logger;
  */
 public final class Tasks {
     private static final Logger LOG = LogUtils.getLogger();
-    /** How many of a trader's daily and weekly tasks a player has at a time. */
-    private static final int DAILY = 2;
-    private static final int WEEKLY = 1;
     /** What each player has killed in the raid they are in, by group and as {@code any}. */
     private static final Map<UUID, Map<String, Integer>> KILLS = new HashMap<>();
     private static @Nullable MinecraftServer server;
@@ -101,6 +99,9 @@ public final class Tasks {
 
     /** The tasks of a trader that a player can work on. */
     static List<Market.Task> open(MinecraftServer running, UUID player, Market.Trader trader) {
+        if (!OeConfig.tasks.get()) {
+            return List.of();
+        }
         TaskProgress progress = TaskProgress.of(running);
         // a daily or weekly task is no prerequisite
         Set<String> there = MarketLoader.get(running).traders().stream().flatMap(one -> one.tasks().stream()).filter(task -> task.rotation().isEmpty())
@@ -108,10 +109,10 @@ public final class Tasks {
         Predicate<Market.Task> reached = task -> task.after().stream().allMatch(before -> progress.done(player, before) || !there.contains(before));
         LocalDate today = LocalDate.now();
         Set<String> picked = new HashSet<>();
-        picked.addAll(pick(progress, player, trader, "daily", today, DAILY, reached));
-        picked.addAll(pick(progress, player, trader, "weekly", today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)), WEEKLY, reached));
+        picked.addAll(pick(progress, player, trader, "daily", today, OeConfig.dailyTasks.get(), reached));
+        picked.addAll(pick(progress, player, trader, "weekly", today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)), OeConfig.weeklyTasks.get(), reached));
         return trader.tasks().stream().filter(task -> task.rotation().isEmpty()
-            ? (!progress.done(player, task.id()) || progress.again(player, task.id(), task.repeatHours())) && reached.test(task)
+            ? (!progress.done(player, task.id()) || OeConfig.repeatTasks.get() && progress.again(player, task.id(), task.repeatHours() * OeConfig.repeatWaitFactor.get())) && reached.test(task)
             : picked.contains(task.id()) && !progress.done(player, task.id())).toList();
     }
 
@@ -136,7 +137,7 @@ public final class Tasks {
             for (Market.Task task : open(server, player, trader)) {
                 for (int i = 0; i < task.goals().size(); i++) {
                     if (counts.test(task.goals().get(i))) {
-                        progress.add(player, task.id(), i, task.goals().get(i).count());
+                        progress.add(player, task.id(), i, need(task.goals().get(i)));
                     }
                 }
             }
@@ -149,7 +150,7 @@ public final class Tasks {
         String group = kind.getNamespace().equals("ot") ? group(victim) : null;
         // without an entity it is any of Theater's enemies of the group
         boolean night = night(raidNight, player.getUUID());
-        count(player.getUUID(), goal -> goal.type().equals("kill") && (!goal.night() || night) && (goal.weapons().isEmpty() || goal.weapons().contains(weapon))
+        count(player.getUUID(), goal -> goal.type().equals("kill") && (!goal.night() || night || !OeConfig.nightGoals.get()) && (goal.weapons().isEmpty() || goal.weapons().contains(weapon))
             && goal.entity().map(kind::equals).orElse(group != null && (goal.group().equals("any") || goal.group().equals(group))));
         if (group != null) {
             Map<String, Integer> kills = KILLS.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
@@ -174,7 +175,7 @@ public final class Tasks {
     private static void extracted(UUID player, Identifier map) {
         Map<String, Integer> kills = KILLS.remove(player);
         boolean night = night(extractedAtNight, player);
-        count(player, goal -> goal.type().equals("extract") && (!goal.night() || night) && (goal.map().isEmpty() || goal.map().equals(map.getPath()))
+        count(player, goal -> goal.type().equals("extract") && (!goal.night() || night || !OeConfig.nightGoals.get()) && (goal.map().isEmpty() || goal.map().equals(map.getPath()))
             && (kills == null ? 0 : kills.getOrDefault(goal.group(), 0)) >= goal.kills());
     }
 
@@ -184,18 +185,23 @@ public final class Tasks {
     }
 
     private static boolean fits(Market.Goal goal, ItemStack stack, Item item) {
-        return stack.is(item) && !Kits.marked(stack) && (!goal.found() || found(stack));
+        return stack.is(item) && !Kits.marked(stack) && (!goal.found() || !OeConfig.foundInRaidGoals.get() || found(stack));
     }
 
     private static @Nullable Item item(Market.Goal goal) {
         return goal.item().flatMap(BuiltInRegistries.ITEM::getOptional).orElse(null);
     }
 
-    /** How far a player is with one goal, up to its count. */
+    private static int need(Market.Goal goal) {
+        // a task that asks to have one thing asks for one of it, however much the others are multiplied
+        return goal.type().equals("have") ? goal.count() : OeConfig.scaled(goal.count(), OeConfig.goalCountFactor.get());
+    }
+
+    /** How far a player is with one goal, up to what it needs. */
     private static int have(ServerPlayer player, TaskProgress progress, Market.Task task, int index) {
         Market.Goal goal = task.goals().get(index);
         if (!goal.type().equals("hand") && !goal.type().equals("have")) {
-            return Math.min(goal.count(), progress.count(player.getUUID(), task.id(), index));
+            return Math.min(need(goal), progress.count(player.getUUID(), task.id(), index));
         }
         Item item = item(goal);
         int have = 0;
@@ -206,12 +212,12 @@ public final class Tasks {
                 have += stack.getCount();
             }
         }
-        return Math.min(goal.count(), have);
+        return Math.min(need(goal), have);
     }
 
     private static boolean ready(ServerPlayer player, TaskProgress progress, Market.Task task) {
         for (int i = 0; i < task.goals().size(); i++) {
-            if (have(player, progress, task, i) < task.goals().get(i).count()) {
+            if (have(player, progress, task, i) < need(task.goals().get(i))) {
                 return false;
             }
         }
@@ -220,13 +226,13 @@ public final class Tasks {
 
     private static Component label(Market.Goal goal) {
         Component any = anyTime(goal);
-        return goal.night() ? Component.translatable("gui.oe.goal.night", any) : any;
+        return goal.night() && OeConfig.nightGoals.get() ? Component.translatable("gui.oe.goal.night", any) : any;
     }
 
     private static Component anyTime(Market.Goal goal) {
         Component what = goal.item().flatMap(BuiltInRegistries.ITEM::getOptional).map(item -> new ItemStack(item).getHoverName()).orElse(Component.empty());
         return switch (goal.type()) {
-            case "hand" -> Component.translatable(goal.found() ? "gui.oe.goal.hand_found" : "gui.oe.goal.hand", what);
+            case "hand" -> Component.translatable(goal.found() && OeConfig.foundInRaidGoals.get() ? "gui.oe.goal.hand_found" : "gui.oe.goal.hand", what);
             case "have" -> Component.translatable("gui.oe.goal.have", what);
             case "kill" -> {
                 Component whom = goal.entity().map(id -> (Component) Component.translatable("entity." + id.getNamespace() + "." + id.getPath())).orElseGet(() -> Component.translatable("gui.oe.group." + goal.group()));
@@ -250,21 +256,44 @@ public final class Tasks {
         for (Market.Task task : open(running, player.getUUID(), trader)) {
             List<TradePayload.Goal> goals = new ArrayList<>();
             for (int i = 0; i < task.goals().size(); i++) {
-                goals.add(new TradePayload.Goal(label(task.goals().get(i)), have(player, progress, task, i), task.goals().get(i).count()));
+                goals.add(new TradePayload.Goal(label(task.goals().get(i)), have(player, progress, task, i), need(task.goals().get(i))));
             }
             List<Component> skills = new ArrayList<>();
             if (TheaterSkills.trains()) {
-                new TreeMap<>(task.skills()).forEach((skill, xp) -> skills.add(Component.translatable("gui.oe.task_skill", xp, Component.translatable("skill.ot." + skill))));
+                skills(task).forEach((skill, xp) -> skills.add(Component.translatable("gui.oe.task_skill", xp, Component.translatable("skill.ot." + skill))));
             }
-            out.add(new TradePayload.Task(task.id(), task.title(), task.text(), goals, stacks(running, task.items()), stacks(running, task.choice()), task.scrip(), task.standing(),
-                task.xp(), skills, ready(player, progress, task), task.rotation()));
+            out.add(new TradePayload.Task(task.id(), task.title(), task.text(), goals, stacks(running, task.items()), stacks(running, task.choice()), scrip(task), standing(task),
+                xp(task), skills, ready(player, progress, task), task.rotation()));
         }
+        return out;
+    }
+
+    private static int scrip(Market.Task task) {
+        return OeConfig.scaled(task.scrip(), OeConfig.rewardScripFactor.get());
+    }
+
+    private static int standing(Market.Task task) {
+        return OeConfig.scaled(task.standing(), OeConfig.rewardStandingFactor.get());
+    }
+
+    private static int xp(Market.Task task) {
+        return OeConfig.scaled(task.xp(), OeConfig.rewardXpFactor.get());
+    }
+
+    private static Map<String, Integer> skills(Market.Task task) {
+        Map<String, Integer> out = new TreeMap<>();
+        task.skills().forEach((skill, xp) -> {
+            int scaled = OeConfig.scaled(xp, OeConfig.rewardSkillXpFactor.get());
+            if (scaled > 0) {
+                out.put(skill, scaled);
+            }
+        });
         return out;
     }
 
     /** The rewards that are there: what belongs to a mod that is not installed is left out. */
     private static List<ItemStack> stacks(MinecraftServer running, List<Market.Reward> rewards) {
-        return rewards.stream().map(reward -> MarketLoader.stack(reward.item(), reward.components(), reward.count(), running)).filter(stack -> !stack.isEmpty()).toList();
+        return rewards.stream().map(reward -> MarketLoader.stack(reward.item(), reward.components(), OeConfig.scaled(reward.count(), OeConfig.rewardItemFactor.get()), running)).filter(stack -> !stack.isEmpty()).toList();
     }
 
     private static void give(Inventory inventory, ItemStack stack) {
@@ -291,7 +320,7 @@ public final class Tasks {
             if (!goal.type().equals("hand") || item == null) {
                 continue;
             }
-            int left = goal.count();
+            int left = need(goal);
             for (int slot = Inventory.INVENTORY_SIZE; slot >= 0 && left > 0; slot--) {
                 ItemStack stack = Trading.at(inventory, slot);
                 if (fits(goal, stack, item)) {
@@ -303,7 +332,7 @@ public final class Tasks {
         }
         progress.finish(player.getUUID(), task.id());
         Ledgers ledgers = Ledgers.of(running);
-        ledgers.account(player.getUUID(), trader.id()).earn(task.standing());
+        ledgers.account(player.getUUID(), trader.id()).earn(standing(task));
         ledgers.setDirty();
         List<ItemStack> given = new ArrayList<>(stacks(running, task.items()));
         if (!choices.isEmpty()) {
@@ -312,24 +341,24 @@ public final class Tasks {
         MutableComponent got = Component.translatable("message.oe.task_done", task.title());
         given.forEach(stack -> got.append("\n ").append(Component.literal(stack.getCount() + " x ")).append(stack.getHoverName()));
         given.forEach(stack -> give(inventory, stack));
-        int[] money = Money.change(task.scrip());
+        int[] money = Money.change(scrip(task));
         for (int kind = Money.KINDS - 1; kind >= 0; kind--) {
             if (money[kind] > 0) {
                 give(inventory, new ItemStack(OeContent.MONEY.get(kind), money[kind]));
             }
         }
-        if (task.scrip() > 0) {
-            got.append("\n ").append(Component.translatable("gui.oe.task_scrip", task.scrip()));
+        if (scrip(task) > 0) {
+            got.append("\n ").append(Component.translatable("gui.oe.task_scrip", scrip(task)));
         }
-        if (task.standing() > 0) {
-            got.append("\n ").append(Component.translatable("gui.oe.task_standing", task.standing()));
+        if (standing(task) > 0) {
+            got.append("\n ").append(Component.translatable("gui.oe.task_standing", standing(task)));
         }
-        if (task.xp() > 0) {
-            got.append("\n ").append(Component.translatable("gui.oe.task_xp", task.xp()));
+        if (xp(task) > 0) {
+            got.append("\n ").append(Component.translatable("gui.oe.task_xp", xp(task)));
         }
-        player.giveExperiencePoints(task.xp());
+        player.giveExperiencePoints(xp(task));
         if (TheaterSkills.trains()) {
-            new TreeMap<>(task.skills()).forEach((skill, xp) -> {
+            skills(task).forEach((skill, xp) -> {
                 TheaterSkills.train(running, player.getUUID(), skill, xp);
                 got.append("\n ").append(Component.translatable("gui.oe.task_skill", xp, Component.translatable("skill.ot." + skill)));
             });
