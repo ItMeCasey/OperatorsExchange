@@ -593,6 +593,50 @@
    "value": 2700,
    "rarity": "gear"
   },
+  "oa:head_strap": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:nvg_monocular": {
+   "value": 900,
+   "rarity": "gear"
+  },
+  "oa:grenade_ir_flare": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:laser_ir": {
+   "value": 420,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_ir": {
+   "value": 360,
+   "rarity": "gear"
+  },
+  "oa:weapon_light_ir": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:nvg_quad": {
+   "value": 4200,
+   "rarity": "gear"
+  },
+  "oa:thermal_clip": {
+   "value": 3800,
+   "rarity": "gear"
+  },
+  "oa:thermal_goggle": {
+   "value": 4600,
+   "rarity": "gear"
+  },
+  "oa:thermal_scope": {
+   "value": 5200,
+   "rarity": "gear"
+  },
+  "oa:fused_goggles": {
+   "value": 9000,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"

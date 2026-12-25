@@ -50,6 +50,36 @@
    "stock": 3
   },
   {
+   "id": "head_strap",
+   "item": "oa:head_strap",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "nvg_monocular",
+   "item": "oa:nvg_monocular",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "laser_ir",
+   "item": "oa:laser_ir",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_ir",
+   "item": "oa:pistol_laser_ir",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "weapon_light_ir",
+   "item": "oa:weapon_light_ir",
+   "level": 2,
+   "stock": 1
+  },
+  {
    "id": "reflex_sight",
    "item": "oa:reflex_sight",
    "level": 2,
@@ -173,6 +203,36 @@
    "id": "night_vision",
    "item": "oa:night_vision",
    "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "nvg_quad",
+   "item": "oa:nvg_quad",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "thermal_clip",
+   "item": "oa:thermal_clip",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "thermal_goggle",
+   "item": "oa:thermal_goggle",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "thermal_scope",
+   "item": "oa:thermal_scope",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "fused_goggles",
+   "item": "oa:fused_goggles",
+   "level": 4,
    "stock": 1
   }
  ]

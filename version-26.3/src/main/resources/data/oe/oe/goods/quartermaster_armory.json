@@ -272,6 +272,12 @@
    "stock": 3
   },
   {
+   "id": "grenade_ir_flare",
+   "item": "oa:grenade_ir_flare",
+   "level": 2,
+   "stock": 3
+  },
+  {
    "id": "iw4_irons_gun",
    "item": "oa:iw4_lower",
    "components": {
