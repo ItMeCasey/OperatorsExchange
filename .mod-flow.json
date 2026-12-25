@@ -1,10 +1,11 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "oe",
   "name": "Operator's Exchange",
   "repo": "ItMeCasey/OperatorsExchange",
   "private": false,
   "approved": "Create it",
   "module": "neoforge-26.3",
-  "core": true
+  "core": true,
+  "tested_commit": "f8aa99d7b6c6cddf79560500226734486a7eb2d2"
 }
