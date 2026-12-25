@@ -874,11 +874,18 @@ public final class SelfTest {
         }
     }
 
-    private static void gearPanel(ServerPlayer player, BlockPos pos) {
+    private static void gearPanel(ServerPlayer player, BlockPos pos) throws ReflectiveOperationException {
         GearPanel.wanted = true;
         level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false));
-        check("with Armory a search is beside the gear", player.containerMenu.getClass().getName().equals("com.itmecasey.oa.bench.GearMenu"));
+        check("with the inventory there a search keeps its own window", player.containerMenu instanceof SearchMenu);
         player.closeContainer();
+        var lock = Class.forName("com.itmecasey.oa.OaConfig").getField("lockInventory");
+        Object was = lock.get(null);
+        lock.set(null, (java.util.function.Supplier<Boolean>) () -> true);
+        level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false));
+        check("with the inventory locked a search is beside the gear", player.containerMenu.getClass().getName().equals("com.itmecasey.oa.bench.GearMenu"));
+        player.closeContainer();
+        lock.set(null, was);
     }
 
     private static void finds() throws ReflectiveOperationException {

@@ -61,7 +61,7 @@ public final class Searches {
 
     static void open(ServerPlayer player, Component title, Cache cache, BlockPos pos, Predicate<Player> near, Consumer<Boolean> opened) {
         ServerLevel level = player.level();
-        if (GearPanel.there()) {
+        if (GearPanel.shows(player)) {
             start(player, level, cache, pos, opened);
             // Armory never sends this one to the client: it only reads it and lets it search
             GearPanel.open(player, title, new SearchMenu(0, player.getInventory(), cache.items(), cache, level, pos, near));
