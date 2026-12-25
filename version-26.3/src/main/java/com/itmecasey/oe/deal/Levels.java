@@ -16,7 +16,7 @@ public final class Levels {
         for (int level = 2; level <= reached; level++) {
             String task = trader.levelNeeds().get(level);
             // a task that is not there locks nothing
-            if (task != null && trader.tasks().stream().anyMatch(one -> one.id().equals(task)) && !TaskProgress.of(server).done(player, task)) {
+            if (task != null && trader.tasks().stream().anyMatch(one -> one.id().equals(task) && one.rotation().isEmpty()) && !TaskProgress.of(server).done(player, task)) {
                 return level - 1;
             }
         }

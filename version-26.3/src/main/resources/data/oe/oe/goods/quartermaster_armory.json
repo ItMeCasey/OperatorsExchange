@@ -278,6 +278,36 @@
    "stock": 3
   },
   {
+   "id": "grenade_parachute_flare",
+   "item": "oa:grenade_parachute_flare",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "grenade_road_flare",
+   "item": "oa:grenade_road_flare",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "flare_gun",
+   "item": "oa:flare_gun",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "ir_patch",
+   "item": "oa:ir_patch",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "ir_strobe",
+   "item": "oa:ir_strobe",
+   "level": 2,
+   "stock": 3
+  },
+  {
    "id": "iw4_irons_gun",
    "item": "oa:iw4_lower",
    "components": {

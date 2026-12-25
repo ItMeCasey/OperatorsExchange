@@ -1154,6 +1154,445 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "pawnbroker_d1",
+   "title": "Coin Day",
+   "text": "Old coin.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "fence": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d2",
+   "title": "Spoons",
+   "text": "Silver, whatever shape.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_spoons",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "fence": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d3",
+   "title": "Ring Day",
+   "text": "One ring.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "fence": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d4",
+   "title": "Collections",
+   "text": "Some men are late paying.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "fence": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d5",
+   "title": "Parlor Visit",
+   "text": "Old town, in and out.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "fence": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d6",
+   "title": "Grey Debts",
+   "text": "Crows owe me.",
+   "after": [
+    "pawnbroker_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "fence": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_w1",
+   "title": "Week's Takings",
+   "text": "A bag of small valuables.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "fence": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_w2",
+   "title": "Week's Jewelry",
+   "text": "Rings and watches.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "fence": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_w3",
+   "title": "Week's Ledger",
+   "text": "Close three big accounts.",
+   "after": [
+    "pawnbroker_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry",
+     "group": "boss",
+     "kills": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "fence": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_p1",
+   "title": "Tool Pledge",
+   "text": "Hand tools hold their price.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:hammer",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:pliers",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:screws",
+     "count": 3
+    },
+    {
+     "item": "ot:bolts",
+     "count": 2
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "pawnbroker_p2",
+   "title": "Power Tools",
+   "text": "Anything with a motor.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:power_drill",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:screwdrivers",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:electric_motor",
+     "count": 1
+    },
+    {
+     "item": "ot:wrench",
+     "count": 1
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "pawnbroker_p3",
+   "title": "Scales",
+   "text": "A true scale and a gauge. I am tired of being cheated.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:scale",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:pressure_gauge",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:welding_torch",
+     "count": 1
+    },
+    {
+     "item": "ot:steel_pipe",
+     "count": 4
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

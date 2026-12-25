@@ -5,6 +5,7 @@ import com.itmecasey.oe.market.Lenient;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -18,11 +19,18 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Which tasks each player has done, and how far they are with those that are counted as they happen. */
 public final class TaskProgress extends SavedData {
-    private record Entry(UUID player, List<String> done, Map<String, Integer> counts, Map<String, Long> at) {
+    /** What is picked for one trader's daily or weekly tasks; {@code since} is the day the period began. */
+    private record Picked(long since, List<String> tasks) {
+        static final Codec<Picked> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.LONG.fieldOf("since").forGetter(Picked::since), Codec.STRING.listOf().fieldOf("tasks").forGetter(Picked::tasks)).apply(i, Picked::new));
+    }
+
+    private record Entry(UUID player, List<String> done, Map<String, Integer> counts, Map<String, Long> at, Map<String, Picked> picked) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
             UUIDUtil.CODEC.fieldOf("player").forGetter(Entry::player), Codec.STRING.listOf().fieldOf("done").forGetter(Entry::done),
             Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("counts").forGetter(Entry::counts),
-            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("at", Map.of()).forGetter(Entry::at)).apply(i, Entry::new));
+            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("at", Map.of()).forGetter(Entry::at),
+            Codec.unboundedMap(Codec.STRING, Picked.CODEC).optionalFieldOf("picked", Map.of()).forGetter(Entry::picked)).apply(i, Entry::new));
     }
 
     private static final Codec<TaskProgress> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -35,6 +43,9 @@ public final class TaskProgress extends SavedData {
     /** When each was last done, for those that come again. */
     private final Map<UUID, Map<String, Long>> at = new HashMap<>();
 
+    /** By trader and rotation. */
+    private final Map<UUID, Map<String, Picked>> picked = new HashMap<>();
+
     private TaskProgress() {
     }
 
@@ -43,14 +54,16 @@ public final class TaskProgress extends SavedData {
             done.put(entry.player, new HashSet<>(entry.done));
             counts.put(entry.player, new HashMap<>(entry.counts));
             at.put(entry.player, new HashMap<>(entry.at));
+            picked.put(entry.player, new HashMap<>(entry.picked));
         });
     }
 
     private List<Entry> entries() {
         Set<UUID> players = new HashSet<>(done.keySet());
         players.addAll(counts.keySet());
+        players.addAll(picked.keySet());
         List<Entry> out = new ArrayList<>();
-        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()), at.getOrDefault(player, Map.of()))));
+        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()), at.getOrDefault(player, Map.of()), picked.getOrDefault(player, Map.of()))));
         return out;
     }
 
@@ -72,6 +85,34 @@ public final class TaskProgress extends SavedData {
     /** Whether a task that comes again every so many hours has waited that long. */
     boolean again(UUID player, String task, double hours) {
         return hours > 0 && System.currentTimeMillis() - at.getOrDefault(player, Map.of()).getOrDefault(task, 0L) >= hours * 3_600_000;
+    }
+
+    /**
+     * The tasks picked for a player out of one trader's daily or weekly pool for the period that began on {@code since}. A new period forgets what was
+     * done of the whole pool. What is picked stays; places still free are filled from {@code eligible}.
+     */
+    List<String> picked(UUID player, String key, long since, List<String> pool, List<String> eligible, int most) {
+        Map<String, Picked> mine = picked.computeIfAbsent(player, id -> new HashMap<>());
+        Picked now = mine.get(key);
+        if (now == null || now.since != since) {
+            done.getOrDefault(player, new HashSet<>()).removeIf(pool::contains);
+            at.getOrDefault(player, new HashMap<>()).keySet().removeIf(pool::contains);
+            counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(count -> pool.contains(count.substring(0, count.lastIndexOf('#'))));
+            now = new Picked(since, List.of());
+            mine.put(key, now);
+            setDirty();
+        }
+        List<String> out = new ArrayList<>(now.tasks);
+        List<String> left = new ArrayList<>(eligible);
+        left.removeAll(out);
+        Collections.shuffle(left);
+        int free = most - (int) out.stream().filter(pool::contains).count();
+        if (free > 0 && !left.isEmpty()) {
+            out.addAll(left.subList(0, Math.min(free, left.size())));
+            mine.put(key, new Picked(since, out));
+            setDirty();
+        }
+        return out;
     }
 
     int count(UUID player, String task, int goal) {

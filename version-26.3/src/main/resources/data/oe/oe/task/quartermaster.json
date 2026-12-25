@@ -1124,6 +1124,434 @@
     "vitality": 300
    },
    "scrip": 5000
+  },
+  {
+   "id": "quartermaster_d1",
+   "title": "Daily Tags",
+   "text": "Tags.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "gunsmithing": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d2",
+   "title": "Daily Patrol",
+   "text": "Thin the locals.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "gunsmithing": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d3",
+   "title": "Deserter Count",
+   "text": "Six of mine who left.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "gunsmithing": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d4",
+   "title": "Cards In",
+   "text": "Identity cards.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "gunsmithing": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d5",
+   "title": "Crow Count",
+   "text": "Grey coats.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d6",
+   "title": "Black Count",
+   "text": "If you see black coats.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "gunsmithing": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_w1",
+   "title": "Week's Muster",
+   "text": "Tags by the handful.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_w2",
+   "title": "Week's Campaign",
+   "text": "The garrison, all week.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 30
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "gunsmithing": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_w3",
+   "title": "Week's War",
+   "text": "Elites and outsiders.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    },
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "gunsmithing": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_p1",
+   "title": "Fortify",
+   "text": "Nails and timber for the barricades.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:nails",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "ot:timber",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:hacksaw",
+     "count": 1
+    },
+    {
+     "item": "ot:tape_measure",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "quartermaster_p2",
+   "title": "Steel Order",
+   "text": "Sheet and pipe.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:sheet_metal",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "ot:steel_pipe",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:welding_torch",
+     "count": 1
+    },
+    {
+     "item": "ot:spring",
+     "count": 3
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "quartermaster_p3",
+   "title": "Motor Pool",
+   "text": "A truck that runs. Bring its insides.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:piston",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:spark_plug",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "ot:motor_oil",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:car_battery",
+     "count": 1
+    },
+    {
+     "item": "ot:fuel_can",
+     "count": 2
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

@@ -637,6 +637,38 @@
    "value": 9000,
    "rarity": "gear"
   },
+  "oa:flare_gun": {
+   "value": 450,
+   "rarity": "gear"
+  },
+  "oa:grenade_parachute_flare": {
+   "value": 180,
+   "rarity": "gear"
+  },
+  "oa:grenade_road_flare": {
+   "value": 70,
+   "rarity": "gear"
+  },
+  "oa:ir_patch": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:ir_strobe": {
+   "value": 160,
+   "rarity": "gear"
+  },
+  "oa:night_clip": {
+   "value": 2600,
+   "rarity": "gear"
+  },
+  "oa:rangefinder": {
+   "value": 1400,
+   "rarity": "gear"
+  },
+  "oa:thermal_poncho": {
+   "value": 2200,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"

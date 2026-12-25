@@ -968,6 +968,433 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "collector_d1",
+   "title": "Trifle",
+   "text": "A snow globe. Indulge me.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "intel": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d2",
+   "title": "Page Turner",
+   "text": "Something to read.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:paperback",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "intel": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d3",
+   "title": "Daily Silver",
+   "text": "A candlestick.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:candlestick",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "intel": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d4",
+   "title": "A Stroll",
+   "text": "Tell me the place is still there.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "intel": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d5",
+   "title": "Timepiece",
+   "text": "A watch.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "intel": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d6",
+   "title": "Sightseeing",
+   "text": "The dam at your leisure.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "intel": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_w1",
+   "title": "Week's Curios",
+   "text": "Small curious things.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "intel": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "collector_w2",
+   "title": "Week's Tour",
+   "text": "Three places, each once.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "intel": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "collector_w3",
+   "title": "Week's Prize",
+   "text": "One thing truly rare.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gemstone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "intel": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "collector_p1",
+   "title": "Ticking",
+   "text": "An old clock. It need not keep time.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:clock",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:glass_pane",
+     "count": 2
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "collector_p2",
+   "title": "Tea Service",
+   "text": "A samovar. Civilization, you see.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:samovar",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:fertilizer",
+     "count": 3
+    },
+    {
+     "item": "ot:seed_packet",
+     "count": 3
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "collector_p3",
+   "title": "Instruments",
+   "text": "Brass and glass, for looking closely.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:microscope",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:stethoscope",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:logbook",
+     "count": 1
+    },
+    {
+     "item": "ot:route_map",
+     "count": 1
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ],
  "importer": [
@@ -2058,6 +2485,430 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "importer_d1",
+   "title": "Patch Intake",
+   "text": "Patches.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "negotiator": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d2",
+   "title": "Dock Walk",
+   "text": "A quiet look at the harbor.",
+   "after": [],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "negotiator": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d3",
+   "title": "Film Intake",
+   "text": "One reel.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "negotiator": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d4",
+   "title": "Road Clearing",
+   "text": "My carriers leave at noon.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "negotiator": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d5",
+   "title": "Customs Check",
+   "text": "The garrison again.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "negotiator": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d6",
+   "title": "Quarry Run",
+   "text": "Today's freight.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "negotiator": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_w1",
+   "title": "Week's Manifest",
+   "text": "Cards and patches.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 6
+    },
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "negotiator": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "importer_w2",
+   "title": "Week's Shipping",
+   "text": "The harbor route, five times.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 5,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "negotiator": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "importer_w3",
+   "title": "Week's Clearance",
+   "text": "Clear the routes.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    },
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "quarry"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "negotiator": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "importer_p1",
+   "title": "Sealing",
+   "text": "Gaskets and hose. Cargo leaks.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:gasket_set",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:rubber_hose",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:epoxy",
+     "count": 2
+    },
+    {
+     "item": "ot:paint_can",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "importer_p2",
+   "title": "Winch",
+   "text": "The dock crane needs a heart.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:drive_belt",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:bearing",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:gear",
+     "count": 2
+    },
+    {
+     "item": "ot:chain",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "importer_p3",
+   "title": "Water Line",
+   "text": "Pumps and filters, for the men at the depot.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:water_pump",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:filter",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:lift_motor",
+     "count": 1
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ],
  "pawnbroker": [
@@ -3210,6 +4061,445 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "pawnbroker_d1",
+   "title": "Coin Day",
+   "text": "Old coin.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "fence": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d2",
+   "title": "Spoons",
+   "text": "Silver, whatever shape.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_spoons",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "fence": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d3",
+   "title": "Ring Day",
+   "text": "One ring.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "fence": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d4",
+   "title": "Collections",
+   "text": "Some men are late paying.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "fence": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d5",
+   "title": "Parlor Visit",
+   "text": "Old town, in and out.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "fence": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_d6",
+   "title": "Grey Debts",
+   "text": "Crows owe me.",
+   "after": [
+    "pawnbroker_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "fence": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "pawnbroker_w1",
+   "title": "Week's Takings",
+   "text": "A bag of small valuables.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "fence": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_w2",
+   "title": "Week's Jewelry",
+   "text": "Rings and watches.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "fence": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_w3",
+   "title": "Week's Ledger",
+   "text": "Close three big accounts.",
+   "after": [
+    "pawnbroker_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam",
+     "group": "boss",
+     "kills": 1
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry",
+     "group": "boss",
+     "kills": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_357_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "fence": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pawnbroker_p1",
+   "title": "Tool Pledge",
+   "text": "Hand tools hold their price.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:hammer",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:pliers",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:screws",
+     "count": 3
+    },
+    {
+     "item": "ot:bolts",
+     "count": 2
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "pawnbroker_p2",
+   "title": "Power Tools",
+   "text": "Anything with a motor.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:power_drill",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:screwdrivers",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:electric_motor",
+     "count": 1
+    },
+    {
+     "item": "ot:wrench",
+     "count": 1
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "pawnbroker_p3",
+   "title": "Scales",
+   "text": "A true scale and a gauge. I am tired of being cheated.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:scale",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:pressure_gauge",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:welding_torch",
+     "count": 1
+    },
+    {
+     "item": "ot:steel_pipe",
+     "count": 4
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ],
  "peddler": [
@@ -4373,6 +5663,437 @@
    "with": [
     "oi"
    ]
+  },
+  {
+   "id": "peddler_d1",
+   "title": "Today's Smokes",
+   "text": "Smokes, today.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:cigarettes",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "provisioning": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d2",
+   "title": "Today's Matches",
+   "text": "Matches, today.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:matches",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "provisioning": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d3",
+   "title": "Fresh Cells",
+   "text": "Batteries, the usual.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "provisioning": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d4",
+   "title": "Morning Walk",
+   "text": "One trip in, one trip out.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "provisioning": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d5",
+   "title": "Locals Today",
+   "text": "They were at my door again.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "provisioning": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d6",
+   "title": "Daily Road",
+   "text": "Harbor road, today.",
+   "after": [
+    "peddler_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor",
+     "group": "any",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "provisioning": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_w1",
+   "title": "Week's Groceries",
+   "text": "A week of tins.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:canned_beans",
+     "count": 5
+    },
+    {
+     "type": "hand",
+     "item": "oe:toilet_paper",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "provisioning": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ],
+   "with": [
+    "oi"
+   ]
+  },
+  {
+   "id": "peddler_w2",
+   "title": "Week on the Road",
+   "text": "Five trips home.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "provisioning": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "peddler_w3",
+   "title": "Week of Quiet",
+   "text": "Make the streets quiet.",
+   "after": [
+    "peddler_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 30
+    },
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "provisioning": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "peddler_p1",
+   "title": "Warm Beds",
+   "text": "Blankets and soap. People sleep on floors.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:blanket",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:soap",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:nails",
+     "count": 1
+    },
+    {
+     "item": "ot:rope",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "peddler_p2",
+   "title": "Kitchen Things",
+   "text": "A pot worth boiling water in.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:coffee_pot",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:seed_packet",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:vegetables",
+     "count": 3
+    },
+    {
+     "item": "ot:canvas",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "peddler_p3",
+   "title": "Heating Week",
+   "text": "Coal, before the frost.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:coal_sack",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "ot:gas_bottle",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:timber",
+     "count": 6
+    },
+    {
+     "item": "ot:cement",
+     "count": 2
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ],
  "quartermaster": [
@@ -5495,6 +7216,434 @@
     "vitality": 300
    },
    "scrip": 5000
+  },
+  {
+   "id": "quartermaster_d1",
+   "title": "Daily Tags",
+   "text": "Tags.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "gunsmithing": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d2",
+   "title": "Daily Patrol",
+   "text": "Thin the locals.",
+   "after": [],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "gunsmithing": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d3",
+   "title": "Deserter Count",
+   "text": "Six of mine who left.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "gunsmithing": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d4",
+   "title": "Cards In",
+   "text": "Identity cards.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "gunsmithing": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d5",
+   "title": "Crow Count",
+   "text": "Grey coats.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_d6",
+   "title": "Black Count",
+   "text": "If you see black coats.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "gunsmithing": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "quartermaster_w1",
+   "title": "Week's Muster",
+   "text": "Tags by the handful.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "gunsmithing": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_w2",
+   "title": "Week's Campaign",
+   "text": "The garrison, all week.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 30
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "gunsmithing": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_w3",
+   "title": "Week's War",
+   "text": "Elites and outsiders.",
+   "after": [
+    "quartermaster_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    },
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "gunsmithing": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "quartermaster_p1",
+   "title": "Fortify",
+   "text": "Nails and timber for the barricades.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:nails",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "ot:timber",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:hacksaw",
+     "count": 1
+    },
+    {
+     "item": "ot:tape_measure",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "quartermaster_p2",
+   "title": "Steel Order",
+   "text": "Sheet and pipe.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:sheet_metal",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "ot:steel_pipe",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:welding_torch",
+     "count": 1
+    },
+    {
+     "item": "ot:spring",
+     "count": 3
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "quartermaster_p3",
+   "title": "Motor Pool",
+   "text": "A truck that runs. Bring its insides.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:piston",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:spark_plug",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "ot:motor_oil",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:car_battery",
+     "count": 1
+    },
+    {
+     "item": "ot:fuel_can",
+     "count": 2
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ],
  "technician": [
@@ -6636,6 +8785,439 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "technician_d1",
+   "title": "Daily Scrap",
+   "text": "Any sound gear will do.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:earphones",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "handiwork": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_d2",
+   "title": "Figures",
+   "text": "Calculators again.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:calculator",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "handiwork": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_d3",
+   "title": "Phone Drop",
+   "text": "Two phones.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flip_phone",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "handiwork": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_d4",
+   "title": "Signal Sweep",
+   "text": "Walk the factory.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "handiwork": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_d5",
+   "title": "Jammers",
+   "text": "The garrison is jamming me.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "handiwork": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_d6",
+   "title": "Tunnel Check",
+   "text": "The metro, today.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "handiwork": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "technician_w1",
+   "title": "Week's Salvage",
+   "text": "A crate of small electronics.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:earphones",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:calculator",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "handiwork": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "technician_w2",
+   "title": "Week's Drives",
+   "text": "Storage, in bulk.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:memory_stick",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "handiwork": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "technician_w3",
+   "title": "Week of Silence",
+   "text": "Their radios, all week.",
+   "after": [
+    "technician_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 30
+    },
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_tracer",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "handiwork": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "technician_p1",
+   "title": "Spare Fuses",
+   "text": "Fuses and bulbs. My bench is dark.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:fuse",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:light_bulb",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:copper_wire",
+     "count": 3
+    },
+    {
+     "item": "ot:duct_tape",
+     "count": 2
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "technician_p2",
+   "title": "Boards",
+   "text": "Circuit boards, unburnt.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:circuit_board",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "ot:relay",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:soldering_iron",
+     "count": 1
+    },
+    {
+     "item": "ot:capacitor",
+     "count": 3
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "technician_p3",
+   "title": "Long Range",
+   "text": "An antenna and tubes. I want to hear the next valley.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:antenna",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:vacuum_tube",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:shortwave",
+     "count": 1
+    },
+    {
+     "item": "ot:car_battery",
+     "count": 1
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

@@ -102,10 +102,11 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     /**
      * Open once every task in {@code after} is done; one that is not there counts as done. A task with {@code with} is there only with those mods.
      * {@code choice} is what one is picked from, and {@code skills} is experience for skills of Operator's Theater. With {@code repeatHours} it can be
-     * done again that long after it was.
+     * done again that long after it was. With a {@code rotation} of {@code daily} or {@code weekly}
+     * it is one of a pool from which a few are picked for each player, anew each day or week; it is then no prerequisite and no level takes it.
      */
     public record Task(String id, String title, String text, List<String> after, List<Goal> goals, List<Reward> items, int standing, int xp, List<Reward> choice, int scrip,
-            Map<String, Integer> skills, double repeatHours, List<String> with) {
+            Map<String, Integer> skills, double repeatHours, List<String> with, String rotation) {
         static final Codec<Task> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("id").forGetter(Task::id), Codec.STRING.fieldOf("title").forGetter(Task::title), Codec.STRING.optionalFieldOf("text", "").forGetter(Task::text),
             Codec.STRING.listOf().optionalFieldOf("after", List.of()).forGetter(Task::after), Goal.CODEC.listOf().fieldOf("goals").forGetter(Task::goals),
@@ -113,7 +114,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             Codec.INT.optionalFieldOf("xp", 0).forGetter(Task::xp), Reward.CODEC.listOf().optionalFieldOf("choice", List.of()).forGetter(Task::choice),
             Codec.INT.optionalFieldOf("scrip", 0).forGetter(Task::scrip), Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("skills", Map.of()).forGetter(Task::skills),
             Codec.doubleRange(0, 8760).optionalFieldOf("repeat_hours", 0.0).forGetter(Task::repeatHours),
-            Codec.STRING.listOf().optionalFieldOf("with", List.of()).forGetter(Task::with)).apply(i, Task::new));
+            Codec.STRING.listOf().optionalFieldOf("with", List.of()).forGetter(Task::with),
+            Codec.STRING.optionalFieldOf("rotation", "").forGetter(Task::rotation)).apply(i, Task::new));
     }
 
     record SwapFile(Identifier trader, List<Entry> swaps) {

@@ -8,8 +8,12 @@ import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
 import com.mojang.logging.LogUtils;
 import java.lang.reflect.Method;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -40,6 +44,9 @@ import org.slf4j.Logger;
  */
 public final class Tasks {
     private static final Logger LOG = LogUtils.getLogger();
+    /** How many of a trader's daily and weekly tasks a player has at a time. */
+    private static final int DAILY = 2;
+    private static final int WEEKLY = 1;
     /** What each player has killed in the raid they are in, by group and as {@code any}. */
     private static final Map<UUID, Map<String, Integer>> KILLS = new HashMap<>();
     private static @Nullable MinecraftServer server;
@@ -95,9 +102,23 @@ public final class Tasks {
     /** The tasks of a trader that a player can work on. */
     static List<Market.Task> open(MinecraftServer running, UUID player, Market.Trader trader) {
         TaskProgress progress = TaskProgress.of(running);
-        Set<String> there = MarketLoader.get(running).traders().stream().flatMap(one -> one.tasks().stream()).map(Market.Task::id).collect(Collectors.toSet());
-        return trader.tasks().stream().filter(task -> (!progress.done(player, task.id()) || progress.again(player, task.id(), task.repeatHours()))
-            && task.after().stream().allMatch(before -> progress.done(player, before) || !there.contains(before))).toList();
+        // a daily or weekly task is no prerequisite
+        Set<String> there = MarketLoader.get(running).traders().stream().flatMap(one -> one.tasks().stream()).filter(task -> task.rotation().isEmpty())
+            .map(Market.Task::id).collect(Collectors.toSet());
+        Predicate<Market.Task> reached = task -> task.after().stream().allMatch(before -> progress.done(player, before) || !there.contains(before));
+        LocalDate today = LocalDate.now();
+        Set<String> picked = new HashSet<>();
+        picked.addAll(pick(progress, player, trader, "daily", today, DAILY, reached));
+        picked.addAll(pick(progress, player, trader, "weekly", today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)), WEEKLY, reached));
+        return trader.tasks().stream().filter(task -> task.rotation().isEmpty()
+            ? (!progress.done(player, task.id()) || progress.again(player, task.id(), task.repeatHours())) && reached.test(task)
+            : picked.contains(task.id()) && !progress.done(player, task.id())).toList();
+    }
+
+    private static List<String> pick(TaskProgress progress, UUID player, Market.Trader trader, String rotation, LocalDate since, int most, Predicate<Market.Task> reached) {
+        List<Market.Task> pool = trader.tasks().stream().filter(task -> task.rotation().equals(rotation)).toList();
+        return progress.picked(player, trader.id() + "|" + rotation, since.toEpochDay(), pool.stream().map(Market.Task::id).toList(),
+            pool.stream().filter(reached).map(Market.Task::id).toList(), most);
     }
 
     /** Counts towards every open goal that {@code counts} takes. */
@@ -236,7 +257,7 @@ public final class Tasks {
                 new TreeMap<>(task.skills()).forEach((skill, xp) -> skills.add(Component.translatable("gui.oe.task_skill", xp, Component.translatable("skill.ot." + skill))));
             }
             out.add(new TradePayload.Task(task.id(), task.title(), task.text(), goals, stacks(running, task.items()), stacks(running, task.choice()), task.scrip(), task.standing(),
-                task.xp(), skills, ready(player, progress, task)));
+                task.xp(), skills, ready(player, progress, task), task.rotation()));
         }
         return out;
     }

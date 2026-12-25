@@ -80,6 +80,24 @@
    "stock": 1
   },
   {
+   "id": "rangefinder",
+   "item": "oa:rangefinder",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "night_clip",
+   "item": "oa:night_clip",
+   "level": 2,
+   "stock": 3
+  },
+  {
+   "id": "thermal_poncho",
+   "item": "oa:thermal_poncho",
+   "level": 2,
+   "stock": 3
+  },
+  {
    "id": "reflex_sight",
    "item": "oa:reflex_sight",
    "level": 2,

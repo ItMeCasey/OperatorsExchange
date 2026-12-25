@@ -1165,6 +1165,437 @@
    "with": [
     "oi"
    ]
+  },
+  {
+   "id": "peddler_d1",
+   "title": "Today's Smokes",
+   "text": "Smokes, today.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:cigarettes",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "provisioning": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d2",
+   "title": "Today's Matches",
+   "text": "Matches, today.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:matches",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "provisioning": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d3",
+   "title": "Fresh Cells",
+   "text": "Batteries, the usual.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "provisioning": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d4",
+   "title": "Morning Walk",
+   "text": "One trip in, one trip out.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "provisioning": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d5",
+   "title": "Locals Today",
+   "text": "They were at my door again.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "provisioning": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_d6",
+   "title": "Daily Road",
+   "text": "Harbor road, today.",
+   "after": [
+    "peddler_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor",
+     "group": "any",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "provisioning": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "peddler_w1",
+   "title": "Week's Groceries",
+   "text": "A week of tins.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:canned_beans",
+     "count": 5
+    },
+    {
+     "type": "hand",
+     "item": "oe:toilet_paper",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "provisioning": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ],
+   "with": [
+    "oi"
+   ]
+  },
+  {
+   "id": "peddler_w2",
+   "title": "Week on the Road",
+   "text": "Five trips home.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "provisioning": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "peddler_w3",
+   "title": "Week of Quiet",
+   "text": "Make the streets quiet.",
+   "after": [
+    "peddler_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 30
+    },
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_9_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "provisioning": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "peddler_p1",
+   "title": "Warm Beds",
+   "text": "Blankets and soap. People sleep on floors.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:blanket",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:soap",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:nails",
+     "count": 1
+    },
+    {
+     "item": "ot:rope",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "peddler_p2",
+   "title": "Kitchen Things",
+   "text": "A pot worth boiling water in.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:coffee_pot",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:seed_packet",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:vegetables",
+     "count": 3
+    },
+    {
+     "item": "ot:canvas",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "peddler_p3",
+   "title": "Heating Week",
+   "text": "Coal, before the frost.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:coal_sack",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "ot:gas_bottle",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:timber",
+     "count": 6
+    },
+    {
+     "item": "ot:cement",
+     "count": 2
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

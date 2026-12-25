@@ -973,6 +973,433 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "collector_d1",
+   "title": "Trifle",
+   "text": "A snow globe. Indulge me.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "intel": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d2",
+   "title": "Page Turner",
+   "text": "Something to read.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:paperback",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "intel": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d3",
+   "title": "Daily Silver",
+   "text": "A candlestick.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:candlestick",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "intel": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d4",
+   "title": "A Stroll",
+   "text": "Tell me the place is still there.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "intel": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d5",
+   "title": "Timepiece",
+   "text": "A watch.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "intel": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_d6",
+   "title": "Sightseeing",
+   "text": "The dam at your leisure.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "dam"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "intel": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "collector_w1",
+   "title": "Week's Curios",
+   "text": "Small curious things.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "intel": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "collector_w2",
+   "title": "Week's Tour",
+   "text": "Three places, each once.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "intel": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "collector_w3",
+   "title": "Week's Prize",
+   "text": "One thing truly rare.",
+   "after": [
+    "collector_12"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gemstone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_762x51_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "intel": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "collector_p1",
+   "title": "Ticking",
+   "text": "An old clock. It need not keep time.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:clock",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:glass_pane",
+     "count": 2
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "collector_p2",
+   "title": "Tea Service",
+   "text": "A samovar. Civilization, you see.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:samovar",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:fertilizer",
+     "count": 3
+    },
+    {
+     "item": "ot:seed_packet",
+     "count": 3
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "collector_p3",
+   "title": "Instruments",
+   "text": "Brass and glass, for looking closely.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:microscope",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:stethoscope",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:logbook",
+     "count": 1
+    },
+    {
+     "item": "ot:route_map",
+     "count": 1
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

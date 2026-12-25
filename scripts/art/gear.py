@@ -22,6 +22,7 @@ reflex_sight 280 linear_comp 140 hand_stop 80 zk47_magazine_long 140 lm92_magazi
 steel_helmet 150 flak_vest 520 bastion_helmet 2200 ballistic_mask 450 gas_mask 200 gunner_rig 650 marksman_rig 650 scout_armored_rig 1000 siege_armored_rig 2700
 head_strap 60 nvg_monocular 900 grenade_ir_flare 110 laser_ir 420 pistol_laser_ir 360 weapon_light_ir 220
 nvg_quad 4200 thermal_clip 3800 thermal_goggle 4600 thermal_scope 5200 fused_goggles 9000
+flare_gun 450 grenade_parachute_flare 180 grenade_road_flare 70 ir_patch 40 ir_strobe 160 night_clip 2600 rangefinder 1400 thermal_poncho 2200
 rear_sight 60 front_sight 60 micro_dot 320 tube_dot 380 holo_sight 450 magnifier 420 prism_scope 600 scope 650 long_scope 1000
 laser 300 laser_yellow 320 laser_green 340 laser_cyan 360 laser_blue 360 laser_purple 380 pistol_laser 260 pistol_laser_yellow 280 pistol_laser_green 300 pistol_laser_cyan 320 pistol_laser_blue 320 pistol_laser_purple 340 pistol_light 150 weapon_light 180 pistol_combo 380
 compensator 110 flash_hider 90 suppressor 650 suppressor_compact 520 suppressor_shotgun 700 choke_breacher 140 foregrip 90 angled_grip 90 stubby_grip 80 bipod 200 rail_section_short 30 rail_section_long 50
@@ -47,6 +48,7 @@ STOCK = {
     "peddler": {1: [(2, "beanie field_cap balaclava combat_shirt combat_trousers tactical_gloves"), (1, "combat_boots"), (2, "sling_bag headlamp"), (1, "steel_helmet")], 2: [(2, "boonie_hat shemagh ballistic_glasses knee_guards"), (1, "field_jacket day_pack gas_mask")], 3: [(1, "ballistic_goggles thigh_guards")]},
     "technician": {1: [(3, "rear_sight front_sight"), (1, "weapon_light pistol_light laser pistol_laser"), (3, "rail_section_short rail_section_long"), (1, "head_strap")],
                    2: [(1, "nvg_monocular laser_ir pistol_laser_ir weapon_light_ir"),
+                       (3, "rangefinder night_clip thermal_poncho"),
                        (1, "reflex_sight micro_dot tube_dot holo_sight laser_yellow laser_green pistol_laser_yellow pistol_laser_green ear_protection magnifier")],
                    3: [(1, "prism_scope scope long_scope laser_cyan laser_blue laser_purple pistol_laser_cyan pistol_laser_blue pistol_laser_purple pistol_combo night_vision")],
                    4: [(1, "nvg_quad thermal_clip thermal_goggle thermal_scope fused_goggles")]},
@@ -55,7 +57,7 @@ STOCK = {
     "quartermaster": {
         1: [(4, "box_9_fmj box_556_fmj box_762_fmj box_12_bird box_12_buck box_357_fmj"), (3, "m9c_magazine iw4_magazine zk47_magazine m9k_magazine iw4_magazine_short m9k_magazine_short"), (2, "cleaning_kit magazine_pouch shell_pouch"), (1, "bump_helmet soft_vest light_rig ammo_box foregrip angled_grip stubby_grip"), (2, "paper_target")],
         2: [(2, "box_9_jhp box_9_subsonic box_9_tracer box_9_hot box_556_jhp box_556_subsonic box_556_tracer box_762_jhp box_762_subsonic box_762_tracer box_357_light box_357_shot box_357_jhp box_357_hot box_12_buck4 box_12_slug box_762x51_fmj"),
-            (3, "grenade_smoke_white grenade_smoke_red grenade_smoke_green grenade_flash grenade_mini grenade_ir_flare"), (1, "gun:iw4_irons gun:zk47 gun:m9k gun:g12"), (2, "iw10_magazine iw10_magazine_short ap30_magazine_short grenade_pouch plate_steel armor_repair_kit"),
+            (3, "grenade_smoke_white grenade_smoke_red grenade_smoke_green grenade_flash grenade_mini grenade_ir_flare grenade_parachute_flare grenade_road_flare flare_gun ir_patch ir_strobe"), (1, "gun:iw4_irons gun:zk47 gun:m9k gun:g12"), (2, "iw10_magazine iw10_magazine_short ap30_magazine_short grenade_pouch plate_steel armor_repair_kit"),
             (1, "iw4_barrel_rifle iw4_barrel_long iw4_handguard_quad iw4_handguard_long iw4_stock_fixed iw4_stock_skeleton zk47_handguard_rail zk47_cover_rail zk47_stock_folding m9k_barrel_long m9k_handguard_slotted m9k_handguard_quad m9k_stock_pdw g12_tube_extended g12_barrel_long g12_pump_rail g12_top_rail g12_shell_carrier compensator flash_hider choke_breacher bipod linear_comp hand_stop zk47_magazine_long"),
             (1, "gun:sg8 gun:k9 sg8_magazine sg8_handguard_rail k9_barrel_long"),
             (1, "plate_carrier ballistic_helmet neck_guard shoulder_pads groin_guard neck_flap side_plates_steel assault_rig shell_rig gunner_rig marksman_rig scout_armored_rig flak_vest assault_pack steel_target gunsmith_workbench")],

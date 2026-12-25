@@ -1092,6 +1092,430 @@
     }
    ],
    "scrip": 5000
+  },
+  {
+   "id": "importer_d1",
+   "title": "Patch Intake",
+   "text": "Patches.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "negotiator": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d2",
+   "title": "Dock Walk",
+   "text": "A quiet look at the harbor.",
+   "after": [],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 150,
+   "xp": 15,
+   "standing": 100,
+   "skills": {
+    "negotiator": 20
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d3",
+   "title": "Film Intake",
+   "text": "One reel.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "negotiator": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d4",
+   "title": "Road Clearing",
+   "text": "My carriers leave at noon.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 400,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "negotiator": 45
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d5",
+   "title": "Customs Check",
+   "text": "The garrison again.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 8
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 3
+    },
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 90,
+   "standing": 400,
+   "skills": {
+    "negotiator": 90
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_d6",
+   "title": "Quarry Run",
+   "text": "Today's freight.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 2000,
+   "xp": 150,
+   "standing": 800,
+   "skills": {
+    "negotiator": 150
+   },
+   "rotation": "daily"
+  },
+  {
+   "id": "importer_w1",
+   "title": "Week's Manifest",
+   "text": "Cards and patches.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 6
+    },
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 800,
+   "xp": 80,
+   "standing": 400,
+   "skills": {
+    "negotiator": 80
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oa:armor_repair_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "importer_w2",
+   "title": "Week's Shipping",
+   "text": "The harbor route, five times.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 5,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 2500,
+   "xp": 200,
+   "standing": 900,
+   "skills": {
+    "negotiator": 180
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "importer_w3",
+   "title": "Week's Clearance",
+   "text": "Clear the routes.",
+   "after": [
+    "importer_12"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    },
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "quarry"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 4
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "scrip": 12000,
+   "xp": 900,
+   "standing": 4000,
+   "skills": {
+    "negotiator": 600
+   },
+   "rotation": "weekly",
+   "choice": [
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    },
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "importer_p1",
+   "title": "Sealing",
+   "text": "Gaskets and hose. Cargo leaks.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:gasket_set",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:rubber_hose",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:epoxy",
+     "count": 2
+    },
+    {
+     "item": "ot:paint_can",
+     "count": 1
+    }
+   ],
+   "scrip": 300,
+   "xp": 40,
+   "standing": 150,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "importer_p2",
+   "title": "Winch",
+   "text": "The dock crane needs a heart.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:drive_belt",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "ot:bearing",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:gear",
+     "count": 2
+    },
+    {
+     "item": "ot:chain",
+     "count": 2
+    }
+   ],
+   "scrip": 1000,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
+  },
+  {
+   "id": "importer_p3",
+   "title": "Water Line",
+   "text": "Pumps and filters, for the men at the depot.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "ot:water_pump",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "ot:filter",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:lift_motor",
+     "count": 1
+    }
+   ],
+   "scrip": 3000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "handiwork": 180
+   }
   }
  ]
 }

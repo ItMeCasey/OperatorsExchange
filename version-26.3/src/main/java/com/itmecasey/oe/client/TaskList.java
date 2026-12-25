@@ -115,7 +115,7 @@ final class TaskList extends CoreWidget implements HoverInfo {
         int top = getY() + 1 - scroller.value();
         for (Task task : tasks.get()) {
             int x = getX() + 5;
-            canvas.text(Component.literal(task.title()), x, top + 5, canvas.color(Color.ACCENT));
+            canvas.text(task.rotation().isEmpty() ? Component.literal(task.title()) : Component.translatable("gui.oe.task." + task.rotation(), task.title()), x, top + 5, canvas.color(Color.ACCENT));
             if (ready(task)) {
                 int left = barLeft() - BUTTON - 3;
                 Panels.button(canvas, left, top + 2, BUTTON, HEAD, true, hovered != null && hovered.task == task && onButton(hovered, mouseX, mouseY));
