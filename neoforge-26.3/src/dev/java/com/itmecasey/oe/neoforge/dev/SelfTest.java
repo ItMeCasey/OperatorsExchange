@@ -3,6 +3,12 @@ package com.itmecasey.oe.neoforge.dev;
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.entity.BarelyCoreEntities;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.oe.script.ScriptEvents;
+import com.itmecasey.oe.script.OeApi;
+import com.itmecasey.oe.script.KubeJsBridge;
+import com.itmecasey.oe.compat.Pages;
+import com.itmecasey.oe.compat.LookAt;
+import com.itmecasey.oe.compat.Kind;
 import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.ModInfo;
@@ -133,6 +139,8 @@ public final class SelfTest {
         failures = 0;
         server = started;
         level = server.overworld();
+        EVENTS.clear();
+        ScriptEvents.NAMES.forEach(name -> KubeJsBridge.API.on(name, event -> EVENTS.merge(event.name(), 1, Integer::sum)));
         guarded(() -> {
             content();
             if (BarelyCoreMods.isLoaded("ot")) {
@@ -161,6 +169,7 @@ public final class SelfTest {
                 armoryFinds();
             }
             finds();
+            scripting();
         });
         for (int x = -1; x <= 1; x++) {
             for (int z = 1; z <= 3; z++) {
@@ -170,6 +179,50 @@ public final class SelfTest {
         // made-up players do not live through a tick
         List.copyOf(server.getPlayerList().getPlayers()).forEach(server.getPlayerList()::remove);
         wait = 60;
+    }
+
+    private static final Map<String, Integer> EVENTS = new java.util.TreeMap<>();
+
+    /** What recipe viewers, Jade, SMWTI and scripts are given. It changes the market, so it comes last. */
+    private static void scripting() {
+        ServerPlayer seller = server.getPlayerList().getPlayerByName("Buyer");
+        seller.closeContainer();
+        seller.teleportTo(RADIO.getX() + .5, RADIO.getY(), RADIO.getZ() + 3.5);
+        level.setBlockAndUpdate(RADIO, OeContent.RADIO.defaultBlockState());
+        var account = Ledgers.of(server).account(seller.getUUID(), PEDDLER);
+        var steps = MarketLoader.get(server).rules().levels();
+        account.earn(Math.max(0, steps.getLast() - 1 - account.standing()));
+        seller.getInventory().clearContent();
+        give(seller, 0, "mug", 1);
+        open(seller);
+        deal(seller, PEDDLER, Map.of(0, 1), Map.of());
+        check("scripts hear of deals, levels, deliveries and searches: " + EVENTS, EVENTS.keySet().containsAll(List.of("sell", "buy", "swap", "kit", "level_up", "delivery", "open", "found")));
+        Pages pages = Pages.build(server);
+        for (Kind kind : Kind.values()) {
+            check("recipe viewers have pages of " + kind.id, pages.pages().stream().anyMatch(page -> page.kind() == kind));
+        }
+        check("every page has its own id and something to show", pages.pages().stream().map(Pages.Page::id).distinct().count() == pages.pages().size()
+            && pages.pages().stream().allMatch(page -> !page.outputs().isEmpty() && page.outputs().size() <= page.kind().outputs && page.inputs().size() <= page.kind().inputs));
+        var buffer = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), server.registryAccess());
+        Pages.CODEC.encode(buffer, pages);
+        int size = buffer.readableBytes();
+        check(pages.pages().size() + " pages arrive as they were sent, in " + size + " bytes", size < 1_000_000 && Pages.CODEC.decode(buffer).pages().size() == pages.pages().size());
+
+        OeApi api = KubeJsBridge.API;
+        api.addGood("oe:peddler", "melon", "minecraft:melon", 4, 20, 1, 2);
+        api.setValue("minecraft:melon", "household", 3, "common");
+        api.addSwap("oe:peddler", "melon_swap", Map.of("oe:matches", 2), "minecraft:melon", 1, 1, 1);
+        api.remove("oe:peddler", "apple");
+        check("a script adds a good", api.goods("oe:peddler").stream().anyMatch(good -> good.get("id").equals("melon") && good.get("price").equals(20.0)));
+        check("and a swap", api.swaps("oe:peddler").stream().anyMatch(swap -> swap.get("id").equals("melon_swap")));
+        check("and takes one away", api.goods("oe:peddler").stream().noneMatch(good -> good.get("id").equals("apple")));
+        check("and says what something is worth", api.value("minecraft:melon") != null && api.value("minecraft:melon").get("value").equals(3.0));
+        api.addGood("oe:peddler", "bread", "minecraft:bread", 1, 7, 1, 1);
+        check("and replaces one", api.goods("oe:peddler").stream().filter(good -> good.get("id").equals("bread")).map(good -> good.get("price")).toList().equals(List.of(7.0)));
+        check("five traders for scripts", api.traders().size() == 5);
+
+        BlockPos radio = RADIO;
+        check("looking at a radio does not fail", LookAt.of(level, radio, level.getBlockEntity(radio)) != null);
     }
 
     private interface Part {
@@ -909,12 +962,12 @@ public final class SelfTest {
         level.getBlockState(pos).tick(level, pos, level.getRandom());
         check("a tick from before the change does not end the refills", cache.filled() && pending(pos));
         player.closeContainer();
+        // a world this young would count a saved time below zero, which no real one can
+        time(200_000);
         find.set("office", 1);
         check("a change takes the tick away", !pending(pos));
         use(player, pos);
-        for (int i = 0; i < 20; i++) {
-            tick(player);
-        }
+        ticks(1, cache, player);
         player.closeContainer();
         boolean before = cache.found() > 0;
         time(-100_000);

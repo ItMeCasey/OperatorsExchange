@@ -81,6 +81,10 @@ public final class CrateBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    public String ownerName() {
+        return ownerName;
+    }
+
     public boolean belongsTo(UUID player) {
         return player.equals(owner);
     }

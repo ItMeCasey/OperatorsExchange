@@ -6,6 +6,7 @@ import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
+import com.itmecasey.oe.script.ScriptEvents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -177,7 +178,7 @@ public final class Cache {
     }
 
     /** Several searchers do not find things any faster. */
-    void search(ServerLevel level, BlockPos pos) {
+    void search(ServerLevel level, BlockPos pos, String searcher) {
         long now = level.getGameTime();
         if (now == lastTick || hidden.isEmpty()) {
             return;
@@ -188,7 +189,9 @@ public final class Cache {
         }
         while (!hidden.isEmpty() && progress >= ticks(level, hidden.getFirst())) {
             progress = 0;
-            items.setItem(found++, hidden.removeFirst());
+            ItemStack next = hidden.removeFirst();
+            ScriptEvents.fire("found", searcher, kind, BuiltInRegistries.ITEM.getKey(next.getItem()).toString(), next.getCount(), 0);
+            items.setItem(found++, next);
             level.playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, .5F, .9F + level.getRandom().nextFloat() * .2F);
         }
     }

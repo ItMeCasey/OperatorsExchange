@@ -24,6 +24,6 @@ Spend: none
 
 ## Testing and release
 - [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
+- [~] Recipe viewer and in-world info integrations (w:3): written and compiled, pages and self test pass; not yet seen in a client with BEI, JEI, REI, Jade or SMWTI
+- [~] ModJS global and KubeJS support (w:3): ModJS global and KubeJS helper pass unit and self tests; not run with the real ModJS; wiki pages open
 - [ ] First beta on CurseForge (w:1)

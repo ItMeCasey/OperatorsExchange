@@ -2,6 +2,7 @@ package com.itmecasey.oe.find;
 
 import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.ModInfo;
+import com.itmecasey.oe.script.ScriptEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -91,6 +92,7 @@ public final class FindEntity extends Entity {
             int before = stack.getCount();
             player.getInventory().add(stack);
             if (stack.getCount() < before) {
+                ScriptEvents.fire("pickup", player.getGameProfile().name(), "", BuiltInRegistries.ITEM.getKey(item().getItem()).toString(), before - stack.getCount(), 0);
                 level.playSound(null, blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .3F, .9F + random.nextFloat() * .3F);
                 if (stack.isEmpty()) {
                     discard();

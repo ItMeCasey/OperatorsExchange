@@ -38,5 +38,16 @@
  "oe.configuration.priceFactor": "Price Factor",
  "oe.configuration.pricesDrift": "Prices Drift",
  "oe.configuration.worldLoot": "World Loot",
- "oe.configuration.searchTime": "Search Time"
+ "oe.configuration.searchTime": "Search Time",
+ "recipe.oe.trade": "Trading",
+ "recipe.oe.sell": "Selling",
+ "recipe.oe.finds": "Loot",
+ "recipe.oe.trader": "%s, level %s",
+ "recipe.oe.pays": "%s pays %s",
+ "recipe.oe.kit": "Free kit: %s",
+ "look.oe.crate": "%s's crate",
+ "look.oe.shelf": "Collection: %s / %s",
+ "look.oe.orders": "Orders on the way: %s",
+ "look.oe.next": "Next in %s",
+ "config.jade.plugin_oe.block": "Operator's Exchange"
 }

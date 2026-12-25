@@ -5,6 +5,7 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.oe.deal.Kits;
+import com.itmecasey.oe.script.OeApi;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -51,6 +52,25 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         return now;
     }
 
+    /** After a script changed something. */
+    public static void invalidate() {
+        market = null;
+    }
+
+    /** The files of the data packs with what scripts added over them. */
+    private static <T> Map<Identifier, T> with(Map<Identifier, T> read, String folder, Codec<T> codec) {
+        Map<Identifier, T> all = new LinkedHashMap<>(read);
+        OeApi.files().stream().filter(file -> file.folder().equals(folder)).forEach(file -> {
+            Identifier id = Identifier.tryParse(file.id());
+            if (id == null) {
+                LOG.error("A script's {} is not an id", file.id());
+                return;
+            }
+            codec.parse(JsonOps.INSTANCE, JsonParser.parseString(file.json())).resultOrPartial(problem -> LOG.error("{} from a script: {}", id, problem)).ifPresent(parsed -> all.put(id, parsed));
+        });
+        return all;
+    }
+
     @Override
     protected Files prepare(ResourceManager manager, ProfilerFiller profiler) {
         return new Files(read(manager, "value", Market.ValueFile.CODEC), read(manager, "trader", Market.TraderFile.CODEC), read(manager, "goods", Market.GoodsFile.CODEC),
@@ -76,7 +96,23 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         return found;
     }
 
-    private static Market build(Files files, MinecraftServer server) {
+    private static Market build(Files packs, MinecraftServer server) {
+        Files files = new Files(with(packs.values, "value", Market.ValueFile.CODEC), with(packs.traders, "trader", Market.TraderFile.CODEC), with(packs.goods, "goods", Market.GoodsFile.CODEC),
+            with(packs.swaps, "swap", Market.SwapFile.CODEC), with(packs.rules, "market", Market.Rules.CODEC));
+        // what a script took away, and what it offers itself in place of a data pack's
+        Set<String> removed = new HashSet<>();
+        OeApi.removed().forEach(gone -> removed.add(gone.trader() + " " + gone.good()));
+        Set<String> scripted = new HashSet<>();
+        files.goods.forEach((id, file) -> {
+            if (id.getNamespace().equals("script")) {
+                file.goods().forEach(good -> scripted.add(file.trader() + " " + good.id()));
+            }
+        });
+        files.swaps.forEach((id, file) -> {
+            if (id.getNamespace().equals("script")) {
+                file.swaps().forEach(swap -> scripted.add(file.trader() + " " + swap.id()));
+            }
+        });
         Map<Identifier, Market.Value> values = new HashMap<>();
         files.values.values().forEach(file -> file.items().forEach((id, entry) -> values.put(id, new Market.Value(file.kind(), entry.value(), entry.rarity(), entry.full()))));
         Market plain = new Market(values, List.of(), files.rules.values().stream().findFirst().orElse(Market.EMPTY.rules()));
@@ -85,7 +121,8 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             Identifier id = entry.getKey();
             Set<String> used = new HashSet<>(Set.of(Kits.ID));
             List<Market.Good> goods = new ArrayList<>();
-            files.goods.values().stream().filter(file -> file.trader().equals(id) && file.without().filter(BarelyCoreMods::isLoaded).isEmpty()).flatMap(file -> file.goods().stream()).forEach(good -> {
+            files.goods.entrySet().stream().filter(e -> e.getValue().trader().equals(id) && e.getValue().without().filter(BarelyCoreMods::isLoaded).isEmpty())
+                .flatMap(e -> e.getValue().goods().stream().filter(good -> !removed.contains(id + " " + good.id()) && (e.getKey().getNamespace().equals("script") || !scripted.contains(id + " " + good.id())))).forEach(good -> {
                 ItemStack item = stack(good.item(), good.components(), good.count(), server);
                 if (item.isEmpty()) {
                     return;
@@ -99,7 +136,8 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             });
             goods.sort(Market.Trader.BY_LEVEL);
             List<Market.Swap> swaps = new ArrayList<>();
-            files.swaps.values().stream().filter(file -> file.trader().equals(id)).flatMap(file -> file.swaps().stream()).forEach(swap -> {
+            files.swaps.entrySet().stream().filter(e -> e.getValue().trader().equals(id))
+                .flatMap(e -> e.getValue().swaps().stream().filter(swap -> !removed.contains(id + " " + swap.id()) && (e.getKey().getNamespace().equals("script") || !scripted.contains(id + " " + swap.id())))).forEach(swap -> {
                 ItemStack item = stack(swap.item(), swap.components(), swap.count(), server);
                 Map<Item, Integer> give = new LinkedHashMap<>();
                 swap.give().forEach((what, count) -> BuiltInRegistries.ITEM.getOptional(what).ifPresent(found -> give.put(found, count)));

@@ -6,6 +6,7 @@ import com.itmecasey.oe.block.CrateBlock;
 import com.itmecasey.oe.block.CrateBlockEntity;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.market.Lenient;
+import com.itmecasey.oe.script.ScriptEvents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -73,6 +74,10 @@ public final class Orders extends SavedData {
         return orders.stream().filter(order -> order.buyer.equals(buyer)).toList();
     }
 
+    public List<Order> at(GlobalPos radio) {
+        return orders.stream().filter(order -> order.radio.equals(radio)).toList();
+    }
+
     /** Orders whose time is up and that found no place go to the radio their buyer uses now. */
     void moveTo(UUID buyer, GlobalPos radio, long now) {
         orders.replaceAll(order -> {
@@ -130,6 +135,9 @@ public final class Orders extends SavedData {
         }
         if (!any) {
             return order;
+        }
+        if (rest.isEmpty()) {
+            ScriptEvents.fire("delivery", order.name, "", "", order.items.size(), 0);
         }
         level.playSound(null, crate.getBlockPos(), SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, .8F, .8F);
         ServerPlayer buyer = server.getPlayerList().getPlayer(order.buyer);

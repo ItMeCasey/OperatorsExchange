@@ -8,6 +8,7 @@ import com.itmecasey.oe.ModInfo;
 import com.itmecasey.oe.OeContent;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import com.itmecasey.oe.script.ScriptEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -61,7 +62,11 @@ public final class Searches {
     static void open(ServerPlayer player, Component title, Cache cache, BlockPos pos, Predicate<Player> near, Consumer<Boolean> opened) {
         ServerLevel level = player.level();
         SEARCH.open(player, title, cache.items().getContainerSize(), (id, inventory, who) -> {
-            opened.accept(cache.open(level, pos, player));
+            boolean first = cache.open(level, pos, player);
+            opened.accept(first);
+            if (first) {
+                ScriptEvents.fire("open", player.getGameProfile().name(), cache.kind(), "", cache.total(), 0);
+            }
             return new SearchMenu(id, inventory, cache.items(), cache, level, pos, near);
         });
     }

@@ -26,6 +26,7 @@ public final class SearchMenu extends AbstractContainerMenu {
     private final BlockPos pos;
     private final Predicate<Player> near;
     private final int round;
+    private final String searcher;
     private final DataSlot found;
     private final DataSlot total;
     private final DataSlot percent;
@@ -43,6 +44,7 @@ public final class SearchMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.near = near;
         this.round = cache == null ? 0 : cache.round();
+        this.searcher = inventory.player.getGameProfile().name();
         for (int i = 0; i < count; i++) {
             // few slots stand in the middle
             addSlot(new Slot(items, i, LEFT + (9 - Math.min(9, count)) * 9 + i % 9 * 18, TOP + i / 9 * 18) {
@@ -96,7 +98,7 @@ public final class SearchMenu extends AbstractContainerMenu {
     @Override
     public void broadcastChanges() {
         if (cache != null && level != null) {
-            cache.search(level, pos);
+            cache.search(level, pos, searcher);
         }
         super.broadcastChanges();
     }

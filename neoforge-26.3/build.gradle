@@ -66,6 +66,9 @@ configurations {
 }
 
 repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+    mavenCentral()
     def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
     def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
     if (imcUser && imcPass) {
@@ -78,6 +81,14 @@ repositories {
 }
 
 dependencies {
+    // optional: compiled against, never needed
+    compileOnly "com.itmecasey:bei-api:${minecraft_version}-neoforge-${bei_api_version}"
+    compileOnly "com.itmecasey:smwti-api:${minecraft_version}-neoforge-${smwti_api_version}"
+    compileOnly "curse.maven:jade-324717:${jade_file}"
+    compileOnly "curse.maven:jei-238222:${jei_file}"
+    compileOnly "curse.maven:roughly-enough-items-310111:${rei_file}"
+    compileOnly "curse.maven:architectury-api-419699:${architectury_file}"
+    compileOnly "me.shedaniel.cloth:basic-math:${cloth_math_version}"
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
     // dev runs only: -PdevJars=<paths of built mods, with ; between them>
     if (project.hasProperty('devJars')) {
@@ -86,6 +97,8 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mozilla:rhino:1.7.15'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
 }
 
 tasks.withType(JavaCompile).configureEach {

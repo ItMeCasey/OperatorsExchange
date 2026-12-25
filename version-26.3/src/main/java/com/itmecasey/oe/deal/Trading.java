@@ -6,6 +6,8 @@ import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.market.Appraisal;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
+import com.itmecasey.oe.script.ScriptEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.itmecasey.oe.trade.Account;
 import com.itmecasey.oe.trade.Drift;
 import com.itmecasey.oe.trade.Money;
@@ -178,6 +180,10 @@ public final class Trading {
         return have;
     }
 
+    public static long money(ServerPlayer player) {
+        return Money.total(purse(player.getInventory()));
+    }
+
     private static void send(ServerPlayer player, Session session, TradePayload.State state, String problem) {
         BarelyCorePayloads.sendToPlayer(player, view(player, session, state, problem));
     }
@@ -271,6 +277,9 @@ public final class Trading {
         double back = back(market, shelf);
 
         Sale sale = new Sale(item -> account.part(item, session.time, back));
+        // told to scripts only once the whole deal happened
+        List<Runnable> told = new ArrayList<>();
+        String buyer = player.getGameProfile().name();
         for (Map.Entry<Integer, Integer> lot : new TreeMap<>(deal.sell()).entrySet()) {
             int slot = lot.getKey();
             ItemStack stack = slot >= 0 && slot < Inventory.INVENTORY_SIZE ? inventory.getItem(slot) : ItemStack.EMPTY;
@@ -279,7 +288,11 @@ public final class Trading {
             if (share <= 0 || lot.getValue() < 1 || lot.getValue() > stack.getCount()) {
                 return "goods";
             }
+            long before = sale.earned();
             sale.add(Appraisal.key(stack), value, share, rule(market, market.value(stack)), lot.getValue());
+            String sold = id(stack);
+            long paid = sale.earned() - before;
+            told.add(() -> ScriptEvents.fire("sell", buyer, deal.trader(), sold, lot.getValue(), paid));
         }
 
         int level = account.level(market.rules().levels());
@@ -315,6 +328,10 @@ public final class Trading {
                 swapped += swap.worth() * OeConfig.priceFactor.get() * count;
             }
             ItemStack item = good != null ? good.item() : swap.item();
+            String taken = id(item);
+            long paid = good != null ? (long) price(good) * count : 0;
+            String event = good != null ? "buy" : "swap";
+            told.add(() -> ScriptEvents.fire(event, buyer, deal.trader(), taken, item.getCount() * count, paid));
             for (int left = item.getCount() * count; left > 0; left -= item.getMaxStackSize()) {
                 order.add(item.copyWithCount(Math.min(left, item.getMaxStackSize())));
             }
@@ -343,6 +360,7 @@ public final class Trading {
                 return "goods";
             }
             order.addAll(given);
+            told.add(() -> ScriptEvents.fire("kit", buyer, deal.trader(), "", given.size(), 0));
         }
 
         deal.sell().forEach((slot, count) -> inventory.getItem(slot).shrink(count));
@@ -374,8 +392,17 @@ public final class Trading {
         account.sold(sale, session.time, back);
         account.earn(sale.earned() + cost + Math.round(swapped));
         ledgers.setDirty();
-        Orders.of(server).add(id, player.getGameProfile().name(), session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
+        Orders.of(server).add(id, buyer, session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
+        told.forEach(Runnable::run);
+        int reached = account.level(market.rules().levels());
+        if (reached > level) {
+            ScriptEvents.fire("level_up", buyer, deal.trader(), "", 0, reached);
+        }
         return "";
+    }
+
+    private static String id(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
     /** What came in a kit is neither money nor to swap. */
