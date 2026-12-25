@@ -43,11 +43,9 @@ public final class Tasks {
     /** What each player has killed in the raid they are in, by group and as {@code any}. */
     private static final Map<UUID, Map<String, Integer>> KILLS = new HashMap<>();
     private static @Nullable MinecraftServer server;
-    /** Whether the raid each player is in, or was last in, is at night: they have left it when Theater says they got out. */
-    private static final Map<UUID, Boolean> NIGHT = new HashMap<>();
-    /** Theater's {@code raidTime} and {@code raidNight}, or null with a Theater that has no nights: then everything counts at any time. */
-    private static @Nullable Method raidTime;
+    /** Theater's {@code raidNight} and {@code extractedAtNight}, or null with a Theater that has no nights: then everything counts at any time. */
     private static @Nullable Method raidNight;
+    private static @Nullable Method extractedAtNight;
 
     private Tasks() {
     }
@@ -57,7 +55,6 @@ public final class Tasks {
         BarelyCoreEvents.serverStopping(stopping -> {
             server = null;
             KILLS.clear();
-            NIGHT.clear();
         });
         BarelyCoreEvents.livingDeath((entity, source) -> {
             if (source.getEntity() instanceof ServerPlayer player && entity != player) {
@@ -74,32 +71,25 @@ public final class Tasks {
             }
             try {
                 Class<?> theater = Class.forName("com.itmecasey.ot.api.Theater");
-                raidTime = theater.getMethod("raidTime", UUID.class);
                 raidNight = theater.getMethod("raidNight", UUID.class);
-                BarelyCoreEvents.serverTick(running -> {
-                    if (running.getTickCount() % 20 == 0) {
-                        running.getPlayerList().getPlayers().forEach(player -> night(player.getUUID()));
-                    }
-                });
+                extractedAtNight = theater.getMethod("extractedAtNight", UUID.class);
             } catch (ReflectiveOperationException e) {
                 LOG.warn("This version of Operator's Theater has no nights, so night tasks count at any time");
             }
         }
     }
 
-    /** Whether the player's raid is at night, remembered for when they have left it. */
-    private static boolean night(UUID player) {
-        if (raidTime == null || raidNight == null) {
+    /** Asks Theater whether it is night by one of its two calls: the one for a raid a player is in, or for the one they just got out of. */
+    private static boolean night(@Nullable Method ask, UUID player) {
+        if (ask == null) {
             return true;
         }
         try {
-            if ((int) raidTime.invoke(null, player) >= 0) {
-                NIGHT.put(player, (boolean) raidNight.invoke(null, player));
-            }
+            return (boolean) ask.invoke(null, player);
         } catch (ReflectiveOperationException e) {
             LOG.error("Operator's Theater does not say whether it is night", e);
+            return false;
         }
-        return NIGHT.getOrDefault(player, false);
     }
 
     /** The tasks of a trader that a player can work on. */
@@ -137,7 +127,7 @@ public final class Tasks {
         Identifier weapon = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem());
         String group = kind.getNamespace().equals("ot") ? group(victim) : null;
         // without an entity it is any of Theater's enemies of the group
-        boolean night = night(player.getUUID());
+        boolean night = night(raidNight, player.getUUID());
         count(player.getUUID(), goal -> goal.type().equals("kill") && (!goal.night() || night) && (goal.weapons().isEmpty() || goal.weapons().contains(weapon))
             && goal.entity().map(kind::equals).orElse(group != null && (goal.group().equals("any") || goal.group().equals(group))));
         if (group != null) {
@@ -162,8 +152,7 @@ public final class Tasks {
 
     private static void extracted(UUID player, Identifier map) {
         Map<String, Integer> kills = KILLS.remove(player);
-        boolean night = night(player);
-        NIGHT.remove(player);
+        boolean night = night(extractedAtNight, player);
         count(player, goal -> goal.type().equals("extract") && (!goal.night() || night) && (goal.map().isEmpty() || goal.map().equals(map.getPath()))
             && (kills == null ? 0 : kills.getOrDefault(goal.group(), 0)) >= goal.kills());
     }
