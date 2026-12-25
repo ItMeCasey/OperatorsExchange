@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../neoforge-26.3"
 more=()
 run=run/selftest
 if [ -n "${1:-}" ]; then
-  oa=$(ls -t ../../OperatorsArmory/neoforge-26.3/build/libs/oa-*.jar | head -1)
+  oa=$(ls -t "${OE_ARMORY:-../../OperatorsArmory}"/neoforge-26.3/build/libs/oa-*.jar | head -1)
   arc=$(find "$HOME/.gradle/caches/modules-2/files-2.1/com.itmecasey/arceffects" -name 'arceffects-26.3-neoforge-*.jar' ! -name '*sources*' | sort -V | tail -1)
   more=("-PdevJars=$(cygpath -m "$(realpath "$oa")");$(cygpath -m "$arc")")
   run=run/selftest-armory
