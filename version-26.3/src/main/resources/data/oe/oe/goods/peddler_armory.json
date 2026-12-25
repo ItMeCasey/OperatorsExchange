@@ -62,6 +62,25 @@
    "stock": 1
   },
   {
+   "id": "ear_plugs",
+   "item": "oa:ear_plugs",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "strap_ear_plugs_gun",
+   "item": "oa:head_strap",
+   "components": {
+    "oa:parts": {
+     "ears": {
+      "part": "oa:ear_plugs"
+     }
+    }
+   },
+   "level": 1,
+   "stock": 3
+  },
+  {
    "id": "boonie_hat",
    "item": "oa:boonie_hat",
    "level": 2,

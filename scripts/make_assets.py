@@ -211,7 +211,10 @@ def outline(kind):
 
 def gun(build):
     f = ARMORY / "common/src/main/resources/data/oa/gun_builds.json"
-    return json.loads(f.read_text())["builds"][build] if f.exists() else None
+    if not f.exists():
+        return None
+    builds = json.loads(f.read_text())
+    return (builds["builds"] | builds.get("armor", {}))[build]
 
 
 def trade():

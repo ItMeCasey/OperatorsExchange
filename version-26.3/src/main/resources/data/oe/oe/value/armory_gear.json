@@ -753,6 +753,14 @@
    "value": 450,
    "rarity": "gear"
   },
+  "oa:ear_plugs": {
+   "value": 30,
+   "rarity": "gear"
+  },
+  "oa:headset_top": {
+   "value": 1600,
+   "rarity": "gear"
+  },
   "oa:plate_level5_light": {
    "value": 1900,
    "rarity": "gear"

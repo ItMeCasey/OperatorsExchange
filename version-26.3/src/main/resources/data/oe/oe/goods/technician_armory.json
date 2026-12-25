@@ -152,6 +152,19 @@
    "stock": 1
   },
   {
+   "id": "strap_ear_protection_gun",
+   "item": "oa:head_strap",
+   "components": {
+    "oa:parts": {
+     "ears": {
+      "part": "oa:ear_protection"
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
    "id": "magnifier",
    "item": "oa:magnifier",
    "level": 2,
@@ -220,6 +233,25 @@
   {
    "id": "night_vision",
    "item": "oa:night_vision",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "headset_top",
+   "item": "oa:headset_top",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "strap_headset_top_gun",
+   "item": "oa:head_strap",
+   "components": {
+    "oa:parts": {
+     "ears": {
+      "part": "oa:headset_top"
+     }
+    }
+   },
    "level": 3,
    "stock": 1
   },
