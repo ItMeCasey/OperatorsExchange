@@ -1,0 +1,120 @@
+# Operator's Exchange
+
+Loot to find, money to carry, and five traders to sell to, swap with and buy gear from.
+
+- Mod id: `oe`
+- First target: NeoForge 26.3, on Barely Core. Other loaders and versions are ported after the first release, when asked.
+- License: MIT
+
+Loot, money and five traders to sell it to, swap it with and buy gear from.
+
+## What it does
+Players find loot in the world, sell it for scrip, swap some of it for gear, and spend the scrip with five traders who get better the more they are dealt with. It is the economy of the extraction shooter pack beside Operator's Armory and Operator's Theater, and also works in a normal survival world.
+
+The one thing it must do well: finding something always feels worth carrying home, and nothing can be made out of nothing.
+
+Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of its own; it is part of this one.
+
+## Content
+- **67 loot items** in five kinds: household, electronics, valuables, military and collection. Values, rarity, weight and places are in `LOOT.md`.
+- **Money, called scrip:** coin (1), note (10), band (100), bundle (1,000). Items that are found, carried and lost like anything else. Ten of one craft into one of the next and back. Traders take any mix and give change.
+- **Trader Radio** block, on and off.
+- **Delivery Crate**, closed, open and empty. It comes with an order and cannot be crafted.
+- **Collector's Shelf**, 2 x 2 blocks, with a place for each of the eight collection pieces.
+- **Railway Telephone**, for the hideout only. The model is in, it is used once the Hideout mod exists.
+- **Trading screen:** the five traders with drawn portraits, level and standing on the left, stock and swaps in the middle, own things on the right, money and the total at the bottom.
+- **Five traders:** Peddler, Technician, Pawnbroker, Quartermaster, Collector. Each pays full value only for the kind they want.
+
+## How it plays
+**Reaching the traders**
+- The radio is crafted from iron, copper, redstone, a note block and glass. Used, it opens the trading screen.
+- A server setting: automatic (on without Operator's Theater, off with it), always on, always off. While off it has no recipe and does not open.
+- With the Hideout mod, its telephone opens the same screen in the hideout, and orders are in the crate there at once.
+
+**Orders**
+- What is bought or swapped by radio arrives 5 minutes later (a setting) in a crate beside that radio. Never in the inventory, never at once.
+- Only the buyer can open the crate. Nobody can break it, explosions and pistons do nothing, and it is gone once empty. More orders to the same radio go into the same crate.
+- If the radio is gone or no place beside it is free, the order waits for the buyer's next radio. Time passes while the buyer is offline and while the chunk is not loaded.
+
+**Never in a raid**
+- In a raid nobody can buy, sell, swap or collect. The server checks at every trade, not only when the screen opens. Operator's Theater says who is in a raid; a dimension tag does the same for other mods' maps.
+
+**Selling**
+- Only from the inventory. Each trader pays a part of an item's value by kind. Every sale lowers that player's price for that item with that trader: 2% common, 4% uncommon, 8% rare, 12% epic, never below half, back up 5% every real hour.
+- Used gear brings 40% of its price, less if worn.
+
+**Buying**
+- Traders sell nearly everything of the mods that are installed: Operator's Armory now, Medical and Hideout parts once they exist. Without any of them they sell nothing and only buy loot.
+- Prices: plain box of rounds 80 to 200, special 200 to 500, grenades 90 to 200, small parts 60 to 300, sights and suppressors 300 to 1,000, handguns 500 to 900, submachine gun, shotgun and rifles 1,400 to 2,800, long rifle and machine gun 3,500 to 5,000, armor 250 to 1,600, rigs and packs 150 to 1,800, night vision 1,700.
+- Secure containers, the collection and loot are never for sale.
+- Each player has their own stock. It refills completely every 4 real hours.
+
+**Levels**
+- Standing with each trader grows by the scrip bought or sold there and by the value of loot swapped. Level 2 at 4,000, level 3 at 20,000. It never falls, also not on death.
+- Each level opens more stock. Swaps with loot worth under 200 need level 1, under 600 level 2, the rest level 3.
+- The Collector answers once the player is level 2 with the Pawnbroker, or with the Hideout mod once the Signal Room is at tier 2.
+
+**Finding loot in a normal world**
+- 1 to 3 pieces, or a little money, in the chests of villages, mineshafts, strongholds, ships, mansions, bastions, cities and so on; the better the building the rarer. Pillagers and other illagers sometimes drop some. No other monsters. A setting turns it off.
+
+**The shelf**
+- The first of each piece counts for its owner: every trader pays 2%, 4%, 4% and 8% more with 2, 4, 6 and 8 pieces, prices recover half again as fast from 6, and it is lit with all 8. A piece taken down takes its bonus along.
+
+**Data:** items, values, traders, stock, prices, levels, swaps and loot places are datapack JSON. A server can scale all prices with one setting.
+
+## First iteration
+The full trading loop on NeoForge 26.3: all loot and money, radio, crate, trading screen with portraits, selling with drift, buying and stock, levels, swaps, shelf, chest loot and illager drops, the raid check, and Operator's Armory's gear when it is installed. A price for every piece of Armory gear, with a test that nothing can be bought or crafted and sold at a profit. Unit tests and a headless self test, including a try at every kind of trade in a raid.
+
+## Later
+- Recipe viewers and scripting (before the first release, after Casey has played).
+- The hideout telephone, hideout stock and Medical stock, once those mods exist.
+- Setting loot down in the world as 3D models, once Operator's Armory can do it. Sizes and positions for every item are ready.
+- Theater's van extract paid in scrip, and this mod's items in Theater's loot tables. Both are changes in Theater.
+- Sounds, picked by Casey. 26.4 and other loaders together with Armory and Theater.
+
+## Dependencies
+- Required: Barely Core.
+- Optional: Operator's Armory, Operator's Theater, and later Medical and Hideout.
+- Optional: BEI, JEI, REI, EMI, SMWTI, Jade, ModJS, KubeJS.
+- No Arc Effects, no Kitted.
+
+## Look
+- Loot and money: the bright, detailed models made in `Loot-Assets`. Blocks in the aged colors of the hideout: dark green steel, worn brass, walnut.
+- Five drawn pixel portraits in the same muted colors.
+- The screen uses Barely Core's screens and glyphs. Names and numbers only, no hint texts.
+
+## Compatibility (required for the first release)
+- BEI, JEI, REI, EMI: what each trader buys, sells and swaps, money crafting, where loot is found.
+- SMWTI or Jade: whose crate it is and when an order lands, pieces on the shelf.
+- ModJS first: prices, stock and swaps, events for buying, selling, swapping, levels and deliveries. Then a KubeJS bridge. All of it is datapack JSON as well.
+- The mod runs the same without any of them, and a test proves it.
+
+## Questions asked
+- Q: Public or private repository? A: Public.
+- Q: Name? A: Operator's Exchange.
+- Q: Should loot be its own mod? A: No, part of the traders mod.
+- Q: Which Minecraft version? A: 26.3 only for now.
+- Q: What does it build on? A: Nothing more than Barely Core.
+- Q: Guide book? A: No.
+- Q: How do players reach the traders? A: Hideout only, plus an optional radio for people not playing Theater.
+- Q: Can the radio be used in a raid? A: No, and never an instant delivery there.
+- Q: What do traders sell for money? A: Nearly everything.
+- Q: What do they sell when no other mod is installed? A: Nothing, they only buy loot.
+- Q: Do traders get better? A: Three levels.
+- Q: Stock? A: Limited for each player, refills.
+- Q: Pace? A: Level 2 at 4,000, level 3 at 20,000, refill every 4 real hours.
+- Q: Prices? A: As proposed, a plain rifle around 1,400.
+- Q: Money? A: Paper notes and coins as items.
+- Q: Do prices change? A: They drift down as more of one item is sold.
+- Q: Where is loot found without Theater? A: Chests and human mobs.
+- Q: Radio recipe? A: Iron and redstone, first days.
+- Q: How long does an order take? A: 5 minutes.
+- Q: Who can open the crate? A: Only the buyer.
+- Q: How do traders look? A: Pixel portraits.
+- Q: First version? A: The full trading loop.
+
+## Compatibility (required for the first release)
+
+- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
+- [ ] SMWTI or Jade, or "adds no blocks or entities"
+- [ ] ModJS global, then the KubeJS bridge and datapack JSON

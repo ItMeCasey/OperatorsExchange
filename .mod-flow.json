@@ -1,0 +1,10 @@
+{
+  "stage": "created",
+  "id": "oe",
+  "name": "Operator's Exchange",
+  "repo": "ItMeCasey/OperatorsExchange",
+  "private": false,
+  "approved": "Create it",
+  "module": "neoforge-26.3",
+  "core": true
+}
