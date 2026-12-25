@@ -303,6 +303,111 @@
    "item": "oa:dh2_stock_adapter",
    "level": 3,
    "stock": 1
+  },
+  {
+   "id": "dh7_gun",
+   "item": "oa:dh7_lower",
+   "components": {
+    "oa:parts": {
+     "upper": {
+      "part": "oa:iw10_upper",
+      "parts": {
+       "barrel": {
+        "part": "oa:iw10_barrel_long",
+        "parts": {
+         "gas": {
+          "part": "oa:iw4_gas_block"
+         },
+         "muzzle": {
+          "part": "oa:iw4_brake"
+         }
+        }
+       },
+       "handguard": {
+        "part": "oa:iw10_handguard_slotted"
+       },
+       "handle": {
+        "part": "oa:iw4_handle"
+       },
+       "top@5": {
+        "part": "oa:scope"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:iw10_magazine"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "tube": {
+      "part": "oa:iw4_tube",
+      "parts": {
+       "stock": {
+        "part": "oa:iw4_stock_fixed"
+       }
+      }
+     }
+    }
+   },
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "lm9_gun",
+   "item": "oa:lm9_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:lm95_barrel_long",
+      "parts": {
+       "muzzle": {
+        "part": "oa:flash_hider"
+       }
+      }
+     },
+     "handguard": {
+      "part": "oa:lm95_handguard_poly"
+     },
+     "handle": {
+      "part": "oa:lm95_rail_handle",
+      "parts": {
+       "top@9": {
+        "part": "oa:prism_scope"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:lm95_magazine"
+     }
+    }
+   },
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "dh7_lower",
+   "item": "oa:dh7_lower",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "lm9_receiver",
+   "item": "oa:lm9_receiver",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "longmen_carrier",
+   "item": "oa:longmen_carrier",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "longmen_helmet",
+   "item": "oa:longmen_helmet",
+   "level": 3,
+   "stock": 1
   }
  ]
 }

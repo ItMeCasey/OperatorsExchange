@@ -1248,6 +1248,12 @@
    "item": "oa:field_rucksack",
    "level": 3,
    "stock": 1
+  },
+  {
+   "id": "radio_pack",
+   "item": "oa:radio_pack",
+   "level": 3,
+   "stock": 1
   }
  ]
 }

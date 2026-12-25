@@ -669,6 +669,26 @@
    "value": 2200,
    "rarity": "gear"
   },
+  "oa:dh7_lower": {
+   "value": 850,
+   "rarity": "gear"
+  },
+  "oa:lm9_receiver": {
+   "value": 950,
+   "rarity": "gear"
+  },
+  "oa:longmen_carrier": {
+   "value": 840,
+   "rarity": "gear"
+  },
+  "oa:longmen_helmet": {
+   "value": 960,
+   "rarity": "gear"
+  },
+  "oa:radio_pack": {
+   "value": 500,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"
