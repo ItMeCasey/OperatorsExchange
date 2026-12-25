@@ -22,7 +22,7 @@ k9_receiver 800 k9_barrel_short 220 k9_barrel_long 320
 reflex_sight 280 linear_comp 140 hand_stop 80 zk47_magazine_long 140 lm92_magazine_long 110
 steel_helmet 150 flak_vest 520 bastion_helmet 2200 ballistic_mask 450 gas_mask 200 gunner_rig 650 marksman_rig 650 scout_armored_rig 1000 siege_armored_rig 2700
 head_strap 60 nvg_monocular 900 grenade_ir_flare 110 laser_ir 420 pistol_laser_ir 360 weapon_light_ir 220
-nvg_quad 4200 thermal_clip 3800 thermal_goggle 4600 thermal_scope 5200 fused_goggles 9000
+nvg_quad 4200 thermal_clip 3800 thermal_goggle 4600 thermal_scope 5200 fused_goggles 9000 envg_goggles 11000
 flare_gun 450 grenade_parachute_flare 180 grenade_road_flare 70 ir_patch 40 ir_strobe 160 night_clip 2600 rangefinder 1400 thermal_poncho 2200
 dh7_lower 850 lm9_receiver 950 longmen_carrier 840 longmen_helmet 960 radio_pack 500
 sr338_action 2600 sr338_chassis 900 sr338_magazine 200 ap50_action 3800 ap50_chassis 1100 ap50_magazine 260 vs9_receiver 1600 vs9_barrel 500 vs9_magazine 140 iw7_lower 1100 k46_receiver 1100 k46_magazine 110 m45_frame 380 m45_magazine 80 hmg12_receiver 4500 hmg12_box 450
@@ -56,7 +56,7 @@ STOCK = {
                        (3, "rangefinder night_clip thermal_poncho"),
                        (1, "reflex_sight micro_dot tube_dot holo_sight laser_yellow laser_green pistol_laser_yellow pistol_laser_green ear_protection gun:strap_ear_protection magnifier")],
                    3: [(1, "prism_scope scope long_scope laser_cyan laser_blue laser_purple pistol_laser_cyan pistol_laser_blue pistol_laser_purple pistol_combo night_vision headset_top gun:strap_headset_top")],
-                   4: [(1, "nvg_quad thermal_clip thermal_goggle thermal_scope fused_goggles")]},
+                   4: [(1, "nvg_quad thermal_clip thermal_goggle thermal_scope fused_goggles envg_goggles")]},
     "pawnbroker": {1: [(1, "knife_push knife_combat baton crowbar machete gun:m9c m9c_frame m9c_slide m9c_barrel")], 2: [(1, "knife_karambit tomahawk entrenching_shovel sledgehammer gun:r6 r6_frame r6_cylinder r6_barrel_short r6_barrel_medium r6_barrel_long r6_grip_wood r6_grip_rubber m9c_magazine_long")],
                    3: [(1, "r6_cylinder_heavy m9k_barrel_silent suppressor_compact suppressor ap30_chassis_walnut")]},
     "quartermaster": {

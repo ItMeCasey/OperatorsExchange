@@ -637,6 +637,10 @@
    "value": 9000,
    "rarity": "gear"
   },
+  "oa:envg_goggles": {
+   "value": 11000,
+   "rarity": "gear"
+  },
   "oa:flare_gun": {
    "value": 450,
    "rarity": "gear"

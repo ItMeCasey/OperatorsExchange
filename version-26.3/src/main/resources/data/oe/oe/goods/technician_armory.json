@@ -284,6 +284,12 @@
    "item": "oa:fused_goggles",
    "level": 4,
    "stock": 1
+  },
+  {
+   "id": "envg_goggles",
+   "item": "oa:envg_goggles",
+   "level": 4,
+   "stock": 1
   }
  ]
 }
