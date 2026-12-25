@@ -485,6 +485,114 @@
    "value": 75,
    "rarity": "gear"
   },
+  "oa:mg51_receiver": {
+   "value": 2300,
+   "rarity": "gear"
+  },
+  "oa:mg51_barrel_short": {
+   "value": 680,
+   "rarity": "gear"
+  },
+  "oa:mg51_barrel_long": {
+   "value": 820,
+   "rarity": "gear"
+  },
+  "oa:mg51_box": {
+   "value": 230,
+   "rarity": "gear"
+  },
+  "oa:mg51_box_large": {
+   "value": 380,
+   "rarity": "gear"
+  },
+  "oa:sg8_receiver": {
+   "value": 1400,
+   "rarity": "gear"
+  },
+  "oa:sg8_handguard_poly": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:sg8_handguard_rail": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:sg8_magazine": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:sg8_drum": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:k9_receiver": {
+   "value": 800,
+   "rarity": "gear"
+  },
+  "oa:k9_barrel_short": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:k9_barrel_long": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:reflex_sight": {
+   "value": 280,
+   "rarity": "gear"
+  },
+  "oa:linear_comp": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:hand_stop": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:zk47_magazine_long": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:lm92_magazine_long": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:steel_helmet": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:flak_vest": {
+   "value": 520,
+   "rarity": "gear"
+  },
+  "oa:bastion_helmet": {
+   "value": 2200,
+   "rarity": "gear"
+  },
+  "oa:ballistic_mask": {
+   "value": 450,
+   "rarity": "gear"
+  },
+  "oa:gas_mask": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:gunner_rig": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:marksman_rig": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:scout_armored_rig": {
+   "value": 1000,
+   "rarity": "gear"
+  },
+  "oa:siege_armored_rig": {
+   "value": 2700,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"

@@ -50,6 +50,12 @@
    "stock": 3
   },
   {
+   "id": "reflex_sight",
+   "item": "oa:reflex_sight",
+   "level": 2,
+   "stock": 1
+  },
+  {
    "id": "micro_dot",
    "item": "oa:micro_dot",
    "level": 2,

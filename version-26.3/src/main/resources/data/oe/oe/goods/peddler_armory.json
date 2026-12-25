@@ -56,6 +56,12 @@
    "stock": 2
   },
   {
+   "id": "steel_helmet",
+   "item": "oa:steel_helmet",
+   "level": 1,
+   "stock": 1
+  },
+  {
    "id": "boonie_hat",
    "item": "oa:boonie_hat",
    "level": 2,
@@ -88,6 +94,12 @@
   {
    "id": "day_pack",
    "item": "oa:day_pack",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "gas_mask",
+   "item": "oa:gas_mask",
    "level": 2,
    "stock": 1
   },

@@ -137,6 +137,12 @@
    "stock": 2
   },
   {
+   "id": "lm92_magazine_long",
+   "item": "oa:lm92_magazine_long",
+   "level": 2,
+   "stock": 1
+  },
+  {
    "id": "lm95_gun",
    "item": "oa:lm95_receiver",
    "components": {

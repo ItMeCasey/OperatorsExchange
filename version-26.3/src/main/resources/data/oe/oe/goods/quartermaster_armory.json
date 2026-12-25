@@ -585,6 +585,91 @@
    "stock": 1
   },
   {
+   "id": "linear_comp",
+   "item": "oa:linear_comp",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "hand_stop",
+   "item": "oa:hand_stop",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "zk47_magazine_long",
+   "item": "oa:zk47_magazine_long",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "sg8_gun",
+   "item": "oa:sg8_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:g12_barrel_short"
+     },
+     "handguard": {
+      "part": "oa:sg8_handguard_poly"
+     },
+     "mag": {
+      "part": "oa:sg8_magazine"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "tube": {
+      "part": "oa:iw4_tube",
+      "parts": {
+       "stock": {
+        "part": "oa:iw4_stock_adjustable"
+       }
+      }
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "k9_gun",
+   "item": "oa:k9_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:k9_barrel_short"
+     },
+     "mag": {
+      "part": "oa:m9c_magazine_long"
+     },
+     "stock": {
+      "part": "oa:m9k_stock_folding"
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "sg8_magazine",
+   "item": "oa:sg8_magazine",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "sg8_handguard_rail",
+   "item": "oa:sg8_handguard_rail",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "k9_barrel_long",
+   "item": "oa:k9_barrel_long",
+   "level": 2,
+   "stock": 1
+  },
+  {
    "id": "plate_carrier",
    "item": "oa:plate_carrier",
    "level": 2,
@@ -635,6 +720,30 @@
   {
    "id": "shell_rig",
    "item": "oa:shell_rig",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "gunner_rig",
+   "item": "oa:gunner_rig",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "marksman_rig",
+   "item": "oa:marksman_rig",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "scout_armored_rig",
+   "item": "oa:scout_armored_rig",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "flak_vest",
+   "item": "oa:flak_vest",
    "level": 2,
    "stock": 1
   },
@@ -887,6 +996,62 @@
    "stock": 1
   },
   {
+   "id": "mg51_gun",
+   "item": "oa:mg51_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:mg51_barrel_short",
+      "parts": {
+       "muzzle": {
+        "part": "oa:flash_hider"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:mg51_box"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "tube": {
+      "part": "oa:iw4_tube",
+      "parts": {
+       "stock": {
+        "part": "oa:iw4_stock_fixed"
+       }
+      }
+     }
+    }
+   },
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "sg8_drum",
+   "item": "oa:sg8_drum",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "mg51_box",
+   "item": "oa:mg51_box",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "mg51_box_large",
+   "item": "oa:mg51_box_large",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "mg51_barrel_long",
+   "item": "oa:mg51_barrel_long",
+   "level": 3,
+   "stock": 1
+  },
+  {
    "id": "iw4_drum",
    "item": "oa:iw4_drum",
    "level": 3,
@@ -1021,6 +1186,24 @@
   {
    "id": "breacher_armored_rig",
    "item": "oa:breacher_armored_rig",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "siege_armored_rig",
+   "item": "oa:siege_armored_rig",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "bastion_helmet",
+   "item": "oa:bastion_helmet",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "ballistic_mask",
+   "item": "oa:ballistic_mask",
    "level": 3,
    "stock": 1
   },
