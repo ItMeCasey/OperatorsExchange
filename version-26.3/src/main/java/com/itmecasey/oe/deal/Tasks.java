@@ -7,6 +7,7 @@ import com.itmecasey.oe.trade.Money;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
 import com.mojang.logging.LogUtils;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -42,6 +43,11 @@ public final class Tasks {
     /** What each player has killed in the raid they are in, by group and as {@code any}. */
     private static final Map<UUID, Map<String, Integer>> KILLS = new HashMap<>();
     private static @Nullable MinecraftServer server;
+    /** Whether the raid each player is in, or was last in, is at night: they have left it when Theater says they got out. */
+    private static final Map<UUID, Boolean> NIGHT = new HashMap<>();
+    /** Theater's {@code raidTime} and {@code raidNight}, or null with a Theater that has no nights: then everything counts at any time. */
+    private static @Nullable Method raidTime;
+    private static @Nullable Method raidNight;
 
     private Tasks() {
     }
@@ -51,6 +57,7 @@ public final class Tasks {
         BarelyCoreEvents.serverStopping(stopping -> {
             server = null;
             KILLS.clear();
+            NIGHT.clear();
         });
         BarelyCoreEvents.livingDeath((entity, source) -> {
             if (source.getEntity() instanceof ServerPlayer player && entity != player) {
@@ -65,7 +72,34 @@ public final class Tasks {
             } catch (ReflectiveOperationException e) {
                 LOG.error("This version of Operator's Theater does not say who got out of a raid, so tasks cannot count it", e);
             }
+            try {
+                Class<?> theater = Class.forName("com.itmecasey.ot.api.Theater");
+                raidTime = theater.getMethod("raidTime", UUID.class);
+                raidNight = theater.getMethod("raidNight", UUID.class);
+                BarelyCoreEvents.serverTick(running -> {
+                    if (running.getTickCount() % 20 == 0) {
+                        running.getPlayerList().getPlayers().forEach(player -> night(player.getUUID()));
+                    }
+                });
+            } catch (ReflectiveOperationException e) {
+                LOG.warn("This version of Operator's Theater has no nights, so night tasks count at any time");
+            }
         }
+    }
+
+    /** Whether the player's raid is at night, remembered for when they have left it. */
+    private static boolean night(UUID player) {
+        if (raidTime == null || raidNight == null) {
+            return true;
+        }
+        try {
+            if ((int) raidTime.invoke(null, player) >= 0) {
+                NIGHT.put(player, (boolean) raidNight.invoke(null, player));
+            }
+        } catch (ReflectiveOperationException e) {
+            LOG.error("Operator's Theater does not say whether it is night", e);
+        }
+        return NIGHT.getOrDefault(player, false);
     }
 
     /** The tasks of a trader that a player can work on. */
@@ -103,7 +137,8 @@ public final class Tasks {
         Identifier weapon = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem());
         String group = kind.getNamespace().equals("ot") ? group(victim) : null;
         // without an entity it is any of Theater's enemies of the group
-        count(player.getUUID(), goal -> goal.type().equals("kill") && (goal.weapons().isEmpty() || goal.weapons().contains(weapon))
+        boolean night = night(player.getUUID());
+        count(player.getUUID(), goal -> goal.type().equals("kill") && (!goal.night() || night) && (goal.weapons().isEmpty() || goal.weapons().contains(weapon))
             && goal.entity().map(kind::equals).orElse(group != null && (goal.group().equals("any") || goal.group().equals(group))));
         if (group != null) {
             Map<String, Integer> kills = KILLS.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
@@ -127,7 +162,9 @@ public final class Tasks {
 
     private static void extracted(UUID player, Identifier map) {
         Map<String, Integer> kills = KILLS.remove(player);
-        count(player, goal -> goal.type().equals("extract") && (goal.map().isEmpty() || goal.map().equals(map.getPath()))
+        boolean night = night(player);
+        NIGHT.remove(player);
+        count(player, goal -> goal.type().equals("extract") && (!goal.night() || night) && (goal.map().isEmpty() || goal.map().equals(map.getPath()))
             && (kills == null ? 0 : kills.getOrDefault(goal.group(), 0)) >= goal.kills());
     }
 
@@ -172,6 +209,11 @@ public final class Tasks {
     }
 
     private static Component label(Market.Goal goal) {
+        Component any = anyTime(goal);
+        return goal.night() ? Component.translatable("gui.oe.goal.night", any) : any;
+    }
+
+    private static Component anyTime(Market.Goal goal) {
         Component what = goal.item().flatMap(BuiltInRegistries.ITEM::getOptional).map(item -> new ItemStack(item).getHoverName()).orElse(Component.empty());
         return switch (goal.type()) {
             case "hand" -> Component.translatable(goal.found() ? "gui.oe.goal.hand_found" : "gui.oe.goal.hand", what);

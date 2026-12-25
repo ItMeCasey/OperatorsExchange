@@ -202,6 +202,7 @@
  "gui.oe.task_scrip": "%s scrip",
  "gui.oe.task_skill": "%s %s XP",
  "gui.oe.task_choose": "One of",
+ "gui.oe.goal.night": "%s at night",
  "gui.oe.goal.with": "%s with %s",
  "message.oe.task_done": "Task done: %s",
  "command.oe.no_trader": "There is no trader %s",

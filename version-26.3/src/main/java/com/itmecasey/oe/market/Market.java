@@ -81,15 +81,16 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
 
     /**
      * One thing to do: {@code hand} over items, {@code have} one, {@code kill} a kind of creature, or {@code extract} from a raid, on a {@code map} and
-     * after {@code kills} of a {@code group} if those are given. {@code found} asks for what carries the found-in-raid mark.
+     * after {@code kills} of a {@code group} if those are given, and with {@code night} only in a night raid. {@code found} asks for what carries the found-in-raid mark.
      */
-    public record Goal(String type, Optional<Identifier> item, Optional<Identifier> entity, int count, String map, String group, int kills, boolean found, List<Identifier> weapons) {
+    public record Goal(String type, Optional<Identifier> item, Optional<Identifier> entity, int count, String map, String group, int kills, boolean found, List<Identifier> weapons, boolean night) {
         static final Codec<Goal> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("type").forGetter(Goal::type), Identifier.CODEC.optionalFieldOf("item").forGetter(Goal::item), Identifier.CODEC.optionalFieldOf("entity").forGetter(Goal::entity),
             Codec.intRange(1, 100_000).optionalFieldOf("count", 1).forGetter(Goal::count), Codec.STRING.optionalFieldOf("map", "").forGetter(Goal::map),
             Codec.STRING.optionalFieldOf("group", "any").forGetter(Goal::group), Codec.INT.optionalFieldOf("kills", 0).forGetter(Goal::kills),
             Codec.BOOL.optionalFieldOf("found", false).forGetter(Goal::found),
-            Identifier.CODEC.listOf().optionalFieldOf("weapons", List.of()).forGetter(Goal::weapons)).apply(i, Goal::new));
+            Identifier.CODEC.listOf().optionalFieldOf("weapons", List.of()).forGetter(Goal::weapons),
+            Codec.BOOL.optionalFieldOf("night", false).forGetter(Goal::night)).apply(i, Goal::new));
     }
 
     public record Reward(Identifier item, int count, Optional<JsonElement> components) {
