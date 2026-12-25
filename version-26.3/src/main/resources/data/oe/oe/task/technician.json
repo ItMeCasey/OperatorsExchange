@@ -1,0 +1,386 @@
+{
+ "trader": "oe:technician",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "technician_1",
+   "title": "Spare Cells",
+   "text": "Dead batteries, dead radio. Bring live ones.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:earphones",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:weapon_light",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_2",
+   "title": "Old Sums",
+   "text": "I can do it on paper. I would rather not.",
+   "after": [
+    "technician_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:calculator",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:laser",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_3",
+   "title": "Dial Tone",
+   "text": "Phones still remember things. I like things that remember.",
+   "after": [
+    "technician_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flip_phone",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:pistol_light",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_4",
+   "title": "Test Signal",
+   "text": "Take a walk inside with my receiver running. Come back.",
+   "after": [
+    "technician_2",
+    "technician_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:micro_dot",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "technician_5",
+   "title": "Blank Tape",
+   "text": "The harbor office kept everything twice. Get me one copy.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:memory_stick",
+     "count": 3
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 2
+    },
+    {
+     "item": "oa:tube_dot",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_6",
+   "title": "Listening Post",
+   "text": "Somebody talks on my band from the factory. Shut them up.",
+   "after": [
+    "technician_5"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory",
+     "group": "wardens",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:ear_protection",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_7",
+   "title": "Spinning Rust",
+   "text": "Drives. Any drives. Wet ones too.",
+   "after": [
+    "technician_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:memory_module",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:holo_sight",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_8",
+   "title": "Upgrade",
+   "text": "A camera, a proper processor, and then we talk about glass.",
+   "after": [
+    "technician_6",
+    "technician_7"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:photo_camera",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:processor",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:magnifier",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "technician_9",
+   "title": "Glass Eyes",
+   "text": "The dam has optics in the gatehouse and men in front of them.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "dam"
+    },
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:prism_scope",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_10",
+   "title": "Dark Work",
+   "text": "Something in the metro sees without light. I want to know how.",
+   "after": [
+    "technician_9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_11",
+   "title": "Hot Silicon",
+   "text": "The good cards were stripped early. Not all of them.",
+   "after": [
+    "technician_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:graphics_card",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:laptop",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 7
+    },
+    {
+     "item": "oa:scope",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_12",
+   "title": "Night Shift",
+   "text": "Bring me the ticket man's silence and I will give you the dark.",
+   "after": [
+    "technician_10",
+    "technician_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:conductor",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:encrypted_drive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 9
+    },
+    {
+     "item": "oa:night_vision",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

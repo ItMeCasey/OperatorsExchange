@@ -264,6 +264,9 @@ def rest():
         write(f"data/{ID}/advancement/recipes/misc/{name}.json", {"parent": "minecraft:recipes/root", "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": need}]}},
             "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": f"{ID}:{name}"}}}, "requirements": [["has_the_recipe", "has"]], "rewards": {"recipes": [f"{ID}:{name}"]}})
     write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{ID}:radio"]}); write("data/minecraft/tags/block/mineable/axe.json", {"values": [f"{ID}:shelf"]})
+    for n, tasks in json.loads((ROOT / "scripts/tasks.json").read_text(encoding="utf-8")).items():
+        # raids, their enemies and most of what is asked for are Operator's Theater's and Armory's
+        write(f"data/{ID}/{ID}/task/{n}.json", {"trader": f"{ID}:{n}", "with": ["oa", "ot"], "tasks": tasks})
     for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:{b}" for b in ("crate", "shelf", *finds.FREE)]})
     write(f"data/{ID}/tags/dimension_type/no_trading.json", {"values": []})
 

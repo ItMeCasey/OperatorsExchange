@@ -3,6 +3,8 @@ package com.itmecasey.oe.deal;
 import com.itmecasey.oe.Ids;
 import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload; // core-bypass: the payload type BarelyCorePayloads takes
@@ -35,11 +37,24 @@ public record TradePayload(State state, int revision, String problem, long money
             ItemStack.STREAM_CODEC, Good::item, ByteBufCodecs.VAR_INT, Good::price, ByteBufCodecs.VAR_INT, Good::level, ByteBufCodecs.VAR_INT, Good::left, ByteBufCodecs.VAR_INT, Good::again, Good::new);
     }
 
+    /** One thing a task asks for, and how far it is. */
+    public record Goal(Component label, int have, int need) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Goal> CODEC = StreamCodec.composite(ComponentSerialization.STREAM_CODEC, Goal::label, ByteBufCodecs.VAR_INT, Goal::have,
+            ByteBufCodecs.VAR_INT, Goal::need, Goal::new);
+    }
+
+    /** An open task. {@code ready} means it can be handed in. */
+    public record Task(String id, String title, String text, List<Goal> goals, List<ItemStack> rewards, int standing, int xp, boolean ready) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Task> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Task::id, ByteBufCodecs.STRING_UTF8, Task::title,
+            ByteBufCodecs.STRING_UTF8, Task::text, Goal.CODEC.apply(ByteBufCodecs.list()), Task::goals, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::rewards,
+            ByteBufCodecs.VAR_INT, Task::standing, ByteBufCodecs.VAR_INT, Task::xp, ByteBufCodecs.BOOL, Task::ready, Task::new);
+    }
+
     /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */
-    public record Trader(Identifier id, int level, long standing, int next, String needs, int needsLevel, int refill, List<Offer> offers, List<Good> goods) {
+    public record Trader(Identifier id, int level, long standing, int next, String needs, int needsLevel, int refill, List<Offer> offers, List<Good> goods, List<Task> tasks) {
         static final StreamCodec<RegistryFriendlyByteBuf, Trader> CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, Trader::id, ByteBufCodecs.VAR_INT, Trader::level,
             ByteBufCodecs.VAR_LONG, Trader::standing, ByteBufCodecs.VAR_INT, Trader::next, ByteBufCodecs.STRING_UTF8, Trader::needs, ByteBufCodecs.VAR_INT, Trader::needsLevel,
-            ByteBufCodecs.VAR_INT, Trader::refill, Offer.CODEC.apply(ByteBufCodecs.list()), Trader::offers, Good.CODEC.apply(ByteBufCodecs.list()), Trader::goods, Trader::new);
+            ByteBufCodecs.VAR_INT, Trader::refill, Offer.CODEC.apply(ByteBufCodecs.list()), Trader::offers, Good.CODEC.apply(ByteBufCodecs.list()), Trader::goods, Task.CODEC.apply(ByteBufCodecs.list()), Trader::tasks, Trader::new);
 
         public boolean answers() {
             return needs.isEmpty();

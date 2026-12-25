@@ -1,0 +1,381 @@
+{
+ "trader": "oe:quartermaster",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "quartermaster_1",
+   "title": "Muster Roll",
+   "text": "My boys never came back. Their tags can.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oa:iw4_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_2",
+   "title": "First Blood",
+   "text": "The locals are armed. Disarm them.",
+   "after": [
+    "quartermaster_1"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_762_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_3",
+   "title": "Paper Trail",
+   "text": "Cards and patches. I keep a count.",
+   "after": [
+    "quartermaster_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:magazine_pouch",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_4",
+   "title": "Sworn In",
+   "text": "Three times in, three times out, and leave some on the floor.",
+   "after": [
+    "quartermaster_2",
+    "quartermaster_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "group": "any",
+     "kills": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:soft_vest",
+     "count": 1
+    },
+    {
+     "item": "oa:bump_helmet",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "quartermaster_5",
+   "title": "Deserters",
+   "text": "The garrison stopped taking my orders. Remind them.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 12
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_6",
+   "title": "Field Map",
+   "text": "Their marked maps are better than mine.",
+   "after": [
+    "quartermaster_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:marked_map",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:code_book",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:plate_carrier",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_7",
+   "title": "Returned Property",
+   "text": "Those rifles are stamped with my armory. I want them back.",
+   "after": [
+    "quartermaster_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:zk47_receiver",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:assault_rig",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_8",
+   "title": "Sergeant",
+   "text": "Take the factory back from the man who runs it.",
+   "after": [
+    "quartermaster_6",
+    "quartermaster_7"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:foreman",
+     "count": 1
+    },
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:ballistic_helmet",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "quartermaster_9",
+   "title": "Crow Season",
+   "text": "Outsiders in gray. Thin them.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "oa:plate_ceramic",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_10",
+   "title": "Sealed Orders",
+   "text": "Three envelopes, unopened. I will know.",
+   "after": [
+    "quartermaster_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:sealed_orders",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:key_card",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    },
+    {
+     "item": "oa:assault_vest",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_11",
+   "title": "The Colonel",
+   "text": "Varga took the region's name. Take it back off him.",
+   "after": [
+    "quartermaster_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 9
+    },
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_12",
+   "title": "Black List",
+   "text": "When the horn sounds, stay. Then tell me who they were.",
+   "after": [
+    "quartermaster_10",
+    "quartermaster_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:sealed_case",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 14
+    },
+    {
+     "item": "oa:secure_container",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

@@ -9,6 +9,8 @@ import com.itmecasey.oe.deal.DealPayload;
 import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.RaidRadio;
 import com.itmecasey.oe.deal.StandingCommand;
+import com.itmecasey.oe.deal.TaskPayload;
+import com.itmecasey.oe.deal.Tasks;
 import com.itmecasey.oe.deal.TheaterSkills;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
@@ -51,6 +53,8 @@ public final class OperatorsExchange {
         BarelyCoreEvents.playerJoin(RaidRadio::give);
         TheaterSkills.init();
         StandingCommand.init();
+        Tasks.init();
+        BarelyCorePayloads.playToServer(TaskPayload.TYPE, TaskPayload.CODEC, (payload, player) -> Trading.handIn(player, payload));
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
 

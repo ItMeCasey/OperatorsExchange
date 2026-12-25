@@ -72,6 +72,39 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             Identifier.CODEC.fieldOf("trader").forGetter(GoodsFile::trader), Codec.STRING.optionalFieldOf("without").forGetter(GoodsFile::without), Entry.CODEC.listOf().fieldOf("goods").forGetter(GoodsFile::goods)).apply(i, GoodsFile::new));
     }
 
+    /** A trader's tasks. {@code with} are the mods without which they cannot be done, and so are not there. */
+    record TaskFile(Identifier trader, List<String> with, List<Task> tasks) {
+        static final Codec<TaskFile> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Identifier.CODEC.fieldOf("trader").forGetter(TaskFile::trader), Codec.STRING.listOf().optionalFieldOf("with", List.of()).forGetter(TaskFile::with),
+            Task.CODEC.listOf().fieldOf("tasks").forGetter(TaskFile::tasks)).apply(i, TaskFile::new));
+    }
+
+    /**
+     * One thing to do: {@code hand} over items, {@code have} one, {@code kill} a kind of creature, or {@code extract} from a raid, on a {@code map} and
+     * after {@code kills} of a {@code group} if those are given. {@code found} asks for what carries the found-in-raid mark.
+     */
+    public record Goal(String type, Optional<Identifier> item, Optional<Identifier> entity, int count, String map, String group, int kills, boolean found) {
+        static final Codec<Goal> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.STRING.fieldOf("type").forGetter(Goal::type), Identifier.CODEC.optionalFieldOf("item").forGetter(Goal::item), Identifier.CODEC.optionalFieldOf("entity").forGetter(Goal::entity),
+            Codec.intRange(1, 100_000).optionalFieldOf("count", 1).forGetter(Goal::count), Codec.STRING.optionalFieldOf("map", "").forGetter(Goal::map),
+            Codec.STRING.optionalFieldOf("group", "any").forGetter(Goal::group), Codec.INT.optionalFieldOf("kills", 0).forGetter(Goal::kills),
+            Codec.BOOL.optionalFieldOf("found", false).forGetter(Goal::found)).apply(i, Goal::new));
+    }
+
+    public record Reward(Identifier item, int count) {
+        static final Codec<Reward> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Identifier.CODEC.fieldOf("item").forGetter(Reward::item), Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Reward::count)).apply(i, Reward::new));
+    }
+
+    /** Open once every task in {@code after} is done. */
+    public record Task(String id, String title, String text, List<String> after, List<Goal> goals, List<Reward> items, int standing, int xp) {
+        static final Codec<Task> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.STRING.fieldOf("id").forGetter(Task::id), Codec.STRING.fieldOf("title").forGetter(Task::title), Codec.STRING.optionalFieldOf("text", "").forGetter(Task::text),
+            Codec.STRING.listOf().optionalFieldOf("after", List.of()).forGetter(Task::after), Goal.CODEC.listOf().fieldOf("goals").forGetter(Task::goals),
+            Reward.CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(Task::items), Codec.INT.optionalFieldOf("standing", 0).forGetter(Task::standing),
+            Codec.INT.optionalFieldOf("xp", 0).forGetter(Task::xp)).apply(i, Task::new));
+    }
+
     record SwapFile(Identifier trader, List<Entry> swaps) {
         record Entry(String id, Map<Identifier, Integer> give, Identifier item, Optional<JsonElement> components, int count, int level, int stock) {
             static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -109,8 +142,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     public record Swap(String id, Map<Item, Integer> give, ItemStack item, int level, int stock, double worth) {
     }
 
-    /** Goods and swaps have different ids within one trader, and are in the order of their level. {@code levelNeeds} is the quest a level takes besides standing. */
-    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps) {
+    /** Goods and swaps have different ids within one trader, and are in the order of their level. {@code levelNeeds} is the task a level takes besides standing. */
+    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps, List<Task> tasks) {
         static final Comparator<Good> BY_LEVEL = Comparator.comparingInt(Good::level);
 
         public @Nullable Good good(String id) {

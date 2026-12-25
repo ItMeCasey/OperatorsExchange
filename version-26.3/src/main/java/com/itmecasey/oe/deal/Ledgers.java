@@ -68,8 +68,16 @@ public final class Ledgers extends SavedData {
         return out;
     }
 
+    private transient MinecraftServer server;
+
     public static Ledgers of(MinecraftServer server) {
-        return server.getDataStorage().computeIfAbsent(TYPE);
+        Ledgers ledgers = server.getDataStorage().computeIfAbsent(TYPE);
+        ledgers.server = server;
+        return ledgers;
+    }
+
+    MinecraftServer server() {
+        return server;
     }
 
     boolean hasRadio(UUID player) {

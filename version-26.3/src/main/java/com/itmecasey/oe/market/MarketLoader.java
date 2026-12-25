@@ -36,11 +36,11 @@ import org.slf4j.Logger;
 /** Reads values, traders, goods, swaps and rules from {@code data/<namespace>/oe/}. What belongs to a mod that is not installed is left out. */
 public final class MarketLoader extends SimplePreparableReloadListener<MarketLoader.Files> {
     private static final Logger LOG = LogUtils.getLogger();
-    private static volatile Files files = new Files(Map.of(), Map.of(), Map.of(), Map.of(), Map.of());
+    private static volatile Files files = new Files(Map.of(), Map.of(), Map.of(), Map.of(), Map.of(), Map.of());
     private static volatile @Nullable Market market;
 
     record Files(Map<Identifier, Market.ValueFile> values, Map<Identifier, Market.TraderFile> traders, Map<Identifier, Market.GoodsFile> goods, Map<Identifier, Market.SwapFile> swaps,
-            Map<Identifier, Market.Rules> rules) {
+            Map<Identifier, Market.Rules> rules, Map<Identifier, Market.TaskFile> tasks) {
     }
 
     /** Built on first use after a reload, because components are read with the registries of the running server. */
@@ -75,7 +75,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
     @Override
     protected Files prepare(ResourceManager manager, ProfilerFiller profiler) {
         return new Files(read(manager, "value", Market.ValueFile.CODEC), read(manager, "trader", Market.TraderFile.CODEC), read(manager, "goods", Market.GoodsFile.CODEC),
-            read(manager, "swap", Market.SwapFile.CODEC), read(manager, "market", Market.Rules.CODEC));
+            read(manager, "swap", Market.SwapFile.CODEC), read(manager, "market", Market.Rules.CODEC), read(manager, "task", Market.TaskFile.CODEC));
     }
 
     @Override
@@ -101,7 +101,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         Set<String> own = new HashSet<>();
         OeApi.files().forEach(file -> own.add(file.folder() + " " + file.id()));
         Files files = new Files(with(packs.values, "value", Market.ValueFile.CODEC), with(packs.traders, "trader", Market.TraderFile.CODEC), with(packs.goods, "goods", Market.GoodsFile.CODEC),
-            with(packs.swaps, "swap", Market.SwapFile.CODEC), with(packs.rules, "market", Market.Rules.CODEC));
+            with(packs.swaps, "swap", Market.SwapFile.CODEC), with(packs.rules, "market", Market.Rules.CODEC), packs.tasks);
         // what a script took away, and what it offers itself in place of a data pack's
         Set<String> removed = new HashSet<>();
         OeApi.removed().forEach(gone -> removed.add(gone.trader() + " " + gone.good()));
@@ -156,7 +156,8 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
                 swaps.add(new Market.Swap(swap.id(), give, item, swap.level(), swap.stock(), worth));
             });
             swaps.sort((a, b) -> Integer.compare(a.level(), b.level()));
-            traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), levelNeeds(id, entry.getValue().levelNeeds()), goods, swaps));
+            traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), levelNeeds(id, entry.getValue().levelNeeds()), goods, swaps,
+                files.tasks.values().stream().filter(file -> file.trader().equals(id) && file.with().stream().allMatch(BarelyCoreMods::isLoaded)).flatMap(file -> file.tasks().stream()).toList()));
         });
         return new Market(values, traders, plain.rules());
     }

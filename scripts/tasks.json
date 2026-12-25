@@ -1,0 +1,2205 @@
+{
+ "collector": [
+  {
+   "id": "collector_1",
+   "title": "An Introduction",
+   "text": "The pawnbroker speaks well of you. He speaks well of nobody.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:oil_painting",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_2",
+   "title": "Clockwork",
+   "text": "A robot of tin. It need not walk.",
+   "after": [
+    "collector_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:tin_robot",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_3",
+   "title": "Rolling Stock",
+   "text": "A locomotive small enough to hold.",
+   "after": [
+    "collector_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:toy_locomotive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_4",
+   "title": "Provenance",
+   "text": "Anyone can find a thing. Find the door it was behind.",
+   "after": [
+    "collector_2",
+    "collector_3"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_factory_vault"
+    },
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:r6_grip_wood",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "collector_5",
+   "title": "The Opening Move",
+   "text": "One king. The set can wait.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:chess_king",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_6",
+   "title": "Bottled",
+   "text": "A ship, unbroken. So are you, I hope.",
+   "after": [
+    "collector_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:ship_in_bottle",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_7",
+   "title": "Belfry",
+   "text": "The woman in the church tower has something of mine.",
+   "after": [
+    "collector_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:widow",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_8",
+   "title": "Cabinet Keys",
+   "text": "Two more doors. I want to see the keys.",
+   "after": [
+    "collector_6",
+    "collector_7"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_harbor_vault"
+    },
+    {
+     "type": "have",
+     "item": "ot:key_dam_vault"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 16
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "collector_9",
+   "title": "Meridians",
+   "text": "The brass one. You will know it.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:brass_globe",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_10",
+   "title": "Heirs",
+   "text": "A skull and a star. Neither is what it is called.",
+   "after": [
+    "collector_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:crystal_skull",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:star_stone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 8
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_11",
+   "title": "Sexton's Hours",
+   "text": "Her keeper digs. Stop him digging.",
+   "after": [
+    "collector_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:sexton",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_12",
+   "title": "The Golden Duck",
+   "text": "Do not laugh. Bring it.",
+   "after": [
+    "collector_10",
+    "collector_11"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:golden_duck",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 15
+    },
+    {
+     "item": "oa:secure_container",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ],
+ "importer": [
+  {
+   "id": "importer_1",
+   "title": "Bonded Goods",
+   "text": "The depot is still sealed. My paperwork is not. Patches, please.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_58x21_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_2",
+   "title": "Manifest",
+   "text": "Every crate had a card. Find me the cards.",
+   "after": [
+    "importer_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:lm92_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_3",
+   "title": "Dockside",
+   "text": "Walk the harbor and come back. I will ask what you saw.",
+   "after": [
+    "importer_1"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_4",
+   "title": "Trusted Carrier",
+   "text": "My goods, my carriers. Nobody else touches them.",
+   "after": [
+    "importer_2",
+    "importer_3"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 12
+    },
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:lm95_magazine",
+     "count": 3
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "importer_5",
+   "title": "Lost Reels",
+   "text": "Somebody filmed the loading. I prefer they had not.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:box_58_tracer",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_6",
+   "title": "Customs",
+   "text": "The garrison holds my containers. Persuade them.",
+   "after": [
+    "importer_5"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "harbor",
+     "group": "wardens",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_7",
+   "title": "Overhead",
+   "text": "Photographs of the depot from the air. All of them.",
+   "after": [
+    "importer_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:aerial_photos",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:service_medal",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_8",
+   "title": "Agent",
+   "text": "The siblings at the harbor sell my stock as theirs. Close one account.",
+   "after": [
+    "importer_6",
+    "importer_7"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:jack",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:lm95_drum",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "importer_9",
+   "title": "Black Ink",
+   "text": "Code books. The new printing.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:code_book",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_10",
+   "title": "Competition",
+   "text": "The crows found my second warehouse.",
+   "after": [
+    "importer_9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "group": "crows",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    },
+    {
+     "item": "oa:box_58x21_ap",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_11",
+   "title": "Recorder",
+   "text": "An aircraft went down with my ledger aboard.",
+   "after": [
+    "importer_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flight_recorder",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 7
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_12",
+   "title": "Sole Importer",
+   "text": "Quarry and dam both. Then there is only me.",
+   "after": [
+    "importer_10",
+    "importer_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:powderman",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 12
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ],
+ "pawnbroker": [
+  {
+   "id": "pawnbroker_1",
+   "title": "Loose Change",
+   "text": "Old money first. New money is worth less.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:knife_combat",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_2",
+   "title": "Table Silver",
+   "text": "Somebody left in the middle of dinner. Their loss.",
+   "after": [
+    "pawnbroker_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_spoons",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:m9c_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_3",
+   "title": "Ring Finger",
+   "text": "Rings. I do not ask whose.",
+   "after": [
+    "pawnbroker_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_4",
+   "title": "Good Credit",
+   "text": "A watch, and proof you can leave a place alive.",
+   "after": [
+    "pawnbroker_2",
+    "pawnbroker_3"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 2
+    },
+    {
+     "type": "extract",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:crowbar",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "pawnbroker_5",
+   "title": "Candle Hour",
+   "text": "The old town still has its candlesticks. It also has wolves.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:candlestick",
+     "count": 3
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:knife_karambit",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_6",
+   "title": "Quiet Business",
+   "text": "Three men owe me. The factory floor is where they sleep.",
+   "after": [
+    "pawnbroker_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 20
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_7",
+   "title": "Pearls",
+   "text": "A necklace and a chain, unbroken.",
+   "after": [
+    "pawnbroker_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:pearl_necklace",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:gold_chain",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:tomahawk",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_8",
+   "title": "Collector's Friend",
+   "text": "I know a man who buys what I cannot. Earn the introduction.",
+   "after": [
+    "pawnbroker_6",
+    "pawnbroker_7"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:porcelain_vase",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:suppressor_compact",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "pawnbroker_9",
+   "title": "Still Life",
+   "text": "Paintings. Dry ones.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:oil_painting",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:suppressor",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_10",
+   "title": "Family Matters",
+   "text": "Three siblings run the harbor. One of them holds my paper.",
+   "after": [
+    "pawnbroker_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:jack",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:ruth",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:dean",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 8
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_11",
+   "title": "Hard Currency",
+   "text": "Silver by the bar.",
+   "after": [
+    "pawnbroker_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_bar",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_12",
+   "title": "Gold Standard",
+   "text": "Gold, and a stone to sit beside it. Then my back room is yours.",
+   "after": [
+    "pawnbroker_10",
+    "pawnbroker_11"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_bar",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:gemstone",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:gold_watch",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 12
+    },
+    {
+     "item": "oa:secure_case",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ],
+ "peddler": [
+  {
+   "id": "peddler_1",
+   "title": "Empty Shelves",
+   "text": "My shelves are bare. Smokes and matches first, the rest can wait.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:cigarettes",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:matches",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:sling_bag",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_2",
+   "title": "Lights Out",
+   "text": "No power on my street since spring. You know what I need.",
+   "after": [
+    "peddler_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_3",
+   "title": "Small Comforts",
+   "text": "A child two doors down has nothing to hold. See to it.",
+   "after": [
+    "peddler_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:teddy_bear",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:toy_car",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "minecraft:bread",
+     "count": 16
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_4",
+   "title": "Regular Customer",
+   "text": "Go in, come out, and bring me soap. Then we are friends.",
+   "after": [
+    "peddler_2",
+    "peddler_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:toothpaste",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:toilet_paper",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:secure_pouch",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "peddler_5",
+   "title": "Factory Run",
+   "text": "They left a canteen at the factory. See who sits in it now.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 2
+    },
+    {
+     "item": "oa:day_pack",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_6",
+   "title": "Loud Neighbours",
+   "text": "The locals shoot at my carters. Make fewer of them.",
+   "after": [
+    "peddler_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 15
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:field_jacket",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_7",
+   "title": "Sweet Tooth",
+   "text": "Perfume and lighters sell to people who should not have money.",
+   "after": [
+    "peddler_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:perfume",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:steel_lighter",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:knee_guards",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_8",
+   "title": "Partner",
+   "text": "Clear the harbor road and walk home on it.",
+   "after": [
+    "peddler_6",
+    "peddler_7"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "harbor"
+    },
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:assault_pack",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "peddler_9",
+   "title": "Winter Stock",
+   "text": "Snow globes. Do not ask. Somebody pays.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:umbrella",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_10",
+   "title": "Moving Day",
+   "text": "I need the packs off their backs, not out of a shop.",
+   "after": [
+    "peddler_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:assault_pack",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_11",
+   "title": "Road Tax",
+   "text": "The crows tax my road. I do not pay tax.",
+   "after": [
+    "peddler_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 20
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "oa:thigh_guards",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_12",
+   "title": "The Whole Street",
+   "text": "Every road, every week. Show me it can be done.",
+   "after": [
+    "peddler_10",
+    "peddler_11"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 10
+    },
+    {
+     "item": "oa:field_rucksack",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ],
+ "quartermaster": [
+  {
+   "id": "quartermaster_1",
+   "title": "Muster Roll",
+   "text": "My boys never came back. Their tags can.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 1
+    },
+    {
+     "item": "oa:iw4_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_2",
+   "title": "First Blood",
+   "text": "The locals are armed. Disarm them.",
+   "after": [
+    "quartermaster_1"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_762_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_3",
+   "title": "Paper Trail",
+   "text": "Cards and patches. I keep a count.",
+   "after": [
+    "quartermaster_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:magazine_pouch",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "quartermaster_4",
+   "title": "Sworn In",
+   "text": "Three times in, three times out, and leave some on the floor.",
+   "after": [
+    "quartermaster_2",
+    "quartermaster_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "group": "any",
+     "kills": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:soft_vest",
+     "count": 1
+    },
+    {
+     "item": "oa:bump_helmet",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "quartermaster_5",
+   "title": "Deserters",
+   "text": "The garrison stopped taking my orders. Remind them.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 12
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:plate_steel",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_6",
+   "title": "Field Map",
+   "text": "Their marked maps are better than mine.",
+   "after": [
+    "quartermaster_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:marked_map",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:code_book",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:plate_carrier",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_7",
+   "title": "Returned Property",
+   "text": "Those rifles are stamped with my armory. I want them back.",
+   "after": [
+    "quartermaster_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:zk47_receiver",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:assault_rig",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "quartermaster_8",
+   "title": "Sergeant",
+   "text": "Take the factory back from the man who runs it.",
+   "after": [
+    "quartermaster_6",
+    "quartermaster_7"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:foreman",
+     "count": 1
+    },
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:ballistic_helmet",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "quartermaster_9",
+   "title": "Crow Season",
+   "text": "Outsiders in gray. Thin them.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 25
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "oa:plate_ceramic",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_10",
+   "title": "Sealed Orders",
+   "text": "Three envelopes, unopened. I will know.",
+   "after": [
+    "quartermaster_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:sealed_orders",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:key_card",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    },
+    {
+     "item": "oa:assault_vest",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_11",
+   "title": "The Colonel",
+   "text": "Varga took the region's name. Take it back off him.",
+   "after": [
+    "quartermaster_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 9
+    },
+    {
+     "item": "oa:plate_ceramic_heavy",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "quartermaster_12",
+   "title": "Black List",
+   "text": "When the horn sounds, stay. Then tell me who they were.",
+   "after": [
+    "quartermaster_10",
+    "quartermaster_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:black_guard",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:sealed_case",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 14
+    },
+    {
+     "item": "oa:secure_container",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ],
+ "technician": [
+  {
+   "id": "technician_1",
+   "title": "Spare Cells",
+   "text": "Dead batteries, dead radio. Bring live ones.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:earphones",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:weapon_light",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_2",
+   "title": "Old Sums",
+   "text": "I can do it on paper. I would rather not.",
+   "after": [
+    "technician_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:calculator",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:laser",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_3",
+   "title": "Dial Tone",
+   "text": "Phones still remember things. I like things that remember.",
+   "after": [
+    "technician_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flip_phone",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:pistol_light",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "technician_4",
+   "title": "Test Signal",
+   "text": "Take a walk inside with my receiver running. Come back.",
+   "after": [
+    "technician_2",
+    "technician_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:micro_dot",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "technician_5",
+   "title": "Blank Tape",
+   "text": "The harbor office kept everything twice. Get me one copy.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:memory_stick",
+     "count": 3
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 2
+    },
+    {
+     "item": "oa:tube_dot",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_6",
+   "title": "Listening Post",
+   "text": "Somebody talks on my band from the factory. Shut them up.",
+   "after": [
+    "technician_5"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory",
+     "group": "wardens",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:ear_protection",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_7",
+   "title": "Spinning Rust",
+   "text": "Drives. Any drives. Wet ones too.",
+   "after": [
+    "technician_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:memory_module",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:holo_sight",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "technician_8",
+   "title": "Upgrade",
+   "text": "A camera, a proper processor, and then we talk about glass.",
+   "after": [
+    "technician_6",
+    "technician_7"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:photo_camera",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:processor",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:magnifier",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "technician_9",
+   "title": "Glass Eyes",
+   "text": "The dam has optics in the gatehouse and men in front of them.",
+   "after": [
+    "technician_8"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "dam"
+    },
+    {
+     "type": "kill",
+     "entity": "ot:warden",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:prism_scope",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_10",
+   "title": "Dark Work",
+   "text": "Something in the metro sees without light. I want to know how.",
+   "after": [
+    "technician_9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_11",
+   "title": "Hot Silicon",
+   "text": "The good cards were stripped early. Not all of them.",
+   "after": [
+    "technician_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:graphics_card",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:laptop",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 7
+    },
+    {
+     "item": "oa:scope",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "technician_12",
+   "title": "Night Shift",
+   "text": "Bring me the ticket man's silence and I will give you the dark.",
+   "after": [
+    "technician_10",
+    "technician_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:conductor",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:encrypted_drive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 9
+    },
+    {
+     "item": "oa:night_vision",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

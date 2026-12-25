@@ -1,0 +1,396 @@
+{
+ "trader": "oe:peddler",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "peddler_1",
+   "title": "Empty Shelves",
+   "text": "My shelves are bare. Smokes and matches first, the rest can wait.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:cigarettes",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:matches",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:sling_bag",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_2",
+   "title": "Lights Out",
+   "text": "No power on my street since spring. You know what I need.",
+   "after": [
+    "peddler_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_3",
+   "title": "Small Comforts",
+   "text": "A child two doors down has nothing to hold. See to it.",
+   "after": [
+    "peddler_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:teddy_bear",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:toy_car",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "minecraft:bread",
+     "count": 16
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "peddler_4",
+   "title": "Regular Customer",
+   "text": "Go in, come out, and bring me soap. Then we are friends.",
+   "after": [
+    "peddler_2",
+    "peddler_3"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:toothpaste",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:toilet_paper",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:secure_pouch",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "peddler_5",
+   "title": "Factory Run",
+   "text": "They left a canteen at the factory. See who sits in it now.",
+   "after": [
+    "peddler_4"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 2
+    },
+    {
+     "item": "oa:day_pack",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_6",
+   "title": "Loud Neighbours",
+   "text": "The locals shoot at my carters. Make fewer of them.",
+   "after": [
+    "peddler_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 15
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:field_jacket",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_7",
+   "title": "Sweet Tooth",
+   "text": "Perfume and lighters sell to people who should not have money.",
+   "after": [
+    "peddler_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:perfume",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:steel_lighter",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:knee_guards",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "peddler_8",
+   "title": "Partner",
+   "text": "Clear the harbor road and walk home on it.",
+   "after": [
+    "peddler_6",
+    "peddler_7"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "harbor"
+    },
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 10
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:assault_pack",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "peddler_9",
+   "title": "Winter Stock",
+   "text": "Snow globes. Do not ask. Somebody pays.",
+   "after": [
+    "peddler_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:snow_globe",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oe:umbrella",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_10",
+   "title": "Moving Day",
+   "text": "I need the packs off their backs, not out of a shop.",
+   "after": [
+    "peddler_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oa:assault_pack",
+     "count": 2,
+     "found": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_11",
+   "title": "Road Tax",
+   "text": "The crows tax my road. I do not pay tax.",
+   "after": [
+    "peddler_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:crow",
+     "count": 20
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "oa:thigh_guards",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "peddler_12",
+   "title": "The Whole Street",
+   "text": "Every road, every week. Show me it can be done.",
+   "after": [
+    "peddler_10",
+    "peddler_11"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "factory"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "quarry"
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 10
+    },
+    {
+     "item": "oa:field_rucksack",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "trader": "oe:importer",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "importer_1",
+   "title": "Bonded Goods",
+   "text": "The depot is still sealed. My paperwork is not. Patches, please.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:unit_patch",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:box_58x21_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_2",
+   "title": "Manifest",
+   "text": "Every crate had a card. Find me the cards.",
+   "after": [
+    "importer_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:id_card",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:lm92_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_3",
+   "title": "Dockside",
+   "text": "Walk the harbor and come back. I will ask what you saw.",
+   "after": [
+    "importer_1"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_58_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "importer_4",
+   "title": "Trusted Carrier",
+   "text": "My goods, my carriers. Nobody else touches them.",
+   "after": [
+    "importer_2",
+    "importer_3"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 12
+    },
+    {
+     "type": "hand",
+     "item": "oe:dog_tags",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:lm95_magazine",
+     "count": 3
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "importer_5",
+   "title": "Lost Reels",
+   "text": "Somebody filmed the loading. I prefer they had not.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    },
+    {
+     "item": "oa:box_58_tracer",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_6",
+   "title": "Customs",
+   "text": "The garrison holds my containers. Persuade them.",
+   "after": [
+    "importer_5"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "harbor",
+     "group": "wardens",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oa:box_556_fmj",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_7",
+   "title": "Overhead",
+   "text": "Photographs of the depot from the air. All of them.",
+   "after": [
+    "importer_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:aerial_photos",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:service_medal",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "importer_8",
+   "title": "Agent",
+   "text": "The siblings at the harbor sell my stock as theirs. Close one account.",
+   "after": [
+    "importer_6",
+    "importer_7"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:jack",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:lm95_drum",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "importer_9",
+   "title": "Black Ink",
+   "text": "Code books. The new printing.",
+   "after": [
+    "importer_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:code_book",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_58_ap",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_10",
+   "title": "Competition",
+   "text": "The crows found my second warehouse.",
+   "after": [
+    "importer_9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 3,
+     "group": "crows",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    },
+    {
+     "item": "oa:box_58x21_ap",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_11",
+   "title": "Recorder",
+   "text": "An aircraft went down with my ledger aboard.",
+   "after": [
+    "importer_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:flight_recorder",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 7
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "importer_12",
+   "title": "Sole Importer",
+   "text": "Quarry and dam both. Then there is only me.",
+   "after": [
+    "importer_10",
+    "importer_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:powderman",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 12
+    },
+    {
+     "item": "oa:box_556_ap",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

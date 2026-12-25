@@ -1,0 +1,389 @@
+{
+ "trader": "oe:pawnbroker",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "pawnbroker_1",
+   "title": "Loose Change",
+   "text": "Old money first. New money is worth less.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:old_coin",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 3
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:knife_combat",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_2",
+   "title": "Table Silver",
+   "text": "Somebody left in the middle of dinner. Their loss.",
+   "after": [
+    "pawnbroker_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_spoons",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oa:m9c_magazine",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_3",
+   "title": "Ring Finger",
+   "text": "Rings. I do not ask whose.",
+   "after": [
+    "pawnbroker_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_ring",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 4
+    },
+    {
+     "item": "oe:note",
+     "count": 5
+    },
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "pawnbroker_4",
+   "title": "Good Credit",
+   "text": "A watch, and proof you can leave a place alive.",
+   "after": [
+    "pawnbroker_2",
+    "pawnbroker_3"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:wristwatch",
+     "count": 2
+    },
+    {
+     "type": "extract",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:notes",
+     "count": 9
+    },
+    {
+     "item": "oa:crowbar",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "pawnbroker_5",
+   "title": "Candle Hour",
+   "text": "The old town still has its candlesticks. It also has wolves.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:candlestick",
+     "count": 3
+    },
+    {
+     "type": "extract",
+     "count": 1,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:knife_karambit",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_6",
+   "title": "Quiet Business",
+   "text": "Three men owe me. The factory floor is where they sleep.",
+   "after": [
+    "pawnbroker_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:stray",
+     "count": 20
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:box_357_fmj",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_7",
+   "title": "Pearls",
+   "text": "A necklace and a chain, unbroken.",
+   "after": [
+    "pawnbroker_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:pearl_necklace",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:gold_chain",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:tomahawk",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "pawnbroker_8",
+   "title": "Collector's Friend",
+   "text": "I know a man who buys what I cannot. Earn the introduction.",
+   "after": [
+    "pawnbroker_6",
+    "pawnbroker_7"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:porcelain_vase",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oa:suppressor_compact",
+     "count": 1
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "pawnbroker_9",
+   "title": "Still Life",
+   "text": "Paintings. Dry ones.",
+   "after": [
+    "pawnbroker_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:oil_painting",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:suppressor",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_10",
+   "title": "Family Matters",
+   "text": "Three siblings run the harbor. One of them holds my paper.",
+   "after": [
+    "pawnbroker_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:jack",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:ruth",
+     "count": 1
+    },
+    {
+     "type": "kill",
+     "entity": "ot:dean",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 8
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_11",
+   "title": "Hard Currency",
+   "text": "Silver by the bar.",
+   "after": [
+    "pawnbroker_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:silver_bar",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "pawnbroker_12",
+   "title": "Gold Standard",
+   "text": "Gold, and a stone to sit beside it. Then my back room is yours.",
+   "after": [
+    "pawnbroker_10",
+    "pawnbroker_11"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:gold_bar",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:gemstone",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:gold_watch",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 12
+    },
+    {
+     "item": "oa:secure_case",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}

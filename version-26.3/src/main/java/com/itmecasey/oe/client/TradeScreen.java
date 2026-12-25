@@ -6,6 +6,7 @@ import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.TaskPayload;
 import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.TradePayload.Good;
@@ -58,6 +59,9 @@ public final class TradeScreen extends CoreScreen {
     private Cells own;
     private TextButton deal;
     private TextButton clear;
+    private TaskList list;
+    private TextButton view;
+    private boolean tasks;
 
     public TradeScreen(TradePayload now) {
         super(Component.translatable("block.oe.radio"), WIDTH, HEIGHT);
@@ -230,12 +234,19 @@ public final class TradeScreen extends CoreScreen {
             take.clear();
             goods.toTop();
             own.toTop();
+            list.toTop();
         }
     }
 
     private void deal() {
         if (trader() != null) {
             BarelyCorePayloads.sendToServer(DealPayload.with(now.revision(), trader().id(), new TreeMap<>(sell), new TreeMap<>(take)));
+        }
+    }
+
+    private void handIn(String task) {
+        if (trader() != null) {
+            BarelyCorePayloads.sendToServer(TaskPayload.with(now.revision(), trader().id(), task));
         }
     }
 
@@ -247,7 +258,14 @@ public final class TradeScreen extends CoreScreen {
         addRenderableWidget(new TraderList(x + LEFT, y + LIST_TOP, LIST_WIDTH, 6 * TraderList.ROW, title, () -> now.traders(), () -> picked, this::pick));
         goods = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("buy"), this::goodCells));
         own = addRenderableWidget(new Cells(x + OWN, y + TOP, GRID, BOTTOM - TOP, text("own"), this::ownCells));
+        list = addRenderableWidget(new TaskList(x + GOODS, y + TOP, WIDTH - GOODS - LEFT, HEIGHT - TOP - LEFT, text("tasks"),
+            () -> trader() == null ? List.of() : trader().tasks(), this::handIn));
         int right = x + WIDTH - LEFT - BUTTON;
+        view = addRenderableWidget(new TextButton(right, y + 4, BUTTON, text(tasks ? "trade" : "tasks"), () -> {
+            tasks = !tasks;
+            changed = true;
+            rebuildWidgets();
+        }));
         deal = addRenderableWidget(new TextButton(right, y + SUMS, BUTTON, text("deal"), this::deal));
         clear = addRenderableWidget(new TextButton(right, y + SUMS + TextButton.HEIGHT + 3, BUTTON, text("clear"), () -> {
             sell.clear();
@@ -267,7 +285,10 @@ public final class TradeScreen extends CoreScreen {
             cost = cost();
             goods.layout();
             own.layout();
+            list.layout();
         }
+        list.visible = tasks;
+        goods.visible = own.visible = deal.visible = clear.visible = !tasks;
         boolean any = !sell.isEmpty() || !take.isEmpty();
         deal.active = any && now.money() + earned >= cost;
         clear.active = any;
@@ -280,6 +301,10 @@ public final class TradeScreen extends CoreScreen {
         int y = panelTop();
         int muted = canvas.color(Color.TEXT_MUTED);
         Trader trader = trader();
+        if (tasks) {
+            canvas.text(text("tasks"), x + GOODS + 1, y + TOP - 10, muted);
+            return;
+        }
         canvas.text(text("buy"), x + GOODS + 1, y + TOP - 10, muted);
         canvas.text(text("own"), x + OWN + 1, y + TOP - 10, muted);
         if (trader != null && left(trader.refill()) > 0) {

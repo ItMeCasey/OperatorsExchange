@@ -1,0 +1,333 @@
+{
+ "trader": "oe:collector",
+ "with": [
+  "oa",
+  "ot"
+ ],
+ "tasks": [
+  {
+   "id": "collector_1",
+   "title": "An Introduction",
+   "text": "The pawnbroker speaks well of you. He speaks well of nobody.",
+   "after": [
+    "pawnbroker_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:oil_painting",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:music_box",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_2",
+   "title": "Clockwork",
+   "text": "A robot of tin. It need not walk.",
+   "after": [
+    "collector_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:tin_robot",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_3",
+   "title": "Rolling Stock",
+   "text": "A locomotive small enough to hold.",
+   "after": [
+    "collector_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:toy_locomotive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 1
+    },
+    {
+     "item": "oe:notes",
+     "count": 8
+    }
+   ],
+   "xp": 40,
+   "standing": 400
+  },
+  {
+   "id": "collector_4",
+   "title": "Provenance",
+   "text": "Anyone can find a thing. Find the door it was behind.",
+   "after": [
+    "collector_2",
+    "collector_3"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_factory_vault"
+    },
+    {
+     "type": "extract",
+     "count": 3,
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    },
+    {
+     "item": "oa:r6_grip_wood",
+     "count": 1
+    }
+   ],
+   "xp": 40,
+   "standing": 800
+  },
+  {
+   "id": "collector_5",
+   "title": "The Opening Move",
+   "text": "One king. The set can wait.",
+   "after": [
+    "collector_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:chess_king",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 2
+    },
+    {
+     "item": "oe:notes",
+     "count": 5
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_6",
+   "title": "Bottled",
+   "text": "A ship, unbroken. So are you, I hope.",
+   "after": [
+    "collector_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:ship_in_bottle",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_7",
+   "title": "Belfry",
+   "text": "The woman in the church tower has something of mine.",
+   "after": [
+    "collector_5"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:widow",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    }
+   ],
+   "xp": 100,
+   "standing": 1500
+  },
+  {
+   "id": "collector_8",
+   "title": "Cabinet Keys",
+   "text": "Two more doors. I want to see the keys.",
+   "after": [
+    "collector_6",
+    "collector_7"
+   ],
+   "goals": [
+    {
+     "type": "have",
+     "item": "ot:key_harbor_vault"
+    },
+    {
+     "type": "have",
+     "item": "ot:key_dam_vault"
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 5
+    },
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 16
+    }
+   ],
+   "xp": 100,
+   "standing": 3500
+  },
+  {
+   "id": "collector_9",
+   "title": "Meridians",
+   "text": "The brass one. You will know it.",
+   "after": [
+    "collector_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:brass_globe",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 4
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_10",
+   "title": "Heirs",
+   "text": "A skull and a star. Neither is what it is called.",
+   "after": [
+    "collector_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:crystal_skull",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oe:star_stone",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 8
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_11",
+   "title": "Sexton's Hours",
+   "text": "Her keeper digs. Stop him digging.",
+   "after": [
+    "collector_9"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:sexton",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 6
+    }
+   ],
+   "xp": 250,
+   "standing": 4000
+  },
+  {
+   "id": "collector_12",
+   "title": "The Golden Duck",
+   "text": "Do not laugh. Bring it.",
+   "after": [
+    "collector_10",
+    "collector_11"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:golden_duck",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oe:bundle",
+     "count": 15
+    },
+    {
+     "item": "oa:secure_container",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 8000
+  }
+ ]
+}
