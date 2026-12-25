@@ -28,6 +28,7 @@ ARMORY_KITS = {
     "pawnbroker": [(1, 1, [(3, "gun:m9c/.8/9_fmj/8", 1, 1), (1, "gun:r6/.75/357_fmj/5", 1, 1), (2, "oa:machete", 1, 1), (2, "oa:crowbar", 1, 1)]), (.5, 1, [(3, "oa:round_9_fmj", 8, 16), (1, "oa:round_357_fmj", 5, 10)]), (.3, 1, [(1, "oa:combat_boots", 1, 1)])],
     "quartermaster": [(1, 1, [(5, "gun:m9c/.6/9_fmj/12", 1, 1), (1, "gun:m9k/.8/9_fmj/15", 1, 1), (1, "gun:g12/.8/12_buck/4", 1, 1), (3, "oa:knife_combat", 1, 1)]), (.7, 1, [(3, "oa:round_9_fmj", 15, 30), (1, "oa:round_12_buck", 4, 10)]), (.45, 1, [(1, "oa:soft_vest", 1, 1)]), (.35, 1, [(1, "oa:bump_helmet", 1, 1)]),
                       (.35, 1, [(1, "oa:light_rig", 1, 1), (1, "oa:magazine_pouch", 1, 1)])],
+    "importer": [(1, 1, [(1, "gun:lm92/.75/58x21_fmj/12", 1, 1), (2, "oa:knife_combat", 1, 1)]), (.7, 1, [(1, "oa:round_58x21_fmj", 10, 20)]), (.4, 1, [(1, "oa:lm92_magazine", 1, 1)]), (.3, 1, [(1, "oa:field_cap", 1, 1)])],
     "collector": [(1, 1, [(1, "oa:knife_karambit", 1, 1), (1, "oa:tomahawk", 1, 1)]), (.5, 1, [(1, "golden_carrot", 3, 6)]), (.4, 1, [(1, "oa:ballistic_glasses", 1, 1), (1, "oa:shemagh", 1, 1)])]}
 
 
@@ -40,4 +41,5 @@ def goods(levels):
     return out
 
 
-assert set(ALWAYS) == set(ALONE) == set(KITS) == set(ARMORY_KITS)
+# a trader who is only there with Operator's Armory has nothing but the kit for it
+assert set(ALWAYS) == set(ALONE) == set(KITS) <= set(ARMORY_KITS)

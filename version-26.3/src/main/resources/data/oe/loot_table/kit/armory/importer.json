@@ -1,0 +1,104 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:lm92_frame",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:lm92_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:lm92_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:lm92_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.75,
+        "rounds": [
+         {
+          "round": "oa:round_58x21_fmj",
+          "count": 12
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oa:knife_combat"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.7
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:round_58x21_fmj",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 10,
+       "max": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:lm92_magazine"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:field_cap"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:kit/armory/importer"
+}

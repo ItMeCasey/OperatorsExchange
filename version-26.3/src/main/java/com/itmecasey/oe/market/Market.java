@@ -43,12 +43,14 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             Identifier.CODEC.fieldOf("trader").forGetter(Needs::trader), ExtraCodecs.POSITIVE_INT.fieldOf("level").forGetter(Needs::level)).apply(i, Needs::new));
     }
 
-    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs) {
+    /** {@code with} is a mod without which this trader is not there. */
+    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs, Optional<String> with) {
         static final Codec<TraderFile> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("order", 100).forGetter(TraderFile::order),
             Codec.STRING.optionalFieldOf("wants", "").forGetter(TraderFile::wants),
             Codec.unboundedMap(Codec.STRING, Codec.doubleRange(0, 10)).fieldOf("pays").forGetter(TraderFile::pays),
-            Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs)).apply(i, TraderFile::new));
+            Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs),
+            Codec.STRING.optionalFieldOf("with").forGetter(TraderFile::with)).apply(i, TraderFile::new));
     }
 
     /** {@code without} is a mod these goods are not for: with it there is something better. */

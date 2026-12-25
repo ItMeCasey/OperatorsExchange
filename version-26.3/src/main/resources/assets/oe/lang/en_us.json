@@ -125,6 +125,7 @@
  "trader.oe.pawnbroker": "Pawnbroker",
  "trader.oe.quartermaster": "Quartermaster",
  "trader.oe.collector": "Collector",
+ "trader.oe.importer": "Lin Wen",
  "gui.oe.level": "Level %s",
  "gui.oe.locked": "Needs %s level %s",
  "gui.oe.buy": "For sale",

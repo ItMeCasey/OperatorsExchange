@@ -98,7 +98,9 @@ TRADERS = {
     "technician": dict(title="Technician", wants="Electronics", does="Wants anything with a circuit in it.", pays={"Household": .35, "Electronics": 1.0, "Valuables": .4, "Military": .5, "Collection": .3}),
     "pawnbroker": dict(title="Pawnbroker", wants="Valuables", does="Weighs metal and stones, and knows a little about art.", pays={"Household": .4, "Electronics": .5, "Valuables": 1.0, "Military": .4, "Collection": .75}),
     "quartermaster": dict(title="Quartermaster", wants="Military", does="Buys back what the army lost, and asks no questions.", pays={"Household": .3, "Electronics": .55, "Valuables": .4, "Military": 1.0, "Collection": .3}),
-    "collector": dict(title="Collector", wants="Collection", does="Buys only what is rare and beautiful.", pays={"Valuables": .85, "Collection": 1.0})}
+    "collector": dict(title="Collector", wants="Collection", does="Buys only what is rare and beautiful.", pays={"Valuables": .85, "Collection": 1.0}),
+    # only with Operator's Armory: Lin Wen ran the freight office at the Varga rail depot for an import firm, stayed when the line closed, and sells what is still in bonded storage
+    "importer": dict(title="Lin Wen", wants="Military", does="Sells the Longmen and Daehan arms left in bonded storage at the depot.", pays={"Household": .5, "Electronics": .55, "Valuables": .55, "Military": .8, "Collection": .4})}
 # every sale lowers what this trader pays this player for this item; it climbs back with real time, also while the player is away
 DRIFT = dict(per_sale=dict(common=.02, uncommon=.04, rare=.08, epic=.12), lowest=.5, back_per_hour=.05)
 
@@ -107,6 +109,7 @@ BARTER = [
     ("peddler", "cigarettes:3", "oi:bandage*4"), ("peddler", "matches:4 batteries:4", "oa:headlamp"), ("peddler", "teddy_bear:2 toy_car:2", "oi:field_ration*2"), ("peddler", "steel_lighter:2 perfume:1", "oi:splint_kit"),
     ("technician", "memory_stick:3 batteries:4", "oa:laser_green"), ("technician", "smartphone:2 memory_module:1", "oa:holo_sight"), ("technician", "photo_camera:1 calculator:2", "oa:magnifier"), ("technician", "graphics_card:1 processor:1", "oa:night_vision"),
     ("pawnbroker", "gold_ring:2", "oi:morphine_pen*2"), ("pawnbroker", "wristwatch:3", "oa:scope"), ("pawnbroker", "silver_bar:1 gold_chain:1", "oa:long_scope"),
+    ("importer", "dog_tags:4", "oa:lm92_magazine*2"), ("importer", "unit_patch:5 id_card:3", "oa:lm95_magazine*2"),
     ("quartermaster", "dog_tags:5", "oa:magazine_pouch"), ("quartermaster", "unit_patch:4 id_card:4", "oa:iw4_magazine*2"), ("quartermaster", "service_medal:2 code_book:1", "oa:suppressor"), ("quartermaster", "marked_map:2 aerial_photos:1", "oa:grenade_frag*3"),
     ("quartermaster", "sealed_orders:1 key_card:1", "oa:plate_ceramic*2"), ("quartermaster", "encrypted_drive:2", "oa:heavy_helmet"), ("quartermaster", "sealed_case:1", "oa:plate_ceramic_heavy*2")]
 

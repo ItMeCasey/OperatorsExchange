@@ -1,5 +1,6 @@
 """python scripts/make_assets.py : models, textures, slot pictures, block states, language, loot tables, prices and trades.
 With --check it writes nothing and says what is out of date. Prices of Operator's Armory's gear are compared with its folder when it lies beside this one."""
+import os
 import io
 import json
 import sys
@@ -22,7 +23,7 @@ from art import FACES, GLOW, corners, grown, paint, rotation, size  # noqa: E402
 from items import MODELS, TURNS, UPRIGHT  # noqa: E402
 from stats import BARTER, DRIFT, ITEMS, MONEY, SHELF, TRADERS, cost, places  # noqa: E402
 
-ID, OUT, ARMORY = "oe", ROOT / "version-26.3/src/main/resources", ROOT.parent / "OperatorsArmory"
+ID, OUT, ARMORY = "oe", ROOT / "version-26.3/src/main/resources", Path(os.environ.get("OE_ARMORY", ROOT.parent / "OperatorsArmory"))
 files = {}
 
 
@@ -220,7 +221,7 @@ def trade():
     write(f"data/{ID}/{ID}/value/armory_gear.json", {"kind": "gear", "items": {f"oa:{i}": {"value": v, "rarity": "gear"} | ({"full": 128} if i.startswith("box_") else {}) for i, v in gear.PRICE.items()}})
     for k, (n, t) in enumerate(TRADERS.items()):
         pays = {word(q): v for q, v in t["pays"].items()} | ({"gear": gear.PAYS[n]} if n in gear.PAYS else {})
-        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}))
+        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}) | ({} if n in plain.ALWAYS else {"with": "oa"}))
         goods = []
         for level, lines in gear.STOCK[n].items():
             for stock, names in lines:
@@ -233,8 +234,9 @@ def trade():
                         goods.append({"id": i, "item": f"oa:{i}", "level": level, "stock": stock})
         assert len({g["id"] for g in goods}) == len(goods), n
         if goods: write(f"data/{ID}/{ID}/goods/{n}_armory.json", {"trader": f"{ID}:{n}", "goods": goods})
-        write(f"data/{ID}/{ID}/goods/{n}.json", {"trader": f"{ID}:{n}", "goods": plain.goods(plain.ALWAYS[n])})
-        write(f"data/{ID}/{ID}/goods/{n}_alone.json", {"trader": f"{ID}:{n}", "without": "oa", "goods": plain.goods(plain.ALONE[n])})
+        if n in plain.ALWAYS:
+            write(f"data/{ID}/{ID}/goods/{n}.json", {"trader": f"{ID}:{n}", "goods": plain.goods(plain.ALWAYS[n])})
+            write(f"data/{ID}/{ID}/goods/{n}_alone.json", {"trader": f"{ID}:{n}", "without": "oa", "goods": plain.goods(plain.ALONE[n])})
         swaps = [(cost(g), *(r.split("*") + ["1"])[:2]) for w, g, r in BARTER if w == n]
         if swaps:
             write(f"data/{ID}/{ID}/swap/{n}.json", {"trader": f"{ID}:{n}", "swaps": [{"id": f"{r.split(':')[1]}_swap", "give": {f"{ID}:{i}": c for i, c in g.items()}, "item": r, "count": int(c), "level": 1 + sum(sum(ITEMS[i]["value"] * k for i, k in g.items()) >= v for v in (200, 600)), "stock": 2} for g, r, c in swaps]})

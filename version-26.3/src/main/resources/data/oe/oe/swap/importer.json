@@ -1,0 +1,26 @@
+{
+ "trader": "oe:importer",
+ "swaps": [
+  {
+   "id": "lm92_magazine_swap",
+   "give": {
+    "oe:dog_tags": 4
+   },
+   "item": "oa:lm92_magazine",
+   "count": 2,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "lm95_magazine_swap",
+   "give": {
+    "oe:unit_patch": 5,
+    "oe:id_card": 3
+   },
+   "item": "oa:lm95_magazine",
+   "count": 2,
+   "level": 1,
+   "stock": 2
+  }
+ ]
+}

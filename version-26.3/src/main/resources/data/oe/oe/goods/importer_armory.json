@@ -1,0 +1,302 @@
+{
+ "trader": "oe:importer",
+ "goods": [
+  {
+   "id": "box_58x21_fmj",
+   "item": "oa:box_58x21_fmj",
+   "level": 1,
+   "stock": 4
+  },
+  {
+   "id": "box_58_fmj",
+   "item": "oa:box_58_fmj",
+   "level": 1,
+   "stock": 4
+  },
+  {
+   "id": "box_556_fmj",
+   "item": "oa:box_556_fmj",
+   "level": 1,
+   "stock": 4
+  },
+  {
+   "id": "lm92_magazine",
+   "item": "oa:lm92_magazine",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "lm95_magazine",
+   "item": "oa:lm95_magazine",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "iw4_magazine",
+   "item": "oa:iw4_magazine",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "lm92_gun",
+   "item": "oa:lm92_frame",
+   "components": {
+    "oa:parts": {
+     "slide": {
+      "part": "oa:lm92_slide",
+      "parts": {
+       "barrel": {
+        "part": "oa:lm92_barrel"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:lm92_magazine"
+     }
+    }
+   },
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "lm92_frame",
+   "item": "oa:lm92_frame",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "lm92_slide",
+   "item": "oa:lm92_slide",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "lm92_barrel",
+   "item": "oa:lm92_barrel",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "lm95_carry_handle",
+   "item": "oa:lm95_carry_handle",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "lm95_handguard_poly",
+   "item": "oa:lm95_handguard_poly",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "dh2_rear_sight",
+   "item": "oa:dh2_rear_sight",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "dh2_handguard_poly",
+   "item": "oa:dh2_handguard_poly",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "box_58_jhp",
+   "item": "oa:box_58_jhp",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "box_58_subsonic",
+   "item": "oa:box_58_subsonic",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "box_58_tracer",
+   "item": "oa:box_58_tracer",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "box_58x21_jhp",
+   "item": "oa:box_58x21_jhp",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "box_58x21_subsonic",
+   "item": "oa:box_58x21_subsonic",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "box_58x21_tracer",
+   "item": "oa:box_58x21_tracer",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "lm95_gun",
+   "item": "oa:lm95_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:lm95_barrel_standard",
+      "parts": {
+       "muzzle": {
+        "part": "oa:flash_hider"
+       }
+      }
+     },
+     "handguard": {
+      "part": "oa:lm95_handguard_poly"
+     },
+     "handle": {
+      "part": "oa:lm95_carry_handle"
+     },
+     "mag": {
+      "part": "oa:lm95_magazine"
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "dh2_gun",
+   "item": "oa:dh2_receiver",
+   "components": {
+    "oa:parts": {
+     "top": {
+      "part": "oa:dh2_rear_sight"
+     },
+     "barrel": {
+      "part": "oa:dh2_barrel_standard",
+      "parts": {
+       "muzzle": {
+        "part": "oa:flash_hider"
+       }
+      }
+     },
+     "handguard": {
+      "part": "oa:dh2_handguard_poly"
+     },
+     "mag": {
+      "part": "oa:iw4_magazine"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "stock": {
+      "part": "oa:dh2_stock_folding"
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "lm95_receiver",
+   "item": "oa:lm95_receiver",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "lm95_barrel_standard",
+   "item": "oa:lm95_barrel_standard",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "lm95_barrel_short",
+   "item": "oa:lm95_barrel_short",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "dh2_receiver",
+   "item": "oa:dh2_receiver",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "dh2_barrel_standard",
+   "item": "oa:dh2_barrel_standard",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "dh2_barrel_short",
+   "item": "oa:dh2_barrel_short",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "dh2_stock_folding",
+   "item": "oa:dh2_stock_folding",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "box_58_ap",
+   "item": "oa:box_58_ap",
+   "level": 3,
+   "stock": 2
+  },
+  {
+   "id": "box_58x21_ap",
+   "item": "oa:box_58x21_ap",
+   "level": 3,
+   "stock": 2
+  },
+  {
+   "id": "box_556_ap",
+   "item": "oa:box_556_ap",
+   "level": 3,
+   "stock": 2
+  },
+  {
+   "id": "lm95_barrel_long",
+   "item": "oa:lm95_barrel_long",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "lm95_handguard_rail",
+   "item": "oa:lm95_handguard_rail",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "lm95_rail_handle",
+   "item": "oa:lm95_rail_handle",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "lm95_drum",
+   "item": "oa:lm95_drum",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "dh2_top_rail",
+   "item": "oa:dh2_top_rail",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "dh2_handguard_rail",
+   "item": "oa:dh2_handguard_rail",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "dh2_stock_adapter",
+   "item": "oa:dh2_stock_adapter",
+   "level": 3,
+   "stock": 1
+  }
+ ]
+}

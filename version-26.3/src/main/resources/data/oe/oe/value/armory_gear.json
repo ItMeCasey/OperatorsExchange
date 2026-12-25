@@ -393,6 +393,98 @@
    "value": 340,
    "rarity": "gear"
   },
+  "oa:lm95_receiver": {
+   "value": 780,
+   "rarity": "gear"
+  },
+  "oa:lm95_barrel_short": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:lm95_barrel_standard": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:lm95_barrel_long": {
+   "value": 340,
+   "rarity": "gear"
+  },
+  "oa:lm95_handguard_poly": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:lm95_handguard_rail": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:lm95_carry_handle": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:lm95_rail_handle": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:lm95_magazine": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:lm95_drum": {
+   "value": 290,
+   "rarity": "gear"
+  },
+  "oa:dh2_receiver": {
+   "value": 720,
+   "rarity": "gear"
+  },
+  "oa:dh2_rear_sight": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:dh2_top_rail": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:dh2_barrel_short": {
+   "value": 270,
+   "rarity": "gear"
+  },
+  "oa:dh2_barrel_standard": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:dh2_handguard_poly": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:dh2_handguard_rail": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:dh2_stock_folding": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:dh2_stock_adapter": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:lm92_frame": {
+   "value": 240,
+   "rarity": "gear"
+  },
+  "oa:lm92_slide": {
+   "value": 230,
+   "rarity": "gear"
+  },
+  "oa:lm92_barrel": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:lm92_magazine": {
+   "value": 75,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"
@@ -975,6 +1067,56 @@
   },
   "oa:box_357_ap": {
    "value": 275,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58_fmj": {
+   "value": 150,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58_jhp": {
+   "value": 255,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58_subsonic": {
+   "value": 255,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58_tracer": {
+   "value": 225,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58_ap": {
+   "value": 375,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58x21_fmj": {
+   "value": 95,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58x21_jhp": {
+   "value": 160,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58x21_subsonic": {
+   "value": 160,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58x21_tracer": {
+   "value": 140,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_58x21_ap": {
+   "value": 240,
    "rarity": "gear",
    "full": 128
   },

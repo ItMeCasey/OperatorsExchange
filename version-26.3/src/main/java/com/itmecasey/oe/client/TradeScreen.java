@@ -244,7 +244,7 @@ public final class TradeScreen extends CoreScreen {
         changed = true;
         int x = panelLeft();
         int y = panelTop();
-        addRenderableWidget(new TraderList(x + LEFT, y + LIST_TOP, LIST_WIDTH, 5 * TraderList.ROW, title, () -> now.traders(), () -> picked, this::pick));
+        addRenderableWidget(new TraderList(x + LEFT, y + LIST_TOP, LIST_WIDTH, 6 * TraderList.ROW, title, () -> now.traders(), () -> picked, this::pick));
         goods = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("buy"), this::goodCells));
         own = addRenderableWidget(new Cells(x + OWN, y + TOP, GRID, BOTTOM - TOP, text("own"), this::ownCells));
         int right = x + WIDTH - LEFT - BUTTON;

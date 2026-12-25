@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 
 /** The traders with their pictures, levels and standing. */
 final class TraderList extends CoreWidget implements HoverInfo {
-    static final int ROW = 38;
+    static final int ROW = 35;
     private static final int PICTURE = 32;
     private static final int TEXT = PICTURE + 8;
 
@@ -43,26 +43,26 @@ final class TraderList extends CoreWidget implements HoverInfo {
             Trader trader = all.get(i);
             int x = getX();
             int y = getY() + i * ROW;
-            Panels.button(canvas, x, y, width, ROW - 2, trader.answers(), i == hovered && trader.answers());
+            Panels.button(canvas, x, y, width, ROW - 1, trader.answers(), i == hovered && trader.answers());
             if (i == picked.getAsInt()) {
-                canvas.outline(x, y, width, ROW - 2, canvas.color(Color.ACCENT));
+                canvas.outline(x, y, width, ROW - 1, canvas.color(Color.ACCENT));
             }
-            canvas.image(trader.id().getNamespace(), "textures/gui/trader/" + trader.id().getPath() + ".png", x + 2, y + 2, PICTURE, PICTURE, 64, -1);
+            canvas.image(trader.id().getNamespace(), "textures/gui/trader/" + trader.id().getPath() + ".png", x + 2, y + 1, PICTURE, PICTURE, 64, -1);
             if (!trader.answers()) {
-                canvas.fill(x + 2, y + 2, x + 2 + PICTURE, y + 2 + PICTURE, 0xB0000000);
+                canvas.fill(x + 2, y + 1, x + 2 + PICTURE, y + 1 + PICTURE, 0xB0000000);
             }
-            canvas.enableScissor(x, y, x + width - 2, y + ROW - 2);
-            canvas.text(TradeScreen.name(trader.id()), x + TEXT - 3, y + 5, canvas.color(trader.answers() ? Color.TEXT : Color.TEXT_MUTED));
+            canvas.enableScissor(x, y, x + width - 2, y + ROW - 1);
+            canvas.text(TradeScreen.name(trader.id()), x + TEXT - 3, y + 4, canvas.color(trader.answers() ? Color.TEXT : Color.TEXT_MUTED));
             if (trader.answers()) {
-                canvas.text(Component.translatable("gui.oe.level", trader.level()), x + TEXT - 3, y + 16, canvas.color(Color.TEXT_MUTED));
+                canvas.text(Component.translatable("gui.oe.level", trader.level()), x + TEXT - 3, y + 15, canvas.color(Color.TEXT_MUTED));
             }
             canvas.disableScissor();
             if (trader.answers()) {
                 int left = x + TEXT - 3;
                 int full = x + width - 6 - left;
-                canvas.fill(left, y + 28, left + full, y + 31, canvas.color(Color.TRACK));
+                canvas.fill(left, y + 27, left + full, y + 30, canvas.color(Color.TRACK));
                 int filled = trader.next() == 0 ? full : (int) Math.min(full, full * trader.standing() / trader.next());
-                canvas.fill(left, y + 28, left + filled, y + 31, canvas.color(Color.ACCENT));
+                canvas.fill(left, y + 27, left + filled, y + 30, canvas.color(Color.ACCENT));
             }
         }
     }

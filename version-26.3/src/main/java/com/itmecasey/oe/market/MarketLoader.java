@@ -121,7 +121,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         boolean raid = RaidRules.in(server);
         Market plain = new Market(values, List.of(), files.rules.entrySet().stream().sorted(java.util.Comparator.comparing(e -> !own.contains("market " + e.getKey()))).map(Map.Entry::getValue).findFirst().orElse(Market.EMPTY.rules()));
         List<Market.Trader> traders = new ArrayList<>();
-        files.traders.entrySet().stream().sorted(Map.Entry.comparingByValue((a, b) -> Integer.compare(a.order(), b.order()))).forEach(entry -> {
+        files.traders.entrySet().stream().filter(e -> e.getValue().with().map(BarelyCoreMods::isLoaded).orElse(true)).sorted(Map.Entry.comparingByValue((a, b) -> Integer.compare(a.order(), b.order()))).forEach(entry -> {
             Identifier id = entry.getKey();
             Set<String> used = new HashSet<>(Set.of(Kits.ID));
             List<Market.Good> goods = new ArrayList<>();

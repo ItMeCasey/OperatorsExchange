@@ -8,7 +8,7 @@ SKIN = {"skin1": (214, 164, 128), "skin1d": (182, 130, 98), "skin2": (150, 100, 
         "eye": (240, 238, 230), "iris": (46, 40, 40), "gray": (146, 142, 136), "gray2": (112, 108, 104), "hair": (54, 38, 30), "hair2": (40, 28, 22), "silverhair": (214, 212, 210), "silverhair2": (180, 178, 180), "plum": (74, 44, 78), "plum2": (54, 32, 60), "lip": (150, 74, 66)}
 art.M.update({k: (v, 3, .45, "") for k, v in SKIN.items()})
 VIEW = (8, -24, 0)
-BACK = {"peddler": (74, 58, 44), "technician": (40, 62, 64), "pawnbroker": (72, 40, 38), "quartermaster": (56, 60, 40), "collector": (46, 40, 62)}
+BACK = {"peddler": (74, 58, 44), "technician": (40, 62, 64), "pawnbroker": (72, 40, 38), "quartermaster": (56, 60, 40), "collector": (46, 40, 62), "importer": (38, 52, 76)}
 
 
 def head(s, d, brow, iris="iris", lid=0.):
@@ -68,7 +68,16 @@ def collector():
     return e
 
 
-BUSTS = {f.__name__: f() for f in (peddler, technician, pawnbroker, quartermaster, collector)}
+def importer():
+    e = body("navy", "white", 16) + head("skin1", "skin1d", "hair2")
+    e += [c(0, 18.4, -.3, 9.8, 1.8, 8.8, "hair"), c(0, 17.2, 3.9, 9.4, 1.4, .6, "hair"), c(0, 12, -3.4, 10, 7, 2.6, "hair")] + [c(x, 12, -.6, 1.2, 6.6, 6, "hair") for x in (-4.9, 4.9)]
+    # thin spectacles, an open work jacket and the depot keys
+    e += [q for x in (-2.1, 2.1) for q in (c(x, 15, 4.3, 3, .3, .2, "gold2"), c(x, 13, 4.3, 3, .3, .2, "gold2"), c(x - 1.4, 13, 4.3, .3, 2.2, .2, "gold2"), c(x + 1.4, 13, 4.3, .3, 2.2, .2, "gold2"))] + [c(0, 14.4, 4.4, 1.2, .3, .2, "gold2")]
+    e += [c(0, 0, 3.2, 4, 6.4, .5, "cream"), *(c(s * 3.6, 0, 3.4, 3.4, 6.2, .7, "teal") for s in (-1, 1))]
+    return e + [*round_z(.9, 3.8, 4.4, "brass", 4.6, 4.2), c(4.4, 1.6, 4, .5, 2.2, .3, "brass"), c(5.2, 2, 4, .5, 1.8, .3, "steel")]
+
+
+BUSTS = {f.__name__: f() for f in (peddler, technician, pawnbroker, quartermaster, collector, importer)}
 
 
 def picture(n, px=64, k=6):

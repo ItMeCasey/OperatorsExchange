@@ -222,7 +222,7 @@ public final class SelfTest {
         check("and says what something is worth", api.value("minecraft:melon") != null && api.value("minecraft:melon").get("value").equals(3.0));
         api.addGood("oe:peddler", "bread", "minecraft:bread", 1, 7, 1, 1);
         check("and replaces one", api.goods("oe:peddler").stream().filter(good -> good.get("id").equals("bread")).map(good -> good.get("price")).toList().equals(List.of(7.0)));
-        check("five traders for scripts", api.traders().size() == 5);
+        check("five traders for scripts, six with Armory", api.traders().size() == (BarelyCoreMods.isLoaded("oa") ? 6 : 5));
 
         BlockPos radio = RADIO;
         check("looking at a radio does not fail", LookAt.of(level, radio, level.getBlockEntity(radio)) != null);
@@ -305,7 +305,7 @@ public final class SelfTest {
 
     private static void market() {
         Market market = MarketLoader.get(server);
-        same("five traders in order", List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR), market.traders().stream().map(Market.Trader::id).toList());
+        same("the traders in order", BarelyCoreMods.isLoaded("oa") ? List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR, Ids.id("importer")) : List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR), market.traders().stream().map(Market.Trader::id).toList());
         check("all loot has a value and a trader who pays all of it", Catalog.LOOT.keySet().stream().allMatch(id -> {
             Market.Value value = market.value(new ItemStack(item(id)));
             return value != null && value.value() > 0 && market.traders().stream().anyMatch(trader -> trader.pays().getOrDefault(value.kind(), 0.0) == 1);
