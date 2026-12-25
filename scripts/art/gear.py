@@ -26,6 +26,7 @@ nvg_quad 4200 thermal_clip 3800 thermal_goggle 4600 thermal_scope 5200 fused_gog
 flare_gun 450 grenade_parachute_flare 180 grenade_road_flare 70 ir_patch 40 ir_strobe 160 night_clip 2600 rangefinder 1400 thermal_poncho 2200
 dh7_lower 850 lm9_receiver 950 longmen_carrier 840 longmen_helmet 960 radio_pack 500
 sr338_action 2600 sr338_chassis 900 sr338_magazine 200 ap50_action 3800 ap50_chassis 1100 ap50_magazine 260 vs9_receiver 1600 vs9_barrel 500 vs9_magazine 140 iw7_lower 1100 k46_receiver 1100 k46_magazine 110 m45_frame 380 m45_magazine 80 hmg12_receiver 4500 hmg12_box 450
+ear_plugs 30 headset_top 1600
 plate_level5_light 1900 side_plates_level5 1200 assault_helmet 2400 juggernaut_vest 4800 juggernaut_trousers 2000 smuggler_rig 900
 rear_sight 60 front_sight 60 micro_dot 320 tube_dot 380 holo_sight 450 magnifier 420 prism_scope 600 scope 650 long_scope 1000
 laser 300 laser_yellow 320 laser_green 340 laser_cyan 360 laser_blue 360 laser_purple 380 pistol_laser 260 pistol_laser_yellow 280 pistol_laser_green 300 pistol_laser_cyan 320 pistol_laser_blue 320 pistol_laser_purple 340 pistol_light 150 weapon_light 180 pistol_combo 380
@@ -49,12 +50,12 @@ NEVER = {"secure_pouch", "secure_case", "secure_container", "guide_book"}
 
 # trader -> level -> lines of (how many in stock, names). gun: is a build from Armory's gun_builds.json
 STOCK = {
-    "peddler": {1: [(2, "beanie field_cap balaclava combat_shirt combat_trousers tactical_gloves"), (1, "combat_boots"), (2, "sling_bag headlamp"), (1, "steel_helmet")], 2: [(2, "boonie_hat shemagh ballistic_glasses knee_guards"), (1, "field_jacket day_pack gas_mask")], 3: [(1, "ballistic_goggles thigh_guards")]},
+    "peddler": {1: [(2, "beanie field_cap balaclava combat_shirt combat_trousers tactical_gloves"), (1, "combat_boots"), (2, "sling_bag headlamp"), (1, "steel_helmet"), (3, "ear_plugs gun:strap_ear_plugs")], 2: [(2, "boonie_hat shemagh ballistic_glasses knee_guards"), (1, "field_jacket day_pack gas_mask")], 3: [(1, "ballistic_goggles thigh_guards")]},
     "technician": {1: [(3, "rear_sight front_sight"), (1, "weapon_light pistol_light laser pistol_laser"), (3, "rail_section_short rail_section_long"), (1, "head_strap")],
                    2: [(1, "nvg_monocular laser_ir pistol_laser_ir weapon_light_ir"),
                        (3, "rangefinder night_clip thermal_poncho"),
-                       (1, "reflex_sight micro_dot tube_dot holo_sight laser_yellow laser_green pistol_laser_yellow pistol_laser_green ear_protection magnifier")],
-                   3: [(1, "prism_scope scope long_scope laser_cyan laser_blue laser_purple pistol_laser_cyan pistol_laser_blue pistol_laser_purple pistol_combo night_vision")],
+                       (1, "reflex_sight micro_dot tube_dot holo_sight laser_yellow laser_green pistol_laser_yellow pistol_laser_green ear_protection gun:strap_ear_protection magnifier")],
+                   3: [(1, "prism_scope scope long_scope laser_cyan laser_blue laser_purple pistol_laser_cyan pistol_laser_blue pistol_laser_purple pistol_combo night_vision headset_top gun:strap_headset_top")],
                    4: [(1, "nvg_quad thermal_clip thermal_goggle thermal_scope fused_goggles")]},
     "pawnbroker": {1: [(1, "knife_push knife_combat baton crowbar machete gun:m9c m9c_frame m9c_slide m9c_barrel")], 2: [(1, "knife_karambit tomahawk entrenching_shovel sledgehammer gun:r6 r6_frame r6_cylinder r6_barrel_short r6_barrel_medium r6_barrel_long r6_grip_wood r6_grip_rubber m9c_magazine_long")],
                    3: [(1, "r6_cylinder_heavy m9k_barrel_silent suppressor_compact suppressor ap30_chassis_walnut")]},
