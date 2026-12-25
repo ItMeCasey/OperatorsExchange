@@ -1,6 +1,7 @@
 """What Operator's Armory's things cost, and who sells them at which level. A gun costs what its parts cost together."""
 AMMO = {"9": (80, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 hot:1.8 ap:2.5"), "556": (140, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 match:2.2 ap:2.5"), "762": (130, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"),
-        "762x51": (200, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 match:2.2 ap:2.5"), "357": (110, "fmj light:1.2 shot:1.4 jhp:1.7 hot:1.8 ap:2.5"), "58": (150, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "58x21": (95, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "12": (90, "bird buck:1.35 buck4:1.35 slug:2 flechette:2.9 apslug:3.3")}
+        "762x51": (200, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 match:2.2 ap:2.5"), "357": (110, "fmj light:1.2 shot:1.4 jhp:1.7 hot:1.8 ap:2.5"), "58": (150, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "58x21": (95, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "12": (90, "bird buck:1.35 buck4:1.35 slug:2 flechette:2.9 apslug:3.3"),
+        "45": (95, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "46": (100, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "9x39": (150, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "338": (380, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"), "127": (600, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5")}
 PRICES = """
 iw4_lower 420 iw4_upper 330 iw4_handle 40 iw4_barrel_short 260 iw4_barrel_rifle 290 iw4_barrel_long 320 iw4_gas_block 45 iw4_handguard_slotted 110 iw4_handguard_quad 140 iw4_handguard_long 170 iw4_tube 50
 iw4_stock_adjustable 110 iw4_stock_fixed 90 iw4_stock_precision 220 iw4_stock_skeleton 160 iw4_grip 40 iw4_magazine 100 iw4_magazine_short 75 iw4_drum 280 iw4_brake 70
@@ -24,6 +25,8 @@ head_strap 60 nvg_monocular 900 grenade_ir_flare 110 laser_ir 420 pistol_laser_i
 nvg_quad 4200 thermal_clip 3800 thermal_goggle 4600 thermal_scope 5200 fused_goggles 9000
 flare_gun 450 grenade_parachute_flare 180 grenade_road_flare 70 ir_patch 40 ir_strobe 160 night_clip 2600 rangefinder 1400 thermal_poncho 2200
 dh7_lower 850 lm9_receiver 950 longmen_carrier 840 longmen_helmet 960 radio_pack 500
+sr338_action 2600 sr338_chassis 900 sr338_magazine 200 ap50_action 3800 ap50_chassis 1100 ap50_magazine 260 vs9_receiver 1600 vs9_barrel 500 vs9_magazine 140 iw7_lower 1100 k46_receiver 1100 k46_magazine 110 m45_frame 380 m45_magazine 80 hmg12_receiver 4500 hmg12_box 450
+plate_level5_light 1900 side_plates_level5 1200 assault_helmet 2400 juggernaut_vest 4800 juggernaut_trousers 2000 smuggler_rig 900
 rear_sight 60 front_sight 60 micro_dot 320 tube_dot 380 holo_sight 450 magnifier 420 prism_scope 600 scope 650 long_scope 1000
 laser 300 laser_yellow 320 laser_green 340 laser_cyan 360 laser_blue 360 laser_purple 380 pistol_laser 260 pistol_laser_yellow 280 pistol_laser_green 300 pistol_laser_cyan 320 pistol_laser_blue 320 pistol_laser_purple 340 pistol_light 150 weapon_light 180 pistol_combo 380
 compensator 110 flash_hider 90 suppressor 650 suppressor_compact 520 suppressor_shotgun 700 choke_breacher 140 foregrip 90 angled_grip 90 stubby_grip 80 bipod 200 rail_section_short 30 rail_section_long 50
@@ -64,7 +67,10 @@ STOCK = {
             (1, "plate_carrier ballistic_helmet neck_guard shoulder_pads groin_guard neck_flap side_plates_steel assault_rig shell_rig gunner_rig marksman_rig scout_armored_rig flak_vest assault_pack steel_target gunsmith_workbench")],
         3: [(2, "box_9_ap box_556_match box_556_ap box_762_ap box_357_ap box_12_flechette box_12_apslug box_762x51_jhp box_762x51_subsonic box_762x51_tracer box_762x51_match box_762x51_ap"), (3, "grenade_frag grenade_impact grenade_heavy grenade_smoke_blue grenade_smoke_purple"),
             (1, "gun:iw10 gun:ap30 gun:iw60 gun:mg51"), (1, "sg8_drum mg51_box mg51_box_large mg51_barrel_long"), (1, "iw4_drum zk47_drum iw60_box iw60_box_large ap30_magazine iw4_stock_precision suppressor_shotgun iw10_barrel_short iw10_handguard_quad ap30_barrel_short iw60_barrel_short iw60_cover_rail iw60_handguard_rail"),
-            (2, "plate_poly plate_ceramic"), (1, "plate_ceramic_heavy side_plates_ceramic assault_vest heavy_helmet visor face_shield patrol_armored_rig breacher_armored_rig siege_armored_rig bastion_helmet ballistic_mask field_rucksack radio_pack")]},
+            (2, "plate_poly plate_ceramic"), (1, "plate_ceramic_heavy side_plates_ceramic assault_vest heavy_helmet visor face_shield patrol_armored_rig breacher_armored_rig siege_armored_rig bastion_helmet ballistic_mask field_rucksack radio_pack")],
+        4: [(2, " ".join(f"box_{c}_{k}" for c in ("45", "46", "9x39", "338", "127") for k in ("fmj", "jhp", "subsonic", "tracer", "ap"))), (2, "sr338_magazine ap50_magazine vs9_magazine k46_magazine m45_magazine hmg12_box"),
+            (1, "gun:sr338 gun:ap50 gun:vs9 gun:iw7 gun:k46 gun:m45 gun:hmg12 sr338_action sr338_chassis ap50_action ap50_chassis vs9_receiver vs9_barrel iw7_lower k46_receiver m45_frame hmg12_receiver"),
+            (1, "plate_level5_light side_plates_level5 assault_helmet juggernaut_vest juggernaut_trousers smuggler_rig")]},
     "collector": {},
     # the arms from east Asia, with what they need: the DH-2 takes 5.56 and the IW-4's magazines
     "importer": {

@@ -202,227 +202,352 @@
     {
      "type": "minecraft:item",
      "name": "oa:box_9_fmj",
-     "weight": 86
+     "weight": 60
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_9_jhp",
-     "weight": 57
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_9_subsonic",
-     "weight": 57
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_9_tracer",
-     "weight": 62
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_9_hot",
-     "weight": 53
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_9_ap",
-     "weight": 41
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_556_fmj",
-     "weight": 55
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_556_jhp",
-     "weight": 36
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_556_subsonic",
-     "weight": 36
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_556_tracer",
      "weight": 40
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_556_match",
-     "weight": 29
+     "name": "oa:box_9_subsonic",
+     "weight": 40
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_556_ap",
-     "weight": 26
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762_fmj",
-     "weight": 58
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762_jhp",
-     "weight": 38
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762_subsonic",
-     "weight": 38
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762_tracer",
-     "weight": 42
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762_ap",
-     "weight": 28
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_fmj",
-     "weight": 41
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_jhp",
-     "weight": 27
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_subsonic",
-     "weight": 27
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_tracer",
-     "weight": 30
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_match",
-     "weight": 22
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_762x51_ap",
-     "weight": 20
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_357_fmj",
-     "weight": 67
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_357_light",
-     "weight": 58
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_357_shot",
-     "weight": 51
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_357_jhp",
+     "name": "oa:box_9_tracer",
      "weight": 44
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_357_hot",
-     "weight": 41
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_357_ap",
-     "weight": 32
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_58_fmj",
-     "weight": 52
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_58_jhp",
-     "weight": 34
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_58_subsonic",
-     "weight": 34
-    },
-    {
-     "type": "minecraft:item",
-     "name": "oa:box_58_tracer",
+     "name": "oa:box_9_hot",
      "weight": 38
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58_ap",
+     "name": "oa:box_9_ap",
+     "weight": 29
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_fmj",
+     "weight": 39
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_jhp",
      "weight": 25
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58x21_fmj",
-     "weight": 75
+     "name": "oa:box_556_subsonic",
+     "weight": 25
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58x21_jhp",
-     "weight": 49
+     "name": "oa:box_556_tracer",
+     "weight": 28
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58x21_subsonic",
-     "weight": 49
+     "name": "oa:box_556_match",
+     "weight": 20
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58x21_tracer",
-     "weight": 55
+     "name": "oa:box_556_ap",
+     "weight": 19
     },
     {
      "type": "minecraft:item",
-     "name": "oa:box_58x21_ap",
+     "name": "oa:box_762_fmj",
+     "weight": 41
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_jhp",
+     "weight": 27
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_subsonic",
+     "weight": 27
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_tracer",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_ap",
+     "weight": 20
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_fmj",
+     "weight": 29
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_jhp",
+     "weight": 19
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_subsonic",
+     "weight": 19
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_tracer",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_match",
+     "weight": 15
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_ap",
+     "weight": 14
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_fmj",
+     "weight": 47
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_light",
+     "weight": 41
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_shot",
      "weight": 36
     },
     {
      "type": "minecraft:item",
+     "name": "oa:box_357_jhp",
+     "weight": 31
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_hot",
+     "weight": 29
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_ap",
+     "weight": 22
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58_fmj",
+     "weight": 37
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58_jhp",
+     "weight": 24
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58_subsonic",
+     "weight": 24
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58_tracer",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58_ap",
+     "weight": 18
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58x21_fmj",
+     "weight": 53
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58x21_jhp",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58x21_subsonic",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58x21_tracer",
+     "weight": 39
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_58x21_ap",
+     "weight": 25
+    },
+    {
+     "type": "minecraft:item",
      "name": "oa:box_12_bird",
-     "weight": 78
+     "weight": 55
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_12_buck",
-     "weight": 62
+     "weight": 44
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_12_buck4",
-     "weight": 62
+     "weight": 44
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_12_slug",
-     "weight": 45
+     "weight": 32
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_12_flechette",
-     "weight": 33
+     "weight": 24
     },
     {
      "type": "minecraft:item",
      "name": "oa:box_12_apslug",
-     "weight": 30
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_45_fmj",
+     "weight": 53
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_45_jhp",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_45_subsonic",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_45_tracer",
+     "weight": 39
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_45_ap",
+     "weight": 25
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_46_fmj",
+     "weight": 51
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_46_jhp",
+     "weight": 33
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_46_subsonic",
+     "weight": 33
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_46_tracer",
+     "weight": 37
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_46_ap",
+     "weight": 24
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9x39_fmj",
+     "weight": 37
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9x39_jhp",
+     "weight": 24
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9x39_subsonic",
+     "weight": 24
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9x39_tracer",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9x39_ap",
+     "weight": 18
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_338_fmj",
+     "weight": 17
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_338_jhp",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_338_subsonic",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_338_tracer",
+     "weight": 13
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_338_ap",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_127_fmj",
+     "weight": 12
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_127_jhp",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_127_subsonic",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_127_tracer",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_127_ap",
+     "weight": 6
     }
    ]
   }

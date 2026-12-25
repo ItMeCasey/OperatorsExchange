@@ -689,6 +689,94 @@
    "value": 500,
    "rarity": "gear"
   },
+  "oa:sr338_action": {
+   "value": 2600,
+   "rarity": "gear"
+  },
+  "oa:sr338_chassis": {
+   "value": 900,
+   "rarity": "gear"
+  },
+  "oa:sr338_magazine": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:ap50_action": {
+   "value": 3800,
+   "rarity": "gear"
+  },
+  "oa:ap50_chassis": {
+   "value": 1100,
+   "rarity": "gear"
+  },
+  "oa:ap50_magazine": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:vs9_receiver": {
+   "value": 1600,
+   "rarity": "gear"
+  },
+  "oa:vs9_barrel": {
+   "value": 500,
+   "rarity": "gear"
+  },
+  "oa:vs9_magazine": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:iw7_lower": {
+   "value": 1100,
+   "rarity": "gear"
+  },
+  "oa:k46_receiver": {
+   "value": 1100,
+   "rarity": "gear"
+  },
+  "oa:k46_magazine": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:m45_frame": {
+   "value": 380,
+   "rarity": "gear"
+  },
+  "oa:m45_magazine": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:hmg12_receiver": {
+   "value": 4500,
+   "rarity": "gear"
+  },
+  "oa:hmg12_box": {
+   "value": 450,
+   "rarity": "gear"
+  },
+  "oa:plate_level5_light": {
+   "value": 1900,
+   "rarity": "gear"
+  },
+  "oa:side_plates_level5": {
+   "value": 1200,
+   "rarity": "gear"
+  },
+  "oa:assault_helmet": {
+   "value": 2400,
+   "rarity": "gear"
+  },
+  "oa:juggernaut_vest": {
+   "value": 4800,
+   "rarity": "gear"
+  },
+  "oa:juggernaut_trousers": {
+   "value": 2000,
+   "rarity": "gear"
+  },
+  "oa:smuggler_rig": {
+   "value": 900,
+   "rarity": "gear"
+  },
   "oa:rear_sight": {
    "value": 60,
    "rarity": "gear"
@@ -1351,6 +1439,131 @@
   },
   "oa:box_12_apslug": {
    "value": 295,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_45_fmj": {
+   "value": 95,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_45_jhp": {
+   "value": 160,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_45_subsonic": {
+   "value": 160,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_45_tracer": {
+   "value": 140,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_45_ap": {
+   "value": 240,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_46_fmj": {
+   "value": 100,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_46_jhp": {
+   "value": 170,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_46_subsonic": {
+   "value": 170,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_46_tracer": {
+   "value": 150,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_46_ap": {
+   "value": 250,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9x39_fmj": {
+   "value": 150,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9x39_jhp": {
+   "value": 255,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9x39_subsonic": {
+   "value": 255,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9x39_tracer": {
+   "value": 225,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9x39_ap": {
+   "value": 375,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_338_fmj": {
+   "value": 380,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_338_jhp": {
+   "value": 645,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_338_subsonic": {
+   "value": 645,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_338_tracer": {
+   "value": 570,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_338_ap": {
+   "value": 950,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_127_fmj": {
+   "value": 600,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_127_jhp": {
+   "value": 1020,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_127_subsonic": {
+   "value": 1020,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_127_tracer": {
+   "value": 900,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_127_ap": {
+   "value": 1500,
    "rarity": "gear",
    "full": 128
   }

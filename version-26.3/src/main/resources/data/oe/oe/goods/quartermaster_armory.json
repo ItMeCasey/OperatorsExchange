@@ -1254,6 +1254,500 @@
    "item": "oa:radio_pack",
    "level": 3,
    "stock": 1
+  },
+  {
+   "id": "box_45_fmj",
+   "item": "oa:box_45_fmj",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_45_jhp",
+   "item": "oa:box_45_jhp",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_45_subsonic",
+   "item": "oa:box_45_subsonic",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_45_tracer",
+   "item": "oa:box_45_tracer",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_45_ap",
+   "item": "oa:box_45_ap",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_46_fmj",
+   "item": "oa:box_46_fmj",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_46_jhp",
+   "item": "oa:box_46_jhp",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_46_subsonic",
+   "item": "oa:box_46_subsonic",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_46_tracer",
+   "item": "oa:box_46_tracer",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_46_ap",
+   "item": "oa:box_46_ap",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_9x39_fmj",
+   "item": "oa:box_9x39_fmj",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_9x39_jhp",
+   "item": "oa:box_9x39_jhp",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_9x39_subsonic",
+   "item": "oa:box_9x39_subsonic",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_9x39_tracer",
+   "item": "oa:box_9x39_tracer",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_9x39_ap",
+   "item": "oa:box_9x39_ap",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_338_fmj",
+   "item": "oa:box_338_fmj",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_338_jhp",
+   "item": "oa:box_338_jhp",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_338_subsonic",
+   "item": "oa:box_338_subsonic",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_338_tracer",
+   "item": "oa:box_338_tracer",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_338_ap",
+   "item": "oa:box_338_ap",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_127_fmj",
+   "item": "oa:box_127_fmj",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_127_jhp",
+   "item": "oa:box_127_jhp",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_127_subsonic",
+   "item": "oa:box_127_subsonic",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_127_tracer",
+   "item": "oa:box_127_tracer",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "box_127_ap",
+   "item": "oa:box_127_ap",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "sr338_magazine",
+   "item": "oa:sr338_magazine",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "ap50_magazine",
+   "item": "oa:ap50_magazine",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "vs9_magazine",
+   "item": "oa:vs9_magazine",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "k46_magazine",
+   "item": "oa:k46_magazine",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "m45_magazine",
+   "item": "oa:m45_magazine",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "hmg12_box",
+   "item": "oa:hmg12_box",
+   "level": 4,
+   "stock": 2
+  },
+  {
+   "id": "sr338_gun",
+   "item": "oa:sr338_action",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:ap30_barrel_long"
+     },
+     "bolt": {
+      "part": "oa:ap30_bolt"
+     },
+     "chassis": {
+      "part": "oa:sr338_chassis",
+      "parts": {
+       "mag": {
+        "part": "oa:sr338_magazine"
+       },
+       "grip": {
+        "part": "oa:iw4_grip"
+       },
+       "stock": {
+        "part": "oa:ap30_stock"
+       }
+      }
+     },
+     "top@4": {
+      "part": "oa:scope"
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "ap50_gun",
+   "item": "oa:ap50_action",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:ap30_barrel_long"
+     },
+     "bolt": {
+      "part": "oa:ap30_bolt"
+     },
+     "chassis": {
+      "part": "oa:ap50_chassis",
+      "parts": {
+       "mag": {
+        "part": "oa:ap50_magazine"
+       },
+       "grip": {
+        "part": "oa:iw4_grip"
+       },
+       "stock": {
+        "part": "oa:ap30_stock"
+       }
+      }
+     },
+     "top@4": {
+      "part": "oa:scope"
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "vs9_gun",
+   "item": "oa:vs9_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:vs9_barrel"
+     },
+     "cover": {
+      "part": "oa:zk47_cover"
+     },
+     "stock": {
+      "part": "oa:zk47_stock_wood"
+     },
+     "grip": {
+      "part": "oa:zk47_grip"
+     },
+     "mag": {
+      "part": "oa:vs9_magazine"
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "iw7_gun",
+   "item": "oa:iw7_lower",
+   "components": {
+    "oa:parts": {
+     "upper": {
+      "part": "oa:iw10_upper",
+      "parts": {
+       "barrel": {
+        "part": "oa:iw10_barrel_long",
+        "parts": {
+         "gas": {
+          "part": "oa:iw4_gas_block"
+         },
+         "muzzle": {
+          "part": "oa:iw4_brake"
+         }
+        }
+       },
+       "handguard": {
+        "part": "oa:iw10_handguard_slotted"
+       },
+       "handle": {
+        "part": "oa:iw4_handle"
+       },
+       "top@5": {
+        "part": "oa:scope"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:iw10_magazine"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "tube": {
+      "part": "oa:iw4_tube",
+      "parts": {
+       "stock": {
+        "part": "oa:iw4_stock_fixed"
+       }
+      }
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "k46_gun",
+   "item": "oa:k46_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:k9_barrel_short"
+     },
+     "mag": {
+      "part": "oa:k46_magazine"
+     },
+     "stock": {
+      "part": "oa:m9k_stock_folding"
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "m45_gun",
+   "item": "oa:m45_frame",
+   "components": {
+    "oa:parts": {
+     "slide": {
+      "part": "oa:m9c_slide",
+      "parts": {
+       "barrel": {
+        "part": "oa:m9c_barrel"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:m45_magazine"
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "hmg12_gun",
+   "item": "oa:hmg12_receiver",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:mg51_barrel_short",
+      "parts": {
+       "muzzle": {
+        "part": "oa:flash_hider"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:hmg12_box"
+     },
+     "grip": {
+      "part": "oa:iw4_grip"
+     },
+     "tube": {
+      "part": "oa:iw4_tube",
+      "parts": {
+       "stock": {
+        "part": "oa:iw4_stock_fixed"
+       }
+      }
+     }
+    }
+   },
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "sr338_action",
+   "item": "oa:sr338_action",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "sr338_chassis",
+   "item": "oa:sr338_chassis",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "ap50_action",
+   "item": "oa:ap50_action",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "ap50_chassis",
+   "item": "oa:ap50_chassis",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "vs9_receiver",
+   "item": "oa:vs9_receiver",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "vs9_barrel",
+   "item": "oa:vs9_barrel",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "iw7_lower",
+   "item": "oa:iw7_lower",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "k46_receiver",
+   "item": "oa:k46_receiver",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "m45_frame",
+   "item": "oa:m45_frame",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "hmg12_receiver",
+   "item": "oa:hmg12_receiver",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "plate_level5_light",
+   "item": "oa:plate_level5_light",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "side_plates_level5",
+   "item": "oa:side_plates_level5",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "assault_helmet",
+   "item": "oa:assault_helmet",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "juggernaut_vest",
+   "item": "oa:juggernaut_vest",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "juggernaut_trousers",
+   "item": "oa:juggernaut_trousers",
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "smuggler_rig",
+   "item": "oa:smuggler_rig",
+   "level": 4,
+   "stock": 1
   }
  ]
 }
