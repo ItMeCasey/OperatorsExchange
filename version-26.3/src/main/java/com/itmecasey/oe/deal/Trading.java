@@ -493,7 +493,7 @@ public final class Trading {
                 } else {
                     long paid = 0;
                     for (int slot : wanted.slots().stream().distinct().toList()) {
-                        if (Insurance.insure(player, inventory.getItem(slot))) {
+                        if (Insurance.insure(player, slot)) {
                             paid += prices.get(slot);
                         }
                     }
