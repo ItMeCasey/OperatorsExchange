@@ -102,9 +102,9 @@ class TradeTest {
     @Test
     void levels() {
         List<Integer> steps = List.of(4000, 20000);
-        assertEquals(1, new Account(3999, 0, Map.of(), Map.of()).level(steps));
-        assertEquals(2, new Account(4000, 0, Map.of(), Map.of()).level(steps));
-        assertEquals(3, new Account(20000, 0, Map.of(), Map.of()).level(steps));
+        assertEquals(1, new Account(3999, 0, 0, Map.of(), Map.of()).level(steps));
+        assertEquals(2, new Account(4000, 0, 0, Map.of(), Map.of()).level(steps));
+        assertEquals(3, new Account(20000, 0, 0, Map.of(), Map.of()).level(steps));
         Account account = new Account();
         account.earn(-5);
         assertEquals(0, account.standing());
