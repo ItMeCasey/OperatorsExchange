@@ -62,6 +62,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -524,6 +525,13 @@ public final class SelfTest {
         thief.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         level.getBlockState(clicked).useWithoutItem(level, thief, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
         same("others take nothing", 8, shelf.pieces().size());
+        for (BlockPos part : parts) {
+            BlockState state = level.getBlockState(part);
+            check("only the owner can break part " + parts.indexOf(part), state.getDestroyProgress(thief, level, part) == 0 && state.getDestroyProgress(player, level, part) > 0);
+        }
+        level.explode(null, base.getX() + 1, base.getY() + 1, base.getZ() + 1.5, 6, Level.ExplosionInteraction.TNT);
+        check("explosions leave it alone", parts.stream().allMatch(pos -> level.getBlockState(pos).is(OeContent.SHELF)) && shelf.pieces().size() == 8);
+        floor();
         level.getBlockState(clicked).useWithoutItem(level, player, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
         check("the owner takes the piece that was clicked", has(player, item("star_stone")) == 1 && !shelf.pieces().containsKey("star_stone") && Ledgers.of(server).pieces(server, player.getUUID()) == 7);
         check("the light goes out", parts.stream().noneMatch(pos -> level.getBlockState(pos).getValue(ShelfBlock.LIT)));
@@ -623,6 +631,13 @@ public final class SelfTest {
         ItemStack worn = rifle.copy();
         worn.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"oa:state\":{\"wear\":0.5}}")).getOrThrow());
         check("a half worn rifle half", Math.abs(Appraisal.value(market, worn, server.registryAccess()) - price / 2) < 1);
+        ItemStack loaded = rifle.copy();
+        loaded.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"oa:state\":{\"wear\":0.5,\"chamber\":\"oa:round_9_fmj\",\"rounds\":[{\"round\":\"oa:round_9_fmj\",\"count\":31}]}}")).getOrThrow());
+        same("the rounds in a gun as in a box", 32 * 80.0 / 128, Appraisal.value(market, loaded, server.registryAccess()) - Appraisal.value(market, worn, server.registryAccess()));
+        ItemStack magazine = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:iw4_magazine")));
+        double empty = Appraisal.value(market, magazine, server.registryAccess());
+        magazine.applyComponents(half);
+        same("and in a magazine", 40.0, Appraisal.value(market, magazine, server.registryAccess()) - empty);
         ItemStack rig = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:light_rig")));
         same("an empty rig its price", 300.0, Appraisal.value(market, rig, server.registryAccess()));
         rig.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"minecraft:container\":[{\"slot\":0,\"item\":{\"id\":\"minecraft:apple\"}}]}")).getOrThrow());

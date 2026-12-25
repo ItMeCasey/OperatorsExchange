@@ -1,8 +1,10 @@
 package com.itmecasey.oe.block;
 
 import com.itmecasey.oe.Catalog;
+import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -98,6 +101,22 @@ public final class ShelfBlock extends Block implements EntityBlock {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
+    }
+
+    private static boolean guarded(BlockState state, BlockGetter level, BlockPos pos, @Nullable Player from) {
+        return level.getBlockEntity(base(state, pos)) instanceof ShelfBlockEntity shelf && shelf.guards(from);
+    }
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return guarded(state, level, pos, player) ? 0 : super.getDestroyProgress(state, player, level, pos);
+    }
+
+    @Override
+    protected void onExplosionHit(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion, BiConsumer<ItemStack, BlockPos> onHit) {
+        if (!guarded(state, level, pos, null)) {
+            super.onExplosionHit(state, level, pos, explosion, onHit);
+        }
     }
 
     /** In creative part 0 must go without its drop, or breaking another part would give the shelf back. */

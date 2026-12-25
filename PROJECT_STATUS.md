@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: Loot to find, money to carry, and five traders to sell to, swap with and buy gear from.
 Spend: none
 

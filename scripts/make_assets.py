@@ -200,7 +200,7 @@ def rest():
         write(f"data/{ID}/advancement/recipes/misc/{name}.json", {"parent": "minecraft:recipes/root", "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": need}]}},
             "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": f"{ID}:{name}"}}}, "requirements": [["has_the_recipe", "has"]], "rewards": {"recipes": [f"{ID}:{name}"]}})
     write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{ID}:radio"]}); write("data/minecraft/tags/block/mineable/axe.json", {"values": [f"{ID}:shelf"]})
-    for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:crate"]})
+    for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:crate", f"{ID}:shelf"]})
     write(f"data/{ID}/tags/dimension_type/no_trading.json", {"values": []})
 
 

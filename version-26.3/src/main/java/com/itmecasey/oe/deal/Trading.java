@@ -34,6 +34,8 @@ import net.minecraft.world.phys.Vec3;
 public final class Trading {
     private static final int LOOK_EVERY = 10;
     private static final int SEND_EVERY = 600;
+    /** Far more than anyone can click between two looks. Every answer is a whole screen, so a client that asks for more gets none. */
+    private static final int MOST_ANSWERS = 20;
     private static final double REACH = 8;
     private static final long HOUR = 3_600_000;
 
@@ -43,6 +45,7 @@ public final class Trading {
         int revision;
         long time;
         int age;
+        int answers;
         List<ItemStack> seen = List.of();
         Terms terms;
 
@@ -111,6 +114,7 @@ public final class Trading {
             } else if (!works(player, session)) {
                 shut(player);
             } else {
+                session.answers = 0;
                 session.age += LOOK_EVERY;
                 if (session.age >= SEND_EVERY || changed(player, session)) {
                     send(player, session, TradePayload.State.UPDATE, "");
@@ -237,6 +241,8 @@ public final class Trading {
             SESSIONS.remove(player.getUUID());
         } else if (!works(player, session)) {
             shut(player);
+        } else if (++session.answers > MOST_ANSWERS) {
+            session.age = SEND_EVERY;
         } else if (deal.revision() != session.revision || changed(player, session)) {
             send(player, session, TradePayload.State.UPDATE, "");
         } else {

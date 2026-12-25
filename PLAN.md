@@ -41,7 +41,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 
 **Selling**
 - Only from the inventory. Each trader pays a part of an item's value by kind. Every sale lowers that player's price for that item with that trader: 2% common, 4% uncommon, 8% rare, 12% epic, never below half, back up 5% every real hour.
-- Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine go with it and add nothing.
+- Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine are paid for like rounds in a box. Casey kept these shares on 2026-12-25, knowing that gear made of mined iron brings scrip.
 
 **Buying**
 - Traders sell nearly everything of the mods that are installed: Operator's Armory now, Medical and Hideout parts once they exist. Without any of them they sell nothing and only buy loot.
@@ -58,12 +58,12 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - 1 to 3 pieces, or a little money, in the chests of villages, mineshafts, strongholds, ships, mansions, bastions, cities and so on; the better the building the rarer. Pillagers and other illagers sometimes drop some. No other monsters. A setting turns it off.
 
 **The shelf**
-- The first of each piece counts for its owner: every trader pays 2%, 4%, 4% and 8% more with 2, 4, 6 and 8 pieces, prices recover half again as fast from 6, and it is lit with all 8. A piece taken down takes its bonus along.
+- The first of each piece counts for its owner: every trader pays 2%, 4%, 4% and 8% more with 2, 4, 6 and 8 pieces, prices recover half again as fast from 6, and it is lit with all 8. A piece taken down takes its bonus along. While pieces are on it, only the owner can take them or break the shelf, and explosions do nothing to it.
 
 **Data:** items, values, traders, stock, prices, levels, swaps and loot places are datapack JSON. A server can scale all prices with one setting.
 
 ## First iteration
-The full trading loop on NeoForge 26.3: all loot and money, radio, crate, trading screen with portraits, selling with drift, buying and stock, levels, swaps, shelf, chest loot and illager drops, the raid check, and Operator's Armory's gear when it is installed. A price for every piece of Armory gear, with a test that nothing can be bought or crafted and sold at a profit. Unit tests and a headless self test, including a try at every kind of trade in a raid.
+The full trading loop on NeoForge 26.3: all loot and money, radio, crate, trading screen with portraits, selling with drift, buying and stock, levels, swaps, shelf, chest loot and illager drops, the raid check, and Operator's Armory's gear when it is installed. A price for every piece of Armory gear, with a test that nothing bought, swapped or made from bought things can be sold at a profit. Unit tests and a headless self test, including a try at every kind of trade in a raid.
 
 ## Later
 - Recipe viewers and scripting (before the first release, after Casey has played).

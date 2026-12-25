@@ -55,6 +55,11 @@ public final class ShelfBlockEntity extends SyncedBlockEntity {
         setChanged();
     }
 
+    /** Pieces are safe on it: only the owner can break a shelf that has some. */
+    boolean guards(@Nullable Player from) {
+        return !pieces.isEmpty() && owner != null && (from == null || !owner.equals(from.getUUID()));
+    }
+
     private boolean may(Player player) {
         if (owner == null || owner.equals(player.getUUID())) {
             return true;

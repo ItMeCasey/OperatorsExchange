@@ -10,10 +10,11 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * What one piece of a stack is worth. Operator's Armory's guns and armor are worth what their parts are worth, each less the more it is worn.
- * Their data is read by name, so that this mod runs without Armory. A bag that still has things in it is worth nothing, so that nobody sells those by mistake. The rounds in a gun or magazine go with it and add nothing.
+ * Their data is read by name, so that this mod runs without Armory. A bag that still has things in it is worth nothing, so that nobody sells those by mistake. The rounds in a gun or magazine are worth what they are in a box.
  */
 public final class Appraisal {
     private static final String PARTS = "oa:parts";
@@ -40,13 +41,31 @@ public final class Appraisal {
         if (data == null || holding(data)) {
             return 0;
         }
-        worn *= left(data.getCompoundOrEmpty(STATE).getFloatOr("wear", 0));
+        CompoundTag state = data.getCompoundOrEmpty(STATE);
+        worn *= left(state.getFloatOr("wear", 0));
         if (own.full() > 0) {
             return own.value() * worn * rounds(data, own.full());
         }
         CompoundTag marks = data.getCompoundOrEmpty(MARKS);
         double sum = own.value() * left(data.getFloatOr(WEAR, 0));
-        return worn * (sum + parts(market, data.getCompoundOrEmpty(PARTS), marks, ""));
+        return worn * (sum + parts(market, data.getCompoundOrEmpty(PARTS), marks, "")) + rounds(market, data.get(ROUNDS)) + rounds(market, state.get("rounds")) + round(market, state.getStringOr("chamber", ""));
+    }
+
+    private static double rounds(Market market, @Nullable Tag runs) {
+        double sum = 0;
+        if (runs instanceof ListTag list) {
+            for (Tag run : list) {
+                sum += run instanceof CompoundTag one ? round(market, one.getStringOr("round", "")) * one.getIntOr("count", 1) : 0;
+            }
+        }
+        return sum;
+    }
+
+    /** Loose rounds have no value of their own, because one is worth less than a coin; the box of the same name has. */
+    private static double round(Market market, String round) {
+        Identifier id = Identifier.tryParse(round);
+        Market.Value box = id == null || !id.getPath().startsWith("round_") ? null : market.values().get(id.withPath("box_" + id.getPath().substring("round_".length())));
+        return box == null || box.full() == 0 ? 0 : box.value() / box.full();
     }
 
     private static double parts(Market market, CompoundTag parts, CompoundTag marks, String path) {
