@@ -9,6 +9,10 @@ import com.itmecasey.oe.block.CrateBlock;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.deal.Ledgers;
 import com.itmecasey.oe.deal.Trading;
+import com.itmecasey.oe.find.FindBlock;
+import com.itmecasey.oe.find.FindBlockEntity;
+import com.itmecasey.oe.find.Searches;
+import com.itmecasey.oe.find.SetupMenu;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -158,7 +162,110 @@ public final class Tour {
         ((BlockItem) stack.getItem()).useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(ground).add(0, .5, 0), Direction.UP, ground, false)));
     }
 
+    /** What can be searched and what lies around. With OE_TOUR=finds only this. */
+    private static void finds() {
+        then(1, () -> {
+            command("time set noon");
+            command("fill -8 " + (g - 1) + " 20 8 " + (g - 1) + " 36 minecraft:smooth_stone");
+            command("fill -8 " + g + " 32 8 " + (g + 5) + " 32 minecraft:light_gray_concrete");
+            command("tp @s 0.5 " + (g + 1) + " 25.5 0 22");
+        });
+        List<String> kinds = List.copyOf(OeContent.FINDS.keySet());
+        then(10, () -> onServer(player -> {
+            player.getInventory().clearContent();
+            for (int i = 0; i < kinds.size(); i++) {
+                Searches.putContainer(player.level(), kinds.get(i), "house", findAt(kinds, i), Direction.NORTH, false);
+            }
+        }));
+        shot(20, "finds_shut");
+        then(2, () -> onServer(player -> {
+            for (int i = 0; i < kinds.size(); i++) {
+                player.level().setBlockAndUpdate(findAt(kinds, i), player.level().getBlockState(findAt(kinds, i)).setValue(FindBlock.OPEN, true));
+            }
+        }));
+        shot(20, "finds_open");
+        for (int i = 0; i < kinds.size(); i += 4) {
+            BlockPos at = findAt(kinds, i);
+            then(2, () -> command("tp @s " + (at.getX() - 1.2) + " " + (g + .2) + " " + (at.getZ() - 2.2) + " -25 22"));
+            shot(10, "finds_near" + i / 4);
+        }
+        then(2, () -> onServer(player -> {
+            BlockPos at = new BlockPos(0, g, 24);
+            command("tp @s 0.5 " + g + " 22 0 20");
+            Searches.putContainer(player.level(), "supply_crate", "bunker", at, Direction.NORTH, false);
+        }));
+        then(10, () -> onServer(player -> player.level().getBlockState(new BlockPos(0, g, 24)).useWithoutItem(player.level(), player, new BlockHitResult(Vec3.atCenterOf(new BlockPos(0, g, 24)), Direction.UP, new BlockPos(0, g, 24), false))));
+        shot(8, "search_start");
+        shot(45, "search_middle");
+        shot(200, "search_end");
+        then(2, () -> scale(2));
+        shot(5, "search_small");
+        then(2, () -> {
+            scale(4);
+            Minecraft.getInstance().player.closeContainer();
+        });
+        then(5, () -> onServer(player -> {
+            BlockPos at = new BlockPos(2, g, 24);
+            Searches.putContainer(player.level(), "ammo_box", "", at, Direction.NORTH, false);
+            FindBlockEntity box = (FindBlockEntity) player.level().getBlockEntity(at);
+            do {
+                player.closeContainer();
+                box.set("", 0);
+                player.level().getBlockState(at).useWithoutItem(player.level(), player, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+            } while (box.cache().total() > 0);
+        }));
+        shot(10, "search_empty");
+        then(2, () -> Minecraft.getInstance().player.closeContainer());
+        then(2, () -> command("gamemode creative"));
+        then(5, () -> onServer(player -> Searches.SETUP.open(player, OeContent.FINDS.get("supply_crate").getName(), new SetupMenu.Now("bunker", 30),
+            (id, inventory, who) -> SetupMenu.of(id, (FindBlockEntity) player.level().getBlockEntity(new BlockPos(0, g, 24))))));
+        shot(10, "setup");
+        then(2, () -> {
+            Screen screen = Minecraft.getInstance().gui.screen();
+            MouseButtonEvent event = new MouseButtonEvent(screen.width / 2 + 40, screen.height / 2 - 6, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
+            screen.mouseClicked(event, false);
+            screen.mouseReleased(event);
+        });
+        shot(10, "setup_places");
+        then(2, () -> Minecraft.getInstance().player.closeContainer());
+        then(2, () -> onServer(player -> {
+            int i = 0;
+            for (String name : Catalog.RESTS.keySet()) {
+                Searches.put(player.level(), new ItemStack(OeContent.ITEMS.get(name)), new Vec3(-2.75 + i % 12 * .5, g, 26 + i / 12 * .5));
+                i++;
+            }
+            command("gamemode spectator");
+            command("fill -4 " + g + " 24 4 " + g + " 24 air");
+            command("tp @s 0 " + (g + .6) + " 24.2 0 45");
+        }));
+        shot(20, "loose_far");
+        then(2, () -> command("tp @s -1.2 " + (g - .7) + " 25.1 0 45"));
+        shot(10, "loose_near");
+        then(2, () -> onServer(player -> {
+            Searches.put(player.level(), new ItemStack(net.minecraft.world.item.Items.IRON_SWORD), new Vec3(-1.5, g, 25.6));
+            Searches.put(player.level(), new ItemStack(OeContent.ITEMS.get("radio")), new Vec3(-.7, g, 25.6));
+        }));
+        shot(10, "loose_other");
+    }
+
+    private static BlockPos findAt(List<String> kinds, int i) {
+        // the jacket hangs on the wall, one block above the floor
+        return kinds.get(i).equals("jacket") ? new BlockPos(0, g + 1, 31) : new BlockPos(-5 + i % 6 * 2, g, i / 6 * 2 + 28);
+    }
+
+    private static void end() {
+        then(5, () -> {
+            System.out.println("OE-TOUR done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
+        if ("finds".equals(System.getenv("OE_TOUR"))) {
+            finds();
+            end();
+            return;
+        }
         then(1, () -> {
             command("time set noon");
             command("weather clear");
@@ -276,9 +383,8 @@ public final class Tour {
             }
         }));
         shot(15, "crate_open");
-        then(5, () -> {
-            System.out.println("OE-TOUR done");
-            Minecraft.getInstance().stop();
-        });
+        then(2, () -> Minecraft.getInstance().player.closeContainer());
+        finds();
+        end();
     }
 }

@@ -16,6 +16,8 @@ public final class OeConfig {
     public static Supplier<Boolean> pricesDrift = () -> true;
     public static Supplier<Boolean> worldLoot = () -> true;
 
+    public static Supplier<Double> searchTime = () -> 1.0;
+
     private OeConfig() {
     }
 
@@ -27,6 +29,7 @@ public final class OeConfig {
         priceFactor = b.comment("All prices, as a factor.").define("priceFactor", 1.0, 0.01, 100.0);
         pricesDrift = b.comment("Traders pay less for more of the same, for a while.").define("pricesDrift", true);
         worldLoot = b.comment("Loot and money are found in chests and carried by illagers.").define("worldLoot", true);
+        searchTime = b.comment("How long it takes to find each thing in a container, as a factor. 0: everything is there at once.").define("searchTime", 1.0, 0.0, 10.0);
         b.register();
     }
 

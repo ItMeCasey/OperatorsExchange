@@ -7,6 +7,7 @@ import com.itmecasey.oe.deal.DealPayload;
 import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
+import com.itmecasey.oe.find.Searches;
 import com.itmecasey.oe.market.MarketLoader;
 import com.itmecasey.oe.recipe.RadioRecipe;
 import java.util.List;
@@ -30,6 +31,7 @@ public final class OperatorsExchange {
         for (String illager : List.of("pillager", "vindicator", "evoker", "illusioner")) {
             BarelyCoreLoot.addTable(Identifier.withDefaultNamespace("entities/" + illager), Ids.id("drops/illager"));
         }
+        Searches.init();
         BarelyCoreEvents.reloadListener(Ids.id("market"), new MarketLoader());
         BarelyCorePayloads.playToClient(TradePayload.TYPE, TradePayload.CODEC, (payload, player) -> onTrade.accept(payload));
         BarelyCorePayloads.playToServer(DealPayload.TYPE, DealPayload.CODEC, (payload, player) -> Trading.answer(player, payload));

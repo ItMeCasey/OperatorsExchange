@@ -1,0 +1,75 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:toothpaste",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:paperback",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:playing_cards",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:alarm_clock",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:teddy_bear",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:photo_camera",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:laptop",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 9
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/suitcase"
+}

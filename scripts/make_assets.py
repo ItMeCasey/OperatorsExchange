@@ -11,7 +11,11 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts/art"))
 import blocks  # noqa: E402
+import containers  # noqa: E402
+import finds  # noqa: E402
 import gear  # noqa: E402
+import placed  # noqa: E402
+import placing  # noqa: E402
 import portraits  # noqa: E402
 from art import FACES, GLOW, corners, grown, paint, rotation, size  # noqa: E402
 from items import MODELS, TURNS, UPRIGHT  # noqa: E402
@@ -54,6 +58,12 @@ def at(p, rot, scale, shift=(0, 0, 0)):
     mid = (p.min(0) + p.max(0)) / 2; return {"rotation": list(rot), "translation": n3(-(rotation(*rot) @ (mid * scale)) + np.array(shift)), "scale": [round(scale, 3)] * 3}
 
 
+def dust(n):
+    for look, names in {"dark_oak_planks": ("shelf", "crate", "weapon_crate", "cash_register"), "blue_wool": ("jacket",), "green_wool": ("duffel_bag",), "brown_wool": ("suitcase",), "dirt": ("stash",)}.items():
+        if n.startswith(names): return f"minecraft:block/{look}"
+    return "minecraft:block/iron_block"
+
+
 def export(models, texture, folder, seam_of, display):
     boxes = {n: grown(e) for n, e in models.items()}
     side, spots = pack({(x["m"], *size(x, f)): size(x, f) for e in boxes.values() for x in e for f in FACES}); sheet = np.zeros((side, side, 4), np.uint8)
@@ -73,7 +83,7 @@ def export(models, texture, folder, seam_of, display):
             for f in FACES:
                 w, h = size(x, f); u, v = spots[x["m"], w, h]; q["faces"][f] = {"uv": [round(k * unit, 5) for k in (u, v, u + w, v + h)], "texture": "#all"}
             elements.append(q)
-        write(f"assets/{ID}/models/{folder}/{n}.json", {"textures": {"all": f"{ID}:{texture}", "particle": "minecraft:block/dark_oak_planks" if n.startswith(("shelf", "crate")) else "minecraft:block/iron_block" if folder == "block" else f"{ID}:{texture}"},
+        write(f"assets/{ID}/models/{folder}/{n}.json", {"textures": {"all": f"{ID}:{texture}", "particle": dust(n) if folder == "block" else f"{ID}:{texture}"},
                                                        "display": display(n, p + seam - 8), "elements": elements})
 
 
@@ -108,7 +118,9 @@ def art():
     write(f"assets/{ID}/blockstates/radio.json", variants({"lit=true": "radio", "lit=false": "radio_off"}))
     write(f"assets/{ID}/blockstates/crate.json", variants({"lid=closed": "crate", "lid=open": "crate_open", "lid=empty": "crate_empty"}))
     write(f"assets/{ID}/blockstates/shelf.json", variants({f"lit={v},part={k}": "shelf_rest" if k else "shelf_lit" if v == "true" else "shelf" for v in ("true", "false") for k in range(4)}))
-    for n in ("radio", "shelf"): write(f"assets/{ID}/items/{n}.json", {"model": {"type": "minecraft:model", "model": f"{ID}:block/{n}"}})
+    export(containers.MODELS, "block/containers", "block", lambda n, p: np.array([8., 0, 8]), block_display)
+    for n in finds.FREE: write(f"assets/{ID}/blockstates/{n}.json", variants({"open=false": n, "open=true": f"{n}_open"}))
+    for n in ("radio", "shelf", *finds.FREE): write(f"assets/{ID}/items/{n}.json", {"model": {"type": "minecraft:model", "model": f"{ID}:block/{n}"}})
     for n, picture in portraits.pictures().items(): write(f"assets/{ID}/textures/gui/trader/{n}.png", picture)
 
 
@@ -116,8 +128,8 @@ def art():
 CHESTS = {"house": "village/village_plains_house village/village_desert_house village/village_savanna_house village/village_snowy_house village/village_taiga_house igloo_chest underwater_ruin_small underwater_ruin_big spawn_bonus_chest",
           "shop": "village/village_armorer village/village_butcher village/village_cartographer village/village_fisher village/village_fletcher village/village_mason village/village_shepherd village/village_tannery village/village_temple village/village_toolsmith village/village_weaponsmith shipwreck_supply",
           "office": "stronghold_library shipwreck_map", "checkpoint": "abandoned_mineshaft simple_dungeon", "crash_site": "ruined_portal", "barracks": "pillager_outpost bastion_other bastion_hoglin_stable bastion_bridge trial_chambers/reward",
-          "bank": "desert_pyramid jungle_temple shipwreck_treasure buried_treasure", "bunker": "stronghold_corridor stronghold_crossing nether_bridge bastion_treasure", "server_room": "ancient_city end_city_treasure", "manor": "woodland_mansion"}
-CASH = {"house": (2, 12, 0), "shop": (4, 18, 1), "office": (5, 20, 1), "checkpoint": (5, 20, 1), "crash_site": (3, 15, 1), "barracks": (5, 25, 2), "bank": (10, 40, 5), "bunker": (8, 30, 4), "server_room": (8, 30, 5), "manor": (10, 40, 6)}
+          "bank": "desert_pyramid jungle_temple shipwreck_treasure buried_treasure", "bunker": "stronghold_corridor stronghold_crossing nether_bridge bastion_treasure", "server_room": "ancient_city end_city_treasure", "manor": "woodland_mansion", "industrial": "", "outdoors": ""}
+CASH = {"house": (2, 12, 0), "shop": (4, 18, 1), "office": (5, 20, 1), "checkpoint": (5, 20, 1), "crash_site": (3, 15, 1), "barracks": (5, 25, 2), "bank": (10, 40, 5), "bunker": (8, 30, 4), "server_room": (8, 30, 5), "manor": (10, 40, 6), "industrial": (3, 15, 1), "outdoors": (2, 12, 1)}
 
 
 def when(*terms):
@@ -128,8 +140,16 @@ def chance(k):
     return {"type": "minecraft:random_chance", "chance": k}
 
 
+def some(lo, hi):
+    return {"type": "minecraft:set_count", "count": between(lo, hi)}
+
+
+def between(lo, hi):
+    return {"type": "minecraft:uniform", "min": lo, "max": hi}
+
+
 def count(item, lo, hi, weight=1):
-    return {"type": "minecraft:item", "name": f"{ID}:{item}", "weight": weight, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
+    return {"type": "minecraft:item", "name": f"{ID}:{item}", "weight": weight, "modifier": some(lo, hi)}
 
 
 def loot():
@@ -148,6 +168,28 @@ def loot():
     write(f"data/{ID}/loot_table/blocks/radio.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": f"{ID}:radio"}]}], "random_sequence": f"{ID}:blocks/radio"})
     write(f"data/{ID}/loot_table/blocks/shelf.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "condition": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:survives_explosion"}, {"type": "minecraft:match_block", "blocks": f"{ID}:shelf", "state": {"part": "0"}}]},
         "entries": [{"type": "minecraft:item", "name": f"{ID}:shelf"}]}], "random_sequence": f"{ID}:blocks/shelf"})
+
+
+def searches():
+    """For every kind: what is its own, what Operator's Armory adds, and for safes and tills how much money. For every place: what lies around there."""
+    def table(path, pools, **more): write(f"data/{ID}/loot_table/{path}.json", more | {"type": "minecraft:chest", "pools": pools, "random_sequence": f"{ID}:{path}"})
+    for kind, (_, own, _, _, _) in finds.KINDS.items():
+        table(f"container/{kind}", [{"rolls": between(*own), "entries": [{"type": "minecraft:item", "name": f"{ID}:{i}", "weight": w} for i, w in finds.own(kind).items()]}])
+        rolls, entries = finds.ARMORY[kind][0], []
+        for name, weight in finds.armory(kind, gun).items():
+            what, _, rest = name.rpartition(":"); one = {"type": "minecraft:item", "name": f"oa:{rest}", "weight": weight}
+            if what == "round": entries.append(one | {"name": f"oa:round_{rest}", "modifier": some(8, 30)})
+            elif what == "box": entries.append(one | {"name": f"oa:box_{rest}"})
+            elif what == "gun": entries += [{"type": "minecraft:item", "name": gun(rest)["part"], "weight": max(1, round(weight / len(finds.WEAR))), "modifier": {"type": "minecraft:set_components", "components": {"oa:parts": gun(rest)["parts"], "oa:state": {"wear": v}}}} for v in finds.WEAR]
+            else: entries.append(one)
+        if entries: table(f"container/armory/{kind}", [{"rolls": between(*rolls), "entries": entries}], **{"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "oa"}]})
+    for kind, lines in finds.MONEY.items(): table(f"container/money/{kind}", [{"rolls": between(1, 2), "entries": [count(*q) for q in lines]}])
+    for p in places(): table(f"loose/{p}", [{"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"{ID}:places/{p}", "weight": 5}, {"type": "minecraft:loot_table", "value": f"{ID}:money/{p}", "weight": 1}]}])
+
+
+def outline(kind):
+    """The room a container takes up, shut, in sixteenths of a block and seen with its front to the north."""
+    p = corners(containers.MODELS[kind]); a, b = p.min(0), p.max(0); return [round(float(np.clip(v, 0, 16)), 2) for v in (8 - b[0], a[1], 8 - b[2], 8 - a[0], b[1], 8 - a[2])]
 
 
 def gun(build):
@@ -182,7 +224,9 @@ def trade():
         "shelf": [{"have": s["have"], "pays": s["pays"], "back": s.get("back", 1.)} for s in SHELF["steps"]]})
     # read from the jar, before there are datapacks
     write(f"data/{ID}/oe_items.json", {"money": {n: {"value": m["value"], "stack": m["stack"]} for n, m in MONEY.items()}, "loot": {i: {"rarity": x["rarity"], "stack": x["stack"]} for i, x in ITEMS.items()}, "chests": [c for v in CHESTS.values() for c in v.split()],
-        "shelf": {i: {"foot": n3((v * SHRINK + SIDE) / 16), "scale": round(k * SHRINK, 4), "low": n3(foot(i)) } for i, (v, k) in blocks.spots().items()}})
+        "shelf": {i: {"foot": n3((v * SHRINK + SIDE) / 16), "scale": round(k * SHRINK, 4), "low": n3(foot(i)) } for i, (v, k) in blocks.spots().items()},
+        "finds": {k: {"slots": slots, "place": list(place), "money": money, "sound": sound} | ({"shape": outline(k)} if k in finds.FREE else {}) for k, (slots, _, place, money, sound) in finds.KINDS.items()}, "places": list(places()),
+        "rests": {i: {q: r[q] for q in ("scale", "rotation", "offset", "size")} for i, r in placing.all_placed(MODELS, placed.PLACED).items()}})
 
 
 def foot(i):
@@ -191,7 +235,7 @@ def foot(i):
 
 
 def rest():
-    write(f"assets/{ID}/lang/en_us.json", {"itemGroup.oe": "Operator's Exchange"} | {f"item.{ID}.{n}": x["title"] for n, x in (MONEY | ITEMS).items()} | {f"block.{ID}.radio": "Trader Radio", f"block.{ID}.shelf": "Collector's Shelf", f"block.{ID}.crate": "Delivery Crate"}
+    write(f"assets/{ID}/lang/en_us.json", {"itemGroup.oe": "Operator's Exchange"} | {f"item.{ID}.{n}": x["title"] for n, x in (MONEY | ITEMS).items()} | {f"block.{ID}.radio": "Trader Radio", f"block.{ID}.shelf": "Collector's Shelf", f"block.{ID}.crate": "Delivery Crate", f"entity.{ID}.find": "Find", f"entity.{ID}.searched": "Furniture"} | {f"block.{ID}.{k}": v for k, v in containers.KINDS.items()} | {f"find.{ID}.{k}": containers.KINDS.get(k) or k.replace("_", " ").title() for k in finds.KINDS} | {f"place.{ID}.{k}": k.replace("_", " ").title() for k in places()}
           | {f"trader.{ID}.{n}": t["title"] for n, t in TRADERS.items()} | json.loads((ROOT / "scripts/texts.json").read_text(encoding="utf-8")))
     write(f"data/{ID}/recipe/radio.json", {"type": f"{ID}:radio", "category": "misc", "show_notification": False, "key": {"I": "minecraft:iron_ingot", "C": "minecraft:copper_ingot", "R": "minecraft:redstone", "N": "minecraft:note_block", "G": "minecraft:glass_pane"}, "pattern": ["  C", "INI", "GRI"], "result": {"id": f"{ID}:radio"}})
     for big, small in zip(list(MONEY)[1:], MONEY): write(f"data/{ID}/recipe/{small}_from_{big}.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [f"{ID}:{big}"], "result": {"id": f"{ID}:{small}", "count": 10}})
@@ -200,7 +244,7 @@ def rest():
         write(f"data/{ID}/advancement/recipes/misc/{name}.json", {"parent": "minecraft:recipes/root", "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": need}]}},
             "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipes": f"{ID}:{name}"}}}, "requirements": [["has_the_recipe", "has"]], "rewards": {"recipes": [f"{ID}:{name}"]}})
     write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{ID}:radio"]}); write("data/minecraft/tags/block/mineable/axe.json", {"values": [f"{ID}:shelf"]})
-    for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:crate", f"{ID}:shelf"]})
+    for t in ("wither_immune", "dragon_immune"): write(f"data/minecraft/tags/block/{t}.json", {"values": [f"{ID}:{b}" for b in ("crate", "shelf", *finds.FREE)]})
     write(f"data/{ID}/tags/dimension_type/no_trading.json", {"values": []})
 
 
@@ -231,7 +275,7 @@ def profits():
 
 
 def main():
-    compare(); profits(); art(); loot(); trade(); rest(); stale = []
+    compare(); profits(); art(); loot(); searches(); trade(); rest(); stale = []
     for path, value in files.items():
         f = OUT / path
         if not f.exists() or f.read_bytes().replace(b"\r\n", b"\n") != value.replace(b"\r\n", b"\n"):

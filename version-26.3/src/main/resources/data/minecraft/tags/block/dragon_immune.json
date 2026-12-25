@@ -1,6 +1,18 @@
 {
  "values": [
   "oe:crate",
-  "oe:shelf"
+  "oe:shelf",
+  "oe:toolbox",
+  "oe:supply_crate",
+  "oe:weapon_crate",
+  "oe:ammo_box",
+  "oe:medical_case",
+  "oe:safe",
+  "oe:duffel_bag",
+  "oe:suitcase",
+  "oe:briefcase",
+  "oe:cash_register",
+  "oe:jacket",
+  "oe:stash"
  ]
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # OE_SELFTEST instead of MOD_SELFTEST, or the other mod would run its own test too.
 # The headless self test on a real server. With the word armory, Operator's Armory runs beside the mod (its folder lies beside this one and is built).
+# With theater and the path of its jar, Operator's Theater does, and only what searches and lies around is tested.
 set -eu
 cd "$(dirname "$0")/../neoforge-26.3"
 more=()
@@ -10,6 +11,10 @@ if [ "${1:-}" = armory ]; then
   arc=$(find "$HOME/.gradle/caches/modules-2/files-2.1/com.itmecasey/arceffects" -name 'arceffects-26.3-neoforge-*.jar' ! -name '*sources*' | sort -V | tail -1)
   more=("-PdevJars=$(cygpath -m "$(realpath "$oa")");$(cygpath -m "$arc")")
   run=run/selftest-armory
+fi
+if [ "${1:-}" = theater ]; then
+  more=("-PdevJars=$(cygpath -m "$(realpath "$2")")")
+  run=run/selftest-theater
 fi
 mkdir -p "$run"
 rm -rf "$run/world"

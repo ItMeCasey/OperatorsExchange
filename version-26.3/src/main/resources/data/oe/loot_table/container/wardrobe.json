@@ -1,0 +1,55 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:umbrella",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:teddy_bear",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_chain",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_car",
+     "weight": 60
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/wardrobe"
+}

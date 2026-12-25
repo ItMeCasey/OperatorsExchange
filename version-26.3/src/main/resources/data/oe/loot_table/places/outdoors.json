@@ -1,0 +1,106 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_car",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:umbrella",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:photo_camera",
+     "weight": 12
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:aerial_photos",
+     "weight": 12
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flight_recorder",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:star_stone",
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/outdoors"
+}

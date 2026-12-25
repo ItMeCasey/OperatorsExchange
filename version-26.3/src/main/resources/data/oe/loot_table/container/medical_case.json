@@ -1,0 +1,55 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:toothpaste",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toilet_paper",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:service_medal",
+     "weight": 26
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/medical_case"
+}

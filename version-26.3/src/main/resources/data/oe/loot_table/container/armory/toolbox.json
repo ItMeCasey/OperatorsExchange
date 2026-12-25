@@ -1,0 +1,151 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oa:rear_sight",
+     "weight": 261
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:front_sight",
+     "weight": 261
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:iw4_grip",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:iw4_gas_block",
+     "weight": 329
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:iw4_handle",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:iw4_tube",
+     "weight": 303
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:zk47_grip",
+     "weight": 402
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:zk47_cover",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:zk47_gas_tube",
+     "weight": 303
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:r6_grip_rubber",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:foregrip",
+     "weight": 189
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:angled_grip",
+     "weight": 189
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:stubby_grip",
+     "weight": 208
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:rail_section_short",
+     "weight": 455
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:rail_section_long",
+     "weight": 303
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:flash_hider",
+     "weight": 189
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:compensator",
+     "weight": 161
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:cleaning_kit",
+     "weight": 1327
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:armor_repair_kit",
+     "weight": 673
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:laser",
+     "weight": 100
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:laser_green",
+     "weight": 91
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:pistol_laser",
+     "weight": 112
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:pistol_light",
+     "weight": 174
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:weapon_light",
+     "weight": 151
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:pistol_combo",
+     "weight": 83
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:headlamp",
+     "weight": 289
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/armory/toolbox"
+}

@@ -87,6 +87,11 @@ crystal_skull|Crystal Skull|epic|2500|1.9|1
 toy_locomotive|Toy Locomotive|epic|1600|1.1|1
 star_stone|Star Stone|epic|2000|1.4|1|crash_site""")
 
+# lying about in halls, yards and workshops, and out in the open
+for place, names in {"industrial": "matches mug batteries cigarettes steel_lighter flip_phone cassette_player speaker memory_module hard_drive processor id_card marked_map film_canister dog_tags old_coin graphics_card encrypted_drive tin_robot",
+                     "outdoors": "matches cigarettes batteries wallet sunglasses umbrella dog_tags unit_patch id_card flip_phone toy_car marked_map film_canister old_coin gold_ring photo_camera aerial_photos flight_recorder star_stone"}.items():
+    for i in names.split(): ITEMS[i]["found"] = [*ITEMS[i]["found"], place]
+
 # who buys: what part of the value each pays for each kind
 TRADERS = {
     "peddler": dict(title="Peddler", wants="Household", does="Takes anything, pays well for everyday things only.", pays={"Household": 1.0, "Electronics": .5, "Valuables": .45, "Military": .35, "Collection": .3}),

@@ -1,0 +1,70 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:steel_lighter",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:earphones",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:key_card",
+     "weight": 9
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/jacket"
+}

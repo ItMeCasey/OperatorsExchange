@@ -1,0 +1,75 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:playing_cards",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:paperback",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_spoons",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:music_box",
+     "weight": 9
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/drawers"
+}

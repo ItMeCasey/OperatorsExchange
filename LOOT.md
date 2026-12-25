@@ -83,15 +83,48 @@ The eight pieces of the collection can stand on a shelf in the hideout. The firs
 | Place | An average find is worth | Best find |
 |---|---|---|
 | Shop | 31 | Gold Chain |
+| Outdoors | 36 | Star Stone |
 | House | 37 | Gold Chain |
 | Checkpoint | 37 | Service Medal |
 | Crash Site | 43 | Star Stone |
 | Barracks | 44 | Service Medal |
 | Office | 45 | Laptop |
+| Industrial | 47 | Tin Robot |
 | Bank | 103 | Crystal Skull |
 | Bunker | 143 | Crystal Skull |
 | Server Room | 161 | Graphics Card |
 | Manor | 184 | Crystal Skull |
+
+## What can be searched
+
+Nothing is drawn until somebody opens it. Each has things of its own kind, some of what fits the place it stands in, sometimes money, and gear of Operator's Armory when that is installed. The last two columns are the average of 300 in a house, without Armory's gear.
+
+| | | Slots | Own things | From the place | Money | Armory gear | Worth | Empty |
+|---|---|---|---|---|---|---|---|---|
+| Toolbox | block | 9 | 1 to 3 | 0 to 1 | 10% | 0 to 2 | 109 | 0% |
+| Supply Crate | block | 18 | 2 to 4 | 0 to 2 | 5% | 1 to 3 | 96 | 0% |
+| Weapon Crate | block | 18 | 1 to 2 | 0 to 1 | 0% | 2 to 4 | 133 | 0% |
+| Ammo Can | block | 9 | 0 to 1 | 0 | 0% | 2 to 5 | 12 | 47% |
+| Medical Case | block | 9 | 1 to 3 | 0 to 1 | 5% | 0 | 85 | 0% |
+| Safe | block | 9 | 1 to 2 | 0 to 1 | 100% | 0 to 1 | 495 | 0% |
+| Duffel Bag | block | 18 | 1 to 3 | 1 to 2 | 25% | 0 to 2 | 133 | 0% |
+| Suitcase | block | 18 | 2 to 4 | 0 to 1 | 20% | 0 to 1 | 142 | 0% |
+| Briefcase | block | 9 | 1 to 3 | 0 to 1 | 40% | 0 | 198 | 0% |
+| Cash Register | block | 9 | 0 to 1 | 0 | 100% | 0 | 59 | 0% |
+| Jacket | block | 4 | 0 to 2 | 0 | 45% | 0 to 1 | 47 | 17% |
+| Buried Stash | block | 18 | 1 to 3 | 1 to 3 | 40% | 1 to 3 | 218 | 0% |
+| Filing Cabinet | furniture | 9 | 0 to 2 | 0 to 1 | 5% | 0 | 68 | 12% |
+| Locker | furniture | 9 | 1 to 2 | 0 to 1 | 20% | 0 to 2 | 67 | 0% |
+| Drawers | furniture | 9 | 0 to 2 | 0 to 2 | 15% | 0 to 1 | 82 | 8% |
+| Wardrobe | furniture | 18 | 1 to 3 | 0 to 1 | 10% | 0 to 2 | 115 | 0% |
+| Fridge | furniture | 9 | 0 to 2 | 0 | 2% | 0 | 10 | 31% |
+| Electrical Cabinet | furniture | 9 | 1 to 2 | 0 | 0% | 0 to 1 | 111 | 0% |
+| Trash | furniture | 9 | 0 to 2 | 0 to 1 | 10% | 0 | 33 | 13% |
+| Trunk | furniture | 18 | 1 to 3 | 0 to 2 | 20% | 0 to 2 | 113 | 0% |
+
+One in six or so weapon crates has a whole gun in it, worn by a third to three quarters. A search takes 0.6 seconds for a common thing or money, 1 for uncommon, 1.2 for gear, 1.6 for rare and 2.4 for epic.
+
+What lies on floors and tables is one find of the place, or in one of six cases money.
 
 ## Items
 
@@ -99,51 +132,51 @@ The eight pieces of the collection can stand on a shelf in the hideout. The firs
 
 | Item | Value | Rarity | Weight | Stack | Found in |
 |---|---|---|---|---|---|
-| Box of Matches | 4 | common | 0.02 kg | 16 | house, shop |
-| Coffee Mug | 6 | common | 0.3 kg | 8 | house, shop |
+| Box of Matches | 4 | common | 0.02 kg | 16 | house, shop, industrial, outdoors |
+| Coffee Mug | 6 | common | 0.3 kg | 8 | house, shop, industrial |
 | Deck of Cards | 8 | common | 0.1 kg | 16 | house, shop |
-| Batteries | 9 | common | 0.05 kg | 16 | house, shop, office |
+| Batteries | 9 | common | 0.05 kg | 16 | house, shop, office, industrial, outdoors |
 | Toothpaste | 7 | common | 0.1 kg | 16 | house, shop |
 | Toilet Paper | 10 | common | 0.2 kg | 16 | house, shop |
 | Paperback Novel | 8 | common | 0.2 kg | 8 | house, office |
 | Rubber Duck | 12 | common | 0.1 kg | 8 | house, shop |
-| Lost Wallet | 18 | common | 0.1 kg | 8 | house, office, bank |
-| Toy Car | 14 | common | 0.1 kg | 8 | house, shop |
-| Pack of Cigarettes | 20 | common | 0.02 kg | 16 | house, shop, barracks |
-| Sunglasses | 32 | uncommon | 0.05 kg | 8 | house, shop |
+| Lost Wallet | 18 | common | 0.1 kg | 8 | house, office, bank, outdoors |
+| Toy Car | 14 | common | 0.1 kg | 8 | house, shop, outdoors |
+| Pack of Cigarettes | 20 | common | 0.02 kg | 16 | house, shop, barracks, industrial, outdoors |
+| Sunglasses | 32 | uncommon | 0.05 kg | 8 | house, shop, outdoors |
 | Alarm Clock | 28 | uncommon | 0.4 kg | 4 | house, shop |
 | Teddy Bear | 35 | uncommon | 0.4 kg | 4 | house, shop |
-| Umbrella | 25 | uncommon | 0.5 kg | 2 | house, shop |
+| Umbrella | 25 | uncommon | 0.5 kg | 2 | house, shop, outdoors |
 | Snow Globe | 48 | uncommon | 0.6 kg | 4 | house, shop |
 | Bottle of Perfume | 60 | uncommon | 0.2 kg | 8 | house, shop |
-| Steel Lighter | 45 | uncommon | 0.06 kg | 8 | house, shop, barracks |
+| Steel Lighter | 45 | uncommon | 0.06 kg | 8 | house, shop, barracks, industrial |
 
 ### Electronics
 
 | Item | Value | Rarity | Weight | Stack | Found in |
 |---|---|---|---|---|---|
 | Pocket Calculator | 16 | common | 0.1 kg | 8 | office, bank |
-| Flip Phone | 30 | common | 0.1 kg | 8 | office, house |
+| Flip Phone | 30 | common | 0.1 kg | 8 | office, house, industrial, outdoors |
 | Earphones | 22 | common | 0.05 kg | 8 | office, house |
 | Memory Stick | 55 | uncommon | 0.01 kg | 16 | office, server room |
-| Cassette Player | 50 | uncommon | 0.3 kg | 4 | house |
-| Portable Speaker | 65 | uncommon | 0.7 kg | 2 | house |
-| Memory Module | 90 | uncommon | 0.03 kg | 8 | office, server room |
+| Cassette Player | 50 | uncommon | 0.3 kg | 4 | house, industrial |
+| Portable Speaker | 65 | uncommon | 0.7 kg | 2 | house, industrial |
+| Memory Module | 90 | uncommon | 0.03 kg | 8 | office, server room, industrial |
 | Smartphone | 110 | uncommon | 0.2 kg | 4 | office, house |
-| Hard Drive | 120 | uncommon | 0.5 kg | 4 | office, server room |
+| Hard Drive | 120 | uncommon | 0.5 kg | 4 | office, server room, industrial |
 | Game Handheld | 190 | rare | 0.3 kg | 2 | house |
-| Photo Camera | 240 | rare | 0.8 kg | 1 | office, house |
-| Processor | 280 | rare | 0.03 kg | 8 | server room |
+| Photo Camera | 240 | rare | 0.8 kg | 1 | office, house, outdoors |
+| Processor | 280 | rare | 0.03 kg | 8 | server room, industrial |
 | Laptop | 380 | rare | 1.8 kg | 1 | office |
-| Graphics Card | 850 | epic | 1.2 kg | 1 | server room |
+| Graphics Card | 850 | epic | 1.2 kg | 1 | server room, industrial |
 
 ### Valuables
 
 | Item | Value | Rarity | Weight | Stack | Found in |
 |---|---|---|---|---|---|
-| Old Silver Coin | 26 | common | 0.02 kg | 16 | house, shop, manor, bank |
+| Old Silver Coin | 26 | common | 0.02 kg | 16 | house, shop, manor, bank, industrial, outdoors |
 | Silver Spoons | 75 | uncommon | 0.2 kg | 8 | house, manor |
-| Gold Ring | 130 | uncommon | 0.01 kg | 8 | house, shop, manor |
+| Gold Ring | 130 | uncommon | 0.01 kg | 8 | house, shop, manor, outdoors |
 | Silver Candlestick | 120 | uncommon | 0.8 kg | 2 | manor |
 | Wristwatch | 140 | uncommon | 0.1 kg | 4 | house, shop, manor |
 | Pearl Necklace | 260 | rare | 0.05 kg | 4 | house, shop, manor |
@@ -160,18 +193,18 @@ The eight pieces of the collection can stand on a shelf in the hideout. The firs
 
 | Item | Value | Rarity | Weight | Stack | Found in |
 |---|---|---|---|---|---|
-| Unit Patch | 15 | common | 0.02 kg | 16 | barracks, checkpoint, crash site |
-| Dog Tags | 24 | common | 0.02 kg | 16 | barracks, checkpoint, bunker, crash site |
-| Soldier's ID Card | 20 | common | 0.01 kg | 16 | barracks, checkpoint, bunker, crash site |
-| Marked Map | 70 | uncommon | 0.05 kg | 4 | barracks, checkpoint |
+| Unit Patch | 15 | common | 0.02 kg | 16 | barracks, checkpoint, crash site, outdoors |
+| Dog Tags | 24 | common | 0.02 kg | 16 | barracks, checkpoint, bunker, crash site, industrial, outdoors |
+| Soldier's ID Card | 20 | common | 0.01 kg | 16 | barracks, checkpoint, bunker, crash site, industrial, outdoors |
+| Marked Map | 70 | uncommon | 0.05 kg | 4 | barracks, checkpoint, industrial, outdoors |
 | Code Book | 110 | uncommon | 0.2 kg | 4 | barracks, bunker |
 | Service Medal | 125 | uncommon | 0.05 kg | 8 | barracks, checkpoint |
-| Film Canister | 95 | uncommon | 0.05 kg | 8 | barracks, bunker, crash site |
-| Aerial Photos | 210 | rare | 0.1 kg | 4 | bunker |
+| Film Canister | 95 | uncommon | 0.05 kg | 8 | barracks, bunker, crash site, industrial, outdoors |
+| Aerial Photos | 210 | rare | 0.1 kg | 4 | bunker, outdoors |
 | Sealed Orders | 290 | rare | 0.2 kg | 4 | bunker |
 | Security Key Card | 340 | rare | 0.01 kg | 4 | bunker |
-| Encrypted Drive | 520 | rare | 0.2 kg | 2 | bunker, server room |
-| Flight Recorder | 950 | epic | 4.5 kg | 1 | crash site, bunker |
+| Encrypted Drive | 520 | rare | 0.2 kg | 2 | bunker, server room, industrial |
+| Flight Recorder | 950 | epic | 4.5 kg | 1 | crash site, bunker, outdoors |
 | Sealed Case | 1400 | epic | 3 kg | 1 | bunker |
 
 ### Collection
@@ -179,10 +212,10 @@ The eight pieces of the collection can stand on a shelf in the hideout. The firs
 | Item | Value | Rarity | Weight | Stack | Found in |
 |---|---|---|---|---|---|
 | Golden Duck | 2200 | epic | 0.9 kg | 1 | manor, bank, bunker |
-| Tin Robot | 1300 | epic | 0.7 kg | 1 | manor, bank, bunker |
+| Tin Robot | 1300 | epic | 0.7 kg | 1 | manor, bank, bunker, industrial |
 | Ivory Chess King | 1200 | epic | 0.3 kg | 1 | manor, bank, bunker |
 | Ship in a Bottle | 1500 | epic | 0.8 kg | 1 | manor, bank, bunker |
 | Brass Globe | 1700 | epic | 2.2 kg | 1 | manor, bank, bunker |
 | Crystal Skull | 2500 | epic | 1.9 kg | 1 | manor, bank, bunker |
 | Toy Locomotive | 1600 | epic | 1.1 kg | 1 | manor, bank, bunker |
-| Star Stone | 2000 | epic | 1.4 kg | 1 | crash site |
+| Star Stone | 2000 | epic | 1.4 kg | 1 | crash site, outdoors |

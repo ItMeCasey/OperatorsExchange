@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,open=false": {
+   "model": "oe:block/safe"
+  },
+  "facing=west,open=false": {
+   "model": "oe:block/safe",
+   "y": 90
+  },
+  "facing=north,open=false": {
+   "model": "oe:block/safe",
+   "y": 180
+  },
+  "facing=east,open=false": {
+   "model": "oe:block/safe",
+   "y": 270
+  },
+  "facing=south,open=true": {
+   "model": "oe:block/safe_open"
+  },
+  "facing=west,open=true": {
+   "model": "oe:block/safe_open",
+   "y": 90
+  },
+  "facing=north,open=true": {
+   "model": "oe:block/safe_open",
+   "y": 180
+  },
+  "facing=east,open=true": {
+   "model": "oe:block/safe_open",
+   "y": 270
+  }
+ }
+}

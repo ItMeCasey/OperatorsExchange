@@ -1,0 +1,60 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:calculator",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:paperback",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_stick",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:code_book",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:aerial_photos",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sealed_orders",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 60
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/filing_cabinet"
+}

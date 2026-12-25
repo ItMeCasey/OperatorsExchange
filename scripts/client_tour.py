@@ -2,6 +2,7 @@
 
 The client runs through the studio's isolated launcher (its own hidden Windows desktop) and quits by itself when the tour ends.
 With the word armory, Operator's Armory runs beside the mod; its folder lies beside this one and is built.
+With the word finds only the containers and what lies around are shown.
 """
 import os
 import subprocess
@@ -36,7 +37,7 @@ def launcher(*args):
 
 if LOG.exists():
     LOG.unlink()
-launcher("-Run", "-RunDir", str(RUN), "-Command", f'cd /d "{FOLDER}" && set "OE_TOUR=1"&& set "OE_RUN=run/tour"&& {GRADLE} runClient -PdevTools{jars} --no-daemon')
+launcher("-Run", "-RunDir", str(RUN), "-Command", f'cd /d "{FOLDER}" && set "OE_TOUR={"finds" if "finds" in sys.argv else 1}"&& set "OE_RUN=run/tour"&& {GRADLE} runClient -PdevTools{jars} --no-daemon')
 result = 1
 read = lambda: LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 try:

@@ -17,6 +17,10 @@
  "gui.oe.price": "Price %s",
  "gui.oe.standing": "%s / %s",
  "gui.oe.orders": "On the way",
+ "gui.oe.empty": "Empty",
+ "gui.oe.place": "Place",
+ "gui.oe.refill_minutes": "Refill Minutes",
+ "gui.oe.no_place": "None",
  "message.oe.no_signal": "No signal",
  "message.oe.not_yours": "Belongs to %s",
  "message.oe.arrived": "Your order has arrived",
@@ -29,5 +33,6 @@
  "oe.configuration.refillHours": "Refill Hours",
  "oe.configuration.priceFactor": "Price Factor",
  "oe.configuration.pricesDrift": "Prices Drift",
- "oe.configuration.worldLoot": "World Loot"
+ "oe.configuration.worldLoot": "World Loot",
+ "oe.configuration.searchTime": "Search Time"
 }

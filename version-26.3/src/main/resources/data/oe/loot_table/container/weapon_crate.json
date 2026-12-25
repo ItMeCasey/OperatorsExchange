@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:code_book",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:service_medal",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:encrypted_drive",
+     "weight": 9
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/weapon_crate"
+}

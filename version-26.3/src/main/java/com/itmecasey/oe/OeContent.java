@@ -6,6 +6,10 @@ import com.itmecasey.oe.block.CrateBlockEntity;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.block.ShelfBlock;
 import com.itmecasey.oe.block.ShelfBlockEntity;
+import com.itmecasey.oe.find.FindBlock;
+import com.itmecasey.oe.find.FindBlockEntity;
+import com.itmecasey.oe.find.FindEntity;
+import com.itmecasey.oe.find.SearchedEntity;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -13,6 +17,8 @@ import java.util.Locale;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -29,11 +35,18 @@ public final class OeContent {
         .lightLevel(state -> state.getValue(ShelfBlock.LIT) ? 10 : 0));
     public static final CrateBlock CRATE = new CrateBlock(block("crate").strength(-1, 3_600_000).sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));
 
+    /** What can be searched in a raid, by kind. Nothing a player does breaks it. */
+    public static final Map<String, FindBlock> FINDS = new LinkedHashMap<>();
     /** From the smallest to the largest. */
     public static final List<Item> MONEY = new ArrayList<>();
     public static final Map<String, Item> ITEMS = new LinkedHashMap<>();
     private static BlockEntityType<ShelfBlockEntity> shelfType;
     private static BlockEntityType<CrateBlockEntity> crateType;
+    private static BlockEntityType<FindBlockEntity> findType;
+    public static final EntityType<FindEntity> FIND = EntityType.Builder.<FindEntity>of(FindEntity::new, MobCategory.MISC).sized(.25F, .25F).fireImmune().noLootTable().clientTrackingRange(4).updateInterval(Integer.MAX_VALUE)
+        .build(ResourceKey.create(Registries.ENTITY_TYPE, Ids.id("find")));
+    public static final EntityType<SearchedEntity> SEARCHED = EntityType.Builder.<SearchedEntity>of(SearchedEntity::new, MobCategory.MISC).sized(0, 0).fireImmune().noLootTable().noSummon().clientTrackingRange(2).updateInterval(Integer.MAX_VALUE)
+        .build(ResourceKey.create(Registries.ENTITY_TYPE, Ids.id("searched")));
 
     static {
         Catalog.MONEY.forEach((id, stack) -> {
@@ -42,8 +55,18 @@ public final class OeContent {
             ITEMS.put(id, item);
         });
         Catalog.LOOT.forEach((id, loot) -> ITEMS.put(id, new Item(item(id).stacksTo(loot.stack()).rarity(Rarity.valueOf(loot.rarity().toUpperCase(Locale.ROOT))))));
+        for (String kind : Catalog.findBlocks()) {
+            SoundType sound = switch (Catalog.FINDS.get(kind).sound()) {
+                case "metal" -> SoundType.METAL;
+                case "wood" -> SoundType.WOOD;
+                default -> SoundType.WOOL;
+            };
+            BlockBehaviour.Properties properties = block(kind).strength(-1, 3_600_000).sound(sound).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE);
+            FINDS.put(kind, new FindBlock(kind, kind.equals("jacket") ? properties.noCollision() : properties));
+        }
         ITEMS.put("radio", new BlockItem(RADIO, item("radio").useBlockDescriptionPrefix()));
         ITEMS.put("shelf", new BlockItem(SHELF, item("shelf").useBlockDescriptionPrefix()));
+        FINDS.forEach((kind, block) -> ITEMS.put(kind, new BlockItem(block, item(kind).useBlockDescriptionPrefix())));
     }
 
     private OeContent() {
@@ -81,5 +104,12 @@ public final class OeContent {
             crateType = BarelyCoreRegistrations.blockEntityType(CrateBlockEntity::new, CRATE);
         }
         return crateType;
+    }
+
+    public static BlockEntityType<FindBlockEntity> findType() {
+        if (findType == null) {
+            findType = BarelyCoreRegistrations.blockEntityType(FindBlockEntity::new, FINDS.values().toArray(Block[]::new));
+        }
+        return findType;
     }
 }

@@ -1,0 +1,55 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toilet_paper",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:playing_cards",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:mug",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 60
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/trash"
+}

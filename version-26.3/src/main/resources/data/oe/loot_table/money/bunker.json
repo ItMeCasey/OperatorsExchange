@@ -8,31 +8,27 @@
      "type": "minecraft:item",
      "name": "oe:coin",
      "weight": 3,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 8,
-        "max": 30
-       }
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 8,
+       "max": 30
       }
-     ]
+     }
     },
     {
      "type": "minecraft:item",
      "name": "oe:note",
      "weight": 2,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 4
-       }
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 4
       }
-     ]
+     }
     }
    ]
   }

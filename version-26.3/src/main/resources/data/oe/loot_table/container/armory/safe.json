@@ -1,0 +1,381 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 1
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oa:micro_dot",
+     "weight": 599
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:tube_dot",
+     "weight": 522
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:holo_sight",
+     "weight": 456
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:magnifier",
+     "weight": 482
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:prism_scope",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:scope",
+     "weight": 340
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:long_scope",
+     "weight": 241
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:m9c_frame",
+     "weight": 174,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.35
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:m9c_frame",
+     "weight": 174,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.55
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:m9c_frame",
+     "weight": 174,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.75
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:r6_frame",
+     "weight": 159,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:r6_barrel_medium"
+        },
+        "cylinder": {
+         "part": "oa:r6_cylinder"
+        },
+        "grip": {
+         "part": "oa:r6_grip_wood"
+        }
+       },
+       "oa:state": {
+        "wear": 0.35
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:r6_frame",
+     "weight": 159,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:r6_barrel_medium"
+        },
+        "cylinder": {
+         "part": "oa:r6_cylinder"
+        },
+        "grip": {
+         "part": "oa:r6_grip_wood"
+        }
+       },
+       "oa:state": {
+        "wear": 0.55
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:r6_frame",
+     "weight": 159,
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:r6_barrel_medium"
+        },
+        "cylinder": {
+         "part": "oa:r6_cylinder"
+        },
+        "grip": {
+         "part": "oa:r6_grip_wood"
+        }
+       },
+       "oa:state": {
+        "wear": 0.75
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_fmj",
+     "weight": 111
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_jhp",
+     "weight": 73
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_subsonic",
+     "weight": 73
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_tracer",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_hot",
+     "weight": 69
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_9_ap",
+     "weight": 53
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_fmj",
+     "weight": 71
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_jhp",
+     "weight": 46
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_subsonic",
+     "weight": 46
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_tracer",
+     "weight": 51
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_match",
+     "weight": 37
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_556_ap",
+     "weight": 34
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_fmj",
+     "weight": 75
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_jhp",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_subsonic",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_tracer",
+     "weight": 54
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762_ap",
+     "weight": 36
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_fmj",
+     "weight": 53
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_jhp",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_subsonic",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_tracer",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_match",
+     "weight": 28
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_762x51_ap",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_fmj",
+     "weight": 86
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_light",
+     "weight": 75
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_shot",
+     "weight": 65
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_jhp",
+     "weight": 57
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_hot",
+     "weight": 53
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_357_ap",
+     "weight": 41
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_bird",
+     "weight": 101
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_buck",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_buck4",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_slug",
+     "weight": 58
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_flechette",
+     "weight": 43
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:box_12_apslug",
+     "weight": 39
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/armory/safe"
+}

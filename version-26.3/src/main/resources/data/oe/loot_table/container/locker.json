@@ -1,0 +1,65 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:earphones",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:smartphone",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:service_medal",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cassette_player",
+     "weight": 26
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/locker"
+}

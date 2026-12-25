@@ -1,0 +1,136 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oa:beanie",
+     "weight": 853
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:balaclava",
+     "weight": 853
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:boonie_hat",
+     "weight": 713
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_cap",
+     "weight": 853
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shemagh",
+     "weight": 713
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_boots",
+     "weight": 354
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_shirt",
+     "weight": 410
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_trousers",
+     "weight": 410
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_jacket",
+     "weight": 296
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:tactical_gloves",
+     "weight": 545
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:magazine_pouch",
+     "weight": 133
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:grenade_pouch",
+     "weight": 154
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shell_pouch",
+     "weight": 154
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:light_rig",
+     "weight": 89
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shell_rig",
+     "weight": 64
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:assault_rig",
+     "weight": 51
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:patrol_armored_rig",
+     "weight": 27
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:breacher_armored_rig",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:sling_bag",
+     "weight": 154
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:day_pack",
+     "weight": 78
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:assault_pack",
+     "weight": 45
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_rucksack",
+     "weight": 27
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:soft_vest",
+     "weight": 1000
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/armory/wardrobe"
+}

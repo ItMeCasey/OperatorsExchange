@@ -57,19 +57,26 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 **Finding loot in a normal world**
 - 1 to 3 pieces, or a little money, in the chests of villages, mineshafts, strongholds, ships, mansions, bastions, cities and so on; the better the building the rarer. Pillagers and other illagers sometimes drop some. No other monsters. A setting turns it off.
 
+**Containers in raids**
+- Twelve that stand on their own: toolbox, supply crate, weapon crate, ammo can, medical case, safe, duffel bag, suitcase, briefcase, cash register, jacket on a hook and buried stash. Shut and open; they stay open once searched. Eight kinds of furniture on Operator's Theater's maps can be searched too: filing cabinets, lockers, drawers, wardrobes, fridges, electrical cabinets, trash and car trunks. Only those Theater drew for this raid open.
+- Used, a container opens at once, but what is in it is hidden and comes to light one after another, the rarer the slower. It goes on only while somebody has it open, more people are not faster, and what was found stays there for everybody. It can be heard. A setting scales the time, 0 is at once.
+- The contents fit the kind and the place, with Operator's Armory's gear by kind: gun parts and sometimes a worn gun in weapon crates, rounds and magazines in ammo cans, rigs and armor in supply crates. Medical cases hold military and household things until the Medical mod exists. Only things come out; nothing goes in.
+- Loose loot lies on floors and tables as a model at its real size, does not move or vanish, and is taken by using it.
+- Trading stays closed in raids; containers work there.
+- For map makers the containers are in the creative tab. Used while sneaking in creative mode, a small screen sets which place it counts as and after how many minutes it is filled again. They are not part of normal world generation, and no player can break them.
+
 **The shelf**
 - The first of each piece counts for its owner: every trader pays 2%, 4%, 4% and 8% more with 2, 4, 6 and 8 pieces, prices recover half again as fast from 6, and it is lit with all 8. A piece taken down takes its bonus along. While pieces are on it, only the owner can take them or break the shelf, and explosions do nothing to it.
 
 **Data:** items, values, traders, stock, prices, levels, swaps and loot places are datapack JSON. A server can scale all prices with one setting.
 
 ## First iteration
-The full trading loop on NeoForge 26.3: all loot and money, radio, crate, trading screen with portraits, selling with drift, buying and stock, levels, swaps, shelf, chest loot and illager drops, the raid check, and Operator's Armory's gear when it is installed. A price for every piece of Armory gear, with a test that nothing bought, swapped or made from bought things can be sold at a profit. Unit tests and a headless self test, including a try at every kind of trade in a raid.
+The full trading loop on NeoForge 26.3: all loot and money, radio, crate, trading screen with portraits, selling with drift, buying and stock, levels, swaps, shelf, chest loot and illager drops, the raid check, and Operator's Armory's gear when it is installed. Then the loot containers and loose loot for raids. A price for every piece of Armory gear, with a test that nothing bought, swapped or made from bought things can be sold at a profit. Unit tests and a headless self test, including a try at every kind of trade in a raid.
 
 ## Later
 - Recipe viewers and scripting (before the first release, after Casey has played).
 - The hideout telephone, hideout stock and Medical stock, once those mods exist.
 - Setting loot down in the world as 3D models, once Operator's Armory can do it. Sizes and positions for every item are ready.
-- Loot containers for raids (toolbox, crates, safe, bags, jacket, stash and so on, and the cabinets and lockers already on the maps), filled from this mod's loot places. Theater marks where they can stand in `data/ot/raid_loot/<map>.json` and hands over the spots a raid drew through `RaidLoot.onPlace(placer)`; the places "industrial" and "outdoors" need loot tables here. Written down in Theater's plan and reported by the session that builds the maps as Casey's decision of 2026-12-24; ask Casey before starting it.
 - Theater's van extract paid in scrip, and this mod's items in Theater's loot tables. Both are changes in Theater.
 - Sounds, picked by Casey. 26.4 and other loaders together with Armory and Theater.
 
@@ -113,6 +120,11 @@ The full trading loop on NeoForge 26.3: all loot and money, radio, crate, tradin
 - Q: Who can open the crate? A: Only the buyer.
 - Q: How do traders look? A: Pixel portraits.
 - Q: First version? A: The full trading loop.
+- Q: Which mod has the loot containers? A: This one (2026-12-25).
+- Q: How does searching work? A: Item by item.
+- Q: What is in them? A: Loot, and Operator's Armory's gear by kind.
+- Q: How does loose loot look? A: The 3D model lying there.
+- Q: Containers outside of raids? A: Creative blocks for map makers.
 
 ## Compatibility (required for the first release)
 

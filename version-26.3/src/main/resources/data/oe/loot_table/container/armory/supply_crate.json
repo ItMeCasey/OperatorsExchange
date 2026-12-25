@@ -1,0 +1,236 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oa:magazine_pouch",
+     "weight": 534
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:grenade_pouch",
+     "weight": 618
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shell_pouch",
+     "weight": 618
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:light_rig",
+     "weight": 355
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shell_rig",
+     "weight": 257
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:assault_rig",
+     "weight": 204
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:patrol_armored_rig",
+     "weight": 110
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:breacher_armored_rig",
+     "weight": 85
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:sling_bag",
+     "weight": 618
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:day_pack",
+     "weight": 314
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:assault_pack",
+     "weight": 180
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_rucksack",
+     "weight": 110
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:soft_vest",
+     "weight": 164
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:assault_vest",
+     "weight": 77
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:plate_carrier",
+     "weight": 94
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:plate_steel",
+     "weight": 208
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:plate_poly",
+     "weight": 185
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:plate_ceramic",
+     "weight": 129
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:plate_ceramic_heavy",
+     "weight": 68
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:side_plates_steel",
+     "weight": 279
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:side_plates_ceramic",
+     "weight": 176
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:neck_guard",
+     "weight": 386
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shoulder_pads",
+     "weight": 341
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:groin_guard",
+     "weight": 386
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:thigh_guards",
+     "weight": 362
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:knee_guards",
+     "weight": 486
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:bump_helmet",
+     "weight": 214
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:ballistic_helmet",
+     "weight": 85
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:heavy_helmet",
+     "weight": 50
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:visor",
+     "weight": 164
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:face_shield",
+     "weight": 147
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:beanie",
+     "weight": 426
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:balaclava",
+     "weight": 426
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:boonie_hat",
+     "weight": 357
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_cap",
+     "weight": 426
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:shemagh",
+     "weight": 357
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_boots",
+     "weight": 177
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_shirt",
+     "weight": 205
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:combat_trousers",
+     "weight": 205
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:field_jacket",
+     "weight": 148
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:tactical_gloves",
+     "weight": 273
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:cleaning_kit",
+     "weight": 663
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oa:armor_repair_kit",
+     "weight": 337
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/armory/supply_crate"
+}

@@ -1,0 +1,60 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:umbrella",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_car",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:speaker",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cassette_player",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:photo_camera",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flight_recorder",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/trunk"
+}

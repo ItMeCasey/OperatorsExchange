@@ -1,0 +1,106 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:mug",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:steel_lighter",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cassette_player",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:speaker",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_module",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:hard_drive",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:processor",
+     "weight": 13
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:graphics_card",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 88
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 38
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:encrypted_drive",
+     "weight": 13
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:tin_robot",
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/industrial"
+}

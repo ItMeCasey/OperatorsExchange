@@ -9,6 +9,7 @@ Spend: none
 
 ## First iteration
 - [x] Feature code (w:5)
+- [x] Loot containers, searching and loose loot for raids (w:4)
 - [x] Unit tests and headless self test pass locally (w:2)
 - [ ] Casey has played it and approved it (w:1)
 

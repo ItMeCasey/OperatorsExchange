@@ -1,0 +1,75 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_chain",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_bar",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sealed_orders",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:key_card",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:encrypted_drive",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gemstone",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_watch",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_bar",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/safe"
+}

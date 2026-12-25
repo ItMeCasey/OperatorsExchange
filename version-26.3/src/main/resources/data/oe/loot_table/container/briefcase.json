@@ -1,0 +1,70 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:calculator",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:smartphone",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_stick",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:hard_drive",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:laptop",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:code_book",
+     "weight": 26
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sealed_orders",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:key_card",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_watch",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:container/briefcase"
+}

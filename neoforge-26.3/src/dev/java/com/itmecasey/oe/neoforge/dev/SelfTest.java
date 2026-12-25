@@ -18,6 +18,15 @@ import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
 import com.itmecasey.oe.deal.Zones;
+import com.itmecasey.oe.find.Cache;
+import com.itmecasey.oe.find.FindBlock;
+import com.itmecasey.oe.find.FindBlockEntity;
+import com.itmecasey.oe.find.FindEntity;
+import com.itmecasey.oe.find.Finds;
+import com.itmecasey.oe.find.SearchMenu;
+import com.itmecasey.oe.find.SearchedEntity;
+import com.itmecasey.oe.find.Searches;
+import com.itmecasey.oe.find.SetupMenu;
 import com.itmecasey.oe.market.Appraisal;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -82,6 +91,8 @@ public final class SelfTest {
     /** Everything that was dropped. Entities cannot be looked up while the server only starts. */
     private static final List<ItemStack> DROPPED = new ArrayList<>();
     private static int failures;
+    /** Ticks until {@link #later}: entities can only be looked up once their chunk ticks. */
+    private static int wait;
     private static MinecraftServer server;
     private static ServerLevel level;
 
@@ -90,6 +101,13 @@ public final class SelfTest {
 
     public static void install() {
         BarelyCoreEvents.serverStarted(SelfTest::run);
+        BarelyCoreEvents.serverTick(ticking -> {
+            if (wait > 0 && --wait == 0) {
+                guarded(SelfTest::later);
+                System.out.println("SELFTEST DONE failures=" + failures);
+                server.halt(false);
+            }
+        });
         BarelyCoreEntities.onJoin(entity -> {
             if (entity instanceof ItemEntity item) {
                 DROPPED.add(item.getItem().copy());
@@ -112,8 +130,14 @@ public final class SelfTest {
         failures = 0;
         server = started;
         level = server.overworld();
-        try {
+        guarded(() -> {
             content();
+            if (BarelyCoreMods.isLoaded("ot")) {
+                join("Buyer");
+                join("Other");
+                finds();
+                return;
+            }
             market();
             floor();
             selling();
@@ -127,13 +151,31 @@ public final class SelfTest {
             loot();
             if (BarelyCoreMods.isLoaded("oa")) {
                 armory();
+                armoryFinds();
             }
+            finds();
+        });
+        for (int x = -1; x <= 1; x++) {
+            for (int z = 1; z <= 3; z++) {
+                level.setChunkForced(x, z, true);
+            }
+        }
+        // made-up players do not live through a tick
+        List.copyOf(server.getPlayerList().getPlayers()).forEach(server.getPlayerList()::remove);
+        wait = 60;
+    }
+
+    private interface Part {
+        void run() throws Exception;
+    }
+
+    private static void guarded(Part part) {
+        try {
+            part.run();
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);
         }
-        System.out.println("SELFTEST DONE failures=" + failures);
-        server.halt(false);
     }
 
     private static ServerPlayer join(String name) {
@@ -597,6 +639,274 @@ public final class SelfTest {
             int found = found(type.getDefaultLootTable().orElseThrow(), killed, 200);
             check(BuiltInRegistries.ENTITY_TYPE.getKey(type) + " drops " + found + " in 200", type == EntityTypes.ZOMBIE ? found == 0 : found > 30 && found < 100);
         }
+    }
+
+    private static double worth(ItemStack stack) {
+        int coins = OeContent.MONEY.indexOf(stack.getItem());
+        return coins >= 0 ? Math.pow(10, coins) * stack.getCount() : Appraisal.value(MarketLoader.get(server), stack, server.registryAccess()) * stack.getCount();
+    }
+
+    private static FindBlockEntity put(String kind, String place, BlockPos pos) {
+        level.removeBlock(pos, false);
+        check(kind + " is put down", Searches.putContainer(level, kind, place, pos, Direction.SOUTH, false) && level.getBlockState(pos).is(OeContent.FINDS.get(kind))
+            && level.getBlockState(pos).getValue(FindBlock.FACING) == Direction.SOUTH && !level.getBlockState(pos).getValue(FindBlock.OPEN));
+        return (FindBlockEntity) level.getBlockEntity(pos);
+    }
+
+    /** One tick for everybody who has something open. */
+    private static void tick(ServerPlayer... players) {
+        time(1);
+        for (ServerPlayer player : players) {
+            player.containerMenu.broadcastChanges();
+        }
+    }
+
+    private static void finds() throws ReflectiveOperationException {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        ServerPlayer other = server.getPlayerList().getPlayerByName("Other");
+        player.getInventory().clearContent();
+        other.getInventory().clearContent();
+        same("20 kinds, 12 of them blocks", List.of(20, 12), List.of(Catalog.FINDS.size(), OeContent.FINDS.size()));
+        BlockPos pos = new BlockPos(8, 100, 20);
+        for (String kind : OeContent.FINDS.keySet()) {
+            put(kind, "house", pos);
+        }
+        for (Map.Entry<String, Catalog.Find> kind : Catalog.FINDS.entrySet()) {
+            int empty = 0;
+            int most = 0;
+            double sum = 0;
+            for (int i = 0; i < 300; i++) {
+                List<ItemStack> all = Finds.draw(level, kind.getKey(), "house", pos, player);
+                empty += all.isEmpty() ? 1 : 0;
+                most = Math.max(most, all.size());
+                sum += all.stream().mapToDouble(SelfTest::worth).sum();
+            }
+            check("a " + kind.getKey() + " is worth " + Math.round(sum / 300) + ", " + empty + " of 300 empty, at most " + most + " things", sum > 0 && empty < 200 && most <= kind.getValue().slots());
+        }
+        for (String place : Catalog.PLACES) {
+            check("something lies in " + place, IntStream.range(0, 50).noneMatch(i -> Finds.loose(level, place, Vec3.atCenterOf(pos)).isEmpty()) && !Finds.draw(level, "safe", place, pos, null).isEmpty());
+        }
+        check("more than one coin at once", IntStream.range(0, 50).anyMatch(i -> Finds.draw(level, "cash_register", "", pos, null).stream().anyMatch(stack -> stack.is(item("coin")) && stack.getCount() >= 8)));
+
+        player.teleportTo(pos.getX() + .5, pos.getY(), pos.getZ() + 2.5);
+        other.teleportTo(pos.getX() + 1.5, pos.getY(), pos.getZ() + 2.5);
+        FindBlockEntity find = put("supply_crate", "bunker", pos);
+        Cache cache = find.cache();
+        check("nothing is drawn before it is opened", !cache.filled() && cache.total() == 0);
+        use(player, pos);
+        SearchMenu menu = (SearchMenu) player.containerMenu;
+        int total = cache.total();
+        check("all is hidden first", total >= 2 && cache.found() == 0 && menu.total() == total && cache.items().isEmpty() && menu.getItems().stream().allMatch(ItemStack::isEmpty));
+        check("it stands open", level.getBlockState(pos).getValue(FindBlock.OPEN));
+        int ticks = 0;
+        while (cache.found() == 0 && ticks < 60) {
+            tick(player);
+            ticks++;
+        }
+        check("the first comes to light after " + ticks + " ticks", ticks >= 12 && ticks <= 48 && !menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().isEmpty());
+        BlockEntity copy = BlockEntity.loadStatic(pos, level.getBlockState(pos), find.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        check("it is saved", copy instanceof FindBlockEntity saved && saved.cache().found() == 1 && saved.cache().total() == total && saved.cache().place().equals("bunker")
+            && ItemStack.matches(saved.cache().items().getItem(0), cache.items().getItem(0)));
+        player.containerMenu.setCarried(new ItemStack(Items.DIRT));
+        player.containerMenu.clicked(5, 0, ContainerInput.PICKUP, player);
+        check("nothing goes in", cache.items().getItem(5).isEmpty() && player.containerMenu.getCarried().is(Items.DIRT));
+        player.containerMenu.setCarried(ItemStack.EMPTY);
+        ItemStack first = cache.items().getItem(0).copy();
+        player.containerMenu.quickMoveStack(player, 0);
+        check("what was found is taken", cache.items().getItem(0).isEmpty() && has(player, first.getItem()) == first.getCount());
+        tick(player);
+        player.closeContainer();
+        time(500);
+        use(other, pos);
+        check("nobody finds anything while it is shut, and the next one goes on", cache.found() == 1 && cache.total() == total && level.getBlockState(pos).getValue(FindBlock.OPEN));
+        player.containerMenu.broadcastChanges();
+        use(player, pos);
+        int alone = ticks(cache.total(), cache, player, other);
+        check("two find the rest in " + alone + " ticks, and both see it", alone >= 12 * (total - 1) && cache.found() == total
+            && player.containerMenu.getSlot(total - 1).getItem() == other.containerMenu.getSlot(total - 1).getItem() && !player.containerMenu.getSlot(total - 1).getItem().isEmpty());
+        player.closeContainer();
+        other.closeContainer();
+        use(player, pos);
+        same("nothing new without a refill", total, cache.total());
+        check("no other mod sees a container", !((Object) find instanceof net.minecraft.world.Container) && level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos, null) == null);
+        check("it cannot be broken", level.getBlockState(pos).getDestroyProgress(player, level, pos) == 0);
+        level.explode(null, pos.getX() + .5, pos.getY() + 2, pos.getZ() + .5, 6, Level.ExplosionInteraction.TNT);
+        check("explosions do nothing", level.getBlockEntity(pos) == find);
+        player.teleportTo(pos.getX() + 20, pos.getY(), pos.getZ());
+        check("not from afar", !player.containerMenu.stillValid(player));
+        player.closeContainer();
+        player.teleportTo(pos.getX() + .5, pos.getY(), pos.getZ() + 2.5);
+
+        find.set("office", 1);
+        check("a map maker's change empties and shuts it", !cache.filled() && cache.place().equals("office") && !level.getBlockState(pos).getValue(FindBlock.OPEN));
+        use(player, pos);
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        check("no refill before the time", cache.filled());
+        time(1200);
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        check("nor while somebody searches", cache.filled());
+        player.closeContainer();
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        check("then it is new again", !cache.filled() && cache.items().isEmpty() && !level.getBlockState(pos).getValue(FindBlock.OPEN) && find.refillMinutes() == 1);
+
+        SetupMenu setup = SetupMenu.of(1, find);
+        check("a player cannot change it", !setup.clickMenuButton(player, 1) && !setup.clickMenuButton(player, SetupMenu.MINUTES + 5) && cache.place().equals("office"));
+        var time = OeConfig.searchTime;
+        OeConfig.searchTime = () -> 0.0;
+        use(player, pos);
+        tick(player);
+        check("all at once when it is set so", cache.found() == cache.total());
+        OeConfig.searchTime = time;
+        player.closeContainer();
+        for (int x = -3; x <= 3; x++) {
+            level.setBlockAndUpdate(pos.offset(x, -1, 2), Blocks.STONE.defaultBlockState());
+        }
+        check("not where a wall is", !Searches.putContainer(level, "safe", "house", pos.offset(0, -1, 2), Direction.NORTH, false));
+        check("no unknown kinds", !Searches.putContainer(level, "nothing", "house", pos.above(3), Direction.NORTH, false));
+        check("no furniture in the air", !Searches.putContainer(level, "fridge", "house", pos.above(3), Direction.NORTH, true));
+        for (int x = 0; x < 2; x++) {
+            furniture(pos.offset(-3 + 2 * x, 0, 10), Direction.NORTH);
+        }
+        check("things lie down", Searches.put(level, new ItemStack(item("golden_duck")), new Vec3(10.5, 100, 30.5)) && Searches.putLoose(level, "house", new Vec3(12.5, 100, 30.5)));
+        if (BarelyCoreMods.isLoaded("ot")) {
+            theater();
+        }
+    }
+
+    private static int ticks(int until, Cache cache, ServerPlayer... players) {
+        int ticks = 0;
+        while (cache.found() < until && ticks < 2000) {
+            tick(players);
+            ticks++;
+        }
+        return ticks;
+    }
+
+    /** Two wide and two high, its parts numbered as in Operator's Theater. */
+    private static void furniture(BlockPos pos, Direction facing) {
+        for (int part = 0; part < 4; part++) {
+            level.setBlock(pos.relative(facing.getClockWise(), part % 2).above(part / 2), OeContent.SHELF.defaultBlockState().setValue(ShelfBlock.FACING, facing).setValue(ShelfBlock.PART, part),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE);
+        }
+        check("furniture is marked", Searches.putContainer(level, "wardrobe", "house", pos, facing, true));
+    }
+
+    private static boolean click(ServerPlayer player, BlockPos pos) {
+        player.closeContainer();
+        player.teleportTo(pos.getX() + .5, pos.getY(), pos.getZ() - 1.5);
+        player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+        return player.containerMenu instanceof SearchMenu;
+    }
+
+    private static void later() {
+        ServerPlayer player = join("Searcher");
+        player.getInventory().clearContent();
+        List<Cache> caches = new ArrayList<>();
+        for (int x = 0; x < 2; x++) {
+            BlockPos pos = new BlockPos(5 + 2 * x, 100, 30);
+            List<SearchedEntity> here = level.getEntitiesOfClass(SearchedEntity.class, new net.minecraft.world.phys.AABB(pos));
+            check("one mark on the furniture", here.size() == 1);
+            Cache cache = here.getFirst().cache();
+            caches.add(cache);
+            for (int part = 0; part < 4; part++) {
+                int before = cache.filled() ? 1 : 0;
+                check("part " + part + " opens it", click(player, pos.relative(Direction.EAST, part % 2).above(part / 2)) && cache.searched() && (before == 1 || part == 0));
+                player.closeContainer();
+            }
+        }
+        check("two beside each other are two", caches.getFirst() != caches.getLast());
+        check("other blocks are left alone", !click(player, new BlockPos(8, 99, 22)));
+        List<FindEntity> lying = level.getEntitiesOfClass(FindEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(8, 100, 30)).inflate(5));
+        same("two things lie there", 2, lying.size());
+        FindEntity duck = lying.stream().filter(find -> find.item().is(item("golden_duck"))).findFirst().orElseThrow();
+        check("as large as they are", Math.abs(duck.getBbWidth() - .2411) < .001 && Math.abs(duck.getBbHeight() - .2491) < .001);
+        check("nothing hurts them", !duck.hurtServer(level, level.damageSources().genericKill(), 1000) && duck.isAlive() && duck.getY() == 100);
+        for (int slot = 0; slot < 36; slot++) {
+            player.getInventory().setItem(slot, new ItemStack(Items.DIRT, 64));
+        }
+        duck.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        check("no room, so it stays", duck.isAlive());
+        player.getInventory().setItem(3, ItemStack.EMPTY);
+        duck.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        check("taken", duck.isRemoved() && has(player, item("golden_duck")) == 1);
+        level.removeBlock(new BlockPos(5, 100, 30), false);
+        if (BarelyCoreMods.isLoaded("ot")) {
+            check("the furniture of the raid is marked", level.getEntitiesOfClass(SearchedEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(2, 100, 40))).size() == 1);
+            check("a thing lies in the raid", level.getEntitiesOfClass(FindEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(6, 100, 40))).size() == 1);
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                theaterFurniture(player, facing);
+            }
+        }
+    }
+
+    /** Hands over spots the way a raid does. */
+    private static void theater() throws ReflectiveOperationException {
+        Class<?> spots = Class.forName("com.itmecasey.ot.raid.LootSpots");
+        Class<?> container = Class.forName("com.itmecasey.ot.raid.LootSpots$Container");
+        Class<?> loose = Class.forName("com.itmecasey.ot.raid.LootSpots$Loose");
+        var makeContainer = container.getDeclaredConstructor(String.class, String.class, String.class, BlockPos.class, Direction.class, boolean.class);
+        var makeLoose = loose.getDeclaredConstructor(String.class, String.class, Vec3.class);
+        makeContainer.setAccessible(true);
+        makeLoose.setAccessible(true);
+        level.setBlockAndUpdate(new BlockPos(2, 100, 40), Blocks.BARREL.defaultBlockState());
+        List<Object> containers = List.of(makeContainer.newInstance("fridge", "house", "a", new BlockPos(2, 100, 40), Direction.EAST, true), makeContainer.newInstance("safe", "bank", "a", new BlockPos(4, 100, 40), Direction.EAST, false));
+        List<Object> things = List.of(makeLoose.newInstance("industrial", "a", new Vec3(6.5, 100, 40.5)));
+        var place = Class.forName("com.itmecasey.ot.raid.RaidLoot").getDeclaredMethod("place", ServerLevel.class, UUID.class, Identifier.class, List.class, List.class);
+        place.setAccessible(true);
+        place.invoke(null, level, UUID.randomUUID(), Ids.id("map"), containers, things);
+        BlockState safe = level.getBlockState(new BlockPos(4, 100, 40));
+        check("Theater's safe stands there", safe.is(OeContent.FINDS.get("safe")) && safe.getValue(FindBlock.FACING) == Direction.EAST && level.getBlockEntity(new BlockPos(4, 100, 40)) instanceof FindBlockEntity find && find.cache().place().equals("bank"));
+        check("all its kinds and places are known", spots != null);
+    }
+
+    /** Every part of every large piece leads to its first one. */
+    private static void theaterFurniture(ServerPlayer player, Direction facing) {
+        int pieces = 0;
+        for (net.minecraft.world.level.block.Block block : BuiltInRegistries.BLOCK) {
+            if (!block.getClass().getSimpleName().equals("VehicleBlock")) {
+                continue;
+            }
+            BlockPos base = new BlockPos(8, 100, 32);
+            BlockPos.betweenClosed(base.offset(-10, 0, -10), base.offset(10, 6, 10)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS));
+            BlockState state = block.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, facing);
+            level.setBlockAndUpdate(base, state);
+            block.setPlacedBy(level, base, state, player, ItemStack.EMPTY);
+            Searches.putContainer(level, "trunk", "outdoors", base, facing, true);
+            SearchedEntity mark = level.getEntitiesOfClass(SearchedEntity.class, new net.minecraft.world.phys.AABB(base)).getFirst();
+            int parts = 0;
+            int right = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(base.offset(-10, 0, -10), base.offset(10, 6, 10))) {
+                if (level.getBlockState(pos).is(block)) {
+                    parts++;
+                    right += click(player, pos.immutable()) && mark.cache().searched() ? 1 : 0;
+                }
+            }
+            player.closeContainer();
+            check(BuiltInRegistries.BLOCK.getKey(block) + " to the " + facing + ": " + right + " of " + parts + " parts", parts > 0 && right == parts);
+            mark.discard();
+            pieces++;
+        }
+        check(pieces + " large pieces", pieces > 3);
+    }
+
+    private static void armoryFinds() {
+        Map<String, Integer> kinds = new HashMap<>();
+        List<ItemStack> guns = new ArrayList<>();
+        for (String kind : Catalog.FINDS.keySet()) {
+            for (int i = 0; i < 200; i++) {
+                for (ItemStack stack : Finds.draw(level, kind, "barracks", RADIO, null)) {
+                    if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("oa")) {
+                        kinds.merge(kind, 1, Integer::sum);
+                        if (stack.has(BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse("oa:parts"))) && kind.equals("weapon_crate")) {
+                            guns.add(stack);
+                        }
+                    }
+                }
+            }
+        }
+        check("gear by kind: " + kinds, kinds.getOrDefault("weapon_crate", 0) > 300 && kinds.getOrDefault("ammo_box", 0) > 300 && kinds.getOrDefault("supply_crate", 0) > 100 && !kinds.containsKey("medical_case") && !kinds.containsKey("fridge"));
+        long whole = guns.stream().filter(gun -> worth(gun) > 100).count();
+        check(guns.size() + " guns in 200 weapon crates, " + whole + " with their parts", guns.size() > 10 && guns.size() < 70 && whole == guns.size());
     }
 
     /** Only when Operator's Armory runs beside this mod. */

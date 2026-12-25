@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "oe:places/house",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:loot_table",
+     "value": "oe:money/house",
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:loose/house"
+}
