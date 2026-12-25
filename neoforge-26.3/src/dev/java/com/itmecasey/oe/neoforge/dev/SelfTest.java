@@ -25,6 +25,7 @@ import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
 import com.itmecasey.oe.deal.Zones;
+import com.itmecasey.oe.find.GearPanel;
 import com.itmecasey.oe.find.Cache;
 import com.itmecasey.oe.find.FindBlock;
 import com.itmecasey.oe.find.FindBlockEntity;
@@ -873,8 +874,17 @@ public final class SelfTest {
         }
     }
 
+    private static void gearPanel(ServerPlayer player, BlockPos pos) {
+        GearPanel.wanted = true;
+        level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false));
+        check("with Armory a search is beside the gear", player.containerMenu.getClass().getName().equals("com.itmecasey.oa.bench.GearMenu"));
+        player.closeContainer();
+    }
+
     private static void finds() throws ReflectiveOperationException {
         ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        // what is searched is looked at through this mod's own window, then once through Armory's
+        GearPanel.wanted = false;
         ServerPlayer other = server.getPlayerList().getPlayerByName("Other");
         player.getInventory().clearContent();
         other.getInventory().clearContent();
@@ -944,6 +954,12 @@ public final class SelfTest {
         check("it cannot be broken", level.getBlockState(pos).getDestroyProgress(player, level, pos) == 0);
         level.explode(null, pos.getX() + .5, pos.getY() + 2, pos.getZ() + .5, 6, Level.ExplosionInteraction.TNT);
         check("explosions do nothing", level.getBlockEntity(pos) == find);
+        if (BarelyCoreMods.isLoaded("oa")) {
+            player.closeContainer();
+            gearPanel(player, pos);
+            GearPanel.wanted = false;
+            use(player, pos);
+        }
         player.teleportTo(pos.getX() + 20, pos.getY(), pos.getZ());
         check("not from afar", !player.containerMenu.stillValid(player));
         player.closeContainer();

@@ -61,14 +61,24 @@ public final class Searches {
 
     static void open(ServerPlayer player, Component title, Cache cache, BlockPos pos, Predicate<Player> near, Consumer<Boolean> opened) {
         ServerLevel level = player.level();
+        if (GearPanel.there()) {
+            start(player, level, cache, pos, opened);
+            // Armory never sends this one to the client: it only reads it and lets it search
+            GearPanel.open(player, title, new SearchMenu(0, player.getInventory(), cache.items(), cache, level, pos, near));
+            return;
+        }
         SEARCH.open(player, title, cache.items().getContainerSize(), (id, inventory, who) -> {
-            boolean first = cache.open(level, pos, player);
-            opened.accept(first);
-            if (first) {
-                ScriptEvents.fire("open", player.getGameProfile().name(), cache.kind(), "", cache.total(), 0);
-            }
+            start(player, level, cache, pos, opened);
             return new SearchMenu(id, inventory, cache.items(), cache, level, pos, near);
         });
+    }
+
+    private static void start(ServerPlayer player, ServerLevel level, Cache cache, BlockPos pos, Consumer<Boolean> opened) {
+        boolean first = cache.open(level, pos, player);
+        opened.accept(first);
+        if (first) {
+            ScriptEvents.fire("open", player.getGameProfile().name(), cache.kind(), "", cache.total(), 0);
+        }
     }
 
     /** Puts a container there, or marks the furniture that is already there. Returns whether it worked. */
