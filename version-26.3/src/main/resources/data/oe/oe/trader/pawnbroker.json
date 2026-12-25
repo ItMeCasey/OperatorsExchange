@@ -8,5 +8,10 @@
   "military": 0.4,
   "collection": 0.75,
   "gear": 0.4
+ },
+ "level_needs": {
+  "2": "pawnbroker_4",
+  "3": "pawnbroker_8",
+  "4": "pawnbroker_12"
  }
 }

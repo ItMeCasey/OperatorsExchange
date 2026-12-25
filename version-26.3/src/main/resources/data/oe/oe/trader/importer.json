@@ -9,5 +9,10 @@
   "collection": 0.4,
   "gear": 0.4
  },
- "with": "oa"
+ "with": "oa",
+ "level_needs": {
+  "2": "importer_4",
+  "3": "importer_8",
+  "4": "importer_12"
+ }
 }

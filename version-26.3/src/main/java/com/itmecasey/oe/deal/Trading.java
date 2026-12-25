@@ -183,7 +183,7 @@ public final class Trading {
     }
 
     private static boolean answers(Ledgers ledgers, Market market, UUID player, Market.Trader trader) {
-        return trader.needs() == null || market.trader(trader.needs().trader()) == null || ledgers.account(player, trader.needs().trader()).level(market.rules().levels()) >= trader.needs().level();
+        return trader.needs() == null || market.trader(trader.needs().trader()) == null || Levels.of(ledgers.account(player, trader.needs().trader()), player, market.trader(trader.needs().trader()), market.rules().levels()) >= trader.needs().level();
     }
 
     private static int[] purse(Inventory inventory) {
@@ -235,7 +235,7 @@ public final class Trading {
             boolean answers = answers(ledgers, market, id, trader);
             Account account = ledgers.account(id, trader.id());
             account.refill(session.time, refillEvery());
-            int level = account.level(market.rules().levels());
+            int level = Levels.of(account, id, trader, market.rules().levels());
             List<TradePayload.Offer> offers = new ArrayList<>();
             for (int i = 0; i < slots.size(); i++) {
                 offers.add(new TradePayload.Offer(answers ? share(trader, values.get(i), session.terms) : 0, account.part(Appraisal.key(slots.get(i).stack()), session.time, back(market, shelf))));
@@ -312,7 +312,7 @@ public final class Trading {
             told.add(() -> ScriptEvents.fire("sell", buyer, deal.trader(), sold, lot.getValue(), paid));
         }
 
-        int level = account.level(market.rules().levels());
+        int level = Levels.of(account, id, trader, market.rules().levels());
         long cost = 0;
         double swapped = 0;
         Map<Item, Integer> give = new LinkedHashMap<>();
@@ -413,7 +413,7 @@ public final class Trading {
         TheaterSkills.addStat(id, "money.spent", cost);
         Orders.of(server).add(id, buyer, session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
         told.forEach(Runnable::run);
-        int reached = account.level(market.rules().levels());
+        int reached = Levels.of(account, id, trader, market.rules().levels());
         if (reached > level) {
             ScriptEvents.fire("level_up", buyer, deal.trader(), "", 0, reached);
         }

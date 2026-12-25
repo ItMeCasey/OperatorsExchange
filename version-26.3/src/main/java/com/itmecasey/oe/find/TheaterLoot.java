@@ -1,5 +1,6 @@
 package com.itmecasey.oe.find;
 
+import com.itmecasey.oe.deal.RaidMark;
 import com.mojang.logging.LogUtils;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -7,6 +8,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
@@ -48,7 +50,12 @@ final class TheaterLoot {
                 }
             }
             for (Object spot : spots) {
-                Searches.putLoose(level, (String) loose.get(spot, 0), (Vec3) loose.get(spot, 1));
+                Vec3 at = (Vec3) loose.get(spot, 1);
+                ItemStack stack = Finds.loose(level, (String) loose.get(spot, 0), at);
+                if (!stack.isEmpty()) {
+                    RaidMark.on(stack);
+                    Searches.put(level, stack, at);
+                }
             }
         } catch (ReflectiveOperationException | ClassCastException e) {
             LOG.error("A raid's places for loot cannot be read", e);

@@ -8,5 +8,10 @@
  "needs": {
   "trader": "oe:pawnbroker",
   "level": 2
+ },
+ "level_needs": {
+  "2": "collector_4",
+  "3": "collector_8",
+  "4": "collector_12"
  }
 }

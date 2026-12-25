@@ -8,5 +8,10 @@
   "military": 0.5,
   "collection": 0.3,
   "gear": 0.4
+ },
+ "level_needs": {
+  "2": "technician_4",
+  "3": "technician_8",
+  "4": "technician_12"
  }
 }

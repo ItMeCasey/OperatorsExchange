@@ -3,7 +3,9 @@ package com.itmecasey.oe.find;
 import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.deal.RaidMark;
 import com.itmecasey.oe.deal.TheaterSkills;
+import com.itmecasey.oe.deal.Zones;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -184,6 +186,9 @@ public final class Cache {
         found = 0;
         hidden.clear();
         List<ItemStack> all = Finds.draw(level, kind, place, pos, player);
+        if (Zones.inRaid(player.getUUID())) {
+            all.forEach(RaidMark::on);
+        }
         Collections.shuffle(all, new Random(level.getRandom().nextLong()));
         hidden.addAll(all.subList(0, Math.min(all.size(), items.getContainerSize())));
         changed.run();

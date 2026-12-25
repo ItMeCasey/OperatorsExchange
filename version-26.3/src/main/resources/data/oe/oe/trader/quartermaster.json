@@ -8,5 +8,10 @@
   "military": 1.0,
   "collection": 0.3,
   "gear": 0.4
+ },
+ "level_needs": {
+  "2": "quartermaster_4",
+  "3": "quartermaster_8",
+  "4": "quartermaster_12"
  }
 }

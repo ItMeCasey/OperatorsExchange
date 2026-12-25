@@ -25,7 +25,7 @@ public final class Zones {
     private Zones() {
     }
 
-    static boolean inRaid(UUID player) {
+    public static boolean inRaid(UUID player) {
         return IN_RAID.test(player);
     }
 

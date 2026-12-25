@@ -51,5 +51,7 @@
  "look.oe.shelf": "Collection: %s / %s",
  "look.oe.orders": "Orders on the way: %s",
  "look.oe.next": "Next in %s",
- "config.jade.plugin_oe.block": "Operator's Exchange"
+ "config.jade.plugin_oe.block": "Operator's Exchange",
+ "command.oe.no_trader": "There is no trader %s",
+ "command.oe.standing": "%s standing with %s for %s players"
 }

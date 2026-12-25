@@ -156,9 +156,21 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
                 swaps.add(new Market.Swap(swap.id(), give, item, swap.level(), swap.stock(), worth));
             });
             swaps.sort((a, b) -> Integer.compare(a.level(), b.level()));
-            traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), goods, swaps));
+            traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), levelNeeds(id, entry.getValue().levelNeeds()), goods, swaps));
         });
         return new Market(values, traders, plain.rules());
+    }
+
+    private static Map<Integer, String> levelNeeds(Identifier trader, Map<String, String> written) {
+        Map<Integer, String> levels = new HashMap<>();
+        written.forEach((level, quest) -> {
+            try {
+                levels.put(Integer.parseInt(level), quest);
+            } catch (NumberFormatException e) {
+                LOG.error("level_needs of {} has {}, which is not a level", trader, level);
+            }
+        });
+        return levels;
     }
 
     private static ItemStack stack(Identifier id, Optional<JsonElement> components, int count, MinecraftServer server) {

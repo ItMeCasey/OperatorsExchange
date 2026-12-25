@@ -221,7 +221,7 @@ def trade():
     write(f"data/{ID}/{ID}/value/armory_gear.json", {"kind": "gear", "items": {f"oa:{i}": {"value": v, "rarity": "gear"} | ({"full": 128} if i.startswith("box_") else {}) for i, v in gear.PRICE.items()}})
     for k, (n, t) in enumerate(TRADERS.items()):
         pays = {word(q): v for q, v in t["pays"].items()} | ({"gear": gear.PAYS[n]} if n in gear.PAYS else {})
-        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}) | ({} if n in plain.ALWAYS else {"with": "oa"}))
+        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}) | ({} if n in plain.ALWAYS else {"with": "oa"}) | {"level_needs": {str(level): f"{n}_{4 * (level - 1)}" for level in (2, 3, 4)}})
         goods = []
         for level, lines in gear.STOCK[n].items():
             for stock, names in lines:
@@ -240,7 +240,7 @@ def trade():
         swaps = [(cost(g), *(r.split("*") + ["1"])[:2]) for w, g, r in BARTER if w == n]
         if swaps:
             write(f"data/{ID}/{ID}/swap/{n}.json", {"trader": f"{ID}:{n}", "swaps": [{"id": f"{r.split(':')[1]}_swap", "give": {f"{ID}:{i}": c for i, c in g.items()}, "item": r, "count": int(c), "level": 1 + sum(sum(ITEMS[i]["value"] * k for i, k in g.items()) >= v for v in (200, 600)), "stock": 2} for g, r, c in swaps]})
-    write(f"data/{ID}/{ID}/market/market.json", {"rarities": {r: {"per_sale": v, "lowest": DRIFT["lowest"]} for r, v in DRIFT["per_sale"].items()} | {"gear": {"per_sale": .1, "lowest": .1}}, "back_per_hour": DRIFT["back_per_hour"], "levels": [4000, 20000],
+    write(f"data/{ID}/{ID}/market/market.json", {"rarities": {r: {"per_sale": v, "lowest": DRIFT["lowest"]} for r, v in DRIFT["per_sale"].items()} | {"gear": {"per_sale": .1, "lowest": .1}}, "back_per_hour": DRIFT["back_per_hour"], "levels": [4000, 20000, 60000],
         "shelf": [{"have": s["have"], "pays": s["pays"], "back": s.get("back", 1.)} for s in SHELF["steps"]]})
     # read from the jar, before there are datapacks
     write(f"data/{ID}/oe_items.json", {"money": {n: {"value": m["value"], "stack": m["stack"]} for n, m in MONEY.items()}, "loot": {i: {"rarity": x["rarity"], "stack": x["stack"]} for i, x in ITEMS.items()}, "chests": [c for v in CHESTS.values() for c in v.split()],

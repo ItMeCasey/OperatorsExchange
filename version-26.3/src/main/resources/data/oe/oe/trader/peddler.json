@@ -8,5 +8,10 @@
   "military": 0.35,
   "collection": 0.3,
   "gear": 0.25
+ },
+ "level_needs": {
+  "2": "peddler_4",
+  "3": "peddler_8",
+  "4": "peddler_12"
  }
 }
