@@ -1,0 +1,49 @@
+{
+ "trader": "oe:quartermaster",
+ "goods": [
+  {
+   "id": "baked_potato",
+   "item": "minecraft:baked_potato",
+   "count": 8,
+   "level": 1,
+   "stock": 4,
+   "price": 60
+  },
+  {
+   "id": "campfire",
+   "item": "minecraft:campfire",
+   "level": 1,
+   "stock": 2,
+   "price": 40
+  },
+  {
+   "id": "flint_and_steel",
+   "item": "minecraft:flint_and_steel",
+   "level": 1,
+   "stock": 1,
+   "price": 60
+  },
+  {
+   "id": "shield",
+   "item": "minecraft:shield",
+   "level": 2,
+   "stock": 1,
+   "price": 180
+  },
+  {
+   "id": "firework_rocket",
+   "item": "minecraft:firework_rocket",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 160
+  },
+  {
+   "id": "recovery_compass",
+   "item": "minecraft:recovery_compass",
+   "level": 3,
+   "stock": 1,
+   "price": 1500
+  }
+ ]
+}

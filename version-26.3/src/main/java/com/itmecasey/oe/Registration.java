@@ -3,6 +3,7 @@ package com.itmecasey.oe;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations.Entry;
 import com.itmecasey.barelycore.api.registration.BarelyCoreTabs;
+import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.recipe.LootEnabled;
 import com.itmecasey.oe.recipe.RadioRecipe;
 import com.mojang.serialization.MapCodec;
@@ -10,6 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +27,7 @@ final class Registration {
     }
 
     static void init() {
+        BarelyCoreRegistrations.registerAll(Registries.DATA_COMPONENT_TYPE, List.of(new Entry<DataComponentType<?>>(ModInfo.ID, "kit", key -> Kits.MARK)));
         BarelyCoreRegistrations.registerAll(Registries.BLOCK, Arrays.stream(OeContent.BlockName.values())
             .map(name -> new Entry<Block>(ModInfo.ID, name.name().toLowerCase(Locale.ROOT), key -> OeContent.block(name))).toList());
         BarelyCoreRegistrations.registerAll(Registries.BLOCK, Catalog.findBlocks().stream().map(kind -> new Entry<Block>(ModInfo.ID, kind, key -> OeContent.FINDS.get(kind))).toList());

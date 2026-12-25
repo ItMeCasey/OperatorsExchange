@@ -1,0 +1,138 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oa:m9c_frame",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.8,
+        "rounds": [
+         {
+          "round": "oa:round_9_fmj",
+          "count": 8
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:r6_frame",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:r6_barrel_medium"
+        },
+        "cylinder": {
+         "part": "oa:r6_cylinder"
+        },
+        "grip": {
+         "part": "oa:r6_grip_wood"
+        }
+       },
+       "oa:state": {
+        "wear": 0.75,
+        "rounds": [
+         {
+          "round": "oa:round_357_fmj",
+          "count": 5
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oa:machete"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oa:crowbar"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.5
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oa:round_9_fmj",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 8,
+       "max": 16
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:round_357_fmj",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 5,
+       "max": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:combat_boots"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:kit/armory/pawnbroker"
+}

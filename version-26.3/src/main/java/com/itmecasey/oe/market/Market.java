@@ -51,20 +51,22 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs)).apply(i, TraderFile::new));
     }
 
-    record GoodsFile(Identifier trader, List<Entry> goods) {
+    /** {@code without} is a mod these goods are not for: with it there is something better. */
+    record GoodsFile(Identifier trader, Optional<String> without, List<Entry> goods) {
         /** {@code components} is read when the item is made, because reading some of them takes the registries of a running server. */
-        record Entry(String id, Identifier item, Optional<JsonElement> components, int level, int stock, Optional<Integer> price) {
+        record Entry(String id, Identifier item, Optional<JsonElement> components, int count, int level, int stock, Optional<Integer> price) {
             static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Entry::id),
                 Identifier.CODEC.fieldOf("item").forGetter(Entry::item),
                 ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Entry::components),
+                Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Entry::count),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(Entry::level),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("stock", 1).forGetter(Entry::stock),
+                Codec.intRange(1, 1024).optionalFieldOf("stock", 1).forGetter(Entry::stock),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("price").forGetter(Entry::price)).apply(i, Entry::new));
         }
 
         static final Codec<GoodsFile> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Identifier.CODEC.fieldOf("trader").forGetter(GoodsFile::trader), Entry.CODEC.listOf().fieldOf("goods").forGetter(GoodsFile::goods)).apply(i, GoodsFile::new));
+            Identifier.CODEC.fieldOf("trader").forGetter(GoodsFile::trader), Codec.STRING.optionalFieldOf("without").forGetter(GoodsFile::without), Entry.CODEC.listOf().fieldOf("goods").forGetter(GoodsFile::goods)).apply(i, GoodsFile::new));
     }
 
     record SwapFile(Identifier trader, List<Entry> swaps) {
@@ -74,9 +76,9 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
                 Codec.unboundedMap(Identifier.CODEC, ExtraCodecs.POSITIVE_INT).fieldOf("give").forGetter(Entry::give),
                 Identifier.CODEC.fieldOf("item").forGetter(Entry::item),
                 ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Entry::components),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(Entry::count),
+                Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Entry::count),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(Entry::level),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("stock", 1).forGetter(Entry::stock)).apply(i, Entry::new));
+                Codec.intRange(1, 1024).optionalFieldOf("stock", 1).forGetter(Entry::stock)).apply(i, Entry::new));
         }
 
         static final Codec<SwapFile> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -96,7 +98,7 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             STEP.listOf().optionalFieldOf("shelf", List.of()).forGetter(Rules::shelf)).apply(i, Rules::new));
     }
 
-    /** Something for sale. {@code price} is without the server's price factor. */
+    /** Something for sale. {@code price} is for the whole stack and without the server's price factor. */
     public record Good(String id, ItemStack item, double price, int level, int stock) {
     }
 

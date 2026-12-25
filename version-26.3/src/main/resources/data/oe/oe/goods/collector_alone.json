@@ -1,0 +1,13 @@
+{
+ "trader": "oe:collector",
+ "without": "oa",
+ "goods": [
+  {
+   "id": "netherite_scrap",
+   "item": "minecraft:netherite_scrap",
+   "level": 3,
+   "stock": 1,
+   "price": 3500
+  }
+ ]
+}

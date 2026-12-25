@@ -1,0 +1,55 @@
+{
+ "trader": "oe:collector",
+ "goods": [
+  {
+   "id": "music_disc_cat",
+   "item": "minecraft:music_disc_cat",
+   "level": 1,
+   "stock": 1,
+   "price": 500
+  },
+  {
+   "id": "music_disc_strad",
+   "item": "minecraft:music_disc_strad",
+   "level": 1,
+   "stock": 1,
+   "price": 700
+  },
+  {
+   "id": "sponge",
+   "item": "minecraft:sponge",
+   "count": 2,
+   "level": 1,
+   "stock": 1,
+   "price": 600
+  },
+  {
+   "id": "music_disc_pigstep",
+   "item": "minecraft:music_disc_pigstep",
+   "level": 2,
+   "stock": 1,
+   "price": 1500
+  },
+  {
+   "id": "heart_of_the_sea",
+   "item": "minecraft:heart_of_the_sea",
+   "level": 2,
+   "stock": 1,
+   "price": 2800
+  },
+  {
+   "id": "dragon_head",
+   "item": "minecraft:dragon_head",
+   "level": 3,
+   "stock": 1,
+   "price": 6000
+  },
+  {
+   "id": "elytra",
+   "item": "minecraft:elytra",
+   "level": 3,
+   "stock": 1,
+   "price": 16000
+  }
+ ]
+}

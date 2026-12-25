@@ -104,9 +104,9 @@ DRIFT = dict(per_sale=dict(common=.02, uncommon=.04, rare=.08, epic=.12), lowest
 
 # trader, what is given, what comes back
 BARTER = [
-    ("peddler", "cigarettes:3", "medical:bandage*4"), ("peddler", "matches:4 batteries:4", "oa:headlamp"), ("peddler", "teddy_bear:2 toy_car:2", "medical:field_ration*2"), ("peddler", "steel_lighter:2 perfume:1", "medical:splint_kit"),
+    ("peddler", "cigarettes:3", "oi:bandage*4"), ("peddler", "matches:4 batteries:4", "oa:headlamp"), ("peddler", "teddy_bear:2 toy_car:2", "oi:field_ration*2"), ("peddler", "steel_lighter:2 perfume:1", "oi:splint_kit"),
     ("technician", "memory_stick:3 batteries:4", "oa:laser_green"), ("technician", "smartphone:2 memory_module:1", "oa:holo_sight"), ("technician", "photo_camera:1 calculator:2", "oa:magnifier"), ("technician", "graphics_card:1 processor:1", "oa:night_vision"),
-    ("pawnbroker", "gold_ring:2", "medical:morphine_pen*2"), ("pawnbroker", "wristwatch:3", "oa:scope"), ("pawnbroker", "silver_bar:1 gold_chain:1", "oa:long_scope"),
+    ("pawnbroker", "gold_ring:2", "oi:morphine_pen*2"), ("pawnbroker", "wristwatch:3", "oa:scope"), ("pawnbroker", "silver_bar:1 gold_chain:1", "oa:long_scope"),
     ("quartermaster", "dog_tags:5", "oa:magazine_pouch"), ("quartermaster", "unit_patch:4 id_card:4", "oa:iw4_magazine*2"), ("quartermaster", "service_medal:2 code_book:1", "oa:suppressor"), ("quartermaster", "marked_map:2 aerial_photos:1", "oa:grenade_frag*3"),
     ("quartermaster", "sealed_orders:1 key_card:1", "oa:plate_ceramic*2"), ("quartermaster", "encrypted_drive:2", "oa:heavy_helmet"), ("quartermaster", "sealed_case:1", "oa:plate_ceramic_heavy*2")]
 
@@ -153,7 +153,7 @@ def check():
     span = dict(common=(1, 30), uncommon=(25, 140), rare=(180, 520), epic=(850, 2500))
     for i, x in ITEMS.items():
         lo, hi = span[x["rarity"]]; must(f"{i}: {x['value']} fits {x['rarity']}", lo <= x["value"] <= hi)
-        best = max(t["pays"].get(x["group"], 0) for t in TRADERS.values()); must(f"{i}: somebody pays all of it", best == 1); must(f"{i} is not in another set", not known(f"medical:{i}") and not known(f"oa:{i}") and not (HOME / f"Hideout-Assets/out/data/hideout/item_stats/{i}.json").exists())
+        best = max(t["pays"].get(x["group"], 0) for t in TRADERS.values()); must(f"{i}: somebody pays all of it", best == 1); must(f"{i} is not in another set", not known(f"oi:{i}") and not known(f"oa:{i}") and not (HOME / f"Hideout-Assets/out/data/hideout/item_stats/{i}.json").exists())
         must(f"{i}: selling many still pays", price(i, next(k for k, t in TRADERS.items() if t["wants"] == x["group"]), 1000) >= x["value"] * DRIFT["lowest"] - 1)
     for t, give, get in BARTER:
         must(f"{give}: known", set(cost(give)) <= set(ITEMS)); must(f"{get}: known", known(get)); must(f"{t}: known", t in TRADERS); must(f"{give}: {t} wants some of it", any(ITEMS[i]["group"] == TRADERS[t]["wants"] for i in cost(give)))

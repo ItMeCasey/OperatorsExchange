@@ -21,15 +21,15 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - **Trader Radio** block, on and off.
 - **Delivery Crate**, closed, open and empty. It comes with an order and cannot be crafted.
 - **Collector's Shelf**, 2 x 2 blocks, with a place for each of the eight collection pieces.
-- **Railway Telephone**, for the hideout only. The model is made (in `Loot-Assets`) and comes in with the Hideout mod.
+- **Railway Telephone**, for the hideout only. The model is made (in `Loot-Assets`) and comes in with the hideout of Operator's Theater.
 - **Trading screen:** the five traders with drawn portraits, level and standing on the left, stock and swaps in the middle, own things on the right, money and the total at the bottom.
 - **Five traders:** Peddler, Technician, Pawnbroker, Quartermaster, Collector. Each pays full value only for the kind they want.
 
 ## How it plays
 **Reaching the traders**
 - The radio is crafted from iron, copper, redstone, a note block and glass. Used, it opens the trading screen.
-- A server setting: automatic (on without Operator's Theater, off with it), always on, always off. While off it cannot be crafted, is not in the recipe book and does not open.
-- With the Hideout mod, its telephone opens the same screen in the hideout, and orders are in the crate there at once.
+- A server setting: automatic, always on, always off. Automatic is on until Operator's Theater has a hideout and says that it is turned on; then the telephone there takes over. While off it cannot be crafted, is not in the recipe book and does not open.
+- In Theater's hideout the telephone opens the same screen in the hideout, and orders are in the crate there at once.
 
 **Orders**
 - What is bought or swapped by radio arrives 5 minutes later (a setting) in a crate beside that radio. Never in the inventory, never at once.
@@ -44,7 +44,9 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine are paid for like rounds in a box. Casey kept these shares on 2026-12-25, knowing that gear made of mined iron brings scrip.
 
 **Buying**
-- Traders sell nearly everything of the mods that are installed: Operator's Armory now, Medical and Hideout parts once they exist. Without any of them they sell nothing and only buy loot.
+- Traders always sell some goods of the game itself: food, light, tools, rails, records and rare finds, each trader their own kind at three levels. Without Operator's Armory they also sell weapons, armor and materials of the game. They never buy any of it.
+- Traders sell nearly everything of the mods that are installed: Operator's Armory now, Operator's Infirmary and hideout parts once they exist. Swaps for things of a mod that is not there are hidden.
+- What Armory makes its gear of is not sold while Armory is there, so nothing they buy can be made of bought goods. A test follows every recipe to prove it.
 - Prices: plain box of rounds 80 to 200, special 200 to 500, grenades 90 to 200, small parts 60 to 300, sights and suppressors 300 to 1,000, handguns 500 to 900, submachine gun, shotgun and rifles 1,400 to 2,800, long rifle and machine gun 3,500 to 5,000, armor 250 to 1,600, rigs and packs 150 to 1,800, night vision 1,700.
 - Secure containers, the collection and loot are never for sale.
 - Each player has their own stock. It refills completely every 4 real hours.
@@ -52,7 +54,12 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 **Levels**
 - Standing with each trader grows by the scrip bought or sold there and by the value of loot swapped. Level 2 at 4,000, level 3 at 20,000. It never falls, also not on death.
 - Each level opens more stock. Swaps with loot worth under 200 need level 1, under 600 level 2, the rest level 3.
-- The Collector answers once the player is level 2 with the Pawnbroker, or with the Hideout mod once the Signal Room is at tier 2.
+- The Collector answers once the player is level 2 with the Pawnbroker, or, when Theater's hideout is on, once the Signal Room is at tier 2.
+
+**Free kits**
+- Every trader who answers gives each player a free kit every 4 real hours (a setting; 0 turns kits off). It is the way back in for who lost everything. It comes in the crate like an order, and counts for no standing.
+- It is of the lowest tier and not always complete, drawn from a loot table that suits the trader. There is always a weapon in it, if only a knife. A gun in a kit is worn and has a few rounds in it. Without Operator's Armory it holds things of the game: a stone sword, bread, leather armor.
+- No trader buys or swaps what came in a kit, also not the parts of a gun that was taken apart. Melee weapons of Armory from a kit do not wear out, because mending two of them would make one without the mark. The gaps left bring a few scrip: loose rounds from a kit put into a bought magazine, and the little that an anvil adds when a kit weapon mends a bought one.
 
 **Finding loot in a normal world**
 - 1 to 3 pieces, or a little money, in the chests of villages, mineshafts, strongholds, ships, mansions, bastions, cities and so on; the better the building the rarer. Pillagers and other illagers sometimes drop some. No other monsters. A setting turns it off.
@@ -60,7 +67,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 **Containers in raids**
 - Twelve that stand on their own: toolbox, supply crate, weapon crate, ammo can, medical case, safe, duffel bag, suitcase, briefcase, cash register, jacket on a hook and buried stash. Shut and open; they stay open once searched. Eight kinds of furniture on Operator's Theater's maps can be searched too: filing cabinets, lockers, drawers, wardrobes, fridges, electrical cabinets, trash and car trunks. Only those Theater drew for this raid open.
 - Used, a container opens at once, but what is in it is hidden and comes to light one after another, the rarer the slower. It goes on only while somebody has it open, more people are not faster, and what was found stays there for everybody. It can be heard. A setting scales the time, 0 is at once.
-- The contents fit the kind and the place, with Operator's Armory's gear by kind: gun parts and sometimes a worn gun in weapon crates, rounds and magazines in ammo cans, rigs and armor in supply crates. Medical cases hold military and household things until the Medical mod exists. Only things come out; nothing goes in.
+- The contents fit the kind and the place, with Operator's Armory's gear by kind: gun parts and sometimes a worn gun in weapon crates, rounds and magazines in ammo cans, rigs and armor in supply crates. Medical cases hold military and household things until Operator's Infirmary exists. Only things come out; nothing goes in.
 - Loose loot lies on floors and tables as a model at its real size, does not move or vanish, and is taken by using it.
 - Trading stays closed in raids; containers work there.
 - For map makers the containers are in the creative tab. Used with empty hands while sneaking, by an operator in creative mode, a small screen sets which place it counts as and after how many minutes it is filled again. They are not part of normal world generation, and no player can break them.
@@ -75,14 +82,15 @@ The full trading loop on NeoForge 26.3: all loot and money, radio, crate, tradin
 
 ## Later
 - Recipe viewers and scripting (before the first release, after Casey has played).
-- The hideout telephone, hideout stock and Medical stock, once those mods exist.
+- The telephone and stock for the hideout, once Theater has it, and the stock of Operator's Infirmary (`oi`), once it exists.
+- The hideout's places for parts (workshop, garage, rail yard, construction, power station, clinic, farm) added to this mod's list of places.
 - Setting loot down in the world as 3D models, once Operator's Armory can do it. Sizes and positions for every item are ready.
 - Theater's van extract paid in scrip, and this mod's items in Theater's loot tables. Both are changes in Theater.
 - Sounds, picked by Casey. 26.4 and other loaders together with Armory and Theater.
 
 ## Dependencies
 - Required: Barely Core.
-- Optional: Operator's Armory, Operator's Theater, and later Medical and Hideout.
+- Optional: Operator's Armory, Operator's Theater, and later Operator's Infirmary.
 - Optional: BEI, JEI, REI, EMI, SMWTI, Jade, ModJS, KubeJS.
 - No Arc Effects, no Kitted.
 
@@ -107,7 +115,9 @@ The full trading loop on NeoForge 26.3: all loot and money, radio, crate, tradin
 - Q: How do players reach the traders? A: Hideout only, plus an optional radio for people not playing Theater.
 - Q: Can the radio be used in a raid? A: No, and never an instant delivery there.
 - Q: What do traders sell for money? A: Nearly everything.
-- Q: What do they sell when no other mod is installed? A: Nothing, they only buy loot.
+- Q: What do they sell when no other mod is installed? A: Goods of the game (2026-12-25; before that, nothing).
+- Q: How does who lost everything get back in? A: Every trader gives a free kit, "lowest tier and not always everything you need" (2026-12-25).
+- Q: Is the hideout a mod of its own? A: No, it is part of Operator's Theater (2026-12-25).
 - Q: Do traders get better? A: Three levels.
 - Q: Stock? A: Limited for each player, refills.
 - Q: Pace? A: Level 2 at 4,000, level 3 at 20,000, refill every 4 real hours.

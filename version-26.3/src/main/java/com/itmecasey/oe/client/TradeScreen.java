@@ -6,6 +6,7 @@ import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.TradePayload.Good;
 import com.itmecasey.oe.deal.TradePayload.Offer;
@@ -50,6 +51,7 @@ public final class TradeScreen extends CoreScreen {
     private final Map<String, Integer> take = new TreeMap<>();
     private boolean closed;
     private boolean changed = true;
+    private long laidOut;
     private long earned;
     private long cost;
     private Cells goods;
@@ -177,6 +179,11 @@ public final class TradeScreen extends CoreScreen {
         int level = 0;
         boolean swaps = false;
         for (Good good : trader.goods()) {
+            if (good.id().equals(Kits.ID)) {
+                List<Component> again = good.left() > 0 ? List.of() : List.of(text("again", time(left(good.again()))));
+                out.add(new Cells.Cell(text("free"), List.of(), good.item(), take.getOrDefault(good.id(), 0), good.left() > 0, again, by -> add(take, good.id(), by, good.left())));
+                continue;
+            }
             boolean swap = !good.give().isEmpty();
             if (swap && !swaps) {
                 out.add(Cells.Cell.heading(text("swap")));
@@ -251,8 +258,11 @@ public final class TradeScreen extends CoreScreen {
 
     @Override
     protected void updateWidgets() {
-        if (changed) {
+        // the time until another kit is in the list
+        long second = Util.getMillis() / 1000;
+        if (changed || second != laidOut) {
             changed = false;
+            laidOut = second;
             earned = sale().earned();
             cost = cost();
             goods.layout();

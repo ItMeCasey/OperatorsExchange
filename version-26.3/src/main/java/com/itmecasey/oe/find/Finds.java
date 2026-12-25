@@ -6,11 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
@@ -25,18 +28,18 @@ public final class Finds {
     public static List<ItemStack> draw(ServerLevel level, String kind, String place, BlockPos pos, @Nullable ServerPlayer player) {
         List<ItemStack> out = new ArrayList<>();
         Vec3 at = Vec3.atCenterOf(pos);
-        roll(level, "container/" + kind, at, player, out);
-        roll(level, "container/armory/" + kind, at, player, out);
+        roll(level, Ids.id("container/" + kind), at, player, out);
+        roll(level, Ids.id("container/armory/" + kind), at, player, out);
         Catalog.Find find = Catalog.FINDS.get(kind);
         if (find != null) {
             for (int left = level.getRandom().nextIntBetweenInclusive(find.leastFromPlace(), find.mostFromPlace()); left > 0 && !place.isEmpty(); left--) {
-                roll(level, "places/" + place, at, player, out);
+                roll(level, Ids.id("places/" + place), at, player, out);
             }
             if (level.getRandom().nextFloat() < find.money()) {
                 int before = out.size();
-                roll(level, "container/money/" + kind, at, player, out);
+                roll(level, Ids.id("container/money/" + kind), at, player, out);
                 if (out.size() == before) {
-                    roll(level, "money/" + (place.isEmpty() ? "house" : place), at, player, out);
+                    roll(level, Ids.id("money/" + (place.isEmpty() ? "house" : place)), at, player, out);
                 }
             }
         }
@@ -47,16 +50,24 @@ public final class Finds {
     /** What lies on a floor or a table. */
     public static ItemStack loose(ServerLevel level, String place, Vec3 pos) {
         List<ItemStack> out = new ArrayList<>();
-        roll(level, "loose/" + place, pos, null, out);
+        roll(level, Ids.id("loose/" + place), pos, null, out);
         return out.isEmpty() ? ItemStack.EMPTY : out.getFirst();
     }
 
+    private static LootTable table(MinecraftServer server, Identifier table) {
+        return server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, table));
+    }
+
+    public static boolean exists(MinecraftServer server, Identifier table) {
+        return table(server, table) != LootTable.EMPTY;
+    }
+
     /** A table that is not there gives nothing. */
-    private static void roll(ServerLevel level, String table, Vec3 pos, @Nullable ServerPlayer player, List<ItemStack> out) {
+    public static void roll(ServerLevel level, Identifier table, Vec3 pos, @Nullable ServerPlayer player, List<ItemStack> out) {
         LootParams.Builder params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos);
         if (player != null) {
             params.withLuck(player.getLuck()).withParameter(LootContextParams.THIS_ENTITY, player);
         }
-        level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Ids.id(table))).getRandomItems(params.create(LootContextParamSets.CHEST), out::add);
+        table(level.getServer(), table).getRandomItems(params.create(LootContextParamSets.CHEST), out::add);
     }
 }

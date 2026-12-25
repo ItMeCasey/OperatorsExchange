@@ -1,0 +1,58 @@
+{
+ "trader": "oe:pawnbroker",
+ "goods": [
+  {
+   "id": "painting",
+   "item": "minecraft:painting",
+   "count": 2,
+   "level": 1,
+   "stock": 2,
+   "price": 50
+  },
+  {
+   "id": "item_frame",
+   "item": "minecraft:item_frame",
+   "count": 4,
+   "level": 1,
+   "stock": 2,
+   "price": 60
+  },
+  {
+   "id": "flower_pot",
+   "item": "minecraft:flower_pot",
+   "count": 2,
+   "level": 1,
+   "stock": 2,
+   "price": 20
+  },
+  {
+   "id": "jukebox",
+   "item": "minecraft:jukebox",
+   "level": 2,
+   "stock": 1,
+   "price": 350
+  },
+  {
+   "id": "experience_bottle",
+   "item": "minecraft:experience_bottle",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 480
+  },
+  {
+   "id": "golden_apple",
+   "item": "minecraft:golden_apple",
+   "level": 2,
+   "stock": 2,
+   "price": 450
+  },
+  {
+   "id": "totem_of_undying",
+   "item": "minecraft:totem_of_undying",
+   "level": 3,
+   "stock": 1,
+   "price": 5000
+  }
+ ]
+}

@@ -13,6 +13,7 @@ import com.itmecasey.oe.block.CrateBlockEntity;
 import com.itmecasey.oe.block.ShelfBlock;
 import com.itmecasey.oe.block.ShelfBlockEntity;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.deal.Ledgers;
 import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.TradePayload;
@@ -35,8 +36,10 @@ import com.mojang.serialization.JsonOps;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -149,6 +152,7 @@ public final class SelfTest {
             waiting();
             raid();
             settings();
+            kits();
             shelf();
             saving();
             loot();
@@ -252,11 +256,161 @@ public final class SelfTest {
         }));
         check("money has no value of its own", OeContent.MONEY.stream().allMatch(money -> market.value(new ItemStack(money)) == null));
         same("the peddler has what the test pack adds, without the unknown thing", List.of("apple", "sword"), market.trader(PEDDLER).goods().stream().map(Market.Good::id).filter(id -> id.equals("apple") || id.equals("sword") || id.equals("unknown")).toList());
-        if (!BarelyCoreMods.isLoaded("oa")) {
-            check("nothing for sale without other mods", market.traders().stream().filter(trader -> !trader.id().equals(PEDDLER)).allMatch(trader -> trader.goods().isEmpty() && trader.swaps().isEmpty()));
+        boolean armory = BarelyCoreMods.isLoaded("oa");
+        for (Market.Trader trader : market.traders()) {
+            check(trader.id() + " sells things of the game at once and at every level", IntStream.rangeClosed(1, 3).allMatch(at -> trader.goods().stream().anyMatch(good -> good.level() == at && isPlain(good.item()))));
         }
+        same("materials and weapons of the game only without Armory", !armory, market.trader(QUARTERMASTER).good("bow") != null && market.trader(TECHNICIAN).good("iron_ingot") != null);
+        check("swaps for things of a mod that is not there are hidden", BarelyCoreMods.isLoaded("oi") || Stream.of("bandage_swap", "field_ration_swap", "splint_kit_swap", "morphine_pen_swap").allMatch(id -> market.traders().stream().allMatch(trader -> trader.swap(id) == null)));
+        same("and so are those for gear", armory, market.trader(PEDDLER).swap("headlamp_swap") != null);
+        check("things of the game are not bought", market.traders().stream().flatMap(trader -> trader.goods().stream()).filter(good -> isPlain(good.item())).allMatch(good -> Appraisal.value(market, good.item(), server.registryAccess()) == 0));
+        made(market);
         ItemStack bundle = new ItemStack(item("coin"));
         same("money is worth nothing to sell", 0.0, Appraisal.value(market, bundle, server.registryAccess()));
+    }
+
+    private static boolean isPlain(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("minecraft");
+    }
+
+    /** Nothing that traders buy can be made with anything of the game they sell, not in many steps either and with everything else for free. */
+    private static void made(Market market) {
+        Set<Identifier> have = new HashSet<>();
+        // without what the test pack adds
+        market.traders().forEach(trader -> trader.goods().stream().filter(good -> isPlain(good.item()) && !good.id().equals("sword") && !good.id().equals("apple")).forEach(good -> have.add(BuiltInRegistries.ITEM.getKey(good.item().getItem()))));
+        Map<Identifier, Set<Identifier>> recipes = new HashMap<>();
+        int read = 0;
+        for (var file : server.getResourceManager().listResources("recipe", id -> id.getPath().endsWith(".json")).entrySet()) {
+            try (var reader = file.getValue().openAsReader()) {
+                var recipe = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                // without a name it is one that changes the thing itself, like a trim
+                if (recipe.has("result") && (!recipe.get("result").isJsonObject() || recipe.getAsJsonObject("result").has("id"))) {
+                    var result = recipe.remove("result");
+                    Identifier out = Identifier.parse(result.isJsonObject() ? result.getAsJsonObject().get("id").getAsString() : result.getAsString());
+                    List.of("type", "category", "group", "pattern").forEach(recipe::remove);
+                    names(recipe, recipes.computeIfAbsent(out, id -> new HashSet<>()));
+                    read++;
+                }
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+        }
+        for (int before = -1; before != have.size();) {
+            before = have.size();
+            recipes.forEach((out, from) -> {
+                if (from.stream().anyMatch(have::contains)) {
+                    have.add(out);
+                }
+            });
+        }
+        check("the recipes are read: " + read + ", and from what is sold come " + have.size() + " things", read > 1000 && have.contains(Identifier.parse("minecraft:jack_o_lantern")));
+        same("nothing that is bought can be made of them", List.of(), have.stream().filter(id -> market.values().containsKey(id)).toList());
+    }
+
+    private static void names(com.google.gson.JsonElement json, Set<Identifier> out) {
+        if (json.isJsonObject()) {
+            json.getAsJsonObject().entrySet().forEach(one -> names(one.getValue(), out));
+        } else if (json.isJsonArray()) {
+            json.getAsJsonArray().forEach(one -> names(one, out));
+        } else if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isString()) {
+            String name = json.getAsString();
+            if (name.startsWith("#")) {
+                BuiltInRegistries.ITEM.getTagOrEmpty(net.minecraft.tags.TagKey.create(Registries.ITEM, Identifier.parse(name.substring(1)))).forEach(item -> out.add(BuiltInRegistries.ITEM.getKey(item.value())));
+            } else if (Identifier.tryParse(name) != null) {
+                out.add(Identifier.parse(name));
+            }
+        }
+    }
+
+    private static void kits() {
+        ServerPlayer player = join("Beggar");
+        Market market = MarketLoader.get(server);
+        TradePayload shown = open(player);
+        check("everybody who answers has a kit", shown.traders().stream().allMatch(trader -> trader.goods().stream().anyMatch(good -> good.id().equals("kit") && good.price() == 0 && good.left() == 1) == trader.answers()));
+        deal(player, COLLECTOR, Map.of(), Map.of("kit", 1));
+        check("none from who does not answer", Orders.of(server).of(player.getUUID()).isEmpty());
+        deal(player, PEDDLER, Map.of(), Map.of("kit", 2));
+        check("not two at once", Orders.of(server).of(player.getUUID()).isEmpty() && TOLD.get(player.getUUID()).problem().equals("stock"));
+        shown = deal(player, PEDDLER, Map.of(), Map.of("kit", 1));
+        TradePayload.Good next = trader(shown, PEDDLER).goods().getFirst();
+        check("a kit is on its way, and costs and counts nothing", shown.orders() == 1 && shown.seconds() > 295 && trader(shown, PEDDLER).standing() == 0 && trader(shown, PEDDLER).refill() == 0);
+        check("the next in four hours", next.id().equals("kit") && next.left() == 0 && next.again() > 4 * 3600 - 10 && next.again() <= 4 * 3600);
+        deal(player, PEDDLER, Map.of(), Map.of("kit", 1));
+        check("and not before", Orders.of(server).of(player.getUUID()).size() == 1 && TOLD.get(player.getUUID()).problem().equals("stock"));
+        shown = deal(player, QUARTERMASTER, Map.of(), Map.of("kit", 1));
+        same("each trader has their own", 2, shown.orders());
+        var hours = OeConfig.kitHours;
+        OeConfig.kitHours = () -> 0.0;
+        shown = open(player);
+        check("kits can be turned off", shown.traders().stream().flatMap(trader -> trader.goods().stream()).noneMatch(good -> good.id().equals("kit")));
+        deal(player, TECHNICIAN, Map.of(), Map.of("kit", 1));
+        same("then nobody gets one", 2, Orders.of(server).of(player.getUUID()).size());
+        OeConfig.kitHours = hours;
+
+        boolean armory = BarelyCoreMods.isLoaded("oa");
+        CraftingRecipe mend = (CraftingRecipe) server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("minecraft:repair_item"))).orElseThrow().value();
+        check("two swords can be mended", mend.matches(CraftingInput.of(2, 1, List.of(new ItemStack(Items.IRON_SWORD), new ItemStack(Items.IRON_SWORD))), level));
+        for (Market.Trader trader : market.traders()) {
+            Set<Set<Item>> kinds = new HashSet<>();
+            boolean armed = true;
+            boolean worthless = true;
+            boolean apart = true;
+            boolean merged = false;
+            int guns = 0;
+            for (int i = 0; i < 300; i++) {
+                List<ItemStack> kit = Kits.draw(player, trader.id());
+                kinds.add(kit.stream().map(ItemStack::getItem).collect(java.util.stream.Collectors.toSet()));
+                armed &= kit.stream().anyMatch(SelfTest::isWeapon);
+                for (ItemStack stack : kit) {
+                    if (Kits.marked(stack)) {
+                        var two = CraftingInput.of(2, 1, List.of(stack.copyWithCount(1), new ItemStack(stack.getItem())));
+                        merged |= mend.matches(two, level) || mend.matches(CraftingInput.of(2, 1, List.of(stack.copyWithCount(1), stack.copyWithCount(1))), level);
+                    }
+                    worthless &= Appraisal.value(market, stack, server.registryAccess()) == 0 && Kits.marked(stack) == (market.value(stack) != null);
+                    if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().matches("m9c_frame|r6_frame|m9k_receiver|g12_receiver")) {
+                        guns++;
+                        // without the gun's own mark only its worn frame and the rounds are worth something, so every part has its mark
+                        ItemStack bare = stack.copy();
+                        bare.remove(Kits.MARK);
+                        ItemStack frame = bare.copy();
+                        frame.remove(BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse("oa:parts")));
+                        ItemStack whole = bare.copy();
+                        whole.remove(BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse("oa:marks")));
+                        double left = Appraisal.value(market, bare, server.registryAccess());
+                        apart &= left > 0 && Math.abs(left - Appraisal.value(market, frame, server.registryAccess())) < .01 && Appraisal.value(market, whole, server.registryAccess()) > left + 10;
+                    }
+                }
+            }
+            check(trader.id() + "'s kits always have a weapon", armed);
+            check("nothing in them can be mended into one that is bought", !merged);
+            check("no trader takes any of it, and it is not always the same: " + kinds.size(), worthless && kinds.size() > 3);
+            check("nor the parts of the guns in it, " + guns, apart && (guns > 0) == (armory && !trader.id().equals(PEDDLER) && !trader.id().equals(COLLECTOR)));
+        }
+        ItemStack marked = new ItemStack(item("matches"), 3);
+        marked.set(Kits.MARK, net.minecraft.util.Unit.INSTANCE);
+        player.getInventory().setItem(0, marked);
+        ItemStack coins = new ItemStack(item("bundle"), 3);
+        coins.set(Kits.MARK, net.minecraft.util.Unit.INSTANCE);
+        player.getInventory().setItem(1, coins);
+        give(player, 2, "mug", 1);
+        shown = open(player);
+        check("what has the mark is not money and not for sale", shown.money() == 0 && shown.slots().stream().allMatch(slot -> slot.index() == 2));
+        deal(player, PEDDLER, Map.of(), Map.of("bread_swap", 1));
+        check("nor to swap", TOLD.get(player.getUUID()).problem().equals("goods") && has(player, item("mug")) == 1);
+        player.getInventory().clearContent();
+        crateOf(server.getPlayerList().getPlayerByName("Beggar"));
+        time(6100);
+        Orders.of(server).deliver(server);
+        CrateBlockEntity crate = crateOf(player);
+        check("both kits are in one crate", crate != null && Orders.of(server).of(player.getUUID()).isEmpty() && IntStream.range(0, crate.items().getContainerSize()).mapToObj(crate.items()::getItem).filter(SelfTest::isWeapon).count() >= 2);
+        crate.items().clearContent();
+        level.setBlockAndUpdate(crate.getBlockPos(), Blocks.AIR.defaultBlockState());
+        server.getPlayerList().remove(player);
+    }
+
+    private static boolean isWeapon(ItemStack stack) {
+        return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.is(net.minecraft.tags.ItemTags.AXES)
+            || BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().matches("oa:(knife_.*|crowbar|baton|machete|tomahawk|m9c_frame|r6_frame|m9k_receiver|g12_receiver)");
     }
 
     private static void floor() {
@@ -490,7 +644,7 @@ public final class SelfTest {
         give(player, 7, "mug", 1);
         long money = money(player);
         for (Map.Entry<Map<Integer, Integer>, Map<String, Integer>> way : List.of(Map.entry(Map.of(5, 1), Map.<String, Integer>of()), Map.entry(Map.<Integer, Integer>of(), Map.of("apple", 1)),
-            Map.entry(Map.<Integer, Integer>of(), Map.of("bread_swap", 1)))) {
+            Map.entry(Map.<Integer, Integer>of(), Map.of("bread_swap", 1)), Map.entry(Map.<Integer, Integer>of(), Map.of("kit", 1)))) {
             open(player);
             Zones.alsoClosed = who -> true;
             deal(player, PEDDLER, way.getKey(), way.getValue());
@@ -525,7 +679,7 @@ public final class SelfTest {
         OeConfig.priceFactor = () -> 2.0;
         give(player, 0, "matches", 1);
         TradePayload shown = open(player);
-        same("double prices", List.of(50, 8.0), List.of(trader(shown, PEDDLER).goods().getFirst().price(), shown.slots().getFirst().value()));
+        same("double prices", List.of(50, 8.0), List.of(trader(shown, PEDDLER).goods().stream().filter(good -> good.id().equals("apple")).findFirst().orElseThrow().price(), shown.slots().getFirst().value()));
         OeConfig.priceFactor = factor;
         var drift = OeConfig.pricesDrift;
         OeConfig.pricesDrift = () -> false;
@@ -881,6 +1035,9 @@ public final class SelfTest {
 
     /** Hands over spots the way a raid does. */
     private static void theater() throws ReflectiveOperationException {
+        check("the radio works beside Theater, which has no hideout yet", OeConfig.radioWorks());
+        // it also says closed when Theater cannot be asked
+        check("Theater says who is in a raid, and nobody is", !Zones.closed(server.getPlayerList().getPlayerByName("Buyer")));
         Class<?> spots = Class.forName("com.itmecasey.ot.raid.LootSpots");
         Class<?> container = Class.forName("com.itmecasey.ot.raid.LootSpots$Container");
         Class<?> loose = Class.forName("com.itmecasey.ot.raid.LootSpots$Loose");
@@ -973,13 +1130,13 @@ public final class SelfTest {
         Market market = MarketLoader.get(server);
         Market.Trader seller = market.trader(QUARTERMASTER);
         check("the quartermaster sells " + seller.goods().size() + " things", seller.goods().size() > 120);
-        check("everybody but the collector sells", market.traders().stream().allMatch(trader -> trader.id().equals(COLLECTOR) == trader.goods().isEmpty()));
+        check("everybody but the collector sells", market.traders().stream().allMatch(trader -> trader.id().equals(COLLECTOR) == trader.goods().stream().allMatch(good -> isPlain(good.item()))));
         double best = market.rules().shelf().getLast().pays() + 1;
         for (Market.Trader trader : market.traders()) {
             for (Market.Good good : trader.goods()) {
                 double value = Appraisal.value(market, good.item(), server.registryAccess());
                 double back = market.traders().stream().mapToDouble(one -> one.pays().getOrDefault("gear", 0.0)).max().orElse(0) * best * value;
-                if (back >= good.price() || value != good.price() && !good.id().equals("apple") && !good.id().equals("sword")) {
+                if (back >= good.price() || value != good.price() && !isPlain(good.item())) {
                     check(good.id() + " costs " + good.price() + ", is worth " + value + " and brings " + back, false);
                 }
             }

@@ -6,7 +6,7 @@
    "give": {
     "oe:gold_ring": 2
    },
-   "item": "medical:morphine_pen",
+   "item": "oi:morphine_pen",
    "count": 2,
    "level": 2,
    "stock": 2

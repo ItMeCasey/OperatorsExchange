@@ -29,6 +29,7 @@ public final class Ledgers extends SavedData {
     private static final Codec<Account> ACCOUNT = RecordCodecBuilder.create(i -> i.group(
         Codec.LONG.fieldOf("standing").forGetter(Account::standing),
         Codec.LONG.fieldOf("stock_since").forGetter(Account::stockSince),
+        Codec.LONG.optionalFieldOf("kit_at", 0L).forGetter(Account::kitAt),
         Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("taken").forGetter(Account::taken),
         Codec.unboundedMap(Codec.STRING, DRIFT).fieldOf("drifts").forGetter(Account::drifts)).apply(i, Account::new));
 

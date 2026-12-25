@@ -1,0 +1,65 @@
+{
+ "trader": "oe:pawnbroker",
+ "without": "oa",
+ "goods": [
+  {
+   "id": "stone_sword",
+   "item": "minecraft:stone_sword",
+   "level": 1,
+   "stock": 1,
+   "price": 30
+  },
+  {
+   "id": "iron_sword",
+   "item": "minecraft:iron_sword",
+   "level": 1,
+   "stock": 1,
+   "price": 170
+  },
+  {
+   "id": "iron_axe",
+   "item": "minecraft:iron_axe",
+   "level": 1,
+   "stock": 1,
+   "price": 200
+  },
+  {
+   "id": "gold_ingot",
+   "item": "minecraft:gold_ingot",
+   "count": 4,
+   "level": 2,
+   "stock": 2,
+   "price": 240
+  },
+  {
+   "id": "amethyst_shard",
+   "item": "minecraft:amethyst_shard",
+   "count": 8,
+   "level": 2,
+   "stock": 1,
+   "price": 120
+  },
+  {
+   "id": "diamond",
+   "item": "minecraft:diamond",
+   "level": 3,
+   "stock": 3,
+   "price": 600
+  },
+  {
+   "id": "ender_pearl",
+   "item": "minecraft:ender_pearl",
+   "count": 4,
+   "level": 3,
+   "stock": 2,
+   "price": 400
+  },
+  {
+   "id": "diamond_sword",
+   "item": "minecraft:diamond_sword",
+   "level": 3,
+   "stock": 1,
+   "price": 1500
+  }
+ ]
+}

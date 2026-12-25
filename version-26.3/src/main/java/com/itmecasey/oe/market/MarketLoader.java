@@ -3,6 +3,8 @@ package com.itmecasey.oe.market;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
+import com.itmecasey.oe.deal.Kits;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -81,14 +83,14 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         List<Market.Trader> traders = new ArrayList<>();
         files.traders.entrySet().stream().sorted(Map.Entry.comparingByValue((a, b) -> Integer.compare(a.order(), b.order()))).forEach(entry -> {
             Identifier id = entry.getKey();
-            Set<String> used = new HashSet<>();
+            Set<String> used = new HashSet<>(Set.of(Kits.ID));
             List<Market.Good> goods = new ArrayList<>();
-            files.goods.values().stream().filter(file -> file.trader().equals(id)).flatMap(file -> file.goods().stream()).forEach(good -> {
-                ItemStack item = stack(good.item(), good.components(), 1, server);
+            files.goods.values().stream().filter(file -> file.trader().equals(id) && file.without().filter(BarelyCoreMods::isLoaded).isEmpty()).flatMap(file -> file.goods().stream()).forEach(good -> {
+                ItemStack item = stack(good.item(), good.components(), good.count(), server);
                 if (item.isEmpty()) {
                     return;
                 }
-                double price = good.price().map(Integer::doubleValue).orElseGet(() -> Appraisal.value(plain, item, server.registryAccess()));
+                double price = good.price().map(Integer::doubleValue).orElseGet(() -> Appraisal.value(plain, item, server.registryAccess()) * item.getCount());
                 if (price <= 0 || !used.add(good.id())) {
                     LOG.error("{} of {} has {}", good.id(), id, price <= 0 ? "no price" : "the same id as something else");
                     return;

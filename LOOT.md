@@ -48,15 +48,15 @@ The same traders swap some loot for gear, without money.
 
 | Trader | Give | Loot value | Get |
 |---|---|---|---|
-| Peddler | 3 x Pack of Cigarettes | 60 | 4 x Field Bandage (`medical:bandage`) |
+| Peddler | 3 x Pack of Cigarettes | 60 | 4 x Field Bandage (`oi:bandage`) |
 | Peddler | 4 x Box of Matches, 4 x Batteries | 52 | Headlamp (`oa:headlamp`) |
-| Peddler | 2 x Teddy Bear, 2 x Toy Car | 98 | 2 x Field Ration (`medical:field_ration`) |
-| Peddler | 2 x Steel Lighter, 1 x Bottle of Perfume | 150 | Splint Kit (`medical:splint_kit`) |
+| Peddler | 2 x Teddy Bear, 2 x Toy Car | 98 | 2 x Field Ration (`oi:field_ration`) |
+| Peddler | 2 x Steel Lighter, 1 x Bottle of Perfume | 150 | Splint Kit (`oi:splint_kit`) |
 | Technician | 3 x Memory Stick, 4 x Batteries | 201 | Beacon Green Laser (`oa:laser_green`) |
 | Technician | 2 x Smartphone, 1 x Memory Module | 310 | ClearLine Holographic Sight (`oa:holo_sight`) |
 | Technician | 1 x Photo Camera, 2 x Pocket Calculator | 272 | ClearLine Flip Magnifier (`oa:magnifier`) |
 | Technician | 1 x Graphics Card, 1 x Processor | 1130 | Night Vision Goggles (`oa:night_vision`) |
-| Pawnbroker | 2 x Gold Ring | 260 | 2 x Morphine Pen (`medical:morphine_pen`) |
+| Pawnbroker | 2 x Gold Ring | 260 | 2 x Morphine Pen (`oi:morphine_pen`) |
 | Pawnbroker | 3 x Wristwatch | 420 | ClearLine 1-6x Scope (`oa:scope`) |
 | Pawnbroker | 1 x Silver Bar, 1 x Gold Chain | 670 | ClearLine 4-16x Scope (`oa:long_scope`) |
 | Quartermaster | 5 x Dog Tags | 120 | Magazine Pouch (`oa:magazine_pouch`) |
@@ -66,6 +66,53 @@ The same traders swap some loot for gear, without money.
 | Quartermaster | 1 x Sealed Orders, 1 x Security Key Card | 630 | 2 x Ceramic Plate (`oa:plate_ceramic`) |
 | Quartermaster | 2 x Encrypted Drive | 1040 | Heavy Helmet (`oa:heavy_helmet`) |
 | Quartermaster | 1 x Sealed Case | 1400 | 2 x Heavy Ceramic Plate (`oa:plate_ceramic_heavy`) |
+
+## Goods of the game
+
+Prices are for the whole stack. Traders never buy these. Operator's Armory's gear is in `scripts/art/gear.py`.
+
+| Trader | Level | Sold | Goods |
+|---|---|---|---|
+| Peddler | 1 | always | 8 x Bread 40, 16 x Torch 30, 8 x Cooked Beef 90, White Bed 60, 16 x Ladder 40 |
+| Peddler | 2 | always | 8 x Golden Carrot 160, Bucket 80, Fishing Rod 60, Oak Boat 50 |
+| Peddler | 3 | always | Saddle 400, Name Tag 350, Cake 120 |
+| Peddler | 1 | without Armory | Leather Helmet 60, Leather Chestplate 100, Leather Leggings 90, Leather Boots 50, 4 x Leather 60 |
+| Peddler | 2 | without Armory | 8 x String 50, 8 x White Wool 80 |
+| Peddler | 3 | without Armory | 4 x Slime Ball 120 |
+| Technician | 1 | always | 4 x Lantern 60, Compass 90, Clock 120, 16 x Rail 160 |
+| Technician | 2 | always | 4 x Redstone Lamp 140, Hopper 180, 8 x Powered Rail 320, Spyglass 200 |
+| Technician | 3 | always | 2 x Daylight Detector 160, Sculk Sensor 500, Ender Chest 1,200 |
+| Technician | 1 | without Armory | 16 x Redstone 80, 8 x Copper Ingot 90, Iron Pickaxe 180 |
+| Technician | 2 | without Armory | 8 x Iron Ingot 240, 8 x Quartz 120, 8 x Glowstone Dust 120 |
+| Technician | 3 | without Armory | 4 x Obsidian 240, Diamond Pickaxe 1,900 |
+| Pawnbroker | 1 | always | 2 x Painting 50, 4 x Item Frame 60, 2 x Flower Pot 20 |
+| Pawnbroker | 2 | always | Jukebox 350, 8 x Experience Bottle 480, Golden Apple 450 |
+| Pawnbroker | 3 | always | Totem of Undying 5,000 |
+| Pawnbroker | 1 | without Armory | Stone Sword 30, Iron Sword 170, Iron Axe 200 |
+| Pawnbroker | 2 | without Armory | 4 x Gold Ingot 240, 8 x Amethyst Shard 120 |
+| Pawnbroker | 3 | without Armory | Diamond 600, 4 x Ender Pearl 400, Diamond Sword 1,500 |
+| Quartermaster | 1 | always | 8 x Baked Potato 60, Campfire 40, Flint And Steel 60 |
+| Quartermaster | 2 | always | Shield 180, 8 x Firework Rocket 160 |
+| Quartermaster | 3 | always | Recovery Compass 1,500 |
+| Quartermaster | 1 | without Armory | Bow 120, 16 x Arrow 60, Chainmail Helmet 180, Chainmail Chestplate 300, Chainmail Leggings 260, Chainmail Boots 150 |
+| Quartermaster | 2 | without Armory | Crossbow 220, 8 x Spectral Arrow 120, Iron Helmet 280, Iron Chestplate 450, Iron Leggings 400, Iron Boots 230, 8 x Gunpowder 160 |
+| Quartermaster | 3 | without Armory | Diamond Helmet 3,000, Diamond Chestplate 4,800, Diamond Leggings 4,200, Diamond Boots 2,400, 4 x Tnt 400 |
+| Collector | 1 | always | Music Disc Cat 500, Music Disc Strad 700, 2 x Sponge 600 |
+| Collector | 2 | always | Music Disc Pigstep 1,500, Heart of the Sea 2,800 |
+| Collector | 3 | always | Dragon Head 6,000, Elytra 16,000 |
+| Collector | 3 | without Armory | Netherite Scrap 3,500 |
+
+## Free kits
+
+One from each trader every 4 real hours. The first thing in each is always there.
+
+| Trader | With Operator's Armory | Without it |
+|---|---|---|
+| Peddler | Knife Push or Knife Combat or Crowbar; 80%: 4 to 8 Bread; 60%: Sling Bag; 70%: 2 of Beanie or Field Cap or Balaclava or Combat Shirt or Combat Trousers or Combat Boots or Tactical Gloves; 25%: Headlamp | Stone Sword or Stone Axe; 85%: 4 to 8 Bread; 60%: 8 to 16 Torch; 50%: 2 of Leather Helmet or Leather Chestplate or Leather Leggings or Leather Boots |
+| Technician | M9C worn 70% with 8 rounds or Baton; 60%: 8 to 20 Round 9 Fmj; 30%: M9C Magazine; 40%: Headlamp or Pistol Light; 50%: 2 to 5 Bread | Stone Sword or Stone Axe; 60%: Stone Pickaxe; 70%: 2 to 5 Bread; 50%: 1 to 2 Lantern; 30%: Flint And Steel |
+| Pawnbroker | M9C worn 80% with 8 rounds or R6 worn 75% with 5 rounds or Machete or Crowbar; 50%: 8 to 16 Round 9 Fmj or 5 to 10 Round 357 Fmj; 30%: Combat Boots | Stone Sword or Iron Sword; 50%: Leather Chestplate; 60%: 3 to 6 Baked Potato |
+| Quartermaster | M9C worn 60% with 12 rounds or M9K worn 80% with 15 rounds or G12 worn 80% with 4 rounds or Knife Combat; 70%: 15 to 30 Round 9 Fmj or 4 to 10 Round 12 Buck; 45%: Soft Vest; 35%: Bump Helmet; 35%: Light Rig or Magazine Pouch | Stone Sword; 50%: Bow; 70%: 8 to 16 Arrow; 30%: Shield; 40%: Chainmail Helmet or Chainmail Boots; 70%: 3 to 6 Baked Potato |
+| Collector | Knife Karambit or Tomahawk; 50%: 3 to 6 Golden Carrot; 40%: Ballistic Glasses or Shemagh | Iron Sword; 50%: 3 to 6 Golden Carrot; 40%: Leather Boots |
 
 ## Collector's Shelf
 

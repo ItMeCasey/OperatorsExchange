@@ -73,6 +73,18 @@ class TradeTest {
     }
 
     @Test
+    void oneKitAtATime() {
+        Account account = new Account();
+        assertEquals(0, account.untilKit(5 * HOUR, 4 * HOUR));
+        account.takeKit(5 * HOUR);
+        assertEquals(4 * HOUR, account.untilKit(5 * HOUR, 4 * HOUR));
+        assertEquals(1, account.untilKit(9 * HOUR - 1, 4 * HOUR));
+        assertEquals(0, account.untilKit(9 * HOUR, 4 * HOUR));
+        assertEquals(0, account.untilKit(HOUR, 4 * HOUR), "a clock set back");
+        assertEquals(0, account.untilRefill(5 * HOUR, 4 * HOUR), "the stock has its own time");
+    }
+
+    @Test
     void stockRunsOutAndRefills() {
         Account account = new Account();
         account.take("a", 2, 100);

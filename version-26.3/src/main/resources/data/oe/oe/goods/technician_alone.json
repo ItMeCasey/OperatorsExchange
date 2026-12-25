@@ -1,0 +1,68 @@
+{
+ "trader": "oe:technician",
+ "without": "oa",
+ "goods": [
+  {
+   "id": "redstone",
+   "item": "minecraft:redstone",
+   "count": 16,
+   "level": 1,
+   "stock": 4,
+   "price": 80
+  },
+  {
+   "id": "copper_ingot",
+   "item": "minecraft:copper_ingot",
+   "count": 8,
+   "level": 1,
+   "stock": 2,
+   "price": 90
+  },
+  {
+   "id": "iron_pickaxe",
+   "item": "minecraft:iron_pickaxe",
+   "level": 1,
+   "stock": 1,
+   "price": 180
+  },
+  {
+   "id": "iron_ingot",
+   "item": "minecraft:iron_ingot",
+   "count": 8,
+   "level": 2,
+   "stock": 4,
+   "price": 240
+  },
+  {
+   "id": "quartz",
+   "item": "minecraft:quartz",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 120
+  },
+  {
+   "id": "glowstone_dust",
+   "item": "minecraft:glowstone_dust",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 120
+  },
+  {
+   "id": "obsidian",
+   "item": "minecraft:obsidian",
+   "count": 4,
+   "level": 3,
+   "stock": 2,
+   "price": 240
+  },
+  {
+   "id": "diamond_pickaxe",
+   "item": "minecraft:diamond_pickaxe",
+   "level": 3,
+   "stock": 1,
+   "price": 1900
+  }
+ ]
+}

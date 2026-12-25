@@ -8,16 +8,19 @@ import java.util.Map;
 public final class Account {
     private long standing;
     private long stockSince;
+    /** When the last kit was taken, or 0. */
+    private long kitAt;
     private final Map<String, Integer> taken;
     private final Map<String, Drift> drifts;
 
     public Account() {
-        this(0, 0, Map.of(), Map.of());
+        this(0, 0, 0, Map.of(), Map.of());
     }
 
-    public Account(long standing, long stockSince, Map<String, Integer> taken, Map<String, Drift> drifts) {
+    public Account(long standing, long stockSince, long kitAt, Map<String, Integer> taken, Map<String, Drift> drifts) {
         this.standing = standing;
         this.stockSince = stockSince;
+        this.kitAt = kitAt;
         this.taken = new HashMap<>(taken);
         this.drifts = new HashMap<>(drifts);
     }
@@ -28,6 +31,10 @@ public final class Account {
 
     public long stockSince() {
         return stockSince;
+    }
+
+    public long kitAt() {
+        return kitAt;
     }
 
     public Map<String, Integer> taken() {
@@ -57,6 +64,15 @@ public final class Account {
     /** Milliseconds until the stock is full again, or 0 when it is. */
     public long untilRefill(long now, long every) {
         return taken.isEmpty() ? 0 : Math.max(0, stockSince + every - now);
+    }
+
+    public void takeKit(long now) {
+        kitAt = now;
+    }
+
+    /** Milliseconds until there is another kit, or 0 when there is one. */
+    public long untilKit(long now, long every) {
+        return kitAt == 0 || now < kitAt ? 0 : Math.max(0, kitAt + every - now);
     }
 
     public int left(String good, int stock) {

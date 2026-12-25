@@ -1,0 +1,131 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oa:m9c_frame",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.7,
+        "rounds": [
+         {
+          "round": "oa:round_9_fmj",
+          "count": 8
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oa:baton"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:round_9_fmj",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 8,
+       "max": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:m9c_magazine"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "oa:headlamp"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:pistol_light"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.5
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:bread",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:kit/armory/technician"
+}

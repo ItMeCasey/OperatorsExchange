@@ -171,7 +171,7 @@ public final class Trading {
         int[] have = new int[Money.KINDS];
         for (int slot = 0; slot <= Inventory.INVENTORY_SIZE; slot++) {
             int kind = OeContent.MONEY.indexOf(at(inventory, slot).getItem());
-            if (kind >= 0) {
+            if (kind >= 0 && !Kits.marked(at(inventory, slot))) {
                 have[kind] += at(inventory, slot).getCount();
             }
         }
@@ -219,9 +219,12 @@ public final class Trading {
             }
             List<TradePayload.Good> goods = new ArrayList<>();
             if (answers) {
-                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(good), good.level(), account.left(good.id(), good.stock()))));
+                if (Kits.offered(server, trader.id())) {
+                    goods.add(Kits.shown(account, session.time));
+                }
+                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(good), good.level(), account.left(good.id(), good.stock()), 0)));
                 trader.swaps().forEach(swap -> goods.add(new TradePayload.Good(swap.id(), swap.give().entrySet().stream().map(e -> new ItemStack(e.getKey(), e.getValue())).toList(), swap.item(), 0,
-                    swap.level(), account.left(swap.id(), swap.stock()))));
+                    swap.level(), account.left(swap.id(), swap.stock()), 0)));
             }
             int next = level <= market.rules().levels().size() ? market.rules().levels().get(level - 1) : 0;
             traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
@@ -284,10 +287,18 @@ public final class Trading {
         double swapped = 0;
         Map<Item, Integer> give = new LinkedHashMap<>();
         List<ItemStack> order = new ArrayList<>();
+        boolean kit = false;
         for (Map.Entry<String, Integer> pick : deal.take().entrySet()) {
             Market.Good good = trader.good(pick.getKey());
             Market.Swap swap = good == null ? trader.swap(pick.getKey()) : null;
             int count = pick.getValue();
+            if (pick.getKey().equals(Kits.ID)) {
+                if (count != 1 || !Kits.offered(server, trader.id()) || account.untilKit(session.time, Kits.every()) > 0) {
+                    return "stock";
+                }
+                kit = true;
+                continue;
+            }
             if (good == null && swap == null || count < 1) {
                 return "goods";
             }
@@ -311,7 +322,7 @@ public final class Trading {
         for (Map.Entry<Item, Integer> needed : give.entrySet()) {
             int have = 0;
             for (int slot = 0; slot <= Inventory.INVENTORY_SIZE; slot++) {
-                if (at(inventory, slot).is(needed.getKey())) {
+                if (counts(at(inventory, slot), needed.getKey())) {
                     have += at(inventory, slot).getCount() - deal.sell().getOrDefault(slot, 0);
                 }
             }
@@ -319,12 +330,19 @@ public final class Trading {
                 return "goods";
             }
         }
-        if (deal.sell().isEmpty() && order.isEmpty()) {
+        if (deal.sell().isEmpty() && order.isEmpty() && !kit) {
             return "";
         }
         int[] purse = purse(inventory);
         if (Money.total(purse) + sale.earned() < cost) {
             return "money";
+        }
+        if (kit) {
+            List<ItemStack> given = Kits.draw(player, trader.id());
+            if (given.isEmpty()) {
+                return "goods";
+            }
+            order.addAll(given);
         }
 
         deal.sell().forEach((slot, count) -> inventory.getItem(slot).shrink(count));
@@ -345,7 +363,14 @@ public final class Trading {
             }
         }
         inventory.setChanged();
-        deal.take().forEach((good, count) -> account.take(good, count, session.time));
+        deal.take().forEach((good, count) -> {
+            if (!good.equals(Kits.ID)) {
+                account.take(good, count, session.time);
+            }
+        });
+        if (kit) {
+            account.takeKit(session.time);
+        }
         account.sold(sale, session.time, back);
         account.earn(sale.earned() + cost + Math.round(swapped));
         ledgers.setDirty();
@@ -353,10 +378,15 @@ public final class Trading {
         return "";
     }
 
+    /** What came in a kit is neither money nor to swap. */
+    private static boolean counts(ItemStack stack, Item item) {
+        return stack.is(item) && !Kits.marked(stack);
+    }
+
     private static void take(Inventory inventory, Item item, int count) {
         for (int slot = Inventory.INVENTORY_SIZE; slot >= 0 && count > 0; slot--) {
             ItemStack stack = at(inventory, slot);
-            if (stack.is(item)) {
+            if (counts(stack, item)) {
                 int now = Math.min(count, stack.getCount());
                 stack.shrink(now);
                 count -= now;

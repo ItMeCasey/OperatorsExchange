@@ -1,5 +1,6 @@
 package com.itmecasey.oe.market;
 
+import com.itmecasey.oe.deal.Kits;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
@@ -14,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * What one piece of a stack is worth. Operator's Armory's guns and armor are worth what their parts are worth, each less the more it is worn.
- * Their data is read by name, so that this mod runs without Armory. A bag that still has things in it is worth nothing, so that nobody sells those by mistake. The rounds in a gun or magazine are worth what they are in a box.
+ * Their data is read by name, so that this mod runs without Armory. A bag that still has things in it is worth nothing, so that nobody sells those by mistake. The rounds in a gun or magazine are worth what they are in a box. What came from a free kit is worth nothing, on a gun as well.
  */
 public final class Appraisal {
     private static final String PARTS = "oa:parts";
@@ -22,6 +23,7 @@ public final class Appraisal {
     private static final String STATE = "oa:state";
     private static final String WEAR = "oa:wear";
     private static final String ROUNDS = "oa:rounds";
+    private static final String KIT = "oe:kit";
     private static final List<String> CONTENTS = List.of("minecraft:container", "minecraft:bundle_contents");
 
     private Appraisal() {
@@ -29,7 +31,7 @@ public final class Appraisal {
 
     public static double value(Market market, ItemStack stack, HolderLookup.Provider registries) {
         Market.Value own = market.value(stack);
-        if (own == null) {
+        if (own == null || Kits.marked(stack)) {
             return 0;
         }
         double worn = stack.isDamageableItem() ? 1 - (double) stack.getDamageValue() / stack.getMaxDamage() : 1;
@@ -74,7 +76,8 @@ public final class Appraisal {
             CompoundTag part = parts.getCompoundOrEmpty(socket);
             Identifier id = Identifier.tryParse(part.getStringOr("part", ""));
             Market.Value value = id == null ? null : market.values().get(id);
-            sum += value == null ? 0 : value.value() * left(marks.getCompoundOrEmpty(path + socket).getFloatOr(WEAR, 0));
+            CompoundTag mark = marks.getCompoundOrEmpty(path + socket);
+            sum += value == null || mark.contains(KIT) ? 0 : value.value() * left(mark.getFloatOr(WEAR, 0));
             sum += parts(market, part.getCompoundOrEmpty("parts"), marks, path + socket + "/");
         }
         return sum;

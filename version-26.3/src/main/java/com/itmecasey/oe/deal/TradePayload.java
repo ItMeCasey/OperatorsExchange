@@ -29,10 +29,10 @@ public record TradePayload(State state, int revision, String problem, long money
         static final StreamCodec<RegistryFriendlyByteBuf, Offer> CODEC = StreamCodec.composite(ByteBufCodecs.DOUBLE, Offer::share, ByteBufCodecs.DOUBLE, Offer::part, Offer::new);
     }
 
-    /** Something for sale when {@code give} is empty, or else a swap. */
-    public record Good(String id, List<ItemStack> give, ItemStack item, int price, int level, int left) {
+    /** Something for sale when {@code give} is empty, or else a swap. {@code again} is how many seconds until there is another kit. */
+    public record Good(String id, List<ItemStack> give, ItemStack item, int price, int level, int left, int again) {
         static final StreamCodec<RegistryFriendlyByteBuf, Good> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Good::id, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Good::give,
-            ItemStack.STREAM_CODEC, Good::item, ByteBufCodecs.VAR_INT, Good::price, ByteBufCodecs.VAR_INT, Good::level, ByteBufCodecs.VAR_INT, Good::left, Good::new);
+            ItemStack.STREAM_CODEC, Good::item, ByteBufCodecs.VAR_INT, Good::price, ByteBufCodecs.VAR_INT, Good::level, ByteBufCodecs.VAR_INT, Good::left, ByteBufCodecs.VAR_INT, Good::again, Good::new);
     }
 
     /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */

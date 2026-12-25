@@ -1,0 +1,66 @@
+{
+ "trader": "oe:peddler",
+ "without": "oa",
+ "goods": [
+  {
+   "id": "leather_helmet",
+   "item": "minecraft:leather_helmet",
+   "level": 1,
+   "stock": 1,
+   "price": 60
+  },
+  {
+   "id": "leather_chestplate",
+   "item": "minecraft:leather_chestplate",
+   "level": 1,
+   "stock": 1,
+   "price": 100
+  },
+  {
+   "id": "leather_leggings",
+   "item": "minecraft:leather_leggings",
+   "level": 1,
+   "stock": 1,
+   "price": 90
+  },
+  {
+   "id": "leather_boots",
+   "item": "minecraft:leather_boots",
+   "level": 1,
+   "stock": 1,
+   "price": 50
+  },
+  {
+   "id": "leather",
+   "item": "minecraft:leather",
+   "count": 4,
+   "level": 1,
+   "stock": 2,
+   "price": 60
+  },
+  {
+   "id": "string",
+   "item": "minecraft:string",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 50
+  },
+  {
+   "id": "white_wool",
+   "item": "minecraft:white_wool",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 80
+  },
+  {
+   "id": "slime_ball",
+   "item": "minecraft:slime_ball",
+   "count": 4,
+   "level": 3,
+   "stock": 2,
+   "price": 120
+  }
+ ]
+}

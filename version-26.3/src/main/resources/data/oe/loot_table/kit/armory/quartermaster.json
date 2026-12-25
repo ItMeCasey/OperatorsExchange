@@ -1,0 +1,213 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "oa"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "oa:m9c_frame",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "slide": {
+         "part": "oa:m9c_slide",
+         "parts": {
+          "barrel": {
+           "part": "oa:m9c_barrel"
+          }
+         }
+        },
+        "mag": {
+         "part": "oa:m9c_magazine"
+        }
+       },
+       "oa:state": {
+        "wear": 0.6,
+        "rounds": [
+         {
+          "round": "oa:round_9_fmj",
+          "count": 12
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:m9k_receiver",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:m9k_barrel_short"
+        },
+        "handguard": {
+         "part": "oa:m9k_handguard_poly"
+        },
+        "handle": {
+         "part": "oa:iw4_handle"
+        },
+        "mag": {
+         "part": "oa:m9k_magazine"
+        },
+        "grip": {
+         "part": "oa:iw4_grip"
+        },
+        "stock": {
+         "part": "oa:m9k_stock_folding"
+        },
+        "top@4": {
+         "part": "oa:micro_dot"
+        }
+       },
+       "oa:state": {
+        "wear": 0.8,
+        "rounds": [
+         {
+          "round": "oa:round_9_fmj",
+          "count": 15
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:g12_receiver",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "oa:parts": {
+        "barrel": {
+         "part": "oa:g12_barrel_short"
+        },
+        "shell_tube": {
+         "part": "oa:g12_tube_standard",
+         "parts": {
+          "pump": {
+           "part": "oa:g12_pump_poly"
+          }
+         }
+        },
+        "stock": {
+         "part": "oa:g12_stock_poly"
+        }
+       },
+       "oa:state": {
+        "wear": 0.8,
+        "rounds": [
+         {
+          "round": "oa:round_12_buck",
+          "count": 4
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oa:knife_combat"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.7
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "oa:round_9_fmj",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 15,
+       "max": 30
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:round_12_buck",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 4,
+       "max": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.45
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:soft_vest"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.35
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:bump_helmet"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.35
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:light_rig"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "oa:magazine_pouch"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:kit/armory/quartermaster"
+}

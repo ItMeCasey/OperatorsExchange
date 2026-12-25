@@ -1,0 +1,94 @@
+{
+ "trader": "oe:peddler",
+ "goods": [
+  {
+   "id": "bread",
+   "item": "minecraft:bread",
+   "count": 8,
+   "level": 1,
+   "stock": 4,
+   "price": 40
+  },
+  {
+   "id": "torch",
+   "item": "minecraft:torch",
+   "count": 16,
+   "level": 1,
+   "stock": 4,
+   "price": 30
+  },
+  {
+   "id": "cooked_beef",
+   "item": "minecraft:cooked_beef",
+   "count": 8,
+   "level": 1,
+   "stock": 2,
+   "price": 90
+  },
+  {
+   "id": "white_bed",
+   "item": "minecraft:white_bed",
+   "level": 1,
+   "stock": 1,
+   "price": 60
+  },
+  {
+   "id": "ladder",
+   "item": "minecraft:ladder",
+   "count": 16,
+   "level": 1,
+   "stock": 2,
+   "price": 40
+  },
+  {
+   "id": "golden_carrot",
+   "item": "minecraft:golden_carrot",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 160
+  },
+  {
+   "id": "bucket",
+   "item": "minecraft:bucket",
+   "level": 2,
+   "stock": 2,
+   "price": 80
+  },
+  {
+   "id": "fishing_rod",
+   "item": "minecraft:fishing_rod",
+   "level": 2,
+   "stock": 1,
+   "price": 60
+  },
+  {
+   "id": "oak_boat",
+   "item": "minecraft:oak_boat",
+   "level": 2,
+   "stock": 1,
+   "price": 50
+  },
+  {
+   "id": "saddle",
+   "item": "minecraft:saddle",
+   "level": 3,
+   "stock": 1,
+   "price": 400
+  },
+  {
+   "id": "name_tag",
+   "item": "minecraft:name_tag",
+   "level": 3,
+   "stock": 2,
+   "price": 350
+  },
+  {
+   "id": "cake",
+   "item": "minecraft:cake",
+   "level": 3,
+   "stock": 1,
+   "price": 120
+  }
+ ]
+}

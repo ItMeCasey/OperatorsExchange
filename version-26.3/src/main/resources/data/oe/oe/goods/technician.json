@@ -1,0 +1,87 @@
+{
+ "trader": "oe:technician",
+ "goods": [
+  {
+   "id": "lantern",
+   "item": "minecraft:lantern",
+   "count": 4,
+   "level": 1,
+   "stock": 2,
+   "price": 60
+  },
+  {
+   "id": "compass",
+   "item": "minecraft:compass",
+   "level": 1,
+   "stock": 1,
+   "price": 90
+  },
+  {
+   "id": "clock",
+   "item": "minecraft:clock",
+   "level": 1,
+   "stock": 1,
+   "price": 120
+  },
+  {
+   "id": "rail",
+   "item": "minecraft:rail",
+   "count": 16,
+   "level": 1,
+   "stock": 2,
+   "price": 160
+  },
+  {
+   "id": "redstone_lamp",
+   "item": "minecraft:redstone_lamp",
+   "count": 4,
+   "level": 2,
+   "stock": 2,
+   "price": 140
+  },
+  {
+   "id": "hopper",
+   "item": "minecraft:hopper",
+   "level": 2,
+   "stock": 2,
+   "price": 180
+  },
+  {
+   "id": "powered_rail",
+   "item": "minecraft:powered_rail",
+   "count": 8,
+   "level": 2,
+   "stock": 2,
+   "price": 320
+  },
+  {
+   "id": "spyglass",
+   "item": "minecraft:spyglass",
+   "level": 2,
+   "stock": 1,
+   "price": 200
+  },
+  {
+   "id": "daylight_detector",
+   "item": "minecraft:daylight_detector",
+   "count": 2,
+   "level": 3,
+   "stock": 1,
+   "price": 160
+  },
+  {
+   "id": "sculk_sensor",
+   "item": "minecraft:sculk_sensor",
+   "level": 3,
+   "stock": 1,
+   "price": 500
+  },
+  {
+   "id": "ender_chest",
+   "item": "minecraft:ender_chest",
+   "level": 3,
+   "stock": 1,
+   "price": 1200
+  }
+ ]
+}

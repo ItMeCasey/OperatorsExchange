@@ -16,6 +16,7 @@ import finds  # noqa: E402
 import gear  # noqa: E402
 import placed  # noqa: E402
 import placing  # noqa: E402
+import plain  # noqa: E402
 import portraits  # noqa: E402
 from art import FACES, GLOW, corners, grown, paint, rotation, size  # noqa: E402
 from items import MODELS, TURNS, UPRIGHT  # noqa: E402
@@ -187,6 +188,21 @@ def searches():
     for p in places(): table(f"loose/{p}", [{"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"{ID}:places/{p}", "weight": 5}, {"type": "minecraft:loot_table", "value": f"{ID}:money/{p}", "weight": 1}]}])
 
 
+def kits():
+    """A free kit from every trader: the weapon always, the rest by chance."""
+    def one(weight, name, lo, hi):
+        kind, _, rest = name.partition(":"); entry = {"type": "minecraft:item", "weight": weight}
+        if kind == "gun":
+            build, wear, shot, n = rest.split("/"); b = gun(build)
+            return entry | {"name": b["part"], "modifier": {"type": "minecraft:set_components", "components": {"oa:parts": b["parts"], "oa:state": {"wear": float(wear), "rounds": [{"round": f"oa:round_{shot}", "count": int(n)}]}}}}
+        assert kind != "oa" or rest in gear.PRICE or rest.replace("round_", "box_") in gear.PRICE, name
+        return entry | {"name": name if rest else f"minecraft:{name}"} | ({"modifier": some(lo, hi)} if hi > 1 else {})
+    for folder, all_of, more in (("", plain.KITS, {}), ("armory/", plain.ARMORY_KITS, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "oa"}]})):
+        for n, pools in all_of.items():
+            assert pools[0][0] == 1, n
+            write(f"data/{ID}/loot_table/kit/{folder}{n}.json", more | {"type": "minecraft:chest", "pools": [{"rolls": rolls} | ({"condition": chance(k)} if k < 1 else {}) | {"entries": [one(*q) for q in lines]} for k, rolls, lines in pools], "random_sequence": f"{ID}:kit/{folder}{n}"})
+
+
 def outline(kind):
     """The room a container takes up, shut, in sixteenths of a block and seen with its front to the north."""
     p = corners(containers.MODELS[kind]); a, b = p.min(0), p.max(0); return [round(float(np.clip(v, 0, 16)), 2) for v in (8 - b[0], a[1], 8 - b[2], 8 - a[0], b[1], 8 - a[2])]
@@ -217,6 +233,8 @@ def trade():
                         goods.append({"id": i, "item": f"oa:{i}", "level": level, "stock": stock})
         assert len({g["id"] for g in goods}) == len(goods), n
         if goods: write(f"data/{ID}/{ID}/goods/{n}_armory.json", {"trader": f"{ID}:{n}", "goods": goods})
+        write(f"data/{ID}/{ID}/goods/{n}.json", {"trader": f"{ID}:{n}", "goods": plain.goods(plain.ALWAYS[n])})
+        write(f"data/{ID}/{ID}/goods/{n}_alone.json", {"trader": f"{ID}:{n}", "without": "oa", "goods": plain.goods(plain.ALONE[n])})
         swaps = [(cost(g), *(r.split("*") + ["1"])[:2]) for w, g, r in BARTER if w == n]
         if swaps:
             write(f"data/{ID}/{ID}/swap/{n}.json", {"trader": f"{ID}:{n}", "swaps": [{"id": f"{r.split(':')[1]}_swap", "give": {f"{ID}:{i}": c for i, c in g.items()}, "item": r, "count": int(c), "level": 1 + sum(sum(ITEMS[i]["value"] * k for i, k in g.items()) >= v for v in (200, 600)), "stock": 2} for g, r, c in swaps]})
@@ -275,7 +293,7 @@ def profits():
 
 
 def main():
-    compare(); profits(); art(); loot(); searches(); trade(); rest(); stale = []
+    compare(); profits(); art(); loot(); searches(); kits(); trade(); rest(); stale = []
     for path, value in files.items():
         f = OUT / path
         if not f.exists() or f.read_bytes().replace(b"\r\n", b"\n") != value.replace(b"\r\n", b"\n"):
