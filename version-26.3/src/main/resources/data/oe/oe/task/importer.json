@@ -568,7 +568,7 @@
   {
    "id": "importer_s4",
    "title": "Demonstration",
-   "text": "Carry my rifle where the garrison can hear it.",
+   "text": "Carry my rifle where the garrison can hear it. Carry it at night, so only they hear.",
    "after": [
     "importer_4"
    ],
@@ -583,7 +583,8 @@
       "oa:dh2_receiver",
       "oa:lm95_receiver",
       "oa:iw60_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -594,14 +595,18 @@
     {
      "item": "oa:lm95_magazine",
      "count": 2
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "rifle": 90
+    "rifle": 135
    },
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "importer_s5",
@@ -756,7 +761,7 @@
   {
    "id": "importer_s9",
    "title": "Depot Guard",
-   "text": "The quarry road is mine on paper. Make it true.",
+   "text": "The quarry road is mine on paper. Make it true. My trucks roll at night.",
    "after": [
     "importer_8"
    ],
@@ -766,7 +771,8 @@
      "count": 2,
      "map": "quarry",
      "group": "crows",
-     "kills": 3
+     "kills": 3,
+     "night": true
     }
    ],
    "items": [
@@ -777,14 +783,18 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "fire_discipline": 180
+    "fire_discipline": 270
    },
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "importer_s10",
@@ -826,7 +836,7 @@
   {
    "id": "importer_s11",
    "title": "Night Freight",
-   "text": "The metro line still runs on my schedule.",
+   "text": "The metro line still runs on my schedule. The freight runs after dark.",
    "after": [
     "importer_s9"
    ],
@@ -834,7 +844,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "metro"
+     "map": "metro",
+     "night": true
     },
     {
      "type": "hand",
@@ -852,10 +863,10 @@
      "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -867,7 +878,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "importer_s12",
@@ -903,7 +914,7 @@
   {
    "id": "importer_s13",
    "title": "Audit",
-   "text": "Black coats asking about my books. End the audit.",
+   "text": "Black coats asking about my books. End the audit. Audit them in the small hours.",
    "after": [
     "importer_12"
    ],
@@ -918,7 +929,8 @@
       "oa:dh2_receiver",
       "oa:lm95_receiver",
       "oa:iw60_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -929,12 +941,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "rifle": 300
+    "rifle": 450
    },
    "choice": [
     {
@@ -946,12 +962,12 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "importer_s14",
    "title": "Standing Contract",
-   "text": "Crows on every route. Clear one, any one.",
+   "text": "Crows on every route. Clear one, any one. Night contract.",
    "after": [
     "importer_12"
    ],
@@ -960,7 +976,8 @@
      "type": "extract",
      "count": 1,
      "group": "crows",
-     "kills": 6
+     "kills": 6,
+     "night": true
     }
    ],
    "items": [
@@ -971,15 +988,19 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "endurance": 150
+    "endurance": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "importer_s15",

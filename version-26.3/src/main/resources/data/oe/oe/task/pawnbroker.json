@@ -499,7 +499,7 @@
   {
    "id": "pawnbroker_s2",
    "title": "Close Work",
-   "text": "Blade only. It is quieter for business.",
+   "text": "Blade only. It is quieter for business. After sundown. Business hours.",
    "after": [],
    "goals": [
     {
@@ -516,19 +516,24 @@
       "oa:tomahawk",
       "oa:entrenching_shovel",
       "oa:sledgehammer"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:painkillers",
      "count": 3
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "melee": 40
+    "melee": 60
    },
    "choice": [
     {
@@ -544,7 +549,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "pawnbroker_s3",
@@ -662,7 +667,7 @@
   {
    "id": "pawnbroker_s6",
    "title": "House Clearing",
-   "text": "Old town parlors. Shotgun in the doorways.",
+   "text": "Old town parlors. Shotgun in the doorways. Parlors are best visited at night.",
    "after": [
     "pawnbroker_4"
    ],
@@ -674,7 +679,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -685,12 +691,16 @@
     {
      "item": "oa:shell_pouch",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "shotgun": 90
+    "shotgun": 135
    },
    "choice": [
     {
@@ -702,7 +712,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "pawnbroker_s7",
@@ -784,7 +794,7 @@
   {
    "id": "pawnbroker_s9",
    "title": "Bell Money",
-   "text": "She rings, he comes, and I get paid if both stop.",
+   "text": "She rings, he comes, and I get paid if both stop. She rings at night.",
    "after": [
     "pawnbroker_8"
    ],
@@ -792,24 +802,30 @@
     {
      "type": "kill",
      "entity": "ot:widow",
-     "count": 1
+     "count": 1,
+     "night": true
     },
     {
      "type": "kill",
      "entity": "ot:sexton",
-     "count": 1
+     "count": 1,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "quick_hands": 180
+    "quick_hands": 270
    },
    "choice": [
     {
@@ -821,7 +837,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "pawnbroker_s10",
@@ -863,7 +879,7 @@
   {
    "id": "pawnbroker_s11",
    "title": "No Noise",
-   "text": "Crows, with a blade. Tell nobody how.",
+   "text": "Crows, with a blade. Tell nobody how. Moonless, if you can manage it.",
    "after": [
     "pawnbroker_s9"
    ],
@@ -882,7 +898,8 @@
       "oa:tomahawk",
       "oa:entrenching_shovel",
       "oa:sledgehammer"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -893,12 +910,16 @@
     {
      "item": "oi:pressure_bandage",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -910,7 +931,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "pawnbroker_s12",
@@ -1050,7 +1071,7 @@
   {
    "id": "pawnbroker_s15",
    "title": "Duellist",
-   "text": "Pistol against face shields. I have money on you.",
+   "text": "Pistol against face shields. I have money on you. Pistols at midnight. Traditional.",
    "after": [
     "pawnbroker_12"
    ],
@@ -1063,7 +1084,8 @@
       "oa:m9c_frame",
       "oa:lm92_frame",
       "oa:r6_frame"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -1074,14 +1096,18 @@
     {
      "item": "oa:box_357_ap",
      "count": 3
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "pistol": 300
+    "pistol": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "pawnbroker_s16",

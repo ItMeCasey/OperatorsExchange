@@ -720,7 +720,7 @@
   {
    "id": "peddler_s7",
    "title": "Light Pockets",
-   "text": "Go in with a knife and your legs. Come out.",
+   "text": "Go in with a knife and your legs. Come out. Go after dark. Less to carry, less to see.",
    "after": [
     "peddler_s6"
    ],
@@ -728,7 +728,8 @@
     {
      "type": "extract",
      "count": 2,
-     "map": "factory"
+     "map": "factory",
+     "night": true
     }
    ],
    "items": [
@@ -739,12 +740,16 @@
     {
      "item": "oi:protein_bar",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "sprinting": 90
+    "sprinting": 135
    },
    "choice": [
     {
@@ -756,7 +761,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "peddler_s8",
@@ -800,7 +805,7 @@
   {
    "id": "peddler_s9",
    "title": "Weekly Round",
-   "text": "Harbor, then home, with whatever was in the drawers.",
+   "text": "Harbor, then home, with whatever was in the drawers. Night run. My shelves open at dawn.",
    "after": [
     "peddler_8"
    ],
@@ -808,7 +813,8 @@
     {
      "type": "extract",
      "count": 2,
-     "map": "harbor"
+     "map": "harbor",
+     "night": true
     },
     {
      "type": "hand",
@@ -824,15 +830,19 @@
     {
      "item": "oi:energy_drink",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 100,
-   "standing": 500,
+   "xp": 150,
+   "standing": 625,
    "skills": {
-    "endurance": 90
+    "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 930
   },
   {
    "id": "peddler_s10",
@@ -871,7 +881,7 @@
   {
    "id": "peddler_s11",
    "title": "Old Town Washing",
-   "text": "Nobody hangs washing there now. Take what is left in the flats.",
+   "text": "Nobody hangs washing there now. Take what is left in the flats. At night, when the windows look back.",
    "after": [
     "peddler_s10"
    ],
@@ -889,7 +899,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "old_town"
+     "map": "old_town",
+     "night": true
     }
    ],
    "items": [
@@ -900,12 +911,16 @@
     {
      "item": "oi:chocolate",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -917,7 +932,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "peddler_s12",
@@ -1065,7 +1080,7 @@
   {
    "id": "peddler_s15",
    "title": "Night Market",
-   "text": "Cross the yards after dark work and leave no locals breathing.",
+   "text": "Cross the yards after dark work and leave no locals breathing. After dark, or not at all.",
    "after": [
     "peddler_12"
    ],
@@ -1075,7 +1090,8 @@
      "count": 2,
      "map": "factory",
      "group": "strays",
-     "kills": 5
+     "kills": 5,
+     "night": true
     }
    ],
    "items": [
@@ -1088,13 +1104,13 @@
      "count": 6
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "quick_exit": 150
+    "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "peddler_s16",

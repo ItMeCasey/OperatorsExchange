@@ -576,7 +576,7 @@
   {
    "id": "quartermaster_s3",
    "title": "Door Kicker",
-   "text": "Shotgun in, shotgun out.",
+   "text": "Shotgun in, shotgun out. Night drill. Stay close to your muzzle.",
    "after": [],
    "goals": [
     {
@@ -586,7 +586,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -597,19 +598,23 @@
     {
      "item": "oa:shell_pouch",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "shotgun": 40
+    "shotgun": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "quartermaster_s4",
    "title": "Patrol Duty",
-   "text": "Walk the factory and thin the deserters. Daily.",
+   "text": "Walk the factory and thin the deserters. Daily. Night patrol.",
    "after": [
     "quartermaster_4"
    ],
@@ -619,7 +624,8 @@
      "count": 1,
      "map": "factory",
      "group": "wardens",
-     "kills": 4
+     "kills": 4,
+     "night": true
     }
    ],
    "items": [
@@ -630,15 +636,19 @@
     {
      "item": "oi:painkillers",
      "count": 2
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 40,
-   "standing": 200,
+   "xp": 60,
+   "standing": 250,
    "skills": {
-    "endurance": 45
+    "endurance": 68
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "quartermaster_s5",
@@ -832,7 +842,7 @@
   {
    "id": "quartermaster_s10",
    "title": "Dam Watch",
-   "text": "Get on the dam, take four of his men, get off it.",
+   "text": "Get on the dam, take four of his men, get off it. The dam, after lights out.",
    "after": [
     "quartermaster_8"
    ],
@@ -842,7 +852,8 @@
      "count": 1,
      "map": "dam",
      "group": "any",
-     "kills": 4
+     "kills": 4,
+     "night": true
     }
    ],
    "items": [
@@ -853,12 +864,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "recovery": 180
+    "recovery": 270
    },
    "choice": [
     {
@@ -870,7 +885,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "quartermaster_s11",
@@ -906,7 +921,7 @@
   {
    "id": "quartermaster_s12",
    "title": "Purge",
-   "text": "Black coats. All of them you can find.",
+   "text": "Black coats. All of them you can find. Black coats in a black night.",
    "after": [
     "quartermaster_12"
    ],
@@ -914,7 +929,8 @@
     {
      "type": "kill",
      "entity": "ot:black_guard",
-     "count": 8
+     "count": 8,
+     "night": true
     }
    ],
    "items": [
@@ -925,14 +941,18 @@
     {
      "item": "oa:plate_ceramic_heavy",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "toughness": 300
+    "toughness": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "quartermaster_s13",
@@ -979,7 +999,7 @@
   {
    "id": "quartermaster_s14",
    "title": "Foreman's Ghost",
-   "text": "New man, same hammer. Meet him with a shotgun.",
+   "text": "New man, same hammer. Meet him with a shotgun. He hunts in the dark. Meet him there.",
    "after": [
     "quartermaster_12"
    ],
@@ -991,7 +1011,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -1002,14 +1023,18 @@
     {
      "item": "oa:face_shield",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "shotgun": 300
+    "shotgun": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "quartermaster_s15",

@@ -463,7 +463,7 @@
   {
    "id": "collector_s3",
    "title": "Gallery Visit",
-   "text": "Walk the old town. Look up. Come back.",
+   "text": "Walk the old town. Look up. Come back. The gallery is finest by night.",
    "after": [
     "pawnbroker_4"
    ],
@@ -471,7 +471,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "old_town"
+     "map": "old_town",
+     "night": true
     }
    ],
    "items": [
@@ -482,14 +483,18 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "sneaking": 40
+    "sneaking": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "collector_s4",
@@ -580,7 +585,7 @@
   {
    "id": "collector_s7",
    "title": "Guard Dogs",
-   "text": "The garrison sits on a gallery. Move them.",
+   "text": "The garrison sits on a gallery. Move them. Guards doze at night. Check.",
    "after": [
     "collector_s6"
    ],
@@ -588,19 +593,24 @@
     {
      "type": "kill",
      "entity": "ot:warden",
-     "count": 10
+     "count": 10,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "stillness": 90
+    "stillness": 135
    },
    "choice": [
     {
@@ -612,7 +622,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "collector_s8",
@@ -682,7 +692,7 @@
   {
    "id": "collector_s10",
    "title": "Hunting Trophy",
-   "text": "A man with a rifle watches from high places. I want him gone, quietly.",
+   "text": "A man with a rifle watches from high places. I want him gone, quietly. He watches by night. Better than you.",
    "after": [
     "collector_8"
    ],
@@ -690,19 +700,24 @@
     {
      "type": "kill",
      "entity": "ot:hunter",
-     "count": 3
+     "count": 3,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:adrenaline_pen",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sniper": 180
+    "sniper": 270
    },
    "choice": [
     {
@@ -714,7 +729,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "collector_s11",
@@ -828,7 +843,7 @@
   {
    "id": "collector_s14",
    "title": "Private War",
-   "text": "Four of the black coats, for no reason you need.",
+   "text": "Four of the black coats, for no reason you need. At night. I prefer not to read about it.",
    "after": [
     "collector_12"
    ],
@@ -836,7 +851,8 @@
     {
      "type": "kill",
      "entity": "ot:black_guard",
-     "count": 4
+     "count": 4,
+     "night": true
     }
    ],
    "items": [
@@ -847,12 +863,16 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 3
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "toughness": 300
+    "toughness": 450
    },
    "choice": [
     {
@@ -864,7 +884,7 @@
      "count": 2
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "collector_s15",
@@ -1514,7 +1534,7 @@
   {
    "id": "importer_s4",
    "title": "Demonstration",
-   "text": "Carry my rifle where the garrison can hear it.",
+   "text": "Carry my rifle where the garrison can hear it. Carry it at night, so only they hear.",
    "after": [
     "importer_4"
    ],
@@ -1529,7 +1549,8 @@
       "oa:dh2_receiver",
       "oa:lm95_receiver",
       "oa:iw60_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -1540,14 +1561,18 @@
     {
      "item": "oa:lm95_magazine",
      "count": 2
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "rifle": 90
+    "rifle": 135
    },
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "importer_s5",
@@ -1702,7 +1727,7 @@
   {
    "id": "importer_s9",
    "title": "Depot Guard",
-   "text": "The quarry road is mine on paper. Make it true.",
+   "text": "The quarry road is mine on paper. Make it true. My trucks roll at night.",
    "after": [
     "importer_8"
    ],
@@ -1712,7 +1737,8 @@
      "count": 2,
      "map": "quarry",
      "group": "crows",
-     "kills": 3
+     "kills": 3,
+     "night": true
     }
    ],
    "items": [
@@ -1723,14 +1749,18 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "fire_discipline": 180
+    "fire_discipline": 270
    },
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "importer_s10",
@@ -1772,7 +1802,7 @@
   {
    "id": "importer_s11",
    "title": "Night Freight",
-   "text": "The metro line still runs on my schedule.",
+   "text": "The metro line still runs on my schedule. The freight runs after dark.",
    "after": [
     "importer_s9"
    ],
@@ -1780,7 +1810,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "metro"
+     "map": "metro",
+     "night": true
     },
     {
      "type": "hand",
@@ -1798,10 +1829,10 @@
      "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -1813,7 +1844,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "importer_s12",
@@ -1849,7 +1880,7 @@
   {
    "id": "importer_s13",
    "title": "Audit",
-   "text": "Black coats asking about my books. End the audit.",
+   "text": "Black coats asking about my books. End the audit. Audit them in the small hours.",
    "after": [
     "importer_12"
    ],
@@ -1864,7 +1895,8 @@
       "oa:dh2_receiver",
       "oa:lm95_receiver",
       "oa:iw60_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -1875,12 +1907,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "rifle": 300
+    "rifle": 450
    },
    "choice": [
     {
@@ -1892,12 +1928,12 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "importer_s14",
    "title": "Standing Contract",
-   "text": "Crows on every route. Clear one, any one.",
+   "text": "Crows on every route. Clear one, any one. Night contract.",
    "after": [
     "importer_12"
    ],
@@ -1906,7 +1942,8 @@
      "type": "extract",
      "count": 1,
      "group": "crows",
-     "kills": 6
+     "kills": 6,
+     "night": true
     }
    ],
    "items": [
@@ -1917,15 +1954,19 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "endurance": 150
+    "endurance": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "importer_s15",
@@ -2514,7 +2555,7 @@
   {
    "id": "pawnbroker_s2",
    "title": "Close Work",
-   "text": "Blade only. It is quieter for business.",
+   "text": "Blade only. It is quieter for business. After sundown. Business hours.",
    "after": [],
    "goals": [
     {
@@ -2531,19 +2572,24 @@
       "oa:tomahawk",
       "oa:entrenching_shovel",
       "oa:sledgehammer"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:painkillers",
      "count": 3
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "melee": 40
+    "melee": 60
    },
    "choice": [
     {
@@ -2559,7 +2605,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "pawnbroker_s3",
@@ -2677,7 +2723,7 @@
   {
    "id": "pawnbroker_s6",
    "title": "House Clearing",
-   "text": "Old town parlors. Shotgun in the doorways.",
+   "text": "Old town parlors. Shotgun in the doorways. Parlors are best visited at night.",
    "after": [
     "pawnbroker_4"
    ],
@@ -2689,7 +2735,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -2700,12 +2747,16 @@
     {
      "item": "oa:shell_pouch",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "shotgun": 90
+    "shotgun": 135
    },
    "choice": [
     {
@@ -2717,7 +2768,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "pawnbroker_s7",
@@ -2799,7 +2850,7 @@
   {
    "id": "pawnbroker_s9",
    "title": "Bell Money",
-   "text": "She rings, he comes, and I get paid if both stop.",
+   "text": "She rings, he comes, and I get paid if both stop. She rings at night.",
    "after": [
     "pawnbroker_8"
    ],
@@ -2807,24 +2858,30 @@
     {
      "type": "kill",
      "entity": "ot:widow",
-     "count": 1
+     "count": 1,
+     "night": true
     },
     {
      "type": "kill",
      "entity": "ot:sexton",
-     "count": 1
+     "count": 1,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "quick_hands": 180
+    "quick_hands": 270
    },
    "choice": [
     {
@@ -2836,7 +2893,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "pawnbroker_s10",
@@ -2878,7 +2935,7 @@
   {
    "id": "pawnbroker_s11",
    "title": "No Noise",
-   "text": "Crows, with a blade. Tell nobody how.",
+   "text": "Crows, with a blade. Tell nobody how. Moonless, if you can manage it.",
    "after": [
     "pawnbroker_s9"
    ],
@@ -2897,7 +2954,8 @@
       "oa:tomahawk",
       "oa:entrenching_shovel",
       "oa:sledgehammer"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -2908,12 +2966,16 @@
     {
      "item": "oi:pressure_bandage",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -2925,7 +2987,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "pawnbroker_s12",
@@ -3065,7 +3127,7 @@
   {
    "id": "pawnbroker_s15",
    "title": "Duellist",
-   "text": "Pistol against face shields. I have money on you.",
+   "text": "Pistol against face shields. I have money on you. Pistols at midnight. Traditional.",
    "after": [
     "pawnbroker_12"
    ],
@@ -3078,7 +3140,8 @@
       "oa:m9c_frame",
       "oa:lm92_frame",
       "oa:r6_frame"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -3089,14 +3152,18 @@
     {
      "item": "oa:box_357_ap",
      "count": 3
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "pistol": 300
+    "pistol": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "pawnbroker_s16",
@@ -3861,7 +3928,7 @@
   {
    "id": "peddler_s7",
    "title": "Light Pockets",
-   "text": "Go in with a knife and your legs. Come out.",
+   "text": "Go in with a knife and your legs. Come out. Go after dark. Less to carry, less to see.",
    "after": [
     "peddler_s6"
    ],
@@ -3869,7 +3936,8 @@
     {
      "type": "extract",
      "count": 2,
-     "map": "factory"
+     "map": "factory",
+     "night": true
     }
    ],
    "items": [
@@ -3880,12 +3948,16 @@
     {
      "item": "oi:protein_bar",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "sprinting": 90
+    "sprinting": 135
    },
    "choice": [
     {
@@ -3897,7 +3969,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "peddler_s8",
@@ -3941,7 +4013,7 @@
   {
    "id": "peddler_s9",
    "title": "Weekly Round",
-   "text": "Harbor, then home, with whatever was in the drawers.",
+   "text": "Harbor, then home, with whatever was in the drawers. Night run. My shelves open at dawn.",
    "after": [
     "peddler_8"
    ],
@@ -3949,7 +4021,8 @@
     {
      "type": "extract",
      "count": 2,
-     "map": "harbor"
+     "map": "harbor",
+     "night": true
     },
     {
      "type": "hand",
@@ -3965,15 +4038,19 @@
     {
      "item": "oi:energy_drink",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 100,
-   "standing": 500,
+   "xp": 150,
+   "standing": 625,
    "skills": {
-    "endurance": 90
+    "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 930
   },
   {
    "id": "peddler_s10",
@@ -4012,7 +4089,7 @@
   {
    "id": "peddler_s11",
    "title": "Old Town Washing",
-   "text": "Nobody hangs washing there now. Take what is left in the flats.",
+   "text": "Nobody hangs washing there now. Take what is left in the flats. At night, when the windows look back.",
    "after": [
     "peddler_s10"
    ],
@@ -4030,7 +4107,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "old_town"
+     "map": "old_town",
+     "night": true
     }
    ],
    "items": [
@@ -4041,12 +4119,16 @@
     {
      "item": "oi:chocolate",
      "count": 4
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sneaking": 180
+    "sneaking": 270
    },
    "choice": [
     {
@@ -4058,7 +4140,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "peddler_s12",
@@ -4206,7 +4288,7 @@
   {
    "id": "peddler_s15",
    "title": "Night Market",
-   "text": "Cross the yards after dark work and leave no locals breathing.",
+   "text": "Cross the yards after dark work and leave no locals breathing. After dark, or not at all.",
    "after": [
     "peddler_12"
    ],
@@ -4216,7 +4298,8 @@
      "count": 2,
      "map": "factory",
      "group": "strays",
-     "kills": 5
+     "kills": 5,
+     "night": true
     }
    ],
    "items": [
@@ -4229,13 +4312,13 @@
      "count": 6
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "quick_exit": 150
+    "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "peddler_s16",
@@ -4864,7 +4947,7 @@
   {
    "id": "quartermaster_s3",
    "title": "Door Kicker",
-   "text": "Shotgun in, shotgun out.",
+   "text": "Shotgun in, shotgun out. Night drill. Stay close to your muzzle.",
    "after": [],
    "goals": [
     {
@@ -4874,7 +4957,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -4885,19 +4969,23 @@
     {
      "item": "oa:shell_pouch",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "shotgun": 40
+    "shotgun": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "quartermaster_s4",
    "title": "Patrol Duty",
-   "text": "Walk the factory and thin the deserters. Daily.",
+   "text": "Walk the factory and thin the deserters. Daily. Night patrol.",
    "after": [
     "quartermaster_4"
    ],
@@ -4907,7 +4995,8 @@
      "count": 1,
      "map": "factory",
      "group": "wardens",
-     "kills": 4
+     "kills": 4,
+     "night": true
     }
    ],
    "items": [
@@ -4918,15 +5007,19 @@
     {
      "item": "oi:painkillers",
      "count": 2
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 40,
-   "standing": 200,
+   "xp": 60,
+   "standing": 250,
    "skills": {
-    "endurance": 45
+    "endurance": 68
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "quartermaster_s5",
@@ -5120,7 +5213,7 @@
   {
    "id": "quartermaster_s10",
    "title": "Dam Watch",
-   "text": "Get on the dam, take four of his men, get off it.",
+   "text": "Get on the dam, take four of his men, get off it. The dam, after lights out.",
    "after": [
     "quartermaster_8"
    ],
@@ -5130,7 +5223,8 @@
      "count": 1,
      "map": "dam",
      "group": "any",
-     "kills": 4
+     "kills": 4,
+     "night": true
     }
    ],
    "items": [
@@ -5141,12 +5235,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "recovery": 180
+    "recovery": 270
    },
    "choice": [
     {
@@ -5158,7 +5256,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "quartermaster_s11",
@@ -5194,7 +5292,7 @@
   {
    "id": "quartermaster_s12",
    "title": "Purge",
-   "text": "Black coats. All of them you can find.",
+   "text": "Black coats. All of them you can find. Black coats in a black night.",
    "after": [
     "quartermaster_12"
    ],
@@ -5202,7 +5300,8 @@
     {
      "type": "kill",
      "entity": "ot:black_guard",
-     "count": 8
+     "count": 8,
+     "night": true
     }
    ],
    "items": [
@@ -5213,14 +5312,18 @@
     {
      "item": "oa:plate_ceramic_heavy",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "toughness": 300
+    "toughness": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "quartermaster_s13",
@@ -5267,7 +5370,7 @@
   {
    "id": "quartermaster_s14",
    "title": "Foreman's Ghost",
-   "text": "New man, same hammer. Meet him with a shotgun.",
+   "text": "New man, same hammer. Meet him with a shotgun. He hunts in the dark. Meet him there.",
    "after": [
     "quartermaster_12"
    ],
@@ -5279,7 +5382,8 @@
      "weapons": [
       "oa:g12_receiver",
       "oa:sg8_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -5290,14 +5394,18 @@
     {
      "item": "oa:face_shield",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "shotgun": 300
+    "shotgun": 450
    },
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "quartermaster_s15",
@@ -5941,7 +6049,7 @@
   {
    "id": "technician_s3",
    "title": "Aim Small",
-   "text": "Take a pistol in and show me the light works.",
+   "text": "Take a pistol in and show me the light works. At night. I want to see it light up.",
    "after": [],
    "goals": [
     {
@@ -5952,7 +6060,8 @@
       "oa:m9c_frame",
       "oa:lm92_frame",
       "oa:r6_frame"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -5963,14 +6072,18 @@
     {
      "item": "oa:pistol_laser",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "pistol": 40
+    "pistol": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "technician_s4",
@@ -6096,7 +6209,7 @@
   {
    "id": "technician_s7",
    "title": "Close Band",
-   "text": "Their radios cut out near a burst. Use something that bursts.",
+   "text": "Their radios cut out near a burst. Use something that bursts. Do it in the dark, when they talk most.",
    "after": [
     "technician_s6"
    ],
@@ -6108,7 +6221,8 @@
      "weapons": [
       "oa:k9_receiver",
       "oa:m9k_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -6119,12 +6233,16 @@
     {
      "item": "oa:m9k_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "smg": 90
+    "smg": 135
    },
    "choice": [
     {
@@ -6136,7 +6254,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "technician_s8",
@@ -6259,7 +6377,7 @@
   {
    "id": "technician_s11",
    "title": "One Shot",
-   "text": "Bolt gun. No wasted brass.",
+   "text": "Bolt gun. No wasted brass. Night work. One muzzle flash is enough to find you.",
    "after": [
     "technician_s9"
    ],
@@ -6270,7 +6388,8 @@
      "count": 6,
      "weapons": [
       "oa:ap30_action"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -6281,12 +6400,16 @@
     {
      "item": "oa:ap30_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sniper": 180
+    "sniper": 270
    },
    "choice": [
     {
@@ -6298,7 +6421,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "technician_s12",
@@ -6339,7 +6462,7 @@
   {
    "id": "technician_s13",
    "title": "Signal Kill",
-   "text": "The man in the tunnel again. He came back, or somebody took his coat.",
+   "text": "The man in the tunnel again. He came back, or somebody took his coat. He only walks at night. So will you.",
    "after": [
     "technician_12"
    ],
@@ -6347,19 +6470,24 @@
     {
      "type": "kill",
      "entity": "ot:conductor",
-     "count": 1
+     "count": 1,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "stillness": 150
+    "stillness": 225
    },
    "choice": [
     {
@@ -6372,12 +6500,12 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "technician_s14",
    "title": "Dead Air",
-   "text": "Silence the horn's friends, scoped.",
+   "text": "Silence the horn's friends, scoped. The horn carries further after dark.",
    "after": [
     "technician_12"
    ],
@@ -6388,7 +6516,8 @@
      "count": 3,
      "weapons": [
       "oa:iw10_lower"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -6399,12 +6528,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "marksman": 300
+    "marksman": 450
    },
    "choice": [
     {
@@ -6416,7 +6549,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "technician_s15",

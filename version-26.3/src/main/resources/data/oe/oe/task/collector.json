@@ -468,7 +468,7 @@
   {
    "id": "collector_s3",
    "title": "Gallery Visit",
-   "text": "Walk the old town. Look up. Come back.",
+   "text": "Walk the old town. Look up. Come back. The gallery is finest by night.",
    "after": [
     "pawnbroker_4"
    ],
@@ -476,7 +476,8 @@
     {
      "type": "extract",
      "count": 1,
-     "map": "old_town"
+     "map": "old_town",
+     "night": true
     }
    ],
    "items": [
@@ -487,14 +488,18 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "sneaking": 40
+    "sneaking": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "collector_s4",
@@ -585,7 +590,7 @@
   {
    "id": "collector_s7",
    "title": "Guard Dogs",
-   "text": "The garrison sits on a gallery. Move them.",
+   "text": "The garrison sits on a gallery. Move them. Guards doze at night. Check.",
    "after": [
     "collector_s6"
    ],
@@ -593,19 +598,24 @@
     {
      "type": "kill",
      "entity": "ot:warden",
-     "count": 10
+     "count": 10,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "stillness": 90
+    "stillness": 135
    },
    "choice": [
     {
@@ -617,7 +627,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "collector_s8",
@@ -687,7 +697,7 @@
   {
    "id": "collector_s10",
    "title": "Hunting Trophy",
-   "text": "A man with a rifle watches from high places. I want him gone, quietly.",
+   "text": "A man with a rifle watches from high places. I want him gone, quietly. He watches by night. Better than you.",
    "after": [
     "collector_8"
    ],
@@ -695,19 +705,24 @@
     {
      "type": "kill",
      "entity": "ot:hunter",
-     "count": 3
+     "count": 3,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:adrenaline_pen",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sniper": 180
+    "sniper": 270
    },
    "choice": [
     {
@@ -719,7 +734,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "collector_s11",
@@ -833,7 +848,7 @@
   {
    "id": "collector_s14",
    "title": "Private War",
-   "text": "Four of the black coats, for no reason you need.",
+   "text": "Four of the black coats, for no reason you need. At night. I prefer not to read about it.",
    "after": [
     "collector_12"
    ],
@@ -841,7 +856,8 @@
     {
      "type": "kill",
      "entity": "ot:black_guard",
-     "count": 4
+     "count": 4,
+     "night": true
     }
    ],
    "items": [
@@ -852,12 +868,16 @@
     {
      "item": "oi:adrenaline_pen",
      "count": 3
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "toughness": 300
+    "toughness": 450
    },
    "choice": [
     {
@@ -869,7 +889,7 @@
      "count": 2
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "collector_s15",

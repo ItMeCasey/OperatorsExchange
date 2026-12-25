@@ -556,7 +556,7 @@
   {
    "id": "technician_s3",
    "title": "Aim Small",
-   "text": "Take a pistol in and show me the light works.",
+   "text": "Take a pistol in and show me the light works. At night. I want to see it light up.",
    "after": [],
    "goals": [
     {
@@ -567,7 +567,8 @@
       "oa:m9c_frame",
       "oa:lm92_frame",
       "oa:r6_frame"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -578,14 +579,18 @@
     {
      "item": "oa:pistol_laser",
      "count": 1
+    },
+    {
+     "item": "oa:headlamp",
+     "count": 1
     }
    ],
-   "xp": 30,
-   "standing": 100,
+   "xp": 45,
+   "standing": 125,
    "skills": {
-    "pistol": 40
+    "pistol": 60
    },
-   "scrip": 200
+   "scrip": 300
   },
   {
    "id": "technician_s4",
@@ -711,7 +716,7 @@
   {
    "id": "technician_s7",
    "title": "Close Band",
-   "text": "Their radios cut out near a burst. Use something that bursts.",
+   "text": "Their radios cut out near a burst. Use something that bursts. Do it in the dark, when they talk most.",
    "after": [
     "technician_s6"
    ],
@@ -723,7 +728,8 @@
      "weapons": [
       "oa:k9_receiver",
       "oa:m9k_receiver"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -734,12 +740,16 @@
     {
      "item": "oa:m9k_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 80,
-   "standing": 400,
+   "xp": 120,
+   "standing": 500,
    "skills": {
-    "smg": 90
+    "smg": 135
    },
    "choice": [
     {
@@ -751,7 +761,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 1200
   },
   {
    "id": "technician_s8",
@@ -874,7 +884,7 @@
   {
    "id": "technician_s11",
    "title": "One Shot",
-   "text": "Bolt gun. No wasted brass.",
+   "text": "Bolt gun. No wasted brass. Night work. One muzzle flash is enough to find you.",
    "after": [
     "technician_s9"
    ],
@@ -885,7 +895,8 @@
      "count": 6,
      "weapons": [
       "oa:ap30_action"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -896,12 +907,16 @@
     {
      "item": "oa:ap30_magazine",
      "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 200,
-   "standing": 1000,
+   "xp": 300,
+   "standing": 1250,
    "skills": {
-    "sniper": 180
+    "sniper": 270
    },
    "choice": [
     {
@@ -913,7 +928,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 3750
   },
   {
    "id": "technician_s12",
@@ -954,7 +969,7 @@
   {
    "id": "technician_s13",
    "title": "Signal Kill",
-   "text": "The man in the tunnel again. He came back, or somebody took his coat.",
+   "text": "The man in the tunnel again. He came back, or somebody took his coat. He only walks at night. So will you.",
    "after": [
     "technician_12"
    ],
@@ -962,19 +977,24 @@
     {
      "type": "kill",
      "entity": "ot:conductor",
-     "count": 1
+     "count": 1,
+     "night": true
     }
    ],
    "items": [
     {
      "item": "oi:surgery_kit",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 175,
-   "standing": 1000,
+   "xp": 262,
+   "standing": 1250,
    "skills": {
-    "stillness": 150
+    "stillness": 225
    },
    "choice": [
     {
@@ -987,12 +1007,12 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 1875
   },
   {
    "id": "technician_s14",
    "title": "Dead Air",
-   "text": "Silence the horn's friends, scoped.",
+   "text": "Silence the horn's friends, scoped. The horn carries further after dark.",
    "after": [
     "technician_12"
    ],
@@ -1003,7 +1023,8 @@
      "count": 3,
      "weapons": [
       "oa:iw10_lower"
-     ]
+     ],
+     "night": true
     }
    ],
    "items": [
@@ -1014,12 +1035,16 @@
     {
      "item": "oi:morphine_pen",
      "count": 1
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 1
     }
    ],
-   "xp": 350,
-   "standing": 2000,
+   "xp": 525,
+   "standing": 2500,
    "skills": {
-    "marksman": 300
+    "marksman": 450
    },
    "choice": [
     {
@@ -1031,7 +1056,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 7500
   },
   {
    "id": "technician_s15",
