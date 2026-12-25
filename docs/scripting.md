@@ -26,7 +26,8 @@ half is compiled and unit tested only.
 
 ## Changes
 
-A script's changes are dropped when that kind of script is loaded again.
+ModJS drops a script's listeners and changes when that kind of script is loaded again. A KubeJS server script starts with
+`global.OperatorsExchange.clear()`, or its listeners stack on every `/reload`.
 
 ```js
 OperatorsExchange.addGood('oe:peddler', 'melon', 'minecraft:melon', 4, 20, 1, 2)   // trader, id, item, count, price, level, stock

@@ -171,6 +171,8 @@
  "recipe.oe.trader": "%s, level %s",
  "recipe.oe.pays": "%s pays %s",
  "recipe.oe.kit": "Free kit: %s",
+ "recipe.oe.chests": "Added to chests",
+ "recipe.oe.illagers": "Dropped by illagers",
  "look.oe.crate": "%s's crate",
  "look.oe.shelf": "Collection: %s / %s",
  "look.oe.orders": "Orders on the way: %s",

@@ -34,13 +34,19 @@ import net.minecraft.world.phys.AABB;
 public final class Orders extends SavedData {
     private static final int EVERY = 20;
 
-    public record Order(UUID buyer, String name, GlobalPos radio, long due, List<ItemStack> items) {
+    /** {@code stacks} is how many there were when it was ordered. */
+    public record Order(UUID buyer, String name, GlobalPos radio, long due, List<ItemStack> items, int stacks) {
+        Order(UUID buyer, String name, GlobalPos radio, long due, List<ItemStack> items) {
+            this(buyer, name, radio, due, items, items.size());
+        }
+
         static final Codec<Order> CODEC = RecordCodecBuilder.create(i -> i.group(
             UUIDUtil.CODEC.fieldOf("buyer").forGetter(Order::buyer),
             Codec.STRING.fieldOf("name").forGetter(Order::name),
             GlobalPos.CODEC.fieldOf("radio").forGetter(Order::radio),
             Codec.LONG.fieldOf("due").forGetter(Order::due),
-            Lenient.list(ItemStack.CODEC).fieldOf("items").forGetter(Order::items)).apply(i, Order::new));
+            Lenient.list(ItemStack.CODEC).fieldOf("items").forGetter(Order::items),
+            Codec.INT.optionalFieldOf("stacks", 0).forGetter(Order::stacks)).apply(i, Order::new));
     }
 
     public static final SavedDataType<Orders> TYPE = new SavedDataType<>(Ids.id("orders"), Orders::new, Lenient.list(Order.CODEC).xmap(Orders::new, all -> all.orders));
@@ -83,7 +89,7 @@ public final class Orders extends SavedData {
         orders.replaceAll(order -> {
             if (order.buyer.equals(buyer) && order.due <= now && !order.radio.equals(radio)) {
                 setDirty();
-                return new Order(order.buyer, order.name, radio, order.due, order.items);
+                return new Order(order.buyer, order.name, radio, order.due, order.items, order.stacks);
             }
             return order;
         });
@@ -137,14 +143,14 @@ public final class Orders extends SavedData {
             return order;
         }
         if (rest.isEmpty()) {
-            ScriptEvents.fire("delivery", order.name, "", "", order.items.size(), 0);
+            ScriptEvents.fire("delivery", order.name, "", "", Math.max(order.stacks, order.items.size()), 0);
         }
         level.playSound(null, crate.getBlockPos(), SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, .8F, .8F);
         ServerPlayer buyer = server.getPlayerList().getPlayer(order.buyer);
         if (buyer != null) {
             buyer.sendSystemMessage(Component.translatable("message.oe.arrived"), true);
         }
-        return rest.isEmpty() ? null : new Order(order.buyer, order.name, order.radio, order.due, rest);
+        return rest.isEmpty() ? null : new Order(order.buyer, order.name, order.radio, order.due, rest, order.stacks);
     }
 
     /** The buyer's crate beside the radio, or a new one, if there is a place for it. */

@@ -6,6 +6,12 @@ import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+import me.shedaniel.rei.api.client.registry.display.DynamicDisplayGenerator;
+import me.shedaniel.rei.api.client.view.ViewSearchBuilder;
+import me.shedaniel.rei.api.common.entry.EntryStack;
+import net.minecraft.world.item.ItemStack;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;
@@ -40,8 +46,35 @@ public class ExchangeReiPlugin implements REIClientPlugin {
 
     @Override
     public void registerDisplays(DisplayRegistry registry) {
+        // asked every time somebody looks, so pages that arrive or change later are there too
         for (Kind kind : Kind.values()) {
-            Pages.of(kind).forEach(page -> registry.add(new PageDisplay(kind, page)));
+            registry.registerDisplayGenerator(id(kind), new Live(kind));
+        }
+    }
+
+    private record Live(Kind kind) implements DynamicDisplayGenerator<PageDisplay> {
+        private Optional<List<PageDisplay>> matching(Predicate<Pages.Page> wanted) {
+            List<PageDisplay> found = Pages.of(kind).stream().filter(wanted).map(page -> new PageDisplay(kind, page)).toList();
+            return found.isEmpty() ? Optional.empty() : Optional.of(found);
+        }
+
+        private static boolean has(EntryStack<?> entry, Stream<ItemStack> stacks) {
+            return entry.getValue() instanceof ItemStack wanted && stacks.anyMatch(stack -> ItemStack.isSameItem(stack, wanted));
+        }
+
+        @Override
+        public Optional<List<PageDisplay>> getRecipeFor(EntryStack<?> entry) {
+            return matching(page -> has(entry, page.outputs().stream()));
+        }
+
+        @Override
+        public Optional<List<PageDisplay>> getUsageFor(EntryStack<?> entry) {
+            return entry.getValue() instanceof ItemStack wanted && ItemStack.isSameItem(wanted, kind.station()) ? matching(page -> true) : matching(page -> has(entry, page.inputs().stream().flatMap(List::stream)));
+        }
+
+        @Override
+        public Optional<List<PageDisplay>> generate(ViewSearchBuilder builder) {
+            return builder.getCategories().contains(id(kind)) && builder.getRecipesFor().isEmpty() && builder.getUsagesFor().isEmpty() ? matching(page -> true) : Optional.empty();
         }
     }
 

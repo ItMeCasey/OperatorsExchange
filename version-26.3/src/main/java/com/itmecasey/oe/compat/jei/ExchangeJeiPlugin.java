@@ -5,6 +5,8 @@ import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.compat.Kind;
 import com.itmecasey.oe.compat.Pages;
 import java.util.EnumMap;
+import java.util.List;
+import mezz.jei.api.runtime.IJeiRuntime;
 import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -59,6 +61,26 @@ public class ExchangeJeiPlugin implements IModPlugin {
         if (!bei()) {
             TYPES.forEach((kind, type) -> registration.addRecipes(type, Pages.of(kind)));
         }
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        if (bei()) {
+            return;
+        }
+        Map<Kind, List<Pages.Page>> shown = new EnumMap<>(Kind.class);
+        TYPES.keySet().forEach(kind -> shown.put(kind, Pages.of(kind)));
+        Pages.onChange("JEI", () -> TYPES.forEach((kind, type) -> {
+            runtime.getRecipeManager().hideRecipes(type, shown.get(kind));
+            shown.put(kind, Pages.of(kind));
+            runtime.getRecipeManager().addRecipes(type, shown.get(kind));
+        }));
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        Pages.onChange("JEI", () -> {
+        });
     }
 
     @Override

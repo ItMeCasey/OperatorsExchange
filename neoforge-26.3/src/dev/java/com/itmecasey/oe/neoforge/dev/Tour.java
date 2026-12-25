@@ -6,6 +6,10 @@ import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.block.CrateBlock;
+import com.itmecasey.oe.block.CrateBlockEntity;
+import com.itmecasey.oe.compat.Kind;
+import com.itmecasey.oe.deal.Orders;
+import net.minecraft.core.GlobalPos;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.deal.Ledgers;
 import com.itmecasey.oe.deal.Trading;
@@ -285,6 +289,43 @@ public final class Tour {
         return kinds.get(i).equals("jacket") ? new BlockPos(0, g + 1, 31) : new BlockPos(-5 + i % 6 * 2, g, i / 6 * 2 + 28);
     }
 
+    /** What Jade or SMWTI say about the blocks, and the pages of whichever recipe viewer is there. */
+    private static void viewers() {
+        BlockPos radio = new BlockPos(0, g, 3);
+        BlockPos crate = new BlockPos(-3, g, 3);
+        then(1, () -> {
+            command("time set noon");
+            command("weather clear");
+            command("fill -8 " + (g - 1) + " -8 8 " + (g - 1) + " 8 minecraft:smooth_stone");
+            command("tp @s 0.5 " + g + " 0.5 0 0");
+        });
+        then(10, () -> onServer(player -> {
+            place(player, "radio", new BlockPos(0, g - 1, 3));
+            place(player, "shelf", new BlockPos(3, g - 1, 3));
+            player.level().setBlockAndUpdate(crate, OeContent.CRATE.defaultBlockState());
+            ((CrateBlockEntity) player.level().getBlockEntity(crate)).own(player.getUUID(), player.getGameProfile().name(), GlobalPos.of(player.level().dimension(), radio));
+            ((CrateBlockEntity) player.level().getBlockEntity(crate)).put(new ItemStack(net.minecraft.world.item.Items.BREAD, 3));
+            Orders.of(player.level().getServer()).add(player.getUUID(), player.getGameProfile().name(), GlobalPos.of(player.level().dimension(), radio),
+                player.level().getServer().overworld().getGameTime() + 6000, List.of(new ItemStack(net.minecraft.world.item.Items.APPLE)));
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        }));
+        then(10, () -> command("tp @s 0.5 " + g + " 1.2 0 35"));
+        shot(30, "look_radio");
+        then(2, () -> command("tp @s -2.5 " + g + " 1.2 0 40"));
+        shot(30, "look_crate");
+        then(2, () -> command("tp @s 3.5 " + g + " 1.2 0 20"));
+        shot(30, "look_shelf");
+        for (Kind kind : Kind.values()) {
+            then(5, () -> {
+                scale(3);
+                Minecraft.getInstance().gui.setScreen(new InventoryScreen(Minecraft.getInstance().player));
+            });
+            then(10, () -> Viewers.open(kind));
+            shot(20, "page_" + kind.name().toLowerCase(java.util.Locale.ROOT));
+            then(2, () -> Minecraft.getInstance().gui.setScreen(null));
+        }
+    }
+
     private static void end() {
         then(5, () -> {
             System.out.println("OE-TOUR done");
@@ -293,6 +334,11 @@ public final class Tour {
     }
 
     private static void plan() {
+        if ("viewers".equals(System.getenv("OE_TOUR"))) {
+            viewers();
+            end();
+            return;
+        }
         if ("finds".equals(System.getenv("OE_TOUR"))) {
             finds();
             end();

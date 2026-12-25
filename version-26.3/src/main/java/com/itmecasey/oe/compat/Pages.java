@@ -48,6 +48,24 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
     /** On the client, what the server last sent. */
     public static volatile List<Page> known = List.of();
 
+    private static final java.util.Map<String, Runnable> TOLD = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The viewers build their lists before the pages arrive, and scripts change them later: each plugin says here how to catch up. */
+    public static void onChange(String viewer, Runnable listener) {
+        TOLD.put(viewer, listener);
+    }
+
+    public static void receive(List<Page> pages) {
+        known = pages;
+        TOLD.forEach((viewer, listener) -> {
+            try {
+                listener.run();
+            } catch (RuntimeException | LinkageError e) {
+                com.mojang.logging.LogUtils.getLogger().warn("{} could not show the new pages: {}", viewer, e.toString());
+            }
+        });
+    }
+
     public static List<Page> of(Kind kind) {
         return known.stream().filter(page -> page.kind == kind).toList();
     }
@@ -63,6 +81,8 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
         trade(market, out);
         sell(market, out);
         finds(server, market, out);
+        found(server, "chests", Component.translatable("recipe.oe.chests"), Catalog.CHESTS.stream().map(chest -> "extra/" + chest).toList(), out);
+        found(server, "illagers", Component.translatable("recipe.oe.illagers"), List.of("drops/illager"), out);
         return new Pages(out);
     }
 
@@ -108,7 +128,7 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
             for (Market.Trader trader : market.traders()) {
                 String id = trader.id().getPath();
                 String folder = armory && Kits.offered(server, trader.id()) && server.getResourceManager().getResource(Ids.id("loot_table/kit/armory/" + id + ".json")).isPresent() ? "kit/armory/" : "kit/";
-                found(server, "kit/" + id, Component.translatable("recipe.oe.kit", trader(trader.id())), List.of(folder + id), out);
+                found(server, "kit/" + trader.id().getNamespace() + "/" + id, Component.translatable("recipe.oe.kit", trader(trader.id())), List.of(folder + id), out);
             }
         }
     }
@@ -188,7 +208,7 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
     }
 
     private static Identifier page(String what, Identifier trader, String id) {
-        return Ids.id(what + "/" + trader.getPath() + "/" + id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_./-]", "_"));
+        return Ids.id(what + "/" + trader.getNamespace() + "/" + trader.getPath() + "/" + id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_./-]", "_"));
     }
 
 }

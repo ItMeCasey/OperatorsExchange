@@ -190,8 +190,10 @@ public final class Cache {
         while (!hidden.isEmpty() && progress >= ticks(level, hidden.getFirst())) {
             progress = 0;
             ItemStack next = hidden.removeFirst();
-            ScriptEvents.fire("found", searcher, kind, BuiltInRegistries.ITEM.getKey(next.getItem()).toString(), next.getCount(), 0);
+            String item = BuiltInRegistries.ITEM.getKey(next.getItem()).toString();
+            int count = next.getCount();
             items.setItem(found++, next);
+            ScriptEvents.fire("found", searcher, kind, item, count, 0);
             level.playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, .5F, .9F + level.getRandom().nextFloat() * .2F);
         }
     }

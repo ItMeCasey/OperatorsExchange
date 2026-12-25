@@ -19,6 +19,17 @@ import net.minecraft.network.chat.Component;
 public class ExchangeBeiPlugin implements IBeiPlugin {
     private final Map<Kind, RecipeCategory> categories = new EnumMap<>(Kind.class);
 
+    /** BEI's published API has no way to ask for its recipes again, so this asks BEI itself, by name. */
+    private static void rebuild() {
+        if (Minecraft.getInstance().level != null) {
+            try {
+                Class.forName("com.itmecasey.bei.index.RecipeIndex").getMethod("buildLocal").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("this version of BEI cannot be asked for its recipes again", e);
+            }
+        }
+    }
+
     @Override
     public void registerCategories(ICategoryRegistration registration) {
         for (Kind kind : Kind.values()) {
@@ -45,6 +56,7 @@ public class ExchangeBeiPlugin implements IBeiPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        Pages.onChange("BEI", ExchangeBeiPlugin::rebuild);
         categories.forEach((kind, category) -> {
             for (Pages.Page page : Pages.of(kind)) {
                 CustomRecipe.Builder builder = CustomRecipe.builder().id(page.id().toString());

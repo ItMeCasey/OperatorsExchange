@@ -21,6 +21,9 @@ public final class NeoForgeEntry {
         if (client && System.getenv("OE_TOUR") != null) {
             dev("Tour");
         }
+        if (client && System.getenv("OE_PLAY") != null) {
+            dev("Play");
+        }
     }
 
     /** Apart from the entry, so that a dedicated server never loads the client's classes. */

@@ -97,6 +97,8 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
     }
 
     private static Market build(Files packs, MinecraftServer server) {
+        Set<String> own = new HashSet<>();
+        OeApi.files().forEach(file -> own.add(file.folder() + " " + file.id()));
         Files files = new Files(with(packs.values, "value", Market.ValueFile.CODEC), with(packs.traders, "trader", Market.TraderFile.CODEC), with(packs.goods, "goods", Market.GoodsFile.CODEC),
             with(packs.swaps, "swap", Market.SwapFile.CODEC), with(packs.rules, "market", Market.Rules.CODEC));
         // what a script took away, and what it offers itself in place of a data pack's
@@ -104,25 +106,25 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         OeApi.removed().forEach(gone -> removed.add(gone.trader() + " " + gone.good()));
         Set<String> scripted = new HashSet<>();
         files.goods.forEach((id, file) -> {
-            if (id.getNamespace().equals("script")) {
+            if (own.contains("goods " + id)) {
                 file.goods().forEach(good -> scripted.add(file.trader() + " " + good.id()));
             }
         });
         files.swaps.forEach((id, file) -> {
-            if (id.getNamespace().equals("script")) {
+            if (own.contains("swap " + id)) {
                 file.swaps().forEach(swap -> scripted.add(file.trader() + " " + swap.id()));
             }
         });
         Map<Identifier, Market.Value> values = new HashMap<>();
         files.values.values().forEach(file -> file.items().forEach((id, entry) -> values.put(id, new Market.Value(file.kind(), entry.value(), entry.rarity(), entry.full()))));
-        Market plain = new Market(values, List.of(), files.rules.values().stream().findFirst().orElse(Market.EMPTY.rules()));
+        Market plain = new Market(values, List.of(), files.rules.entrySet().stream().sorted(java.util.Comparator.comparing(e -> !own.contains("market " + e.getKey()))).map(Map.Entry::getValue).findFirst().orElse(Market.EMPTY.rules()));
         List<Market.Trader> traders = new ArrayList<>();
         files.traders.entrySet().stream().sorted(Map.Entry.comparingByValue((a, b) -> Integer.compare(a.order(), b.order()))).forEach(entry -> {
             Identifier id = entry.getKey();
             Set<String> used = new HashSet<>(Set.of(Kits.ID));
             List<Market.Good> goods = new ArrayList<>();
             files.goods.entrySet().stream().filter(e -> e.getValue().trader().equals(id) && e.getValue().without().filter(BarelyCoreMods::isLoaded).isEmpty())
-                .flatMap(e -> e.getValue().goods().stream().filter(good -> !removed.contains(id + " " + good.id()) && (e.getKey().getNamespace().equals("script") || !scripted.contains(id + " " + good.id())))).forEach(good -> {
+                .flatMap(e -> e.getValue().goods().stream().filter(good -> !removed.contains(id + " " + good.id()) && (own.contains("goods " + e.getKey()) || !scripted.contains(id + " " + good.id())))).forEach(good -> {
                 ItemStack item = stack(good.item(), good.components(), good.count(), server);
                 if (item.isEmpty()) {
                     return;
@@ -137,7 +139,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             goods.sort(Market.Trader.BY_LEVEL);
             List<Market.Swap> swaps = new ArrayList<>();
             files.swaps.entrySet().stream().filter(e -> e.getValue().trader().equals(id))
-                .flatMap(e -> e.getValue().swaps().stream().filter(swap -> !removed.contains(id + " " + swap.id()) && (e.getKey().getNamespace().equals("script") || !scripted.contains(id + " " + swap.id())))).forEach(swap -> {
+                .flatMap(e -> e.getValue().swaps().stream().filter(swap -> !removed.contains(id + " " + swap.id()) && (own.contains("swap " + e.getKey()) || !scripted.contains(id + " " + swap.id())))).forEach(swap -> {
                 ItemStack item = stack(swap.item(), swap.components(), swap.count(), server);
                 Map<Item, Integer> give = new LinkedHashMap<>();
                 swap.give().forEach((what, count) -> BuiltInRegistries.ITEM.getOptional(what).ifPresent(found -> give.put(found, count)));

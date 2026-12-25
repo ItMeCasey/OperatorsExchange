@@ -76,6 +76,11 @@ public final class OeApi {
         }
     }
 
+    /** Drops what this kind of script listened to and changed. ModJS does it on every reload; a KubeJS server script calls it first. */
+    public void clear() {
+        forget(owner);
+    }
+
     public void on(String event, Consumer<ScriptEvents.Event> listener) {
         ScriptEvents.on(owner, event, listener);
     }

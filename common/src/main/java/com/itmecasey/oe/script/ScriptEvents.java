@@ -44,7 +44,11 @@ public final class ScriptEvents {
             if (listener.name().equals(name)) {
                 try {
                     listener.call().accept(event);
-                } catch (RuntimeException | LinkageError e) {
+                } catch (Throwable e) {
+                    // a script can also run out of stack or time, which are errors; only a broken game is passed on
+                    if (e instanceof VirtualMachineError && !(e instanceof StackOverflowError)) {
+                        throw (VirtualMachineError) e;
+                    }
                     LOG.warning("Operator's Exchange: a script listener for " + name + " failed: " + e);
                 }
             }

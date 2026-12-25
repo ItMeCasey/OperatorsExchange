@@ -49,7 +49,7 @@ public final class OperatorsExchange {
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
 
         // recipe viewers: only the server knows what is traded and found
-        BarelyCorePayloads.playToClient(Pages.TYPE, Pages.CODEC, (payload, player) -> Pages.known = payload.pages());
+        BarelyCorePayloads.playToClient(Pages.TYPE, Pages.CODEC, (payload, player) -> Pages.receive(payload.pages()));
         BarelyCoreEvents.datapackSync(player -> BarelyCorePayloads.sendToPlayer(player, Pages.build(player.level().getServer())));
         // scripting, when ModJS or KubeJS is installed
         ModJsBridge.install();
