@@ -8,6 +8,7 @@ import com.itmecasey.oe.compat.Pages;
 import com.itmecasey.oe.deal.DealPayload;
 import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.RaidRadio;
+import com.itmecasey.oe.deal.TheaterSkills;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
 import com.itmecasey.oe.find.Searches;
@@ -47,6 +48,7 @@ public final class OperatorsExchange {
         });
         BarelyCoreEvents.playerJoin(RadioRecipe::show);
         BarelyCoreEvents.playerJoin(RaidRadio::give);
+        TheaterSkills.init();
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
 
