@@ -25,6 +25,10 @@ public final class Zones {
     private Zones() {
     }
 
+    static boolean inRaid(UUID player) {
+        return IN_RAID.test(player);
+    }
+
     public static boolean closed(ServerPlayer player) {
         return player.level().dimensionTypeRegistration().is(NO_TRADING) || IN_RAID.test(player.getUUID()) || alsoClosed.test(player);
     }

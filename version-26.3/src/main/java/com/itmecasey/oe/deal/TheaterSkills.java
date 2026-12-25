@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/** What Operator's Theater's skills do to prices, and what its statistics are told. Without Theater, or with one from before it had them, nothing. */
+/** What Operator's Theater's skills do to prices, and what its statistics are told of trading and searching. Without Theater, or with one from before it had them, nothing. */
 public final class TheaterSkills {
     static final String BUY = "exchange.buy_price";
     static final String SELL = "exchange.sell_price";
@@ -38,6 +38,13 @@ public final class TheaterSkills {
             // from before there were skills
         } catch (Throwable e) {
             LOG.error("Operator's Theater's skills cannot be used", e);
+        }
+    }
+
+    /** Theater counts what is looked into during a raid. It cannot see this mod's containers, which are none to the game. */
+    public static void searched(UUID player) {
+        if (Zones.inRaid(player)) {
+            addStat(player, "searched.containers", 1);
         }
     }
 

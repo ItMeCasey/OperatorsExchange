@@ -3,6 +3,7 @@ package com.itmecasey.oe.find;
 import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.deal.TheaterSkills;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -11,8 +12,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -50,6 +55,8 @@ public final class Cache {
     private final List<ItemStack> hidden;
     private final SimpleContainer items;
     private int searchers;
+    /** Who has looked into it since it was last filled, for the statistics. */
+    private final Set<UUID> lookers = new HashSet<>();
     /** Goes up with every reset, which ends the searches before it. */
     private int round;
     private int progress;
@@ -144,6 +151,7 @@ public final class Cache {
         found = 0;
         progress = 0;
         hidden.clear();
+        lookers.clear();
         items.clearContent();
         changed.run();
     }
@@ -153,6 +161,10 @@ public final class Cache {
         boolean first = !filled;
         if (first) {
             fill(level, pos, player);
+        }
+        // a container of the game at this place is counted by Theater itself
+        if (lookers.add(player.getUUID()) && !(level.getBlockEntity(pos) instanceof Container)) {
+            TheaterSkills.searched(player.getUUID());
         }
         if (searchers++ == 0) {
             sound(level, pos, true);
