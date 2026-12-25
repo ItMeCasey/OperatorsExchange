@@ -1,0 +1,79 @@
+{
+ "trader": "oe:quartermaster",
+ "swaps": [
+  {
+   "id": "magazine_pouch_swap",
+   "give": {
+    "oe:dog_tags": 5
+   },
+   "item": "oa:magazine_pouch",
+   "count": 1,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "iw4_magazine_swap",
+   "give": {
+    "oe:unit_patch": 4,
+    "oe:id_card": 4
+   },
+   "item": "oa:iw4_magazine",
+   "count": 2,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "suppressor_swap",
+   "give": {
+    "oe:service_medal": 2,
+    "oe:code_book": 1
+   },
+   "item": "oa:suppressor",
+   "count": 1,
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "grenade_frag_swap",
+   "give": {
+    "oe:marked_map": 2,
+    "oe:aerial_photos": 1
+   },
+   "item": "oa:grenade_frag",
+   "count": 3,
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "plate_ceramic_swap",
+   "give": {
+    "oe:sealed_orders": 1,
+    "oe:key_card": 1
+   },
+   "item": "oa:plate_ceramic",
+   "count": 2,
+   "level": 3,
+   "stock": 2
+  },
+  {
+   "id": "heavy_helmet_swap",
+   "give": {
+    "oe:encrypted_drive": 2
+   },
+   "item": "oa:heavy_helmet",
+   "count": 1,
+   "level": 3,
+   "stock": 2
+  },
+  {
+   "id": "plate_ceramic_heavy_swap",
+   "give": {
+    "oe:sealed_case": 1
+   },
+   "item": "oa:plate_ceramic_heavy",
+   "count": 2,
+   "level": 3,
+   "stock": 2
+  }
+ ]
+}

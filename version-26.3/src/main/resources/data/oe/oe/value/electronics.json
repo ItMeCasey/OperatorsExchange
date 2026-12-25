@@ -1,0 +1,61 @@
+{
+ "kind": "electronics",
+ "items": {
+  "oe:calculator": {
+   "value": 16,
+   "rarity": "common"
+  },
+  "oe:flip_phone": {
+   "value": 30,
+   "rarity": "common"
+  },
+  "oe:earphones": {
+   "value": 22,
+   "rarity": "common"
+  },
+  "oe:memory_stick": {
+   "value": 55,
+   "rarity": "uncommon"
+  },
+  "oe:cassette_player": {
+   "value": 50,
+   "rarity": "uncommon"
+  },
+  "oe:speaker": {
+   "value": 65,
+   "rarity": "uncommon"
+  },
+  "oe:memory_module": {
+   "value": 90,
+   "rarity": "uncommon"
+  },
+  "oe:smartphone": {
+   "value": 110,
+   "rarity": "uncommon"
+  },
+  "oe:hard_drive": {
+   "value": 120,
+   "rarity": "uncommon"
+  },
+  "oe:game_handheld": {
+   "value": 190,
+   "rarity": "rare"
+  },
+  "oe:photo_camera": {
+   "value": 240,
+   "rarity": "rare"
+  },
+  "oe:processor": {
+   "value": 280,
+   "rarity": "rare"
+  },
+  "oe:laptop": {
+   "value": 380,
+   "rarity": "rare"
+  },
+  "oe:graphics_card": {
+   "value": 850,
+   "rarity": "epic"
+  }
+ }
+}

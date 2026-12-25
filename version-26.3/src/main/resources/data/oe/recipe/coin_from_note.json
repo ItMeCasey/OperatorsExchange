@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "oe:note"
+ ],
+ "result": {
+  "id": "oe:coin",
+  "count": 10
+ }
+}

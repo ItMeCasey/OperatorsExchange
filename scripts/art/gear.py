@@ -1,0 +1,54 @@
+"""What Operator's Armory's things cost, and who sells them at which level. A gun costs what its parts cost together."""
+AMMO = {"9": (80, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 hot:1.8 ap:2.5"), "556": (140, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 match:2.2 ap:2.5"), "762": (130, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 ap:2.5"),
+        "762x51": (200, "fmj jhp:1.7 subsonic:1.7 tracer:1.5 match:2.2 ap:2.5"), "357": (110, "fmj light:1.2 shot:1.4 jhp:1.7 hot:1.8 ap:2.5"), "12": (90, "bird buck:1.35 buck4:1.35 slug:2 flechette:2.9 apslug:3.3")}
+PRICES = """
+iw4_lower 420 iw4_upper 330 iw4_handle 40 iw4_barrel_short 260 iw4_barrel_rifle 290 iw4_barrel_long 320 iw4_gas_block 45 iw4_handguard_slotted 110 iw4_handguard_quad 140 iw4_handguard_long 170 iw4_tube 50
+iw4_stock_adjustable 110 iw4_stock_fixed 90 iw4_stock_precision 220 iw4_stock_skeleton 160 iw4_grip 40 iw4_magazine 100 iw4_magazine_short 75 iw4_drum 280 iw4_brake 70
+zk47_receiver 650 zk47_barrel 350 zk47_gas_tube 50 zk47_handguard_wood 60 zk47_handguard_rail 130 zk47_cover 40 zk47_cover_rail 90 zk47_stock_wood 80 zk47_stock_folding 120 zk47_grip 35 zk47_magazine 100 zk47_drum 280 zk47_brake 60
+m9c_frame 220 m9c_slide 210 m9c_barrel 110 m9c_magazine 60 m9c_magazine_long 90
+r6_frame 320 r6_cylinder 160 r6_cylinder_heavy 200 r6_barrel_short 120 r6_barrel_medium 140 r6_barrel_long 170 r6_grip_wood 50 r6_grip_rubber 40
+g12_receiver 850 g12_barrel_short 260 g12_barrel_long 300 g12_pump_wood 60 g12_pump_poly 70 g12_pump_rail 130 g12_tube_standard 90 g12_tube_extended 150 g12_stock_adapter 50 g12_stock_wood 90 g12_stock_poly 100 g12_shell_carrier 80 g12_top_rail 90
+m9k_receiver 920 m9k_barrel_short 240 m9k_barrel_long 280 m9k_barrel_silent 480 m9k_handguard_poly 80 m9k_handguard_slotted 110 m9k_handguard_quad 140 m9k_magazine 90 m9k_magazine_short 65 m9k_stock_adapter 50 m9k_stock_folding 110 m9k_stock_pdw 150
+ap30_action 1500 ap30_barrel_short 620 ap30_barrel_long 820 ap30_bolt 320 ap30_chassis 700 ap30_chassis_walnut 560 ap30_magazine 150 ap30_magazine_short 110 ap30_stock 260 ap30_stock_adapter 60
+iw10_lower 620 iw10_upper 520 iw10_barrel_short 420 iw10_barrel_long 520 iw10_handguard_slotted 160 iw10_handguard_quad 190 iw10_magazine 130 iw10_magazine_short 95
+iw60_receiver 2100 iw60_barrel_short 620 iw60_barrel_long 760 iw60_cover 260 iw60_cover_rail 320 iw60_handguard_poly 140 iw60_handguard_rail 190 iw60_box 200 iw60_box_large 340
+rear_sight 60 front_sight 60 micro_dot 320 tube_dot 380 holo_sight 450 magnifier 420 prism_scope 600 scope 650 long_scope 1000
+laser 300 laser_yellow 320 laser_green 340 laser_cyan 360 laser_blue 360 laser_purple 380 pistol_laser 260 pistol_laser_yellow 280 pistol_laser_green 300 pistol_laser_cyan 320 pistol_laser_blue 320 pistol_laser_purple 340 pistol_light 150 weapon_light 180 pistol_combo 380
+compensator 110 flash_hider 90 suppressor 650 suppressor_compact 520 suppressor_shotgun 700 choke_breacher 140 foregrip 90 angled_grip 90 stubby_grip 80 bipod 200 rail_section_short 30 rail_section_long 50
+soft_vest 350 assault_vest 900 plate_carrier 700 plate_poly 300 plate_steel 260 plate_ceramic 470 plate_ceramic_heavy 1050 side_plates_steel 180 side_plates_ceramic 320 neck_guard 120 shoulder_pads 140 groin_guard 120 thigh_guards 130 knee_guards 90
+bump_helmet 250 ballistic_helmet 800 heavy_helmet 1560 visor 350 face_shield 400 neck_flap 110 ear_protection 220 headlamp 80 night_vision 1700 ballistic_glasses 90 ballistic_goggles 140 magazine_pouch 180 grenade_pouch 150 shell_pouch 150
+light_rig 300 shell_rig 450 assault_rig 600 patrol_armored_rig 1300 breacher_armored_rig 1800 sling_bag 150 day_pack 350 assault_pack 700 field_rucksack 1300
+balaclava 40 beanie 40 boonie_hat 50 field_cap 40 shemagh 50 combat_boots 120 combat_shirt 100 combat_trousers 100 field_jacket 150 tactical_gloves 70
+knife_push 90 knife_combat 130 knife_karambit 160 baton 110 crowbar 100 machete 120 entrenching_shovel 130 tomahawk 170 sledgehammer 220 cleaning_kit 60 armor_repair_kit 140 ammo_box 120 paper_target 30 steel_target 90 gunsmith_workbench 500
+grenade_mini 110 grenade_frag 170 grenade_heavy 200 grenade_impact 190 grenade_flash 120
+"""
+words = PRICES.split()
+PRICE = {i: int(n) for i, n in zip(words[::2], words[1::2])}
+assert len(PRICE) * 2 == len(words)
+PRICE |= {f"grenade_smoke_{c}": 90 for c in "white red orange yellow green blue purple".split()}
+for caliber, (base, kinds) in AMMO.items():
+    for k in kinds.split():
+        name, _, times = k.partition(":"); PRICE[f"box_{caliber}_{name}"] = round(base * float(times or 1) / 5) * 5
+# not for sale and not bought: they are kept for good, or come for free. Loose rounds are worth less than a coin.
+NEVER = {"secure_pouch", "secure_case", "secure_container", "guide_book"}
+
+# trader -> level -> lines of (how many in stock, names). gun: is a build from Armory's gun_builds.json
+STOCK = {
+    "peddler": {1: [(2, "beanie field_cap balaclava combat_shirt combat_trousers tactical_gloves"), (1, "combat_boots"), (2, "sling_bag headlamp")], 2: [(2, "boonie_hat shemagh ballistic_glasses knee_guards"), (1, "field_jacket day_pack")], 3: [(1, "ballistic_goggles thigh_guards")]},
+    "technician": {1: [(3, "rear_sight front_sight"), (1, "weapon_light pistol_light laser pistol_laser"), (3, "rail_section_short rail_section_long")],
+                   2: [(1, "micro_dot tube_dot holo_sight laser_yellow laser_green pistol_laser_yellow pistol_laser_green ear_protection magnifier")],
+                   3: [(1, "prism_scope scope long_scope laser_cyan laser_blue laser_purple pistol_laser_cyan pistol_laser_blue pistol_laser_purple pistol_combo night_vision")]},
+    "pawnbroker": {1: [(1, "knife_push knife_combat baton crowbar machete gun:m9c m9c_frame m9c_slide m9c_barrel")], 2: [(1, "knife_karambit tomahawk entrenching_shovel sledgehammer gun:r6 r6_frame r6_cylinder r6_barrel_short r6_barrel_medium r6_barrel_long r6_grip_wood r6_grip_rubber m9c_magazine_long")],
+                   3: [(1, "r6_cylinder_heavy m9k_barrel_silent suppressor_compact suppressor ap30_chassis_walnut")]},
+    "quartermaster": {
+        1: [(4, "box_9_fmj box_556_fmj box_762_fmj box_12_bird box_12_buck box_357_fmj"), (3, "m9c_magazine iw4_magazine zk47_magazine m9k_magazine iw4_magazine_short m9k_magazine_short"), (2, "cleaning_kit magazine_pouch shell_pouch"), (1, "bump_helmet soft_vest light_rig ammo_box foregrip angled_grip stubby_grip"), (2, "paper_target")],
+        2: [(2, "box_9_jhp box_9_subsonic box_9_tracer box_9_hot box_556_jhp box_556_subsonic box_556_tracer box_762_jhp box_762_subsonic box_762_tracer box_357_light box_357_shot box_357_jhp box_357_hot box_12_buck4 box_12_slug box_762x51_fmj"),
+            (3, "grenade_smoke_white grenade_smoke_red grenade_smoke_green grenade_flash grenade_mini"), (1, "gun:iw4_irons gun:zk47 gun:m9k gun:g12"), (2, "iw10_magazine iw10_magazine_short ap30_magazine_short grenade_pouch plate_steel armor_repair_kit"),
+            (1, "iw4_barrel_rifle iw4_barrel_long iw4_handguard_quad iw4_handguard_long iw4_stock_fixed iw4_stock_skeleton zk47_handguard_rail zk47_cover_rail zk47_stock_folding m9k_barrel_long m9k_handguard_slotted m9k_handguard_quad m9k_stock_pdw g12_tube_extended g12_barrel_long g12_pump_rail g12_top_rail g12_shell_carrier compensator flash_hider choke_breacher bipod"),
+            (1, "plate_carrier ballistic_helmet neck_guard shoulder_pads groin_guard neck_flap side_plates_steel assault_rig shell_rig assault_pack steel_target gunsmith_workbench")],
+        3: [(2, "box_9_ap box_556_match box_556_ap box_762_ap box_357_ap box_12_flechette box_12_apslug box_762x51_jhp box_762x51_subsonic box_762x51_tracer box_762x51_match box_762x51_ap"), (3, "grenade_frag grenade_impact grenade_heavy grenade_smoke_blue grenade_smoke_purple"),
+            (1, "gun:iw10 gun:ap30 gun:iw60"), (1, "iw4_drum zk47_drum iw60_box iw60_box_large ap30_magazine iw4_stock_precision suppressor_shotgun iw10_barrel_short iw10_handguard_quad ap30_barrel_short iw60_barrel_short iw60_cover_rail iw60_handguard_rail"),
+            (2, "plate_poly plate_ceramic"), (1, "plate_ceramic_heavy side_plates_ceramic assault_vest heavy_helmet visor face_shield patrol_armored_rig breacher_armored_rig field_rucksack")]},
+    "collector": {}}
+# what a trader pays for gear, as a part of its price
+PAYS = {"peddler": .25, "technician": .4, "pawnbroker": .4, "quartermaster": .4}

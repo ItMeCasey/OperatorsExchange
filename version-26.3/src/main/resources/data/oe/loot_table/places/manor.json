@@ -1,0 +1,111 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 266
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_spoons",
+     "weight": 115
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 115
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:candlestick",
+     "weight": 115
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 115
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_chain",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:porcelain_vase",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:music_box",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_bar",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:oil_painting",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gemstone",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_watch",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:golden_duck",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:tin_robot",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:chess_king",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:ship_in_bottle",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:brass_globe",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:crystal_skull",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_locomotive",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/manor"
+}

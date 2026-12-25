@@ -1,0 +1,19 @@
+{
+ "type": "oe:radio",
+ "category": "misc",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "C": "minecraft:copper_ingot",
+  "R": "minecraft:redstone",
+  "N": "minecraft:note_block",
+  "G": "minecraft:glass_pane"
+ },
+ "pattern": [
+  "  C",
+  "INI",
+  "GRI"
+ ],
+ "result": {
+  "id": "oe:radio"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 162
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:steel_lighter",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 162
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 162
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 162
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:code_book",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:service_medal",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 70
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/barracks"
+}

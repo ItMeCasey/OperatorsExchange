@@ -1,0 +1,77 @@
+{
+ "kind": "household",
+ "items": {
+  "oe:matches": {
+   "value": 4,
+   "rarity": "common"
+  },
+  "oe:mug": {
+   "value": 6,
+   "rarity": "common"
+  },
+  "oe:playing_cards": {
+   "value": 8,
+   "rarity": "common"
+  },
+  "oe:batteries": {
+   "value": 9,
+   "rarity": "common"
+  },
+  "oe:toothpaste": {
+   "value": 7,
+   "rarity": "common"
+  },
+  "oe:toilet_paper": {
+   "value": 10,
+   "rarity": "common"
+  },
+  "oe:paperback": {
+   "value": 8,
+   "rarity": "common"
+  },
+  "oe:rubber_duck": {
+   "value": 12,
+   "rarity": "common"
+  },
+  "oe:wallet": {
+   "value": 18,
+   "rarity": "common"
+  },
+  "oe:toy_car": {
+   "value": 14,
+   "rarity": "common"
+  },
+  "oe:cigarettes": {
+   "value": 20,
+   "rarity": "common"
+  },
+  "oe:sunglasses": {
+   "value": 32,
+   "rarity": "uncommon"
+  },
+  "oe:alarm_clock": {
+   "value": 28,
+   "rarity": "uncommon"
+  },
+  "oe:teddy_bear": {
+   "value": 35,
+   "rarity": "uncommon"
+  },
+  "oe:umbrella": {
+   "value": 25,
+   "rarity": "uncommon"
+  },
+  "oe:snow_globe": {
+   "value": 48,
+   "rarity": "uncommon"
+  },
+  "oe:perfume": {
+   "value": 60,
+   "rarity": "uncommon"
+  },
+  "oe:steel_lighter": {
+   "value": 45,
+   "rarity": "uncommon"
+  }
+ }
+}

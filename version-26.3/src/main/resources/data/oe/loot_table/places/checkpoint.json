@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 259
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 259
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 259
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:marked_map",
+     "weight": 112
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:service_medal",
+     "weight": 112
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/checkpoint"
+}

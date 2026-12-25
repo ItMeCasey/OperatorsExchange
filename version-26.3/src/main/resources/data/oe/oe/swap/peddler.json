@@ -1,0 +1,48 @@
+{
+ "trader": "oe:peddler",
+ "swaps": [
+  {
+   "id": "bandage_swap",
+   "give": {
+    "oe:cigarettes": 3
+   },
+   "item": "medical:bandage",
+   "count": 4,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "headlamp_swap",
+   "give": {
+    "oe:matches": 4,
+    "oe:batteries": 4
+   },
+   "item": "oa:headlamp",
+   "count": 1,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "field_ration_swap",
+   "give": {
+    "oe:teddy_bear": 2,
+    "oe:toy_car": 2
+   },
+   "item": "medical:field_ration",
+   "count": 2,
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "splint_kit_swap",
+   "give": {
+    "oe:steel_lighter": 2,
+    "oe:perfume": 1
+   },
+   "item": "medical:splint_kit",
+   "count": 1,
+   "level": 1,
+   "stock": 2
+  }
+ ]
+}

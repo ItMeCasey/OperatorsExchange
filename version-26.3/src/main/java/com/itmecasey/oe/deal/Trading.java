@@ -1,0 +1,339 @@
+package com.itmecasey.oe.deal;
+
+import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
+import com.itmecasey.oe.OeConfig;
+import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.market.Appraisal;
+import com.itmecasey.oe.market.Market;
+import com.itmecasey.oe.market.MarketLoader;
+import com.itmecasey.oe.trade.Account;
+import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.Money;
+import com.itmecasey.oe.trade.Sale;
+import com.itmecasey.oe.trade.ShelfStep;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+
+/** Who is at a radio, what they are shown and what they get. The server counts everything itself; the screen only says what was picked. */
+public final class Trading {
+    private static final int LOOK_EVERY = 10;
+    private static final int SEND_EVERY = 600;
+    private static final double REACH = 8;
+    private static final long HOUR = 3_600_000;
+
+    /** {@code time} is the clock the prices on the screen were counted with; a deal is counted with the same. */
+    private static final class Session {
+        final GlobalPos radio;
+        int revision;
+        long time;
+        int age;
+        List<ItemStack> seen = List.of();
+
+        Session(GlobalPos radio) {
+            this.radio = radio;
+        }
+    }
+
+    private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+
+    private Trading() {
+    }
+
+    public static void open(ServerPlayer player, BlockPos radio) {
+        GlobalPos pos = GlobalPos.of(player.level().dimension(), radio.immutable());
+        Session session = new Session(pos);
+        if (!works(player, session)) {
+            player.sendSystemMessage(Component.translatable("message.oe.no_signal"), true);
+            return;
+        }
+        MinecraftServer server = player.level().getServer();
+        Orders.of(server).moveTo(player.getUUID(), pos, Orders.now(server));
+        SESSIONS.put(player.getUUID(), session);
+        send(player, session, TradePayload.State.OPEN, "");
+    }
+
+    /** Asked before every deal and all the time while the screen is open. */
+    private static boolean works(ServerPlayer player, Session session) {
+        return OeConfig.radioWorks() && player.isAlive() && !player.isSpectator() && !Zones.closed(player) && player.level().dimension() == session.radio.dimension()
+            && player.position().distanceToSqr(Vec3.atCenterOf(session.radio.pos())) <= REACH * REACH && player.level().getBlockState(session.radio.pos()).is(OeContent.RADIO);
+    }
+
+    public static void leave(ServerPlayer player) {
+        SESSIONS.remove(player.getUUID());
+    }
+
+    public static void clear() {
+        SESSIONS.clear();
+    }
+
+    public static boolean isOpen(ServerPlayer player) {
+        return SESSIONS.containsKey(player.getUUID());
+    }
+
+    public static void tick(MinecraftServer server) {
+        if (SESSIONS.isEmpty() || server.getTickCount() % LOOK_EVERY != 0) {
+            return;
+        }
+        for (UUID id : List.copyOf(SESSIONS.keySet())) {
+            ServerPlayer player = server.getPlayerList().getPlayer(id);
+            Session session = SESSIONS.get(id);
+            if (player == null) {
+                SESSIONS.remove(id);
+            } else if (!works(player, session)) {
+                shut(player);
+            } else {
+                session.age += LOOK_EVERY;
+                if (session.age >= SEND_EVERY || changed(player, session)) {
+                    send(player, session, TradePayload.State.UPDATE, "");
+                }
+            }
+        }
+    }
+
+    private static void shut(ServerPlayer player) {
+        SESSIONS.remove(player.getUUID());
+        BarelyCorePayloads.sendToPlayer(player, TradePayload.close());
+    }
+
+    private static boolean changed(ServerPlayer player, Session session) {
+        for (int i = 0; i < session.seen.size(); i++) {
+            if (!ItemStack.matches(session.seen.get(i), player.getInventory().getItem(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static long refillEvery() {
+        return Math.round(OeConfig.refillHours.get() * HOUR);
+    }
+
+    private static double back(Market market, ShelfStep shelf) {
+        return OeConfig.pricesDrift.get() ? market.rules().backPerHour() * shelf.back() : 1e9;
+    }
+
+    private static Drift.Rule rule(Market market, Market.Value value) {
+        return OeConfig.pricesDrift.get() ? market.rule(value) : Drift.Rule.NONE;
+    }
+
+    private static double share(Market.Trader trader, Market.Value value, ShelfStep shelf) {
+        double share = trader.pays().getOrDefault(value.kind(), 0.0);
+        return share * (1 + shelf.pays());
+    }
+
+    private static int price(Market.Good good) {
+        return (int) Math.clamp(Math.round(good.price() * OeConfig.priceFactor.get()), 1, 1_000_000_000);
+    }
+
+    private static boolean answers(Ledgers ledgers, Market market, UUID player, Market.Trader trader) {
+        return trader.needs() == null || market.trader(trader.needs().trader()) == null || ledgers.account(player, trader.needs().trader()).level(market.rules().levels()) >= trader.needs().level();
+    }
+
+    private static int[] purse(Inventory inventory) {
+        int[] have = new int[Money.KINDS];
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+            int kind = OeContent.MONEY.indexOf(inventory.getItem(slot).getItem());
+            if (kind >= 0) {
+                have[kind] += inventory.getItem(slot).getCount();
+            }
+        }
+        return have;
+    }
+
+    private static void send(ServerPlayer player, Session session, TradePayload.State state, String problem) {
+        BarelyCorePayloads.sendToPlayer(player, view(player, session, state, problem));
+    }
+
+    private static TradePayload view(ServerPlayer player, Session session, TradePayload.State state, String problem) {
+        MinecraftServer server = player.level().getServer();
+        Market market = MarketLoader.get(server);
+        Ledgers ledgers = Ledgers.of(server);
+        UUID id = player.getUUID();
+        ShelfStep shelf = ShelfStep.of(market.rules().shelf(), ledgers.pieces(id));
+        session.revision++;
+        session.age = 0;
+        session.time = System.currentTimeMillis();
+        List<ItemStack> seen = new ArrayList<>();
+        List<TradePayload.Slot> slots = new ArrayList<>();
+        List<Market.Value> values = new ArrayList<>();
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack stack = player.getInventory().getItem(i).copy();
+            seen.add(stack);
+            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.priceFactor.get();
+            if (value > 0) {
+                Market.Value kind = market.value(stack);
+                values.add(kind);
+                slots.add(new TradePayload.Slot(i, stack, value, rule(market, kind).perSale(), rule(market, kind).lowest()));
+            }
+        }
+        session.seen = seen;
+        List<TradePayload.Trader> traders = new ArrayList<>();
+        for (Market.Trader trader : market.traders()) {
+            boolean answers = answers(ledgers, market, id, trader);
+            Account account = ledgers.account(id, trader.id());
+            account.refill(session.time, refillEvery());
+            int level = account.level(market.rules().levels());
+            List<TradePayload.Offer> offers = new ArrayList<>();
+            for (int i = 0; i < slots.size(); i++) {
+                offers.add(new TradePayload.Offer(answers ? share(trader, values.get(i), shelf) : 0, account.part(Appraisal.key(slots.get(i).stack()), session.time, back(market, shelf))));
+            }
+            List<TradePayload.Good> goods = new ArrayList<>();
+            if (answers) {
+                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(good), good.level(), account.left(good.id(), good.stock()))));
+                trader.swaps().forEach(swap -> goods.add(new TradePayload.Good(swap.id(), swap.give().entrySet().stream().map(e -> new ItemStack(e.getKey(), e.getValue())).toList(), swap.item(), 0,
+                    swap.level(), account.left(swap.id(), swap.stock()))));
+            }
+            int next = level <= market.rules().levels().size() ? market.rules().levels().get(level - 1) : 0;
+            traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
+                (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods));
+        }
+        List<Orders.Order> orders = Orders.of(server).of(id);
+        long soonest = orders.stream().mapToLong(Orders.Order::due).min().orElse(0) - Orders.now(server);
+        return new TradePayload(state, session.revision, problem, Money.total(purse(player.getInventory())), orders.size(), (int) Math.max(0, (soonest + 19) / 20), slots, traders);
+    }
+
+    public static void answer(ServerPlayer player, DealPayload deal) {
+        Session session = SESSIONS.get(player.getUUID());
+        if (session == null) {
+            return;
+        }
+        if (deal.trader().isEmpty()) {
+            SESSIONS.remove(player.getUUID());
+        } else if (!works(player, session)) {
+            shut(player);
+        } else if (deal.revision() != session.revision || changed(player, session)) {
+            send(player, session, TradePayload.State.UPDATE, "");
+        } else {
+            send(player, session, TradePayload.State.UPDATE, deal(player, session, deal));
+        }
+    }
+
+    /** All of it or nothing. Returns why it did not happen, or an empty text. */
+    private static String deal(ServerPlayer player, Session session, DealPayload deal) {
+        MinecraftServer server = player.level().getServer();
+        Market market = MarketLoader.get(server);
+        Ledgers ledgers = Ledgers.of(server);
+        UUID id = player.getUUID();
+        Identifier name = Identifier.tryParse(deal.trader());
+        Market.Trader trader = name == null ? null : market.trader(name);
+        if (trader == null || !answers(ledgers, market, id, trader)) {
+            return "level";
+        }
+        Inventory inventory = player.getInventory();
+        Account account = ledgers.account(id, trader.id());
+        ShelfStep shelf = ShelfStep.of(market.rules().shelf(), ledgers.pieces(id));
+        double back = back(market, shelf);
+
+        Sale sale = new Sale(item -> account.part(item, session.time, back));
+        for (Map.Entry<Integer, Integer> lot : new TreeMap<>(deal.sell()).entrySet()) {
+            int slot = lot.getKey();
+            ItemStack stack = slot >= 0 && slot < Inventory.INVENTORY_SIZE ? inventory.getItem(slot) : ItemStack.EMPTY;
+            double value = Appraisal.value(market, stack, server.registryAccess()) * OeConfig.priceFactor.get();
+            double share = value > 0 ? share(trader, market.value(stack), shelf) : 0;
+            if (share <= 0 || lot.getValue() < 1 || lot.getValue() > stack.getCount()) {
+                return "goods";
+            }
+            sale.add(Appraisal.key(stack), value, share, rule(market, market.value(stack)), lot.getValue());
+        }
+
+        int level = account.level(market.rules().levels());
+        long cost = 0;
+        double swapped = 0;
+        Map<Item, Integer> give = new LinkedHashMap<>();
+        List<ItemStack> order = new ArrayList<>();
+        for (Map.Entry<String, Integer> pick : deal.take().entrySet()) {
+            Market.Good good = trader.good(pick.getKey());
+            Market.Swap swap = good == null ? trader.swap(pick.getKey()) : null;
+            int count = pick.getValue();
+            if (good == null && swap == null || count < 1) {
+                return "goods";
+            }
+            if ((good != null ? good.level() : swap.level()) > level) {
+                return "level";
+            }
+            if (account.left(pick.getKey(), good != null ? good.stock() : swap.stock()) < count) {
+                return "stock";
+            }
+            if (good != null) {
+                cost += (long) price(good) * count;
+            } else {
+                swap.give().forEach((item, each) -> give.merge(item, each * count, Integer::sum));
+                swapped += swap.worth() * OeConfig.priceFactor.get() * count;
+            }
+            ItemStack item = good != null ? good.item() : swap.item();
+            for (int left = item.getCount() * count; left > 0; left -= item.getMaxStackSize()) {
+                order.add(item.copyWithCount(Math.min(left, item.getMaxStackSize())));
+            }
+        }
+        for (Map.Entry<Item, Integer> needed : give.entrySet()) {
+            int have = 0;
+            for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+                if (inventory.getItem(slot).is(needed.getKey())) {
+                    have += inventory.getItem(slot).getCount() - deal.sell().getOrDefault(slot, 0);
+                }
+            }
+            if (have < needed.getValue()) {
+                return "goods";
+            }
+        }
+        if (deal.sell().isEmpty() && order.isEmpty()) {
+            return "";
+        }
+        int[] purse = purse(inventory);
+        if (Money.total(purse) + sale.earned() < cost) {
+            return "money";
+        }
+
+        deal.sell().forEach((slot, count) -> inventory.getItem(slot).shrink(count));
+        give.forEach((item, count) -> take(inventory, item, count));
+        long net = sale.earned() - cost;
+        if (net < 0) {
+            int[] pay = Money.pay(purse, -net);
+            for (int kind = 0; kind < Money.KINDS; kind++) {
+                take(inventory, OeContent.MONEY.get(kind), pay[kind]);
+            }
+            net += Money.total(pay);
+        }
+        int[] change = Money.change(net);
+        for (int kind = Money.KINDS - 1; kind >= 0; kind--) {
+            Item money = OeContent.MONEY.get(kind);
+            for (int left = change[kind]; left > 0; left -= money.getDefaultMaxStackSize()) {
+                inventory.placeItemBackInInventory(new ItemStack(money, Math.min(left, money.getDefaultMaxStackSize())), Prediction.SERVER_ONLY);
+            }
+        }
+        inventory.setChanged();
+        deal.take().forEach((good, count) -> account.take(good, count, session.time));
+        account.sold(sale, session.time, back);
+        account.earn(sale.earned() + cost + Math.round(swapped));
+        ledgers.setDirty();
+        Orders.of(server).add(id, player.getGameProfile().name(), session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
+        return "";
+    }
+
+    private static void take(Inventory inventory, Item item, int count) {
+        for (int slot = Inventory.INVENTORY_SIZE - 1; slot >= 0 && count > 0; slot--) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.is(item)) {
+                int now = Math.min(count, stack.getCount());
+                stack.shrink(now);
+                count -= now;
+            }
+        }
+    }
+}

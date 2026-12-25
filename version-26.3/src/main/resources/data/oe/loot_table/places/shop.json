@@ -1,0 +1,116 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:mug",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:playing_cards",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toothpaste",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toilet_paper",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:rubber_duck",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_car",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:alarm_clock",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:teddy_bear",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:umbrella",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:snow_globe",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:steel_lighter",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 70
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 11
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_chain",
+     "weight": 11
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/shop"
+}

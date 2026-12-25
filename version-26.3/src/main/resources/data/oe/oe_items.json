@@ -1,0 +1,440 @@
+{
+ "money": {
+  "coin": {
+   "value": 1,
+   "stack": 64
+  },
+  "note": {
+   "value": 10,
+   "stack": 64
+  },
+  "notes": {
+   "value": 100,
+   "stack": 64
+  },
+  "bundle": {
+   "value": 1000,
+   "stack": 16
+  }
+ },
+ "loot": {
+  "matches": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "mug": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "playing_cards": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "batteries": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "toothpaste": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "toilet_paper": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "paperback": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "rubber_duck": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "wallet": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "toy_car": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "cigarettes": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "sunglasses": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "alarm_clock": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "teddy_bear": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "umbrella": {
+   "rarity": "uncommon",
+   "stack": 2
+  },
+  "snow_globe": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "perfume": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "steel_lighter": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "calculator": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "flip_phone": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "earphones": {
+   "rarity": "common",
+   "stack": 8
+  },
+  "memory_stick": {
+   "rarity": "uncommon",
+   "stack": 16
+  },
+  "cassette_player": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "speaker": {
+   "rarity": "uncommon",
+   "stack": 2
+  },
+  "memory_module": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "smartphone": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "hard_drive": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "game_handheld": {
+   "rarity": "rare",
+   "stack": 2
+  },
+  "photo_camera": {
+   "rarity": "rare",
+   "stack": 1
+  },
+  "processor": {
+   "rarity": "rare",
+   "stack": 8
+  },
+  "laptop": {
+   "rarity": "rare",
+   "stack": 1
+  },
+  "graphics_card": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "old_coin": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "silver_spoons": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "gold_ring": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "candlestick": {
+   "rarity": "uncommon",
+   "stack": 2
+  },
+  "wristwatch": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "pearl_necklace": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "gold_chain": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "porcelain_vase": {
+   "rarity": "rare",
+   "stack": 1
+  },
+  "music_box": {
+   "rarity": "rare",
+   "stack": 1
+  },
+  "silver_bar": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "oil_painting": {
+   "rarity": "rare",
+   "stack": 1
+  },
+  "gemstone": {
+   "rarity": "epic",
+   "stack": 4
+  },
+  "gold_watch": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "gold_bar": {
+   "rarity": "epic",
+   "stack": 4
+  },
+  "unit_patch": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "dog_tags": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "id_card": {
+   "rarity": "common",
+   "stack": 16
+  },
+  "marked_map": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "code_book": {
+   "rarity": "uncommon",
+   "stack": 4
+  },
+  "service_medal": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "film_canister": {
+   "rarity": "uncommon",
+   "stack": 8
+  },
+  "aerial_photos": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "sealed_orders": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "key_card": {
+   "rarity": "rare",
+   "stack": 4
+  },
+  "encrypted_drive": {
+   "rarity": "rare",
+   "stack": 2
+  },
+  "flight_recorder": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "sealed_case": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "golden_duck": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "tin_robot": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "chess_king": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "ship_in_bottle": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "brass_globe": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "crystal_skull": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "toy_locomotive": {
+   "rarity": "epic",
+   "stack": 1
+  },
+  "star_stone": {
+   "rarity": "epic",
+   "stack": 1
+  }
+ },
+ "chests": [
+  "village/village_plains_house",
+  "village/village_desert_house",
+  "village/village_savanna_house",
+  "village/village_snowy_house",
+  "village/village_taiga_house",
+  "igloo_chest",
+  "underwater_ruin_small",
+  "underwater_ruin_big",
+  "spawn_bonus_chest",
+  "village/village_armorer",
+  "village/village_butcher",
+  "village/village_cartographer",
+  "village/village_fisher",
+  "village/village_fletcher",
+  "village/village_mason",
+  "village/village_shepherd",
+  "village/village_tannery",
+  "village/village_temple",
+  "village/village_toolsmith",
+  "village/village_weaponsmith",
+  "shipwreck_supply",
+  "stronghold_library",
+  "shipwreck_map",
+  "abandoned_mineshaft",
+  "simple_dungeon",
+  "ruined_portal",
+  "pillager_outpost",
+  "bastion_other",
+  "bastion_hoglin_stable",
+  "bastion_bridge",
+  "trial_chambers/reward",
+  "desert_pyramid",
+  "jungle_temple",
+  "shipwreck_treasure",
+  "buried_treasure",
+  "stronghold_corridor",
+  "stronghold_crossing",
+  "nether_bridge",
+  "bastion_treasure",
+  "ancient_city",
+  "end_city_treasure",
+  "woodland_mansion"
+ ],
+ "shelf": {
+  "tin_robot": {
+   "foot": [
+    0.401,
+    0.228,
+    0.321
+   ],
+   "scale": 0.458,
+   "low": [
+    0.5,
+    0.05,
+    0.5
+   ]
+  },
+  "brass_globe": {
+   "foot": [
+    1.0,
+    0.228,
+    0.321
+   ],
+   "scale": 0.5949,
+   "low": [
+    0.5,
+    0.153,
+    0.5
+   ]
+  },
+  "chess_king": {
+   "foot": [
+    1.599,
+    0.228,
+    0.321
+   ],
+   "scale": 0.4856,
+   "low": [
+    0.5,
+    0.075,
+    0.5
+   ]
+  },
+  "ship_in_bottle": {
+   "foot": [
+    0.551,
+    0.782,
+    0.321
+   ],
+   "scale": 0.7417,
+   "low": [
+    0.5,
+    0.23,
+    0.5
+   ]
+  },
+  "toy_locomotive": {
+   "foot": [
+    1.449,
+    0.782,
+    0.321
+   ],
+   "scale": 0.8422,
+   "low": [
+    0.5,
+    0.263,
+    0.5
+   ]
+  },
+  "golden_duck": {
+   "foot": [
+    0.401,
+    1.324,
+    0.321
+   ],
+   "scale": 0.5614,
+   "low": [
+    0.5,
+    0.166,
+    0.5
+   ]
+  },
+  "crystal_skull": {
+   "foot": [
+    1.0,
+    1.324,
+    0.321
+   ],
+   "scale": 0.6393,
+   "low": [
+    0.5,
+    0.206,
+    0.5
+   ]
+  },
+  "star_stone": {
+   "foot": [
+    1.599,
+    1.324,
+    0.321
+   ],
+   "scale": 0.6796,
+   "low": [
+    0.5,
+    0.224,
+    0.5
+   ]
+  }
+ }
+}

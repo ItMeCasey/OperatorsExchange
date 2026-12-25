@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_stick",
+     "weight": 265
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_module",
+     "weight": 265
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:hard_drive",
+     "weight": 265
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:processor",
+     "weight": 92
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:graphics_card",
+     "weight": 20
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:encrypted_drive",
+     "weight": 92
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/server_room"
+}

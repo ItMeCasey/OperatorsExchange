@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "oe:loot_enabled"
+     },
+     {
+      "type": "minecraft:killed_by_player"
+     },
+     {
+      "type": "minecraft:random_chance",
+      "chance": 0.3
+     }
+    ]
+   },
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "oe:places/barracks",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:loot_table",
+     "value": "oe:money/barracks",
+     "weight": 3
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:drops/illager"
+}

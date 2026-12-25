@@ -1,0 +1,133 @@
+package com.itmecasey.oe.market;
+
+import com.google.gson.JsonElement;
+import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.ShelfStep;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/** Everything the data packs say about trading. */
+public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules rules) {
+    static final Market EMPTY = new Market(Map.of(), List.of(), new Rules(Map.of(), 0, List.of(), List.of()));
+
+    /** What an item is worth. With {@code full} it holds that many rounds, and is worth less with fewer. */
+    public record Value(String kind, double value, String rarity, int full) {
+    }
+
+    record ValueFile(String kind, Map<Identifier, Entry> items) {
+        record Entry(double value, String rarity, int full) {
+            static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.doubleRange(0, 1e9).fieldOf("value").forGetter(Entry::value),
+                Codec.STRING.optionalFieldOf("rarity", "common").forGetter(Entry::rarity),
+                ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("full", 0).forGetter(Entry::full)).apply(i, Entry::new));
+        }
+
+        static final Codec<ValueFile> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.STRING.fieldOf("kind").forGetter(ValueFile::kind),
+            Codec.unboundedMap(Identifier.CODEC, Entry.CODEC).fieldOf("items").forGetter(ValueFile::items)).apply(i, ValueFile::new));
+    }
+
+    public record Needs(Identifier trader, int level) {
+        static final Codec<Needs> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Identifier.CODEC.fieldOf("trader").forGetter(Needs::trader), ExtraCodecs.POSITIVE_INT.fieldOf("level").forGetter(Needs::level)).apply(i, Needs::new));
+    }
+
+    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs) {
+        static final Codec<TraderFile> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.INT.optionalFieldOf("order", 100).forGetter(TraderFile::order),
+            Codec.STRING.optionalFieldOf("wants", "").forGetter(TraderFile::wants),
+            Codec.unboundedMap(Codec.STRING, Codec.doubleRange(0, 10)).fieldOf("pays").forGetter(TraderFile::pays),
+            Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs)).apply(i, TraderFile::new));
+    }
+
+    record GoodsFile(Identifier trader, List<Entry> goods) {
+        /** {@code components} is read when the item is made, because reading some of them takes the registries of a running server. */
+        record Entry(String id, Identifier item, Optional<JsonElement> components, int level, int stock, Optional<Integer> price) {
+            static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("id").forGetter(Entry::id),
+                Identifier.CODEC.fieldOf("item").forGetter(Entry::item),
+                ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Entry::components),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(Entry::level),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("stock", 1).forGetter(Entry::stock),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("price").forGetter(Entry::price)).apply(i, Entry::new));
+        }
+
+        static final Codec<GoodsFile> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Identifier.CODEC.fieldOf("trader").forGetter(GoodsFile::trader), Entry.CODEC.listOf().fieldOf("goods").forGetter(GoodsFile::goods)).apply(i, GoodsFile::new));
+    }
+
+    record SwapFile(Identifier trader, List<Entry> swaps) {
+        record Entry(String id, Map<Identifier, Integer> give, Identifier item, Optional<JsonElement> components, int count, int level, int stock) {
+            static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("id").forGetter(Entry::id),
+                Codec.unboundedMap(Identifier.CODEC, ExtraCodecs.POSITIVE_INT).fieldOf("give").forGetter(Entry::give),
+                Identifier.CODEC.fieldOf("item").forGetter(Entry::item),
+                ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Entry::components),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(Entry::count),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(Entry::level),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("stock", 1).forGetter(Entry::stock)).apply(i, Entry::new));
+        }
+
+        static final Codec<SwapFile> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Identifier.CODEC.fieldOf("trader").forGetter(SwapFile::trader), Entry.CODEC.listOf().fieldOf("swaps").forGetter(SwapFile::swaps)).apply(i, SwapFile::new));
+    }
+
+    public record Rules(Map<String, Drift.Rule> rarities, double backPerHour, List<Integer> levels, List<ShelfStep> shelf) {
+        private static final Codec<Drift.Rule> RULE = RecordCodecBuilder.create(i -> i.group(
+            Codec.doubleRange(0, 1).fieldOf("per_sale").forGetter(Drift.Rule::perSale), Codec.doubleRange(0, 1).fieldOf("lowest").forGetter(Drift.Rule::lowest)).apply(i, Drift.Rule::new));
+        private static final Codec<ShelfStep> STEP = RecordCodecBuilder.create(i -> i.group(
+            ExtraCodecs.POSITIVE_INT.fieldOf("have").forGetter(ShelfStep::have), Codec.doubleRange(0, 10).fieldOf("pays").forGetter(ShelfStep::pays),
+            Codec.doubleRange(0, 1000).optionalFieldOf("back", 1.0).forGetter(ShelfStep::back)).apply(i, ShelfStep::new));
+        static final Codec<Rules> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.unboundedMap(Codec.STRING, RULE).fieldOf("rarities").forGetter(Rules::rarities),
+            Codec.doubleRange(0, 1000).fieldOf("back_per_hour").forGetter(Rules::backPerHour),
+            ExtraCodecs.POSITIVE_INT.listOf().fieldOf("levels").forGetter(Rules::levels),
+            STEP.listOf().optionalFieldOf("shelf", List.of()).forGetter(Rules::shelf)).apply(i, Rules::new));
+    }
+
+    /** Something for sale. {@code price} is without the server's price factor. */
+    public record Good(String id, ItemStack item, double price, int level, int stock) {
+    }
+
+    /** {@code worth} is what the things to give are worth together. */
+    public record Swap(String id, Map<Item, Integer> give, ItemStack item, int level, int stock, double worth) {
+    }
+
+    /** Goods and swaps have different ids within one trader, and are in the order of their level. */
+    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, List<Good> goods, List<Swap> swaps) {
+        static final Comparator<Good> BY_LEVEL = Comparator.comparingInt(Good::level);
+
+        public @Nullable Good good(String id) {
+            return goods.stream().filter(good -> good.id.equals(id)).findFirst().orElse(null);
+        }
+
+        public @Nullable Swap swap(String id) {
+            return swaps.stream().filter(swap -> swap.id.equals(id)).findFirst().orElse(null);
+        }
+    }
+
+    public @Nullable Trader trader(Identifier id) {
+        return traders.stream().filter(trader -> trader.id.equals(id)).findFirst().orElse(null);
+    }
+
+    public @Nullable Value value(ItemStack stack) {
+        return stack.isEmpty() ? null : values.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    }
+
+    public Drift.Rule rule(Value value) {
+        return rules.rarities.getOrDefault(value.rarity, Drift.Rule.NONE);
+    }
+
+    static final Codec<DataComponentPatch> COMPONENTS = DataComponentPatch.CODEC;
+}

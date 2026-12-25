@@ -1,0 +1,16 @@
+{
+ "trader": "oe:peddler",
+ "swaps": [
+  {
+   "id": "bread_swap",
+   "give": {
+    "oe:matches": 3,
+    "oe:mug": 1
+   },
+   "item": "minecraft:bread",
+   "count": 4,
+   "level": 1,
+   "stock": 1
+  }
+ ]
+}

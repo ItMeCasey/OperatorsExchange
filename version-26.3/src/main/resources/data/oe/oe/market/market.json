@@ -1,0 +1,51 @@
+{
+ "rarities": {
+  "common": {
+   "per_sale": 0.02,
+   "lowest": 0.5
+  },
+  "uncommon": {
+   "per_sale": 0.04,
+   "lowest": 0.5
+  },
+  "rare": {
+   "per_sale": 0.08,
+   "lowest": 0.5
+  },
+  "epic": {
+   "per_sale": 0.12,
+   "lowest": 0.5
+  },
+  "gear": {
+   "per_sale": 0.1,
+   "lowest": 0.1
+  }
+ },
+ "back_per_hour": 0.05,
+ "levels": [
+  4000,
+  20000
+ ],
+ "shelf": [
+  {
+   "have": 2,
+   "pays": 0.02,
+   "back": 1.0
+  },
+  {
+   "have": 4,
+   "pays": 0.04,
+   "back": 1.0
+  },
+  {
+   "have": 6,
+   "pays": 0.04,
+   "back": 1.5
+  },
+  {
+   "have": 8,
+   "pays": 0.08,
+   "back": 1.5
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "kind": "valuables",
+ "items": {
+  "oe:old_coin": {
+   "value": 26,
+   "rarity": "common"
+  },
+  "oe:silver_spoons": {
+   "value": 75,
+   "rarity": "uncommon"
+  },
+  "oe:gold_ring": {
+   "value": 130,
+   "rarity": "uncommon"
+  },
+  "oe:candlestick": {
+   "value": 120,
+   "rarity": "uncommon"
+  },
+  "oe:wristwatch": {
+   "value": 140,
+   "rarity": "uncommon"
+  },
+  "oe:pearl_necklace": {
+   "value": 260,
+   "rarity": "rare"
+  },
+  "oe:gold_chain": {
+   "value": 320,
+   "rarity": "rare"
+  },
+  "oe:porcelain_vase": {
+   "value": 300,
+   "rarity": "rare"
+  },
+  "oe:music_box": {
+   "value": 270,
+   "rarity": "rare"
+  },
+  "oe:silver_bar": {
+   "value": 350,
+   "rarity": "rare"
+  },
+  "oe:oil_painting": {
+   "value": 480,
+   "rarity": "rare"
+  },
+  "oe:gemstone": {
+   "value": 900,
+   "rarity": "epic"
+  },
+  "oe:gold_watch": {
+   "value": 1100,
+   "rarity": "epic"
+  },
+  "oe:gold_bar": {
+   "value": 1800,
+   "rarity": "epic"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "order": 4,
+ "wants": "collection",
+ "pays": {
+  "valuables": 0.85,
+  "collection": 1.0
+ },
+ "needs": {
+  "trader": "oe:pawnbroker",
+  "level": 2
+ }
+}

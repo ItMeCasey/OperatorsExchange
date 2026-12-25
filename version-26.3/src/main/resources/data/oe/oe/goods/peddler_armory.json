@@ -1,0 +1,107 @@
+{
+ "trader": "oe:peddler",
+ "goods": [
+  {
+   "id": "beanie",
+   "item": "oa:beanie",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "field_cap",
+   "item": "oa:field_cap",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "balaclava",
+   "item": "oa:balaclava",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "combat_shirt",
+   "item": "oa:combat_shirt",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "combat_trousers",
+   "item": "oa:combat_trousers",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "tactical_gloves",
+   "item": "oa:tactical_gloves",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "combat_boots",
+   "item": "oa:combat_boots",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "sling_bag",
+   "item": "oa:sling_bag",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "headlamp",
+   "item": "oa:headlamp",
+   "level": 1,
+   "stock": 2
+  },
+  {
+   "id": "boonie_hat",
+   "item": "oa:boonie_hat",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "shemagh",
+   "item": "oa:shemagh",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "ballistic_glasses",
+   "item": "oa:ballistic_glasses",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "knee_guards",
+   "item": "oa:knee_guards",
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "field_jacket",
+   "item": "oa:field_jacket",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "day_pack",
+   "item": "oa:day_pack",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "ballistic_goggles",
+   "item": "oa:ballistic_goggles",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "thigh_guards",
+   "item": "oa:thigh_guards",
+   "level": 3,
+   "stock": 1
+  }
+ ]
+}

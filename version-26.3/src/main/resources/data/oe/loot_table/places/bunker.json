@@ -1,0 +1,96 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 278
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 278
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:code_book",
+     "weight": 121
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 121
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:aerial_photos",
+     "weight": 42
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sealed_orders",
+     "weight": 42
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:key_card",
+     "weight": 42
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:encrypted_drive",
+     "weight": 42
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flight_recorder",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sealed_case",
+     "weight": 9
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:golden_duck",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:tin_robot",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:chess_king",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:ship_in_bottle",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:brass_globe",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:crystal_skull",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_locomotive",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/bunker"
+}

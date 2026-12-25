@@ -1,0 +1,59 @@
+"""Runs the dev screenshot tour on a real client, hidden and muted, and leaves the frames in neoforge-26.3/run/tour/screenshots.
+
+The client runs through the studio's isolated launcher (its own hidden Windows desktop) and quits by itself when the tour ends.
+With the word armory, Operator's Armory runs beside the mod; its folder lies beside this one and is built.
+"""
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FOLDER = ROOT / "neoforge-26.3"
+RUN = FOLDER / "run" / "tour"
+TOOLS = Path.home() / ".claude" / "tools"
+DESKTOP = "OperatorsExchangeTest"
+RUN.mkdir(parents=True, exist_ok=True)
+OPTIONS = RUN / "options.txt"
+wanted = {"tutorialStep": "none", "onboardAccessibility": "false", "skipMultiplayerWarning": "true", "joinedFirstServer": "true"}
+lines = OPTIONS.read_text().splitlines() if OPTIONS.exists() else []
+OPTIONS.write_text("\n".join([l for l in lines if l.split(":")[0] not in wanted] + [f"{k}:{v}" for k, v in wanted.items()]) + "\n")
+for old in (RUN / "screenshots").glob("oe_*.png"):
+    old.unlink()
+LOG = Path(os.environ["LOCALAPPDATA"]) / "launch-isolated" / f"{DESKTOP}.log"
+GRADLE = f'"C:\\Program Files\\Git\\usr\\bin\\bash.exe" "{(TOOLS / "gradle-slot.sh").as_posix()}" ./gradlew'
+jars = ""
+if "armory" in sys.argv:
+    newest = lambda files: str(max(files, key=lambda p: p.stat().st_mtime))
+    cache = Path.home() / ".gradle/caches/modules-2/files-2.1/com.itmecasey/arceffects"
+    jars = f' "-PdevJars={newest((ROOT.parent / "OperatorsArmory/neoforge-26.3/build/libs").glob("oa-*.jar"))};{newest(p for p in cache.rglob("arceffects-26.3-neoforge-*.jar") if "sources" not in p.name)}"'
+
+
+def launcher(*args):
+    subprocess.run(["powershell", "-NoProfile", "-File", str(TOOLS / "launch-isolated.ps1"), "-Desktop", DESKTOP, "-WorkDir", str(ROOT), *args], stdout=subprocess.DEVNULL, check=False)
+
+
+if LOG.exists():
+    LOG.unlink()
+launcher("-Run", "-RunDir", str(RUN), "-Command", f'cd /d "{FOLDER}" && set "OE_TOUR=1"&& set "OE_RUN=run/tour"&& {GRADLE} runClient -PdevTools{jars} --no-daemon')
+result = 1
+read = lambda: LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
+try:
+    deadline = time.time() + 1200
+    while time.time() < deadline:
+        time.sleep(3)
+        text = read()
+        if "OE-TOUR done" in text:
+            result = 0
+            time.sleep(8)
+            break
+        if any(end in text for end in ("BUILD FAILED", "BUILD SUCCESSFUL", "Loading errors encountered", "Mod loading has failed", "Preparing crash report", "---- Minecraft Crash Report")):
+            break
+finally:
+    launcher("-Kill")
+for line in read().splitlines():
+    if any(key in line for key in ("OE-TOUR could", "Unable to load", "Unable to bake", "Missing model", "Missing block model", "FAILED", "error:", "Exception", "at com.itmecasey")) or "oe:" in line and "WARN" in line:
+        print(line[:220])
+print("frames:", len(list((RUN / "screenshots").glob("oe_*.png"))), "exit", result)
+sys.exit(result)

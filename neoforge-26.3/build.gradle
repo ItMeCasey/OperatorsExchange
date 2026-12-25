@@ -17,10 +17,16 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 sourceSets {
     main {
         java.srcDir '../common/src/main/java'
+        java.srcDir '../version-26.3/src/main/java'
         resources.srcDir '../common/src/main/resources'
+        resources.srcDir '../version-26.3/src/main/resources'
         // The headless self test only exists with -PdevTools; release jars never contain it.
         if (project.hasProperty('devTools')) {
             java.srcDir 'src/dev/java'
+            // things for sale that need no other mod, for the self test only
+            if (System.getenv('MOD_SELFTEST') != null || System.getenv('OE_SELFTEST') != null) {
+                resources.srcDir 'src/dev/resources'
+            }
         }
     }
     test {
@@ -32,7 +38,7 @@ neoForge {
     version = neo_version
     runs {
         configureEach {
-            gameDirectory = layout.projectDirectory.dir('run')
+            gameDirectory = layout.projectDirectory.dir(System.getenv('OE_RUN') ?: 'run')
         }
         client {
             client()
@@ -49,6 +55,11 @@ neoForge {
     }
 }
 
+configurations {
+    localRuntime { canBeConsumed = false; canBeResolved = false }
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 repositories {
     def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
     def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
@@ -63,6 +74,10 @@ repositories {
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
+    // dev runs only: -PdevJars=<paths of built mods, with ; between them>
+    if (project.hasProperty('devJars')) {
+        localRuntime files(project.property('devJars').split(';'))
+    }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

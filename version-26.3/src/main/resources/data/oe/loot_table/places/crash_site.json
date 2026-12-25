@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:unit_patch",
+     "weight": 288
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:dog_tags",
+     "weight": 288
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:id_card",
+     "weight": 288
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:film_canister",
+     "weight": 125
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flight_recorder",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:star_stone",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/crash_site"
+}

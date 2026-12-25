@@ -1,0 +1,61 @@
+package com.itmecasey.oe.deal;
+
+import com.itmecasey.oe.Ids;
+import java.util.List;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload; // core-bypass: the payload type BarelyCorePayloads takes
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+
+/** Everything the trading screen shows. {@code seconds} until the next of the {@code orders} lands. {@code problem} is why the last deal did not happen, or empty. */
+// core-bypass: the payload type BarelyCorePayloads takes
+public record TradePayload(State state, int revision, String problem, long money, int orders, int seconds, List<Slot> slots, List<Trader> traders) implements CustomPacketPayload {
+    public enum State {
+        OPEN, UPDATE, CLOSE
+    }
+
+    /** Something in the inventory that some trader pays for. {@code value} is for one piece. */
+    public record Slot(int index, ItemStack stack, double value, double perSale, double lowest) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Slot> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Slot::index, ItemStack.STREAM_CODEC, Slot::stack,
+            ByteBufCodecs.DOUBLE, Slot::value, ByteBufCodecs.DOUBLE, Slot::perSale, ByteBufCodecs.DOUBLE, Slot::lowest, Slot::new);
+    }
+
+    /** For each slot the part of the value this trader pays, 0 for what they do not want, and how far that price is down. */
+    public record Offer(double share, double part) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Offer> CODEC = StreamCodec.composite(ByteBufCodecs.DOUBLE, Offer::share, ByteBufCodecs.DOUBLE, Offer::part, Offer::new);
+    }
+
+    /** Something for sale when {@code give} is empty, or else a swap. */
+    public record Good(String id, List<ItemStack> give, ItemStack item, int price, int level, int left) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Good> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Good::id, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Good::give,
+            ItemStack.STREAM_CODEC, Good::item, ByteBufCodecs.VAR_INT, Good::price, ByteBufCodecs.VAR_INT, Good::level, ByteBufCodecs.VAR_INT, Good::left, Good::new);
+    }
+
+    /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */
+    public record Trader(Identifier id, int level, long standing, int next, String needs, int needsLevel, int refill, List<Offer> offers, List<Good> goods) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Trader> CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, Trader::id, ByteBufCodecs.VAR_INT, Trader::level,
+            ByteBufCodecs.VAR_LONG, Trader::standing, ByteBufCodecs.VAR_INT, Trader::next, ByteBufCodecs.STRING_UTF8, Trader::needs, ByteBufCodecs.VAR_INT, Trader::needsLevel,
+            ByteBufCodecs.VAR_INT, Trader::refill, Offer.CODEC.apply(ByteBufCodecs.list()), Trader::offers, Good.CODEC.apply(ByteBufCodecs.list()), Trader::goods, Trader::new);
+
+        public boolean answers() {
+            return needs.isEmpty();
+        }
+    }
+
+    public static final Type<TradePayload> TYPE = new Type<>(Ids.id("trade"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, TradePayload> CODEC = StreamCodec.composite(
+        ByteBufCodecs.idMapper(i -> State.values()[Math.floorMod(i, State.values().length)], State::ordinal), TradePayload::state, ByteBufCodecs.VAR_INT, TradePayload::revision,
+        ByteBufCodecs.STRING_UTF8, TradePayload::problem, ByteBufCodecs.VAR_LONG, TradePayload::money, ByteBufCodecs.VAR_INT, TradePayload::orders, ByteBufCodecs.VAR_INT, TradePayload::seconds,
+        Slot.CODEC.apply(ByteBufCodecs.list()), TradePayload::slots, Trader.CODEC.apply(ByteBufCodecs.list()), TradePayload::traders, TradePayload::new);
+
+    static TradePayload close() {
+        return new TradePayload(State.CLOSE, 0, "", 0, 0, 0, List.of(), List.of());
+    }
+
+    @Override
+    public Type<TradePayload> type() {
+        return TYPE;
+    }
+}

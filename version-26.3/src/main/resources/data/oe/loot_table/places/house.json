@@ -1,0 +1,171 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:matches",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:mug",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:playing_cards",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toothpaste",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toilet_paper",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:paperback",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:rubber_duck",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_car",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cigarettes",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:sunglasses",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:alarm_clock",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:teddy_bear",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:umbrella",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:snow_globe",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:perfume",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:steel_lighter",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:earphones",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:cassette_player",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:speaker",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:smartphone",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:game_handheld",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:photo_camera",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 49
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_spoons",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_ring",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wristwatch",
+     "weight": 21
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:pearl_necklace",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_chain",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:music_box",
+     "weight": 7
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/house"
+}

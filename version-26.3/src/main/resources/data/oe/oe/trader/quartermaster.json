@@ -1,0 +1,12 @@
+{
+ "order": 3,
+ "wants": "military",
+ "pays": {
+  "household": 0.3,
+  "electronics": 0.55,
+  "valuables": 0.4,
+  "military": 1.0,
+  "collection": 0.3,
+  "gear": 0.4
+ }
+}

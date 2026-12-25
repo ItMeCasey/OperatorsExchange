@@ -1,0 +1,57 @@
+{
+ "kind": "military",
+ "items": {
+  "oe:unit_patch": {
+   "value": 15,
+   "rarity": "common"
+  },
+  "oe:dog_tags": {
+   "value": 24,
+   "rarity": "common"
+  },
+  "oe:id_card": {
+   "value": 20,
+   "rarity": "common"
+  },
+  "oe:marked_map": {
+   "value": 70,
+   "rarity": "uncommon"
+  },
+  "oe:code_book": {
+   "value": 110,
+   "rarity": "uncommon"
+  },
+  "oe:service_medal": {
+   "value": 125,
+   "rarity": "uncommon"
+  },
+  "oe:film_canister": {
+   "value": 95,
+   "rarity": "uncommon"
+  },
+  "oe:aerial_photos": {
+   "value": 210,
+   "rarity": "rare"
+  },
+  "oe:sealed_orders": {
+   "value": 290,
+   "rarity": "rare"
+  },
+  "oe:key_card": {
+   "value": 340,
+   "rarity": "rare"
+  },
+  "oe:encrypted_drive": {
+   "value": 520,
+   "rarity": "rare"
+  },
+  "oe:flight_recorder": {
+   "value": 950,
+   "rarity": "epic"
+  },
+  "oe:sealed_case": {
+   "value": 1400,
+   "rarity": "epic"
+  }
+ }
+}

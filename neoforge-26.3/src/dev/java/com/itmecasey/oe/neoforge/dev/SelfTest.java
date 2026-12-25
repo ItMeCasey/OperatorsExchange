@@ -1,18 +1,99 @@
 package com.itmecasey.oe.neoforge.dev;
 
-import com.itmecasey.oe.ModInfo;
+import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
+import com.itmecasey.barelycore.api.entity.BarelyCoreEntities;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.oe.Catalog;
+import com.itmecasey.oe.Ids;
+import com.itmecasey.oe.ModInfo;
+import com.itmecasey.oe.OeConfig;
+import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.block.CrateBlock;
+import com.itmecasey.oe.block.CrateBlockEntity;
+import com.itmecasey.oe.block.ShelfBlock;
+import com.itmecasey.oe.block.ShelfBlockEntity;
+import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.Ledgers;
+import com.itmecasey.oe.deal.Orders;
+import com.itmecasey.oe.deal.TradePayload;
+import com.itmecasey.oe.deal.Trading;
+import com.itmecasey.oe.deal.Zones;
+import com.itmecasey.oe.market.Appraisal;
+import com.itmecasey.oe.market.Market;
+import com.itmecasey.oe.market.MarketLoader;
+import com.mojang.authlib.GameProfile;
+import com.mojang.serialization.JsonOps;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
-/** Headless self test: runs on a real server at startup, prints SELFTEST lines and stops the server. Add a check per feature. */
+/** Headless self test: runs on a real server at startup, prints SELFTEST lines and stops the server. */
 public final class SelfTest {
+    private static final Identifier PEDDLER = Ids.id("peddler");
+    private static final Identifier TECHNICIAN = Ids.id("technician");
+    private static final Identifier PAWNBROKER = Ids.id("pawnbroker");
+    private static final Identifier QUARTERMASTER = Ids.id("quartermaster");
+    private static final Identifier COLLECTOR = Ids.id("collector");
+    private static final BlockPos RADIO = new BlockPos(8, 100, 8);
+    private static final Map<UUID, TradePayload> TOLD = new HashMap<>();
+    /** Everything that was dropped. Entities cannot be looked up while the server only starts. */
+    private static final List<ItemStack> DROPPED = new ArrayList<>();
     private static int failures;
+    private static MinecraftServer server;
+    private static ServerLevel level;
 
     private SelfTest() {
     }
 
     public static void install() {
         BarelyCoreEvents.serverStarted(SelfTest::run);
+        BarelyCoreEntities.onJoin(entity -> {
+            if (entity instanceof ItemEntity item) {
+                DROPPED.add(item.getItem().copy());
+            }
+        });
     }
 
     private static void check(String name, boolean ok) {
@@ -22,15 +103,503 @@ public final class SelfTest {
         System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name);
     }
 
-    private static void run(MinecraftServer server) {
+    private static void same(String name, Object wanted, Object got) {
+        check(name + (wanted.equals(got) ? "" : ": wanted " + wanted + ", got " + got), wanted.equals(got));
+    }
+
+    private static void run(MinecraftServer started) {
         failures = 0;
+        server = started;
+        level = server.overworld();
         try {
-            check("server started with " + ModInfo.ID + " loaded", server.overworld() != null);
+            content();
+            market();
+            floor();
+            selling();
+            buying();
+            crate();
+            waiting();
+            raid();
+            settings();
+            shelf();
+            saving();
+            loot();
+            if (BarelyCoreMods.isLoaded("oa")) {
+                armory();
+            }
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);
         }
         System.out.println("SELFTEST DONE failures=" + failures);
         server.halt(false);
+    }
+
+    private static ServerPlayer join(String name) {
+        GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name);
+        CommonListenerCookie cookie = CommonListenerCookie.createInitial(profile, false);
+        ServerPlayer player = new ServerPlayer(server, level, profile, cookie.clientInformation());
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
+        server.getPlayerList().placeNewPlayer(connection, player, cookie);
+        // it takes the old one's place and keeps what would go to a client
+        new ServerGamePacketListenerImpl(server, connection, player, cookie) {
+            @Override
+            public void send(Packet<?> packet) {
+                if (packet instanceof ClientboundCustomPayloadPacket(var payload) && payload instanceof TradePayload told) {
+                    TOLD.put(player.getUUID(), told);
+                }
+            }
+        };
+        player.connection.markClientLoaded();
+        player.setGameMode(GameType.SURVIVAL);
+        player.getAbilities().invulnerable = true;
+        player.teleportTo(RADIO.getX() + .5, RADIO.getY(), RADIO.getZ() + 3.5);
+        return player;
+    }
+
+    private static Item item(String id) {
+        return OeContent.ITEMS.get(id);
+    }
+
+    private static void give(ServerPlayer player, int slot, String id, int count) {
+        player.getInventory().setItem(slot, new ItemStack(item(id), count));
+    }
+
+    private static int has(ServerPlayer player, Item item) {
+        return player.getInventory().countItem(item);
+    }
+
+    private static long money(ServerPlayer player) {
+        return has(player, item("coin")) + 10L * has(player, item("note")) + 100L * has(player, item("notes")) + 1000L * has(player, item("bundle"));
+    }
+
+    private static TradePayload open(ServerPlayer player) {
+        TOLD.remove(player.getUUID());
+        Trading.open(player, RADIO);
+        return TOLD.get(player.getUUID());
+    }
+
+    private static TradePayload.Trader trader(TradePayload shown, Identifier id) {
+        return shown.traders().stream().filter(one -> one.id().equals(id)).findFirst().orElseThrow();
+    }
+
+    private static TradePayload deal(ServerPlayer player, Identifier trader, Map<Integer, Integer> sell, Map<String, Integer> take) {
+        Trading.answer(player, DealPayload.with(TOLD.get(player.getUUID()).revision(), trader, sell, take));
+        return TOLD.get(player.getUUID());
+    }
+
+    private static void content() {
+        same("4 pieces of money", 4, OeContent.MONEY.size());
+        same("67 pieces of loot", 67, Catalog.LOOT.size());
+        check("every item is registered", OeContent.ITEMS.entrySet().stream().allMatch(e -> BuiltInRegistries.ITEM.getValue(Ids.id(e.getKey())) == e.getValue()));
+        check("8 places on the shelf", Catalog.SHELF.size() == 8 && OeContent.ITEMS.keySet().containsAll(Catalog.SHELF.keySet()));
+    }
+
+    private static void market() {
+        Market market = MarketLoader.get(server);
+        same("five traders in order", List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR), market.traders().stream().map(Market.Trader::id).toList());
+        check("all loot has a value and a trader who pays all of it", Catalog.LOOT.keySet().stream().allMatch(id -> {
+            Market.Value value = market.value(new ItemStack(item(id)));
+            return value != null && value.value() > 0 && market.traders().stream().anyMatch(trader -> trader.pays().getOrDefault(value.kind(), 0.0) == 1);
+        }));
+        check("money has no value of its own", OeContent.MONEY.stream().allMatch(money -> market.value(new ItemStack(money)) == null));
+        same("the peddler has what the test pack adds, without the unknown thing", List.of("apple", "sword"), market.trader(PEDDLER).goods().stream().map(Market.Good::id).filter(id -> id.equals("apple") || id.equals("sword") || id.equals("unknown")).toList());
+        if (!BarelyCoreMods.isLoaded("oa")) {
+            check("nothing for sale without other mods", market.traders().stream().filter(trader -> !trader.id().equals(PEDDLER)).allMatch(trader -> trader.goods().isEmpty() && trader.swaps().isEmpty()));
+        }
+        ItemStack bundle = new ItemStack(item("coin"));
+        same("money is worth nothing to sell", 0.0, Appraisal.value(market, bundle, server.registryAccess()));
+    }
+
+    private static void floor() {
+        for (BlockPos pos : BlockPos.betweenClosed(RADIO.offset(-6, -1, -6), RADIO.offset(6, -1, 6))) {
+            level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        }
+        if (level.getBlockState(RADIO).is(OeContent.RADIO)) {
+            return;
+        }
+        level.setBlockAndUpdate(RADIO, OeContent.RADIO.defaultBlockState().setValue(CrateBlock.FACING, Direction.SOUTH));
+    }
+
+    private static void selling() {
+        ServerPlayer player = join("Seller");
+        TradePayload shown = open(player);
+        check("the radio opens", shown != null && shown.state() == TradePayload.State.OPEN && shown.traders().size() == 5);
+        check("the collector does not answer yet", !trader(shown, COLLECTOR).answers() && trader(shown, COLLECTOR).goods().isEmpty());
+        give(player, 0, "mug", 8);
+        give(player, 1, "golden_duck", 1);
+        player.getInventory().setItem(2, new ItemStack(Items.DIRT, 5));
+        Trading.answer(player, DealPayload.with(shown.revision(), PEDDLER, Map.of(0, 1), Map.of()));
+        same("a deal with an old screen does nothing", 0L, money(player));
+        shown = TOLD.get(player.getUUID());
+        same("the screen has the mugs and the duck, not the dirt", List.of(0, 1), shown.slots().stream().map(TradePayload.Slot::index).toList());
+        for (Map<Integer, Integer> wrong : List.of(Map.of(0, 9), Map.of(0, -1), Map.of(0, 0), Map.of(1, 2), Map.of(2, 1), Map.of(40, 1), Map.of(-1, 1), Map.of(5, 1))) {
+            deal(player, PEDDLER, wrong, Map.of());
+            check("selling " + wrong + " is refused", money(player) == 0 && has(player, item("mug")) == 8 && !TOLD.get(player.getUUID()).problem().isEmpty());
+        }
+        shown = deal(player, PEDDLER, Map.of(0, 8), Map.of());
+        // 6 6 6 6 6 5 5 5: 6 less 2% for every one before it
+        same("eight mugs", 45L, money(player));
+        check("the mugs are gone", has(player, item("mug")) == 0);
+        same("standing", 45L, trader(shown, PEDDLER).standing());
+        same("the money on the screen", 45L, shown.money());
+        give(player, 10, "mug", 1);
+        Trading.answer(player, DealPayload.with(shown.revision(), PEDDLER, Map.of(10, 1), Map.of()));
+        shown = TOLD.get(player.getUUID());
+        check("the price stays down", trader(shown, PEDDLER).offers().getLast().part() < .85);
+        check("but not with others", trader(shown, PAWNBROKER).offers().stream().allMatch(offer -> offer.part() == 1));
+        Ledgers.of(server).account(player.getUUID(), PAWNBROKER).earn(4000);
+        shown = open(player);
+        same("level 2", 2, trader(shown, PAWNBROKER).level());
+        check("the collector answers", trader(shown, COLLECTOR).answers());
+        long before = money(player);
+        deal(player, COLLECTOR, Map.of(1, 1), Map.of());
+        same("the duck brings all of its value", before + 2200, money(player));
+        for (int slot = 0; slot < 36; slot++) {
+            give(player, slot, "teddy_bear", 4);
+        }
+        open(player);
+        DROPPED.clear();
+        deal(player, PEDDLER, Map.of(0, 1), Map.of());
+        same("money goes to the ground when there is no room", 35, DROPPED.stream().mapToInt(stack -> stack.getCount() * (stack.is(item("note")) ? 10 : 1)).sum());
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item("coin"), 12));
+        player.getMainHandItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("ten coins become a note", has(player, item("coin")) == 2 && has(player, item("note")) == 1);
+        Trading.leave(player);
+    }
+
+    private static void buying() {
+        ServerPlayer player = join("Buyer");
+        give(player, 0, "note", 6);
+        TradePayload shown = open(player);
+        deal(player, PEDDLER, Map.of(), Map.of("apple", 3));
+        check("too little money", money(player) == 60 && Orders.of(server).of(player.getUUID()).isEmpty() && TOLD.get(player.getUUID()).problem().equals("money"));
+        deal(player, PEDDLER, Map.of(), Map.of("sword", 1));
+        check("level too low", TOLD.get(player.getUUID()).problem().equals("level"));
+        for (Map<String, Integer> wrong : List.of(Map.of("apple", -1), Map.of("apple", 0), Map.of("nothing", 1), Map.of("bread_swap", 1), Map.of("apple", Integer.MAX_VALUE), Map.of("bread_swap", Integer.MAX_VALUE))) {
+            deal(player, PEDDLER, Map.of(), wrong);
+            check("taking " + wrong + " is refused", money(player) == 60 && Orders.of(server).of(player.getUUID()).isEmpty());
+        }
+        deal(player, COLLECTOR, Map.of(), Map.of("apple", 1));
+        check("who does not answer sells nothing", money(player) == 60);
+        shown = deal(player, PEDDLER, Map.of(), Map.of("apple", 2));
+        same("two apples for 50", 10L, money(player));
+        check("nothing in the inventory", has(player, Items.APPLE) == 0);
+        same("one order", 1, shown.orders());
+        check("five minutes", shown.seconds() > 295 && shown.seconds() <= 300);
+        same("one apple left", 1, trader(shown, PEDDLER).goods().stream().filter(good -> good.id().equals("apple")).findFirst().orElseThrow().left());
+        check("refill in four hours", trader(shown, PEDDLER).refill() > 4 * 3600 - 10);
+        give(player, 1, "matches", 5);
+        give(player, 2, "mug", 1);
+        open(player);
+        deal(player, PEDDLER, Map.of(1, 3), Map.of("bread_swap", 1));
+        check("what is sold cannot be swapped as well", has(player, item("matches")) == 5 && TOLD.get(player.getUUID()).problem().equals("goods"));
+        long standing = trader(TOLD.get(player.getUUID()), PEDDLER).standing();
+        shown = deal(player, PEDDLER, Map.of(1, 2), Map.of("bread_swap", 1));
+        check("a swap and a sale in one", has(player, item("matches")) == 0 && has(player, item("mug")) == 0 && money(player) == 18);
+        same("a swap counts by what was given", standing + 8 + 3 * 4 + 6, trader(shown, PEDDLER).standing());
+        deal(player, PEDDLER, Map.of(), Map.of("bread_swap", 1));
+        check("swaps run out", TOLD.get(player.getUUID()).problem().equals("stock"));
+        player.teleportTo(RADIO.getX() + 30, RADIO.getY(), RADIO.getZ());
+        Trading.answer(player, DealPayload.with(TOLD.get(player.getUUID()).revision(), PEDDLER, Map.of(), Map.of("apple", 1)));
+        check("far away the screen closes", TOLD.get(player.getUUID()).state() == TradePayload.State.CLOSE && !Trading.isOpen(player) && money(player) == 18);
+        player.teleportTo(RADIO.getX() + .5, RADIO.getY(), RADIO.getZ() + 3.5);
+    }
+
+    private static CrateBlockEntity crateOf(ServerPlayer player) {
+        return Direction.Plane.HORIZONTAL.stream().map(side -> level.getBlockEntity(RADIO.relative(side))).filter(CrateBlockEntity.class::isInstance).map(CrateBlockEntity.class::cast)
+            .filter(crate -> crate.belongsTo(player.getUUID())).findFirst().orElse(null);
+    }
+
+    private static void use(ServerPlayer player, BlockPos pos) {
+        player.closeContainer();
+        level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false));
+    }
+
+    private static void time(long ticks) {
+        level.getLevelData();
+        server.getWorldData().overworldData().setGameTime(level.getGameTime() + ticks);
+    }
+
+    private static void crate() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        ServerPlayer other = join("Other");
+        time(5 * 1200 - 40);
+        Orders.of(server).deliver(server);
+        check("no crate before the time", crateOf(player) == null);
+        time(60);
+        Orders.of(server).deliver(server);
+        CrateBlockEntity crate = crateOf(player);
+        check("a crate after five minutes", crate != null && Orders.of(server).of(player.getUUID()).isEmpty());
+        BlockPos pos = crate.getBlockPos();
+        same("apples and bread in it", List.of(2, 4), List.of(crate.items().countItem(Items.APPLE), crate.items().countItem(Items.BREAD)));
+        use(other, pos);
+        check("nobody else opens it", other.containerMenu == other.inventoryMenu);
+        check("it cannot be broken", level.getBlockState(pos).getDestroyProgress(player, level, pos) == 0);
+        level.explode(null, pos.getX() + .5, pos.getY() + 2, pos.getZ() + .5, 6, Level.ExplosionInteraction.TNT);
+        check("explosions do nothing", level.getBlockEntity(pos) == crate);
+        floor();
+        check("no other mod sees a container", !((Object) crate instanceof net.minecraft.world.Container)
+            && level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos, null) == null);
+        BlockEntity copy = BlockEntity.loadStatic(pos, level.getBlockState(pos), crate.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        check("it is saved", copy instanceof CrateBlockEntity saved && saved.belongsTo(player.getUUID()) && saved.items().countItem(Items.APPLE) == 2);
+        use(player, pos);
+        check("the buyer opens it", player.containerMenu != player.inventoryMenu);
+        same("the lid is open", CrateBlock.Lid.OPEN, level.getBlockState(pos).getValue(CrateBlock.LID));
+        player.getInventory().setItem(20, new ItemStack(Items.DIRT, 3));
+        player.containerMenu.setCarried(new ItemStack(Items.DIRT));
+        player.containerMenu.clicked(5, 0, ContainerInput.PICKUP, player);
+        check("nothing goes in", crate.items().getItem(5).isEmpty() && player.containerMenu.getCarried().is(Items.DIRT));
+        player.containerMenu.setCarried(ItemStack.EMPTY);
+        player.containerMenu.quickMoveStack(player, 0);
+        same("apples out", 2, has(player, Items.APPLE));
+        player.closeContainer();
+        same("closed again", CrateBlock.Lid.CLOSED, level.getBlockState(pos).getValue(CrateBlock.LID));
+        level.removeBlock(pos, false);
+        same("what is taken away in creative is an order again", 1, Orders.of(server).of(player.getUUID()).size());
+        Orders.of(server).deliver(server);
+        crate = crateOf(player);
+        check("and comes back", crate != null && crate.items().countItem(Items.BREAD) == 4);
+        use(player, crate.getBlockPos());
+        player.containerMenu.quickMoveStack(player, 0);
+        same("empty", CrateBlock.Lid.EMPTY, level.getBlockState(crate.getBlockPos()).getValue(CrateBlock.LID));
+        player.closeContainer();
+        check("gone once empty", crateOf(player) == null && has(player, Items.BREAD) == 4);
+    }
+
+    private static void waiting() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        give(player, 0, "bundle", 1);
+        open(player);
+        deal(player, PEDDLER, Map.of(), Map.of("apple", 1));
+        same("change for a bundle", 1000L + 8 - 25, money(player));
+        level.removeBlock(RADIO, false);
+        time(6100);
+        Orders.of(server).deliver(server);
+        check("without the radio the order waits", crateOf(player) == null && Orders.of(server).of(player.getUUID()).size() == 1);
+        BlockPos second = RADIO.offset(4, 0, 0);
+        level.setBlockAndUpdate(second, OeContent.RADIO.defaultBlockState());
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            level.setBlockAndUpdate(second.relative(side), Blocks.STONE.defaultBlockState());
+        }
+        Trading.open(player, second);
+        Orders.of(server).deliver(server);
+        same("without a place it waits as well", 1, Orders.of(server).of(player.getUUID()).size());
+        level.removeBlock(second.relative(Direction.NORTH), false);
+        Orders.of(server).deliver(server);
+        check("it lands beside the next radio", level.getBlockEntity(second.relative(Direction.NORTH)) instanceof CrateBlockEntity crate && crate.items().countItem(Items.APPLE) == 1);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            level.removeBlock(second.relative(side), false);
+        }
+        level.removeBlock(second, false);
+        floor();
+        open(player);
+        Orders.of(server).deliver(server);
+    }
+
+    private static void raid() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        CrateBlockEntity crate = crateOf(player);
+        check("a crate to try", crate != null);
+        give(player, 5, "teddy_bear", 2);
+        give(player, 6, "matches", 3);
+        give(player, 7, "mug", 1);
+        long money = money(player);
+        for (Map.Entry<Map<Integer, Integer>, Map<String, Integer>> way : List.of(Map.entry(Map.of(5, 1), Map.<String, Integer>of()), Map.entry(Map.<Integer, Integer>of(), Map.of("apple", 1)),
+            Map.entry(Map.<Integer, Integer>of(), Map.of("bread_swap", 1)))) {
+            open(player);
+            Zones.alsoClosed = who -> true;
+            deal(player, PEDDLER, way.getKey(), way.getValue());
+            check("in a raid nothing happens with " + way, money(player) == money && has(player, item("matches")) == 3 && TOLD.get(player.getUUID()).state() == TradePayload.State.CLOSE);
+            Zones.alsoClosed = who -> false;
+        }
+        use(player, crate.getBlockPos());
+        check("the crate opens outside", player.containerMenu != player.inventoryMenu);
+        Zones.alsoClosed = who -> true;
+        check("and shuts when a raid begins", !player.containerMenu.stillValid(player));
+        use(player, crate.getBlockPos());
+        check("and does not open in one", player.containerMenu == player.inventoryMenu);
+        check("nor does the radio", open(player) == null);
+        Zones.alsoClosed = who -> false;
+        use(player, crate.getBlockPos());
+        player.containerMenu.quickMoveStack(player, 0);
+        player.closeContainer();
+        player.getInventory().clearContent();
+    }
+
+    private static void settings() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Other");
+        CraftingInput input = CraftingInput.of(3, 3, Stream.of(null, null, Items.COPPER_INGOT, Items.IRON_INGOT, Items.NOTE_BLOCK, Items.IRON_INGOT, Items.GLASS_PANE, Items.REDSTONE, Items.IRON_INGOT)
+            .map(one -> one == null ? ItemStack.EMPTY : new ItemStack(one)).toList());
+        CraftingRecipe recipe = (CraftingRecipe) server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Ids.id("radio"))).orElseThrow().value();
+        check("the radio can be made", recipe.matches(input, level) && recipe.assemble(input).is(item("radio")));
+        var radio = OeConfig.radio;
+        OeConfig.radio = () -> OeConfig.Radio.OFF;
+        check("not when it is off", !recipe.matches(input, level) && open(player) == null);
+        OeConfig.radio = radio;
+        var factor = OeConfig.priceFactor;
+        OeConfig.priceFactor = () -> 2.0;
+        give(player, 0, "matches", 1);
+        TradePayload shown = open(player);
+        same("double prices", List.of(50, 8.0), List.of(trader(shown, PEDDLER).goods().getFirst().price(), shown.slots().getFirst().value()));
+        OeConfig.priceFactor = factor;
+        var drift = OeConfig.pricesDrift;
+        OeConfig.pricesDrift = () -> false;
+        give(player, 0, "mug", 8);
+        open(player);
+        deal(player, PEDDLER, Map.of(0, 8), Map.of());
+        same("no drift", 48L, money(player));
+        OeConfig.pricesDrift = drift;
+        player.getInventory().clearContent();
+    }
+
+    private static ItemStack hold(ServerPlayer player, String id) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item(id)));
+        return player.getMainHandItem();
+    }
+
+    private static void shelf() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Other");
+        ServerPlayer thief = server.getPlayerList().getPlayerByName("Buyer");
+        BlockPos ground = RADIO.offset(-4, -1, 3);
+        player.teleportTo(level, ground.getX() + .5, ground.getY() + 1, ground.getZ() + 2.5, java.util.Set.of(), 180, 0, true);
+        ItemStack held = hold(player, "shelf");
+        ((BlockItem) held.getItem()).useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(ground).add(0, .5, 0), Direction.UP, ground, false)));
+        BlockPos base = ground.above();
+        List<BlockPos> parts = List.of(base, base.east(), base.above(), base.east().above());
+        check("four parts, facing the player", parts.stream().allMatch(pos -> level.getBlockState(pos).is(OeContent.SHELF) && level.getBlockState(pos).getValue(ShelfBlock.FACING) == Direction.SOUTH)
+            && IntStream.range(0, 4).allMatch(i -> level.getBlockState(parts.get(i)).getValue(ShelfBlock.PART) == i));
+        ShelfBlockEntity shelf = (ShelfBlockEntity) level.getBlockEntity(base);
+        List<String> pieces = List.copyOf(Catalog.SHELF.keySet());
+        for (String piece : pieces) {
+            level.getBlockState(parts.get(3)).useItemOn(hold(player, piece), level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(parts.get(3)), Direction.SOUTH, parts.get(3), false));
+        }
+        check("all eight stand on it", shelf.pieces().size() == 8 && player.getMainHandItem().isEmpty());
+        check("and light it", parts.stream().allMatch(pos -> level.getBlockState(pos).getValue(ShelfBlock.LIT)));
+        same("they count", 8, Ledgers.of(server).pieces(player.getUUID()));
+        give(player, 9, "teddy_bear", 1);
+        player.teleportTo(RADIO.getX() + .5, RADIO.getY(), RADIO.getZ() + 3.5);
+        same("traders pay 8% more", 1.08, trader(open(player), PEDDLER).offers().getFirst().share());
+        Vec3 foot = Catalog.SHELF.get("star_stone").foot();
+        Vec3 hit = Vec3.atLowerCornerOf(base).add(foot.x, foot.y + .2, .5);
+        BlockPos clicked = BlockPos.containing(hit);
+        thief.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(clicked).useWithoutItem(level, thief, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
+        same("others take nothing", 8, shelf.pieces().size());
+        level.getBlockState(clicked).useWithoutItem(level, player, new BlockHitResult(hit, Direction.SOUTH, clicked, false));
+        check("the owner takes the piece that was clicked", has(player, item("star_stone")) == 1 && !shelf.pieces().containsKey("star_stone") && Ledgers.of(server).pieces(player.getUUID()) == 7);
+        check("the light goes out", parts.stream().noneMatch(pos -> level.getBlockState(pos).getValue(ShelfBlock.LIT)));
+        BlockEntity copy = BlockEntity.loadStatic(base, level.getBlockState(base), shelf.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        check("it is saved", copy instanceof ShelfBlockEntity saved && saved.pieces().size() == 7);
+        DROPPED.clear();
+        player.gameMode.destroyBlock(parts.get(3));
+        check("all of it falls", parts.stream().allMatch(pos -> level.getBlockState(pos).isAir()));
+        List<ItemStack> dropped = List.copyOf(DROPPED);
+        same("one shelf and seven pieces drop", List.of(1L, 7L), List.of(dropped.stream().filter(stack -> stack.is(item("shelf"))).count(), dropped.stream().filter(stack -> !stack.is(item("shelf"))).count()));
+        same("they do not count any more", 0, Ledgers.of(server).pieces(player.getUUID()));
+        player.getInventory().clearContent();
+    }
+
+    private static void saving() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        var ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        Ledgers ledgers = Ledgers.of(server);
+        Ledgers read = Ledgers.TYPE.codec().parse(ops, Ledgers.TYPE.codec().encodeStart(ops, ledgers).getOrThrow()).getOrThrow();
+        same("standing is saved", ledgers.account(player.getUUID(), PEDDLER).standing(), read.account(player.getUUID(), PEDDLER).standing());
+        check("so is the stock", read.account(player.getUUID(), PEDDLER).left("apple", 3) == 0 && read.account(player.getUUID(), PEDDLER).part("oe:matches", 0, .05) < 1);
+        Orders orders = Orders.of(server);
+        orders.add(player.getUUID(), "Buyer", net.minecraft.core.GlobalPos.of(level.dimension(), RADIO), Long.MAX_VALUE, List.of(new ItemStack(Items.APPLE, 7), new ItemStack(Items.BREAD)));
+        String written = Orders.TYPE.codec().encodeStart(ops, orders).getOrThrow().toString();
+        Orders again = Orders.TYPE.codec().parse(ops, com.google.gson.JsonParser.parseString(written)).getOrThrow();
+        same("orders are saved", 7, again.of(player.getUUID()).getFirst().items().getFirst().getCount());
+        again = Orders.TYPE.codec().parse(ops, com.google.gson.JsonParser.parseString(written.replace("minecraft:apple", "gone:thing"))).getOrThrow();
+        same("things of a mod that is gone are left out alone", 1, again.of(player.getUUID()).getFirst().items().size());
+    }
+
+    private static int found(ResourceKey<LootTable> table, LootParams params, int times) {
+        int found = 0;
+        for (int i = 0; i < times; i++) {
+            for (ItemStack stack : server.reloadableRegistries().getLootTable(table).getRandomItems(params)) {
+                found += BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(ModInfo.ID) ? 1 : 0;
+            }
+        }
+        return found;
+    }
+
+    private static ResourceKey<LootTable> vanilla(String path) {
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(path));
+    }
+
+    private static void loot() {
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Buyer");
+        LootParams chest = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, player.position()).create(LootContextParamSets.CHEST);
+        for (String name : Catalog.CHESTS) {
+            int found = found(vanilla("chests/" + name), chest, 60);
+            check("loot in " + name + " (" + found + " in 60)", found > 20 && found < 260);
+        }
+        var loot = OeConfig.worldLoot;
+        OeConfig.worldLoot = () -> false;
+        same("none when it is off", 0, found(vanilla("chests/simple_dungeon"), chest, 100));
+        OeConfig.worldLoot = loot;
+        for (EntityType<?> type : List.of(EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.EVOKER, EntityTypes.ZOMBIE)) {
+            var mob = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            LootParams killed = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, mob).withParameter(LootContextParams.ORIGIN, player.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().playerAttack(player)).withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player).create(LootContextParamSets.ENTITY);
+            int found = found(type.getDefaultLootTable().orElseThrow(), killed, 200);
+            check(BuiltInRegistries.ENTITY_TYPE.getKey(type) + " drops " + found + " in 200", type == EntityTypes.ZOMBIE ? found == 0 : found > 30 && found < 100);
+        }
+    }
+
+    /** Only when Operator's Armory runs beside this mod. */
+    private static void armory() {
+        Market market = MarketLoader.get(server);
+        Market.Trader seller = market.trader(QUARTERMASTER);
+        check("the quartermaster sells " + seller.goods().size() + " things", seller.goods().size() > 120);
+        check("everybody but the collector sells", market.traders().stream().allMatch(trader -> trader.id().equals(COLLECTOR) == trader.goods().isEmpty()));
+        double best = market.rules().shelf().getLast().pays() + 1;
+        for (Market.Trader trader : market.traders()) {
+            for (Market.Good good : trader.goods()) {
+                double value = Appraisal.value(market, good.item(), server.registryAccess());
+                double back = market.traders().stream().mapToDouble(one -> one.pays().getOrDefault("gear", 0.0)).max().orElse(0) * best * value;
+                if (back >= good.price() || value != good.price() && !good.id().equals("apple") && !good.id().equals("sword")) {
+                    check(good.id() + " costs " + good.price() + ", is worth " + value + " and brings " + back, false);
+                }
+            }
+        }
+        ItemStack rifle = seller.goods().stream().filter(good -> good.id().equals("iw4_irons_gun")).findFirst().orElseThrow().item();
+        double price = Appraisal.value(market, rifle, server.registryAccess());
+        check("a plain rifle costs " + price, price > 1300 && price < 2000);
+        ItemStack box = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:box_9_fmj")));
+        double full = Appraisal.value(market, box, server.registryAccess());
+        Item round = BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:round_9_fmj"));
+        check("a full box is worth its price", full == 80);
+        var ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var half = net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"oa:rounds\":[{\"round\":\"oa:round_9_fmj\",\"count\":64}]}")).getOrThrow();
+        box.applyComponents(half);
+        same("a half full one half of it", 40.0, Appraisal.value(market, box, server.registryAccess()));
+        box.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"!oa:rounds\":{}}")).getOrThrow());
+        same("an empty one nothing", 0.0, Appraisal.value(market, box, server.registryAccess()));
+        ItemStack worn = rifle.copy();
+        worn.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"oa:state\":{\"wear\":0.5}}")).getOrThrow());
+        check("a half worn rifle half", Math.abs(Appraisal.value(market, worn, server.registryAccess()) - price / 2) < 1);
+        ItemStack rig = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:light_rig")));
+        same("an empty rig its price", 300.0, Appraisal.value(market, rig, server.registryAccess()));
+        rig.applyComponents(net.minecraft.core.component.DataComponentPatch.CODEC.parse(ops, com.google.gson.JsonParser.parseString("{\"minecraft:container\":[{\"slot\":0,\"item\":{\"id\":\"minecraft:apple\"}}]}")).getOrThrow());
+        same("a rig with something in it is not bought", 0.0, Appraisal.value(market, rig, server.registryAccess()));
+        same("a secure pouch never", 0.0, Appraisal.value(market, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("oa:secure_pouch"))), server.registryAccess()));
+        check("rounds exist", round != Items.AIR);
+        ServerPlayer player = server.getPlayerList().getPlayerByName("Other");
+        Ledgers.of(server).account(player.getUUID(), QUARTERMASTER).earn(20000);
+        give(player, 0, "bundle", 5);
+        TradePayload shown = open(player);
+        shown = deal(player, QUARTERMASTER, Map.of(), Map.of("iw4_irons_gun", 1, "box_556_fmj", 4));
+        same("a rifle and four boxes", 5000L - Math.round(price) - 4 * 140, money(player));
+        time(6100);
+        Orders.of(server).deliver(server);
+        CrateBlockEntity crate = crateOf(player);
+        check("are in the crate as they were sold", crate != null && ItemStack.isSameItemSameComponents(crate.items().getItem(0).is(rifle.getItem()) ? crate.items().getItem(0) : crate.items().getItem(4), rifle));
     }
 }

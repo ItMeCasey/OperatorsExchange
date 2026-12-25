@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "P": "#minecraft:planks",
+  "W": "#minecraft:wool",
+  "L": "minecraft:lantern"
+ },
+ "pattern": [
+  "PLP",
+  "WWW",
+  "PPP"
+ ],
+ "result": {
+  "id": "oe:shelf"
+ }
+}

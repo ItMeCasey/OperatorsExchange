@@ -1,0 +1,36 @@
+{
+ "trader": "oe:pawnbroker",
+ "swaps": [
+  {
+   "id": "morphine_pen_swap",
+   "give": {
+    "oe:gold_ring": 2
+   },
+   "item": "medical:morphine_pen",
+   "count": 2,
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "scope_swap",
+   "give": {
+    "oe:wristwatch": 3
+   },
+   "item": "oa:scope",
+   "count": 1,
+   "level": 2,
+   "stock": 2
+  },
+  {
+   "id": "long_scope_swap",
+   "give": {
+    "oe:silver_bar": 1,
+    "oe:gold_chain": 1
+   },
+   "item": "oa:long_scope",
+   "count": 1,
+   "level": 3,
+   "stock": 2
+  }
+ ]
+}

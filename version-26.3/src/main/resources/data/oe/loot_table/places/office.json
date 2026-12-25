@@ -1,0 +1,71 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:batteries",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:paperback",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:calculator",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:flip_phone",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:earphones",
+     "weight": 124
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_stick",
+     "weight": 54
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:memory_module",
+     "weight": 54
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:smartphone",
+     "weight": 54
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:hard_drive",
+     "weight": 54
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:photo_camera",
+     "weight": 19
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:laptop",
+     "weight": 19
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/office"
+}

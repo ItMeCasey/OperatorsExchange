@@ -1,0 +1,285 @@
+package com.itmecasey.oe.client;
+
+import com.itmecasey.barelycore.api.client.Canvas;
+import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.TextButton;
+import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
+import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.TradePayload;
+import com.itmecasey.oe.deal.TradePayload.Good;
+import com.itmecasey.oe.deal.TradePayload.Offer;
+import com.itmecasey.oe.deal.TradePayload.Slot;
+import com.itmecasey.oe.deal.TradePayload.Trader;
+import com.itmecasey.oe.market.Appraisal;
+import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.Sale;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
+import net.minecraft.world.item.ItemStack;
+
+/** Pick what to sell and what to take, then deal. The server decides everything; this shows what it last said and adds up with the same rules. */
+public final class TradeScreen extends CoreScreen {
+    private static final int WIDTH = 412;
+    private static final int HEIGHT = 238;
+    private static final int LEFT = 8;
+    private static final int LIST_TOP = 20;
+    private static final int LIST_WIDTH = 108;
+    private static final int TOP = 32;
+    private static final int GOODS = LEFT + LIST_WIDTH + 6;
+    private static final int BOTTOM = 188;
+    private static final int GRID = 4 * Cells.CELL + 8;
+    private static final int OWN = GOODS + GRID + 6;
+    private static final int SUMS = 194;
+    private static final int LINE = 11;
+    private static final int BUTTON = 62;
+    private static final int RED = 0xFFE05A4E;
+
+    private TradePayload now;
+    private long received = Util.getMillis();
+    private int picked;
+    private final Map<Integer, Integer> sell = new TreeMap<>();
+    private final Map<String, Integer> take = new TreeMap<>();
+    private boolean closed;
+    private Cells goods;
+    private Cells own;
+    private TextButton deal;
+    private TextButton clear;
+
+    public TradeScreen(TradePayload now) {
+        super(Component.translatable("block.oe.radio"), WIDTH, HEIGHT);
+        this.now = now;
+    }
+
+    static void show(TradePayload payload) {
+        Minecraft minecraft = Minecraft.getInstance();
+        TradeScreen screen = minecraft.gui.screen() instanceof TradeScreen open ? open : null;
+        switch (payload.state()) {
+            case OPEN -> minecraft.gui.setScreen(new TradeScreen(payload));
+            case UPDATE -> {
+                if (screen != null) {
+                    screen.update(payload);
+                }
+            }
+            case CLOSE -> {
+                if (screen != null) {
+                    screen.closed = true;
+                    minecraft.gui.setScreen(null);
+                }
+            }
+        }
+    }
+
+    /** Keeps what was picked as far as it is still there. */
+    private void update(TradePayload payload) {
+        Map<Integer, ItemStack> before = new HashMap<>();
+        now.slots().forEach(slot -> before.put(slot.index(), slot.stack()));
+        now = payload;
+        received = Util.getMillis();
+        picked = Math.min(picked, Math.max(0, now.traders().size() - 1));
+        Map<Integer, ItemStack> after = new HashMap<>();
+        now.slots().forEach(slot -> after.put(slot.index(), slot.stack()));
+        sell.keySet().removeIf(slot -> !after.containsKey(slot) || !ItemStack.isSameItemSameComponents(after.get(slot), before.getOrDefault(slot, ItemStack.EMPTY)));
+        sell.replaceAll((slot, count) -> Math.min(count, after.get(slot).getCount()));
+        Map<String, Integer> left = new HashMap<>();
+        if (trader() != null) {
+            trader().goods().forEach(good -> left.put(good.id(), good.level() <= trader().level() ? good.left() : 0));
+        }
+        take.replaceAll((good, count) -> Math.min(count, left.getOrDefault(good, 0)));
+        take.values().removeIf(count -> count <= 0);
+    }
+
+    static Component name(Identifier trader) {
+        return Component.translatable("trader." + trader.getNamespace() + "." + trader.getPath());
+    }
+
+    static Component name(String trader) {
+        return name(Identifier.parse(trader));
+    }
+
+    static Component number(long amount) {
+        return Component.literal(String.format(Locale.US, "%,d", amount));
+    }
+
+    private static Component text(String key, Object... with) {
+        return Component.translatable("gui.oe." + key, with);
+    }
+
+    private static Component time(long seconds) {
+        return Component.literal(seconds >= 3600 ? String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60) : String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60));
+    }
+
+    /** What is left of a time the server sent. */
+    private long left(int seconds) {
+        return Math.max(0, seconds - (Util.getMillis() - received) / 1000);
+    }
+
+    private Trader trader() {
+        return picked < now.traders().size() ? now.traders().get(picked) : null;
+    }
+
+    private Sale sale() {
+        Trader trader = trader();
+        Map<String, Double> parts = new HashMap<>();
+        for (int i = 0; trader != null && i < now.slots().size(); i++) {
+            parts.put(Appraisal.key(now.slots().get(i).stack()), trader.offers().get(i).part());
+        }
+        Sale sale = new Sale(item -> parts.getOrDefault(item, 1.0));
+        for (int i = 0; trader != null && i < now.slots().size(); i++) {
+            Slot slot = now.slots().get(i);
+            sale.add(Appraisal.key(slot.stack()), slot.value(), trader.offers().get(i).share(), new Drift.Rule(slot.perSale(), slot.lowest()), sell.getOrDefault(slot.index(), 0));
+        }
+        return sale;
+    }
+
+    private long cost() {
+        return trader() == null ? 0 : trader().goods().stream().mapToLong(good -> (long) good.price() * take.getOrDefault(good.id(), 0)).sum();
+    }
+
+    /** Changes a count within 0 and {@code most}. */
+    private static <K> void add(Map<K, Integer> map, K key, int by, int most) {
+        int count = Math.clamp((long) map.getOrDefault(key, 0) + by, 0, Math.max(0, most));
+        if (count == 0) {
+            map.remove(key);
+        } else {
+            map.put(key, count);
+        }
+    }
+
+    private List<Cells.Cell> goodCells() {
+        List<Cells.Cell> out = new ArrayList<>();
+        Trader trader = trader();
+        if (trader == null) {
+            return out;
+        }
+        int level = 0;
+        boolean swaps = false;
+        for (Good good : trader.goods()) {
+            boolean swap = !good.give().isEmpty();
+            if (swap && !swaps) {
+                out.add(Cells.Cell.heading(text("swap")));
+                swaps = true;
+                level = trader.level();
+            }
+            if (good.level() > Math.max(level, trader.level())) {
+                level = good.level();
+                out.add(Cells.Cell.heading(text("level", level)));
+            }
+            boolean open = good.level() <= trader.level() && good.left() > 0;
+            int count = take.getOrDefault(good.id(), 0);
+            List<Component> more = new ArrayList<>();
+            if (!swap) {
+                more.add(text("price", number(good.price())));
+            }
+            more.add(good.level() > trader.level() ? text("level", good.level()) : good.left() > 0 ? text("left", good.left()) : text("sold_out"));
+            out.add(new Cells.Cell(swap ? Component.literal("\u2192") : number(good.price()), good.give(), good.item(), count, open, more, by -> add(take, good.id(), by, good.left())));
+        }
+        return out;
+    }
+
+    private List<Cells.Cell> ownCells() {
+        List<Cells.Cell> out = new ArrayList<>();
+        Trader trader = trader();
+        Sale sale = sale();
+        for (int i = 0; trader != null && i < now.slots().size(); i++) {
+            Slot slot = now.slots().get(i);
+            Offer offer = trader.offers().get(i);
+            if (offer.share() > 0) {
+                int count = sell.getOrDefault(slot.index(), 0);
+                Component price = number(Sale.price(slot.value(), offer.share(), sale.part(Appraisal.key(slot.stack()))));
+                out.add(new Cells.Cell(price, List.of(), slot.stack(), count, true, List.of(text("pays", price)), by -> add(sell, slot.index(), by, slot.stack().getCount())));
+            }
+        }
+        return out;
+    }
+
+    private void pick(int trader) {
+        if (trader != picked) {
+            picked = trader;
+            sell.clear();
+            take.clear();
+            goods.toTop();
+            own.toTop();
+        }
+    }
+
+    private void deal() {
+        if (trader() != null) {
+            BarelyCorePayloads.sendToServer(DealPayload.with(now.revision(), trader().id(), new TreeMap<>(sell), new TreeMap<>(take)));
+        }
+    }
+
+    @Override
+    protected void initWidgets() {
+        int x = panelLeft();
+        int y = panelTop();
+        addRenderableWidget(new TraderList(x + LEFT, y + LIST_TOP, LIST_WIDTH, 5 * TraderList.ROW, title, () -> now.traders(), () -> picked, this::pick));
+        goods = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("buy"), this::goodCells));
+        own = addRenderableWidget(new Cells(x + OWN, y + TOP, GRID, BOTTOM - TOP, text("own"), this::ownCells));
+        int right = x + WIDTH - LEFT - BUTTON;
+        deal = addRenderableWidget(new TextButton(right, y + SUMS, BUTTON, text("deal"), this::deal));
+        clear = addRenderableWidget(new TextButton(right, y + SUMS + TextButton.HEIGHT + 3, BUTTON, text("clear"), () -> {
+            sell.clear();
+            take.clear();
+        }));
+    }
+
+    @Override
+    protected void updateWidgets() {
+        goods.layout();
+        own.layout();
+        boolean any = !sell.isEmpty() || !take.isEmpty();
+        deal.active = any && now.money() + sale().earned() >= cost();
+        clear.active = any;
+    }
+
+    @Override
+    protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
+        super.drawBackground(canvas, mouseX, mouseY, partialTick);
+        int x = panelLeft();
+        int y = panelTop();
+        int muted = canvas.color(Color.TEXT_MUTED);
+        Trader trader = trader();
+        canvas.text(text("buy"), x + GOODS + 1, y + TOP - 10, muted);
+        canvas.text(text("own"), x + OWN + 1, y + TOP - 10, muted);
+        if (trader != null && left(trader.refill()) > 0) {
+            Component refill = text("refill", time(left(trader.refill())));
+            canvas.text(refill, x + GOODS + GRID - canvas.textWidth(refill), y + TOP - 10, muted);
+        }
+        long earned = sale().earned();
+        long cost = cost();
+        long total = earned - cost;
+        line(canvas, "money", number(now.money()), x + GOODS, y + SUMS, canvas.color(Color.TEXT));
+        line(canvas, "earned", number(earned), x + GOODS, y + SUMS + LINE, canvas.color(Color.TEXT));
+        line(canvas, "cost", number(cost), x + GOODS, y + SUMS + 2 * LINE, canvas.color(Color.TEXT));
+        Component signed = Component.literal(total > 0 ? "+" : "").append(number(total));
+        line(canvas, "total", signed, x + OWN - 30, y + SUMS, now.money() + total < 0 ? RED : canvas.color(Color.ACCENT));
+        if (now.orders() > 0) {
+            line(canvas, "orders", time(left(now.seconds())), x + OWN - 30, y + SUMS + LINE, canvas.color(Color.TEXT));
+        }
+        if (!now.problem().isEmpty()) {
+            canvas.text(Component.translatable("problem.oe." + now.problem()), x + OWN - 30, y + SUMS + 2 * LINE, RED);
+        }
+    }
+
+    private static void line(Canvas canvas, String key, Component value, int x, int y, int color) {
+        canvas.text(text(key), x, y, canvas.color(Color.TEXT_MUTED));
+        canvas.text(value, x + 104 - canvas.textWidth(value), y, color);
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        if (!closed && Minecraft.getInstance().getConnection() != null) {
+            BarelyCorePayloads.sendToServer(DealPayload.closed());
+        }
+    }
+}

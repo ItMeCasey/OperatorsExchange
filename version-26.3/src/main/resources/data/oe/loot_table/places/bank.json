@@ -1,0 +1,81 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "oe:wallet",
+     "weight": 302
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:calculator",
+     "weight": 302
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:old_coin",
+     "weight": 302
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:silver_bar",
+     "weight": 45
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gemstone",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_watch",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:gold_bar",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:golden_duck",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:tin_robot",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:chess_king",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:ship_in_bottle",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:brass_globe",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:crystal_skull",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "oe:toy_locomotive",
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "random_sequence": "oe:places/bank"
+}

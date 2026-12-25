@@ -1,0 +1,195 @@
+{
+ "trader": "oe:pawnbroker",
+ "goods": [
+  {
+   "id": "knife_push",
+   "item": "oa:knife_push",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "knife_combat",
+   "item": "oa:knife_combat",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "baton",
+   "item": "oa:baton",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "crowbar",
+   "item": "oa:crowbar",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "machete",
+   "item": "oa:machete",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "m9c_gun",
+   "item": "oa:m9c_frame",
+   "components": {
+    "oa:parts": {
+     "slide": {
+      "part": "oa:m9c_slide",
+      "parts": {
+       "barrel": {
+        "part": "oa:m9c_barrel"
+       }
+      }
+     },
+     "mag": {
+      "part": "oa:m9c_magazine"
+     }
+    }
+   },
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "m9c_frame",
+   "item": "oa:m9c_frame",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "m9c_slide",
+   "item": "oa:m9c_slide",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "m9c_barrel",
+   "item": "oa:m9c_barrel",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "knife_karambit",
+   "item": "oa:knife_karambit",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "tomahawk",
+   "item": "oa:tomahawk",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "entrenching_shovel",
+   "item": "oa:entrenching_shovel",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "sledgehammer",
+   "item": "oa:sledgehammer",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_gun",
+   "item": "oa:r6_frame",
+   "components": {
+    "oa:parts": {
+     "barrel": {
+      "part": "oa:r6_barrel_medium"
+     },
+     "cylinder": {
+      "part": "oa:r6_cylinder"
+     },
+     "grip": {
+      "part": "oa:r6_grip_wood"
+     }
+    }
+   },
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_frame",
+   "item": "oa:r6_frame",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_cylinder",
+   "item": "oa:r6_cylinder",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_barrel_short",
+   "item": "oa:r6_barrel_short",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_barrel_medium",
+   "item": "oa:r6_barrel_medium",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_barrel_long",
+   "item": "oa:r6_barrel_long",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_grip_wood",
+   "item": "oa:r6_grip_wood",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_grip_rubber",
+   "item": "oa:r6_grip_rubber",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "m9c_magazine_long",
+   "item": "oa:m9c_magazine_long",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "r6_cylinder_heavy",
+   "item": "oa:r6_cylinder_heavy",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "m9k_barrel_silent",
+   "item": "oa:m9k_barrel_silent",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "suppressor_compact",
+   "item": "oa:suppressor_compact",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "suppressor",
+   "item": "oa:suppressor",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "ap30_chassis_walnut",
+   "item": "oa:ap30_chassis_walnut",
+   "level": 3,
+   "stock": 1
+  }
+ ]
+}

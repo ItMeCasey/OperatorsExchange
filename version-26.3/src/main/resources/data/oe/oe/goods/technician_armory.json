@@ -1,0 +1,173 @@
+{
+ "trader": "oe:technician",
+ "goods": [
+  {
+   "id": "rear_sight",
+   "item": "oa:rear_sight",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "front_sight",
+   "item": "oa:front_sight",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "weapon_light",
+   "item": "oa:weapon_light",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "pistol_light",
+   "item": "oa:pistol_light",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "laser",
+   "item": "oa:laser",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser",
+   "item": "oa:pistol_laser",
+   "level": 1,
+   "stock": 1
+  },
+  {
+   "id": "rail_section_short",
+   "item": "oa:rail_section_short",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "rail_section_long",
+   "item": "oa:rail_section_long",
+   "level": 1,
+   "stock": 3
+  },
+  {
+   "id": "micro_dot",
+   "item": "oa:micro_dot",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "tube_dot",
+   "item": "oa:tube_dot",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "holo_sight",
+   "item": "oa:holo_sight",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "laser_yellow",
+   "item": "oa:laser_yellow",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "laser_green",
+   "item": "oa:laser_green",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_yellow",
+   "item": "oa:pistol_laser_yellow",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_green",
+   "item": "oa:pistol_laser_green",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "ear_protection",
+   "item": "oa:ear_protection",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "magnifier",
+   "item": "oa:magnifier",
+   "level": 2,
+   "stock": 1
+  },
+  {
+   "id": "prism_scope",
+   "item": "oa:prism_scope",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "scope",
+   "item": "oa:scope",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "long_scope",
+   "item": "oa:long_scope",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "laser_cyan",
+   "item": "oa:laser_cyan",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "laser_blue",
+   "item": "oa:laser_blue",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "laser_purple",
+   "item": "oa:laser_purple",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_cyan",
+   "item": "oa:pistol_laser_cyan",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_blue",
+   "item": "oa:pistol_laser_blue",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "pistol_laser_purple",
+   "item": "oa:pistol_laser_purple",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "pistol_combo",
+   "item": "oa:pistol_combo",
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "night_vision",
+   "item": "oa:night_vision",
+   "level": 3,
+   "stock": 1
+  }
+ ]
+}

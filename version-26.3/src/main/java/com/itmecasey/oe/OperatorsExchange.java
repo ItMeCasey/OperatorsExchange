@@ -1,0 +1,42 @@
+package com.itmecasey.oe;
+
+import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import com.itmecasey.barelycore.api.loot.BarelyCoreLoot;
+import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
+import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.Orders;
+import com.itmecasey.oe.deal.TradePayload;
+import com.itmecasey.oe.deal.Trading;
+import com.itmecasey.oe.market.MarketLoader;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.resources.Identifier;
+
+public final class OperatorsExchange {
+    /** Set by the client. */
+    public static Consumer<TradePayload> onTrade = payload -> {
+    };
+
+    private OperatorsExchange() {
+    }
+
+    public static void init() {
+        Registration.init();
+        OeConfig.register();
+        for (String chest : Catalog.CHESTS) {
+            BarelyCoreLoot.addTable(Identifier.withDefaultNamespace("chests/" + chest), Ids.id("extra/" + chest));
+        }
+        for (String illager : List.of("pillager", "vindicator", "evoker", "illusioner")) {
+            BarelyCoreLoot.addTable(Identifier.withDefaultNamespace("entities/" + illager), Ids.id("drops/illager"));
+        }
+        BarelyCoreEvents.reloadListener(Ids.id("market"), new MarketLoader());
+        BarelyCorePayloads.playToClient(TradePayload.TYPE, TradePayload.CODEC, (payload, player) -> onTrade.accept(payload));
+        BarelyCorePayloads.playToServer(DealPayload.TYPE, DealPayload.CODEC, (payload, player) -> Trading.answer(player, payload));
+        BarelyCoreEvents.serverTick(server -> {
+            Orders.tick(server);
+            Trading.tick(server);
+        });
+        BarelyCoreEvents.playerLeave(Trading::leave);
+        BarelyCoreEvents.serverStopping(server -> Trading.clear());
+    }
+}

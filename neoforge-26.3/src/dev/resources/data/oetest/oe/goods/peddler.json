@@ -1,0 +1,27 @@
+{
+ "trader": "oe:peddler",
+ "goods": [
+  {
+   "id": "apple",
+   "item": "minecraft:apple",
+   "level": 1,
+   "stock": 3,
+   "price": 25
+  },
+  {
+   "id": "sword",
+   "item": "minecraft:iron_sword",
+   "components": {
+    "minecraft:custom_name": "Test"
+   },
+   "level": 2,
+   "stock": 1,
+   "price": 500
+  },
+  {
+   "id": "unknown",
+   "item": "nothere:thing",
+   "price": 5
+  }
+ ]
+}

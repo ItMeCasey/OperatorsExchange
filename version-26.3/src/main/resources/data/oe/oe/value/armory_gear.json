@@ -1,0 +1,1012 @@
+{
+ "kind": "gear",
+ "items": {
+  "oa:iw4_lower": {
+   "value": 420,
+   "rarity": "gear"
+  },
+  "oa:iw4_upper": {
+   "value": 330,
+   "rarity": "gear"
+  },
+  "oa:iw4_handle": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:iw4_barrel_short": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:iw4_barrel_rifle": {
+   "value": 290,
+   "rarity": "gear"
+  },
+  "oa:iw4_barrel_long": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:iw4_gas_block": {
+   "value": 45,
+   "rarity": "gear"
+  },
+  "oa:iw4_handguard_slotted": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:iw4_handguard_quad": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:iw4_handguard_long": {
+   "value": 170,
+   "rarity": "gear"
+  },
+  "oa:iw4_tube": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:iw4_stock_adjustable": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:iw4_stock_fixed": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:iw4_stock_precision": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:iw4_stock_skeleton": {
+   "value": 160,
+   "rarity": "gear"
+  },
+  "oa:iw4_grip": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:iw4_magazine": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:iw4_magazine_short": {
+   "value": 75,
+   "rarity": "gear"
+  },
+  "oa:iw4_drum": {
+   "value": 280,
+   "rarity": "gear"
+  },
+  "oa:iw4_brake": {
+   "value": 70,
+   "rarity": "gear"
+  },
+  "oa:zk47_receiver": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:zk47_barrel": {
+   "value": 350,
+   "rarity": "gear"
+  },
+  "oa:zk47_gas_tube": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:zk47_handguard_wood": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:zk47_handguard_rail": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:zk47_cover": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:zk47_cover_rail": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:zk47_stock_wood": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:zk47_stock_folding": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:zk47_grip": {
+   "value": 35,
+   "rarity": "gear"
+  },
+  "oa:zk47_magazine": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:zk47_drum": {
+   "value": 280,
+   "rarity": "gear"
+  },
+  "oa:zk47_brake": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:m9c_frame": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:m9c_slide": {
+   "value": 210,
+   "rarity": "gear"
+  },
+  "oa:m9c_barrel": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:m9c_magazine": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:m9c_magazine_long": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:r6_frame": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:r6_cylinder": {
+   "value": 160,
+   "rarity": "gear"
+  },
+  "oa:r6_cylinder_heavy": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:r6_barrel_short": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:r6_barrel_medium": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:r6_barrel_long": {
+   "value": 170,
+   "rarity": "gear"
+  },
+  "oa:r6_grip_wood": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:r6_grip_rubber": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:g12_receiver": {
+   "value": 850,
+   "rarity": "gear"
+  },
+  "oa:g12_barrel_short": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:g12_barrel_long": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:g12_pump_wood": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:g12_pump_poly": {
+   "value": 70,
+   "rarity": "gear"
+  },
+  "oa:g12_pump_rail": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:g12_tube_standard": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:g12_tube_extended": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:g12_stock_adapter": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:g12_stock_wood": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:g12_stock_poly": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:g12_shell_carrier": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:g12_top_rail": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:m9k_receiver": {
+   "value": 920,
+   "rarity": "gear"
+  },
+  "oa:m9k_barrel_short": {
+   "value": 240,
+   "rarity": "gear"
+  },
+  "oa:m9k_barrel_long": {
+   "value": 280,
+   "rarity": "gear"
+  },
+  "oa:m9k_barrel_silent": {
+   "value": 480,
+   "rarity": "gear"
+  },
+  "oa:m9k_handguard_poly": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:m9k_handguard_slotted": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:m9k_handguard_quad": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:m9k_magazine": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:m9k_magazine_short": {
+   "value": 65,
+   "rarity": "gear"
+  },
+  "oa:m9k_stock_adapter": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:m9k_stock_folding": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:m9k_stock_pdw": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:ap30_action": {
+   "value": 1500,
+   "rarity": "gear"
+  },
+  "oa:ap30_barrel_short": {
+   "value": 620,
+   "rarity": "gear"
+  },
+  "oa:ap30_barrel_long": {
+   "value": 820,
+   "rarity": "gear"
+  },
+  "oa:ap30_bolt": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:ap30_chassis": {
+   "value": 700,
+   "rarity": "gear"
+  },
+  "oa:ap30_chassis_walnut": {
+   "value": 560,
+   "rarity": "gear"
+  },
+  "oa:ap30_magazine": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:ap30_magazine_short": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:ap30_stock": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:ap30_stock_adapter": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:iw10_lower": {
+   "value": 620,
+   "rarity": "gear"
+  },
+  "oa:iw10_upper": {
+   "value": 520,
+   "rarity": "gear"
+  },
+  "oa:iw10_barrel_short": {
+   "value": 420,
+   "rarity": "gear"
+  },
+  "oa:iw10_barrel_long": {
+   "value": 520,
+   "rarity": "gear"
+  },
+  "oa:iw10_handguard_slotted": {
+   "value": 160,
+   "rarity": "gear"
+  },
+  "oa:iw10_handguard_quad": {
+   "value": 190,
+   "rarity": "gear"
+  },
+  "oa:iw10_magazine": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:iw10_magazine_short": {
+   "value": 95,
+   "rarity": "gear"
+  },
+  "oa:iw60_receiver": {
+   "value": 2100,
+   "rarity": "gear"
+  },
+  "oa:iw60_barrel_short": {
+   "value": 620,
+   "rarity": "gear"
+  },
+  "oa:iw60_barrel_long": {
+   "value": 760,
+   "rarity": "gear"
+  },
+  "oa:iw60_cover": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:iw60_cover_rail": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:iw60_handguard_poly": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:iw60_handguard_rail": {
+   "value": 190,
+   "rarity": "gear"
+  },
+  "oa:iw60_box": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:iw60_box_large": {
+   "value": 340,
+   "rarity": "gear"
+  },
+  "oa:rear_sight": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:front_sight": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:micro_dot": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:tube_dot": {
+   "value": 380,
+   "rarity": "gear"
+  },
+  "oa:holo_sight": {
+   "value": 450,
+   "rarity": "gear"
+  },
+  "oa:magnifier": {
+   "value": 420,
+   "rarity": "gear"
+  },
+  "oa:prism_scope": {
+   "value": 600,
+   "rarity": "gear"
+  },
+  "oa:scope": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:long_scope": {
+   "value": 1000,
+   "rarity": "gear"
+  },
+  "oa:laser": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:laser_yellow": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:laser_green": {
+   "value": 340,
+   "rarity": "gear"
+  },
+  "oa:laser_cyan": {
+   "value": 360,
+   "rarity": "gear"
+  },
+  "oa:laser_blue": {
+   "value": 360,
+   "rarity": "gear"
+  },
+  "oa:laser_purple": {
+   "value": 380,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_yellow": {
+   "value": 280,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_green": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_cyan": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_blue": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:pistol_laser_purple": {
+   "value": 340,
+   "rarity": "gear"
+  },
+  "oa:pistol_light": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:weapon_light": {
+   "value": 180,
+   "rarity": "gear"
+  },
+  "oa:pistol_combo": {
+   "value": 380,
+   "rarity": "gear"
+  },
+  "oa:compensator": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:flash_hider": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:suppressor": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:suppressor_compact": {
+   "value": 520,
+   "rarity": "gear"
+  },
+  "oa:suppressor_shotgun": {
+   "value": 700,
+   "rarity": "gear"
+  },
+  "oa:choke_breacher": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:foregrip": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:angled_grip": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:stubby_grip": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:bipod": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:rail_section_short": {
+   "value": 30,
+   "rarity": "gear"
+  },
+  "oa:rail_section_long": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:soft_vest": {
+   "value": 350,
+   "rarity": "gear"
+  },
+  "oa:assault_vest": {
+   "value": 900,
+   "rarity": "gear"
+  },
+  "oa:plate_carrier": {
+   "value": 700,
+   "rarity": "gear"
+  },
+  "oa:plate_poly": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:plate_steel": {
+   "value": 260,
+   "rarity": "gear"
+  },
+  "oa:plate_ceramic": {
+   "value": 470,
+   "rarity": "gear"
+  },
+  "oa:plate_ceramic_heavy": {
+   "value": 1050,
+   "rarity": "gear"
+  },
+  "oa:side_plates_steel": {
+   "value": 180,
+   "rarity": "gear"
+  },
+  "oa:side_plates_ceramic": {
+   "value": 320,
+   "rarity": "gear"
+  },
+  "oa:neck_guard": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:shoulder_pads": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:groin_guard": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:thigh_guards": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:knee_guards": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:bump_helmet": {
+   "value": 250,
+   "rarity": "gear"
+  },
+  "oa:ballistic_helmet": {
+   "value": 800,
+   "rarity": "gear"
+  },
+  "oa:heavy_helmet": {
+   "value": 1560,
+   "rarity": "gear"
+  },
+  "oa:visor": {
+   "value": 350,
+   "rarity": "gear"
+  },
+  "oa:face_shield": {
+   "value": 400,
+   "rarity": "gear"
+  },
+  "oa:neck_flap": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:ear_protection": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:headlamp": {
+   "value": 80,
+   "rarity": "gear"
+  },
+  "oa:night_vision": {
+   "value": 1700,
+   "rarity": "gear"
+  },
+  "oa:ballistic_glasses": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:ballistic_goggles": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:magazine_pouch": {
+   "value": 180,
+   "rarity": "gear"
+  },
+  "oa:grenade_pouch": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:shell_pouch": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:light_rig": {
+   "value": 300,
+   "rarity": "gear"
+  },
+  "oa:shell_rig": {
+   "value": 450,
+   "rarity": "gear"
+  },
+  "oa:assault_rig": {
+   "value": 600,
+   "rarity": "gear"
+  },
+  "oa:patrol_armored_rig": {
+   "value": 1300,
+   "rarity": "gear"
+  },
+  "oa:breacher_armored_rig": {
+   "value": 1800,
+   "rarity": "gear"
+  },
+  "oa:sling_bag": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:day_pack": {
+   "value": 350,
+   "rarity": "gear"
+  },
+  "oa:assault_pack": {
+   "value": 700,
+   "rarity": "gear"
+  },
+  "oa:field_rucksack": {
+   "value": 1300,
+   "rarity": "gear"
+  },
+  "oa:balaclava": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:beanie": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:boonie_hat": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:field_cap": {
+   "value": 40,
+   "rarity": "gear"
+  },
+  "oa:shemagh": {
+   "value": 50,
+   "rarity": "gear"
+  },
+  "oa:combat_boots": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:combat_shirt": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:combat_trousers": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:field_jacket": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:tactical_gloves": {
+   "value": 70,
+   "rarity": "gear"
+  },
+  "oa:knife_push": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:knife_combat": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:knife_karambit": {
+   "value": 160,
+   "rarity": "gear"
+  },
+  "oa:baton": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:crowbar": {
+   "value": 100,
+   "rarity": "gear"
+  },
+  "oa:machete": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:entrenching_shovel": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:tomahawk": {
+   "value": 170,
+   "rarity": "gear"
+  },
+  "oa:sledgehammer": {
+   "value": 220,
+   "rarity": "gear"
+  },
+  "oa:cleaning_kit": {
+   "value": 60,
+   "rarity": "gear"
+  },
+  "oa:armor_repair_kit": {
+   "value": 140,
+   "rarity": "gear"
+  },
+  "oa:ammo_box": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:paper_target": {
+   "value": 30,
+   "rarity": "gear"
+  },
+  "oa:steel_target": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:gunsmith_workbench": {
+   "value": 500,
+   "rarity": "gear"
+  },
+  "oa:grenade_mini": {
+   "value": 110,
+   "rarity": "gear"
+  },
+  "oa:grenade_frag": {
+   "value": 170,
+   "rarity": "gear"
+  },
+  "oa:grenade_heavy": {
+   "value": 200,
+   "rarity": "gear"
+  },
+  "oa:grenade_impact": {
+   "value": 190,
+   "rarity": "gear"
+  },
+  "oa:grenade_flash": {
+   "value": 120,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_white": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_red": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_orange": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_yellow": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_green": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_blue": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:grenade_smoke_purple": {
+   "value": 90,
+   "rarity": "gear"
+  },
+  "oa:box_9_fmj": {
+   "value": 80,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9_jhp": {
+   "value": 135,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9_subsonic": {
+   "value": 135,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9_tracer": {
+   "value": 120,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9_hot": {
+   "value": 145,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_9_ap": {
+   "value": 200,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_fmj": {
+   "value": 140,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_jhp": {
+   "value": 240,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_subsonic": {
+   "value": 240,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_tracer": {
+   "value": 210,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_match": {
+   "value": 310,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_556_ap": {
+   "value": 350,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762_fmj": {
+   "value": 130,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762_jhp": {
+   "value": 220,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762_subsonic": {
+   "value": 220,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762_tracer": {
+   "value": 195,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762_ap": {
+   "value": 325,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_fmj": {
+   "value": 200,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_jhp": {
+   "value": 340,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_subsonic": {
+   "value": 340,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_tracer": {
+   "value": 300,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_match": {
+   "value": 440,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_762x51_ap": {
+   "value": 500,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_fmj": {
+   "value": 110,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_light": {
+   "value": 130,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_shot": {
+   "value": 155,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_jhp": {
+   "value": 185,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_hot": {
+   "value": 200,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_357_ap": {
+   "value": 275,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_bird": {
+   "value": 90,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_buck": {
+   "value": 120,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_buck4": {
+   "value": 120,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_slug": {
+   "value": 180,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_flechette": {
+   "value": 260,
+   "rarity": "gear",
+   "full": 128
+  },
+  "oa:box_12_apslug": {
+   "value": 295,
+   "rarity": "gear",
+   "full": 128
+  }
+ }
+}
