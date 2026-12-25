@@ -221,7 +221,7 @@ def trade():
     write(f"data/{ID}/{ID}/value/armory_gear.json", {"kind": "gear", "items": {f"oa:{i}": {"value": v, "rarity": "gear"} | ({"full": 128} if i.startswith("box_") else {}) for i, v in gear.PRICE.items()}})
     for k, (n, t) in enumerate(TRADERS.items()):
         pays = {word(q): v for q, v in t["pays"].items()} | ({"gear": gear.PAYS[n]} if n in gear.PAYS else {})
-        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}) | ({} if n in plain.ALWAYS else {"with": "oa"}) | {"level_needs": {str(level): f"{n}_{4 * (level - 1)}" for level in (2, 3, 4)}})
+        write(f"data/{ID}/{ID}/trader/{n}.json", {"order": k, "wants": word(t["wants"]), "pays": pays} | ({"needs": {"trader": f"{ID}:pawnbroker", "level": 2}} if n == "collector" else {}) | ({} if n in plain.ALWAYS else {"with": "oa"}) | {"level_needs": {str(level): f"{n}_{4 * (level - 1)}" for level in (2, 3, 4)}} | ({"insurance": 0.1} if n == "peddler" else {}))
         goods = []
         for level, lines in gear.STOCK[n].items():
             for stock, names in lines:

@@ -251,7 +251,7 @@ public final class Trading {
             }
             int next = level <= market.rules().levels().size() ? market.rules().levels().get(level - 1) : 0;
             traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
-                (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of()));
+                (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of(), answers ? Insurance.view(player, market, trader) : TradePayload.Policy.NONE));
         }
         List<Orders.Order> orders = Orders.of(server).of(id);
         long soonest = orders.stream().mapToLong(Orders.Order::due).min().orElse(0) - Orders.now(server);
@@ -413,22 +413,7 @@ public final class Trading {
 
         deal.sell().forEach((slot, count) -> inventory.getItem(slot).shrink(count));
         give.forEach((item, count) -> take(inventory, item, count));
-        long net = sale.earned() - cost;
-        if (net < 0) {
-            int[] pay = Money.pay(purse, -net);
-            for (int kind = 0; kind < Money.KINDS; kind++) {
-                take(inventory, OeContent.MONEY.get(kind), pay[kind]);
-            }
-            net += Money.total(pay);
-        }
-        int[] change = Money.change(net);
-        for (int kind = Money.KINDS - 1; kind >= 0; kind--) {
-            Item money = OeContent.MONEY.get(kind);
-            for (int left = change[kind]; left > 0; left -= money.getDefaultMaxStackSize()) {
-                inventory.placeItemBackInInventory(new ItemStack(money, Math.min(left, money.getDefaultMaxStackSize())), Prediction.SERVER_ONLY);
-            }
-        }
-        inventory.setChanged();
+        settle(inventory, purse, sale.earned() - cost);
         deal.take().forEach((good, count) -> {
             if (!good.equals(Kits.ID)) {
                 account.take(good, count, session.time);
@@ -449,6 +434,75 @@ public final class Trading {
             ScriptEvents.fire("level_up", buyer, deal.trader(), "", 0, reached);
         }
         return "";
+    }
+
+    /** Pays the player {@code net}, or takes it from them when it is less than nothing, with change. */
+    private static void settle(Inventory inventory, int[] purse, long net) {
+        if (net < 0) {
+            int[] pay = Money.pay(purse, -net);
+            for (int kind = 0; kind < Money.KINDS; kind++) {
+                take(inventory, OeContent.MONEY.get(kind), pay[kind]);
+            }
+            net += Money.total(pay);
+        }
+        int[] change = Money.change(net);
+        for (int kind = Money.KINDS - 1; kind >= 0; kind--) {
+            Item money = OeContent.MONEY.get(kind);
+            for (int left = change[kind]; left > 0; left -= money.getDefaultMaxStackSize()) {
+                inventory.placeItemBackInInventory(new ItemStack(money, Math.min(left, money.getDefaultMaxStackSize())), Prediction.SERVER_ONLY);
+            }
+        }
+        inventory.setChanged();
+    }
+
+    /** Insures what was picked, all of it or nothing, or hands over what has come back. */
+    public static void insure(ServerPlayer player, InsurePayload wanted) {
+        Session session = SESSIONS.get(player.getUUID());
+        if (session == null) {
+            return;
+        }
+        if (!works(player, session)) {
+            shut(player);
+            return;
+        }
+        if (++session.answers > MOST_ANSWERS) {
+            session.age = SEND_EVERY;
+            return;
+        }
+        MinecraftServer server = player.level().getServer();
+        Market market = MarketLoader.get(server);
+        Identifier name = Identifier.tryParse(wanted.trader());
+        Market.Trader trader = name == null ? null : market.trader(name);
+        if (trader == null || !answers(Ledgers.of(server), market, player.getUUID(), trader)) {
+            return;
+        }
+        String problem = "";
+        if (wanted.revision() == session.revision && !changed(player, session)) {
+            if (wanted.slots().isEmpty()) {
+                Insurance.collect(player, trader);
+            } else {
+                Inventory inventory = player.getInventory();
+                Map<Integer, Integer> prices = new HashMap<>();
+                Insurance.view(player, market, trader).items().forEach(cover -> prices.put(cover.slot(), cover.price()));
+                long cost = wanted.slots().stream().distinct().mapToLong(slot -> prices.getOrDefault(slot, 0)).sum();
+                int[] purse = purse(inventory);
+                if (!prices.keySet().containsAll(wanted.slots())) {
+                    problem = "goods";
+                } else if (Money.total(purse) < cost) {
+                    problem = "money";
+                } else {
+                    long paid = 0;
+                    for (int slot : wanted.slots().stream().distinct().toList()) {
+                        if (Insurance.insure(player, inventory.getItem(slot))) {
+                            paid += prices.get(slot);
+                        }
+                    }
+                    settle(inventory, purse(inventory), -paid);
+                    TheaterSkills.addStat(player.getUUID(), "money.spent", paid);
+                }
+            }
+        }
+        send(player, session, TradePayload.State.UPDATE, problem);
     }
 
     private static String id(ItemStack stack) {

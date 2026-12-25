@@ -44,14 +44,15 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     }
 
     /** {@code with} is a mod without which this trader is not there. */
-    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs, Optional<String> with, Map<String, String> levelNeeds) {
+    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs, Optional<String> with, Map<String, String> levelNeeds, double insurance) {
         static final Codec<TraderFile> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("order", 100).forGetter(TraderFile::order),
             Codec.STRING.optionalFieldOf("wants", "").forGetter(TraderFile::wants),
             Codec.unboundedMap(Codec.STRING, Codec.doubleRange(0, 10)).fieldOf("pays").forGetter(TraderFile::pays),
             Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs),
             Codec.STRING.optionalFieldOf("with").forGetter(TraderFile::with),
-            Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("level_needs", Map.of()).forGetter(TraderFile::levelNeeds)).apply(i, TraderFile::new));
+            Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("level_needs", Map.of()).forGetter(TraderFile::levelNeeds),
+            Codec.doubleRange(0, 10).optionalFieldOf("insurance", 0.0).forGetter(TraderFile::insurance)).apply(i, TraderFile::new));
     }
 
     /** {@code without} is a mod these goods are not for: with it there is something better. */
@@ -155,8 +156,9 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     public record Swap(String id, Map<Item, Integer> give, ItemStack item, int level, int stock, double worth) {
     }
 
-    /** Goods and swaps have different ids within one trader, and are in the order of their level. {@code levelNeeds} is the task a level takes besides standing. */
-    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps, List<Task> tasks) {
+    /** Goods and swaps have different ids within one trader, and are in the order of their level. {@code levelNeeds} is the task a level takes besides standing; {@code insurance}
+     * is the share of an item's value the trader takes to insure it, 0 for one who does not. */
+    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps, List<Task> tasks, double insurance) {
         static final Comparator<Good> BY_LEVEL = Comparator.comparingInt(Good::level);
 
         public @Nullable Good good(String id) {

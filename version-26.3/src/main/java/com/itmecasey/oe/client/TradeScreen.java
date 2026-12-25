@@ -6,6 +6,9 @@ import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.InsurePayload;
+import com.itmecasey.oe.deal.TradePayload.Cover;
+import com.itmecasey.oe.deal.TradePayload.Policy;
 import com.itmecasey.oe.deal.TaskPayload;
 import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.deal.TradePayload;
@@ -62,6 +65,13 @@ public final class TradeScreen extends CoreScreen {
     private TaskList list;
     private TextButton view;
     private boolean tasks;
+    private boolean insurance;
+    private TextButton insureView;
+    private TextButton insure;
+    private TextButton collect;
+    private Cells covers;
+    /** The inventory slots picked to be insured. */
+    private final Map<Integer, Integer> cover = new TreeMap<>();
 
     public TradeScreen(TradePayload now) {
         super(Component.translatable("block.oe.radio"), WIDTH, HEIGHT);
@@ -114,6 +124,7 @@ public final class TradeScreen extends CoreScreen {
         }
         take.replaceAll((good, count) -> Math.min(count, left.getOrDefault(good, 0)));
         take.values().removeIf(count -> count <= 0);
+        cover.keySet().removeIf(slot -> policy().items().stream().noneMatch(one -> one.slot() == slot));
     }
 
     static Component name(Identifier trader) {
@@ -232,6 +243,8 @@ public final class TradeScreen extends CoreScreen {
             changed = true;
             sell.clear();
             take.clear();
+            cover.clear();
+            covers.toTop();
             goods.toTop();
             own.toTop();
             list.toTop();
@@ -241,6 +254,25 @@ public final class TradeScreen extends CoreScreen {
     private void deal() {
         if (trader() != null) {
             BarelyCorePayloads.sendToServer(DealPayload.with(now.revision(), trader().id(), new TreeMap<>(sell), new TreeMap<>(take)));
+        }
+    }
+
+    private Policy policy() {
+        return trader() == null ? Policy.NONE : trader().policy();
+    }
+
+    private long premium() {
+        return policy().items().stream().filter(one -> cover.containsKey(one.slot())).mapToLong(Cover::price).sum();
+    }
+
+    private List<Cells.Cell> coverCells() {
+        return policy().items().stream().map(one -> new Cells.Cell(number(one.price()), List.of(), one.stack(), cover.getOrDefault(one.slot(), 0), true, List.of(text("price", number(one.price()))),
+            by -> add(cover, one.slot(), by, 1))).toList();
+    }
+
+    private void insure(List<Integer> slots) {
+        if (trader() != null) {
+            BarelyCorePayloads.sendToServer(InsurePayload.with(now.revision(), trader().id(), slots));
         }
     }
 
@@ -260,9 +292,19 @@ public final class TradeScreen extends CoreScreen {
         own = addRenderableWidget(new Cells(x + OWN, y + TOP, GRID, BOTTOM - TOP, text("own"), this::ownCells));
         list = addRenderableWidget(new TaskList(x + GOODS, y + TOP, WIDTH - GOODS - LEFT, HEIGHT - TOP - LEFT, text("tasks"),
             () -> trader() == null ? List.of() : trader().tasks(), this::handIn));
+        covers = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("insure"), this::coverCells));
         int right = x + WIDTH - LEFT - BUTTON;
+        insureView = addRenderableWidget(new TextButton(right - BUTTON - 3, y + 4, BUTTON, text(insurance ? "trade" : "insurance"), () -> {
+            insurance = !insurance;
+            tasks = false;
+            changed = true;
+            rebuildWidgets();
+        }));
+        insure = addRenderableWidget(new TextButton(right, y + SUMS, BUTTON, text("insure"), () -> insure(List.copyOf(cover.keySet()))));
+        collect = addRenderableWidget(new TextButton(right, y + SUMS + TextButton.HEIGHT + 3, BUTTON, text("collect"), () -> insure(List.of())));
         view = addRenderableWidget(new TextButton(right, y + 4, BUTTON, text(tasks ? "trade" : "tasks"), () -> {
             tasks = !tasks;
+            insurance = false;
             changed = true;
             rebuildWidgets();
         }));
@@ -286,9 +328,16 @@ public final class TradeScreen extends CoreScreen {
             goods.layout();
             own.layout();
             list.layout();
+            covers.layout();
         }
+        // another trader may sell none
+        insurance &= policy().sold();
+        insureView.visible = policy().sold();
+        covers.visible = insure.visible = collect.visible = insurance;
+        insure.active = !cover.isEmpty() && now.money() >= premium();
+        collect.active = !policy().returned().isEmpty();
         list.visible = tasks;
-        goods.visible = own.visible = deal.visible = clear.visible = !tasks;
+        goods.visible = own.visible = deal.visible = clear.visible = !tasks && !insurance;
         boolean any = !sell.isEmpty() || !take.isEmpty();
         deal.active = any && now.money() + earned >= cost;
         clear.active = any;
@@ -303,6 +352,24 @@ public final class TradeScreen extends CoreScreen {
         Trader trader = trader();
         if (tasks) {
             canvas.text(text("tasks"), x + GOODS + 1, y + TOP - 10, muted);
+            return;
+        }
+        if (insurance) {
+            canvas.text(text("insure"), x + GOODS + 1, y + TOP - 10, muted);
+            line(canvas, "money", number(now.money()), x + GOODS, y + SUMS, canvas.color(Color.TEXT));
+            line(canvas, "cost", number(premium()), x + GOODS, y + SUMS + LINE, canvas.color(Color.TEXT));
+            if (!policy().returned().isEmpty()) {
+                canvas.text(text("returned"), x + OWN + 1, y + TOP - 10, muted);
+                for (int i = 0; i < policy().returned().size(); i++) {
+                    int itemX = x + OWN + 1 + i % 5 * 18;
+                    int itemY = y + TOP + i / 5 * 18;
+                    canvas.item(policy().returned().get(i), itemX, itemY);
+                    canvas.itemDecorations(policy().returned().get(i), itemX, itemY);
+                }
+            }
+            if (!now.problem().isEmpty()) {
+                canvas.text(Component.translatable("problem.oe." + now.problem()), x + OWN - 30, y + SUMS + 2 * LINE, RED);
+            }
             return;
         }
         canvas.text(text("buy"), x + GOODS + 1, y + TOP - 10, muted);

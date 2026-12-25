@@ -6,6 +6,8 @@ import com.itmecasey.barelycore.api.loot.BarelyCoreLoot;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.oe.compat.Pages;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.InsurePayload;
+import com.itmecasey.oe.deal.Insurance;
 import com.itmecasey.oe.deal.Orders;
 import com.itmecasey.oe.deal.RaidRadio;
 import com.itmecasey.oe.deal.StandingCommand;
@@ -54,6 +56,8 @@ public final class OperatorsExchange {
         TheaterSkills.init();
         StandingCommand.init();
         Tasks.init();
+        Insurance.init();
+        BarelyCorePayloads.playToServer(InsurePayload.TYPE, InsurePayload.CODEC, (payload, player) -> Trading.insure(player, payload));
         BarelyCorePayloads.playToServer(TaskPayload.TYPE, TaskPayload.CODEC, (payload, player) -> Trading.handIn(player, payload));
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
