@@ -114,6 +114,8 @@ public final class SelfTest {
             if (wait > 0 && --wait == 0) {
                 guarded(SelfTest::later);
                 System.out.println("SELFTEST DONE failures=" + failures);
+                // a made-up player left on the server ends the last tick in an error
+                List.copyOf(server.getPlayerList().getPlayers()).forEach(server.getPlayerList()::remove);
                 server.halt(false);
             }
         });
