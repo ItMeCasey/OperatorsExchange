@@ -10,6 +10,7 @@ import com.itmecasey.oe.find.FindBlockEntity;
 import com.itmecasey.oe.find.SetupMenu;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -32,8 +33,9 @@ final class SetupScreen extends CoreContainerScreen<SetupMenu> {
         Catalog.PLACES.forEach(place -> places.add(Component.translatable("place.oe." + place)));
         int left = panelLeft() + WIDTH - 8 - FIELD;
         addRenderableWidget(new NumberStepper(left, panelTop() + SECOND, FIELD, 0, FindBlockEntity.MOST_MINUTES, () -> menu.minutes, minutes -> {
-            menu.minutes = minutes;
-            sendButton(SetupMenu.MINUTES + minutes);
+            int step = Minecraft.getInstance().hasShiftDown() ? 10 : 1;
+            menu.minutes = Math.clamp(menu.minutes + (long) (minutes - menu.minutes) * step, 0, FindBlockEntity.MOST_MINUTES);
+            sendButton(SetupMenu.MINUTES + menu.minutes);
         }, REFILL));
         addRenderableWidget(new Dropdown(left, panelTop() + FIRST, FIELD, places, () -> menu.place, place -> {
             menu.place = place;

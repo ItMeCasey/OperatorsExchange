@@ -32,6 +32,7 @@ public final class FindEntity extends Entity {
     private static final EntityDataAccessor<ItemStack> ITEM = SynchedEntityData.defineId(FindEntity.class, EntityDataSerializers.ITEM_STACK);
     /** Smaller things can still be hit. */
     private static final float SMALLEST = .22F;
+    private static final double SEEN_FROM = 48;
     private static final Catalog.Rest OTHER = new Catalog.Rest(.5F, new Vec3(-90, 0, 0), new Vec3(0, .02, 0), new Vec3(.4, .1, .4));
 
     public FindEntity(EntityType<? extends FindEntity> type, Level level) {
@@ -101,9 +102,17 @@ public final class FindEntity extends Entity {
         return InteractionResult.SUCCESS;
     }
 
+    /** Only for the crosshair, which the client looks for. On the server it would stop bullets and arrows. */
     @Override
     public boolean isPickable() {
-        return !isRemoved();
+        return level().isClientSide() && !isRemoved();
+    }
+
+    /** Small things would otherwise vanish a few steps away. */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        double far = SEEN_FROM * getViewScale();
+        return distance < far * far;
     }
 
     @Override

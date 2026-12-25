@@ -101,7 +101,7 @@ public final class SearchedEntity extends Entity {
     }
 
     void search(ServerPlayer player, BlockPos clicked) {
-        Searches.open(player, Searches.title(cache.kind()), cache, clicked, who -> !isRemoved() && who.isWithinBlockInteractionRange(clicked, 4) && at(level(), clicked) == this, first -> {
+        Searches.open(player, Searches.title(cache.kind()), cache, clicked, who -> !isRemoved() && who.isAlive() && who.isWithinBlockInteractionRange(clicked, 4) && at(level(), clicked) == this, first -> {
         });
     }
 

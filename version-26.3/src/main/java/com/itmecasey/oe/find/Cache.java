@@ -2,6 +2,7 @@ package com.itmecasey.oe.find;
 
 import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.OeConfig;
+import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -48,6 +49,8 @@ public final class Cache {
     private final List<ItemStack> hidden;
     private final SimpleContainer items;
     private int searchers;
+    /** Goes up with every reset, which ends the searches before it. */
+    private int round;
     private int progress;
     private long lastTick;
     private boolean loading;
@@ -119,6 +122,10 @@ public final class Cache {
         return items;
     }
 
+    int round() {
+        return round;
+    }
+
     public boolean searched() {
         return searchers > 0;
     }
@@ -131,6 +138,7 @@ public final class Cache {
     /** The next one to open it finds other things. */
     public void reset(String place) {
         this.place = place;
+        round++;
         filled = false;
         found = 0;
         progress = 0;
@@ -187,7 +195,7 @@ public final class Cache {
 
     static int ticks(ServerLevel level, ItemStack stack) {
         Market.Value value = MarketLoader.get(level.getServer()).values().get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        int ticks = switch (value == null ? "" : value.rarity()) {
+        int ticks = switch (value != null ? value.rarity() : OeContent.MONEY.contains(stack.getItem()) ? "" : "gear") {
             case "uncommon" -> 20;
             case "gear" -> 24;
             case "rare" -> 32;

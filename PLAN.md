@@ -63,7 +63,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - The contents fit the kind and the place, with Operator's Armory's gear by kind: gun parts and sometimes a worn gun in weapon crates, rounds and magazines in ammo cans, rigs and armor in supply crates. Medical cases hold military and household things until the Medical mod exists. Only things come out; nothing goes in.
 - Loose loot lies on floors and tables as a model at its real size, does not move or vanish, and is taken by using it.
 - Trading stays closed in raids; containers work there.
-- For map makers the containers are in the creative tab. Used while sneaking in creative mode, a small screen sets which place it counts as and after how many minutes it is filled again. They are not part of normal world generation, and no player can break them.
+- For map makers the containers are in the creative tab. Used with empty hands while sneaking, by an operator in creative mode, a small screen sets which place it counts as and after how many minutes it is filled again. They are not part of normal world generation, and no player can break them.
 
 **The shelf**
 - The first of each piece counts for its owner: every trader pays 2%, 4%, 4% and 8% more with 2, 4, 6 and 8 pieces, prices recover half again as fast from 6, and it is lit with all 8. A piece taken down takes its bonus along. While pieces are on it, only the owner can take them or break the shelf, and explosions do nothing to it.

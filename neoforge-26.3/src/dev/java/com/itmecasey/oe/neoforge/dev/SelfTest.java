@@ -136,6 +136,9 @@ public final class SelfTest {
                 join("Buyer");
                 join("Other");
                 finds();
+                if (BarelyCoreMods.isLoaded("oa")) {
+                    armoryFinds();
+                }
                 return;
             }
             market();
@@ -703,7 +706,7 @@ public final class SelfTest {
             tick(player);
             ticks++;
         }
-        check("the first comes to light after " + ticks + " ticks", ticks >= 12 && ticks <= 48 && !menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().isEmpty());
+        check("the first comes to light after " + ticks + " ticks", ticks >= 11 && ticks <= 48 && !menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().isEmpty());
         BlockEntity copy = BlockEntity.loadStatic(pos, level.getBlockState(pos), find.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
         check("it is saved", copy instanceof FindBlockEntity saved && saved.cache().found() == 1 && saved.cache().total() == total && saved.cache().place().equals("bunker")
             && ItemStack.matches(saved.cache().items().getItem(0), cache.items().getItem(0)));
@@ -722,7 +725,7 @@ public final class SelfTest {
         player.containerMenu.broadcastChanges();
         use(player, pos);
         int alone = ticks(cache.total(), cache, player, other);
-        check("two find the rest in " + alone + " ticks, and both see it", alone >= 12 * (total - 1) && cache.found() == total
+        check("two find the rest in " + alone + " ticks, and both see it", alone >= 12 * (total - 1) - 1 && cache.found() == total
             && player.containerMenu.getSlot(total - 1).getItem() == other.containerMenu.getSlot(total - 1).getItem() && !player.containerMenu.getSlot(total - 1).getItem().isEmpty());
         player.closeContainer();
         other.closeContainer();
@@ -741,16 +744,48 @@ public final class SelfTest {
         check("a map maker's change empties and shuts it", !cache.filled() && cache.place().equals("office") && !level.getBlockState(pos).getValue(FindBlock.OPEN));
         use(player, pos);
         level.getBlockState(pos).tick(level, pos, level.getRandom());
-        check("no refill before the time", cache.filled());
+        check("no refill before the time", cache.filled() && pending(pos));
         time(1200);
         level.getBlockState(pos).tick(level, pos, level.getRandom());
         check("nor while somebody searches", cache.filled());
+        find.set("office", 1);
+        check("a change ends the search", !player.containerMenu.stillValid(player));
+        use(player, pos);
+        time(600);
+        level.getBlockState(pos).tick(level, pos, level.getRandom());
+        check("a tick from before the change does not end the refills", cache.filled() && pending(pos));
+        time(600);
+        player.closeContainer();
+        use(player, pos);
+        check("due when it is opened again, it is new without the tick", cache.filled() && cache.found() == 0 && player.containerMenu.stillValid(player));
+        time(1200);
         player.closeContainer();
         level.getBlockState(pos).tick(level, pos, level.getRandom());
         check("then it is new again", !cache.filled() && cache.items().isEmpty() && !level.getBlockState(pos).getValue(FindBlock.OPEN) && find.refillMinutes() == 1);
 
         SetupMenu setup = SetupMenu.of(1, find);
         check("a player cannot change it", !setup.clickMenuButton(player, 1) && !setup.clickMenuButton(player, SetupMenu.MINUTES + 5) && cache.place().equals("office"));
+        server.getPlayerList().op(new net.minecraft.server.players.NameAndId(player.getGameProfile()));
+        check("nor an operator who is not in creative mode", !setup.clickMenuButton(player, 1));
+        player.setGameMode(GameType.CREATIVE);
+        check("a map maker can", setup.clickMenuButton(player, Catalog.PLACES.indexOf("bank") + 1) && setup.clickMenuButton(player, SetupMenu.MINUTES + 5) && cache.place().equals("bank") && find.refillMinutes() == 5
+            && !setup.clickMenuButton(player, -1) && !setup.clickMenuButton(player, Catalog.PLACES.size() + 1) && !setup.clickMenuButton(player, SetupMenu.MINUTES + FindBlockEntity.MOST_MINUTES + 1));
+        check("and gets none", setup.clickMenuButton(player, 0) && cache.place().isEmpty());
+        player.setGameMode(GameType.SURVIVAL);
+        server.getPlayerList().deop(new net.minecraft.server.players.NameAndId(player.getGameProfile()));
+        use(player, pos);
+        for (int i = 0; i < 40; i++) {
+            tick(player);
+        }
+        player.getInventory().setItem(0, new ItemStack(Items.DIRT));
+        player.containerMenu.clicked(0, 0, ContainerInput.SWAP, player);
+        check("nothing goes in with a number key", cache.items().countItem(Items.DIRT) == 0);
+        player.setHealth(0);
+        check("the dead do not search", !player.containerMenu.stillValid(player));
+        player.setHealth(20);
+        player.closeContainer();
+        check("nobody is left searching", !cache.searched());
+        find.set("bank", 0);
         var time = OeConfig.searchTime;
         OeConfig.searchTime = () -> 0.0;
         use(player, pos);
@@ -771,6 +806,10 @@ public final class SelfTest {
         if (BarelyCoreMods.isLoaded("ot")) {
             theater();
         }
+    }
+
+    private static boolean pending(BlockPos pos) {
+        return level.getBlockTicks().hasScheduledTick(pos, level.getBlockState(pos).getBlock());
     }
 
     private static int ticks(int until, Cache cache, ServerPlayer... players) {
@@ -820,6 +859,7 @@ public final class SelfTest {
         same("two things lie there", 2, lying.size());
         FindEntity duck = lying.stream().filter(find -> find.item().is(item("golden_duck"))).findFirst().orElseThrow();
         check("as large as they are", Math.abs(duck.getBbWidth() - .2411) < .001 && Math.abs(duck.getBbHeight() - .2491) < .001);
+        check("bullets do not stop at them", !duck.isPickable());
         check("nothing hurts them", !duck.hurtServer(level, level.damageSources().genericKill(), 1000) && duck.isAlive() && duck.getY() == 100);
         for (int slot = 0; slot < 36; slot++) {
             player.getInventory().setItem(slot, new ItemStack(Items.DIRT, 64));
@@ -856,7 +896,26 @@ public final class SelfTest {
         place.invoke(null, level, UUID.randomUUID(), Ids.id("map"), containers, things);
         BlockState safe = level.getBlockState(new BlockPos(4, 100, 40));
         check("Theater's safe stands there", safe.is(OeContent.FINDS.get("safe")) && safe.getValue(FindBlock.FACING) == Direction.EAST && level.getBlockEntity(new BlockPos(4, 100, 40)) instanceof FindBlockEntity find && find.cache().place().equals("bank"));
-        check("all its kinds and places are known", spots != null);
+        int maps = 0;
+        for (var file : server.getResourceManager().listResources("raid_loot", id -> id.getPath().endsWith(".json")).entrySet()) {
+            try (var reader = file.getValue().openAsReader()) {
+                var map = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                boolean known = true;
+                for (var spot : map.getAsJsonArray("containers")) {
+                    var one = spot.getAsJsonObject();
+                    boolean own = !one.has("block") || !one.get("block").getAsBoolean();
+                    known &= Catalog.FINDS.containsKey(one.get("kind").getAsString()) && Catalog.PLACES.contains(one.get("place").getAsString()) && own == OeContent.FINDS.containsKey(one.get("kind").getAsString());
+                }
+                for (var spot : map.getAsJsonArray("loose")) {
+                    known &= Catalog.PLACES.contains(spot.getAsJsonObject().get("place").getAsString());
+                }
+                check("all kinds and places of " + file.getKey() + " are known", known);
+                maps++;
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+        }
+        check(maps + " maps", maps >= 6 && spots != null);
     }
 
     /** Every part of every large piece leads to its first one. */

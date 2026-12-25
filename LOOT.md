@@ -122,7 +122,7 @@ Nothing is drawn until somebody opens it. Each has things of its own kind, some 
 | Trash | furniture | 9 | 0 to 2 | 0 to 1 | 10% | 0 | 33 | 13% |
 | Trunk | furniture | 18 | 1 to 3 | 0 to 2 | 20% | 0 to 2 | 113 | 0% |
 
-One in six or so weapon crates has a whole gun in it, worn by a third to three quarters. A search takes 0.6 seconds for a common thing or money, 1 for uncommon, 1.2 for gear, 1.6 for rare and 2.4 for epic.
+About one in eight weapon crates has a whole gun in it, worn by a third to three quarters. A search takes 0.6 seconds for a common thing or money, 1 for uncommon, 1.2 for gear, 1.6 for rare and 2.4 for epic.
 
 What lies on floors and tables is one find of the place, or in one of six cases money.
 

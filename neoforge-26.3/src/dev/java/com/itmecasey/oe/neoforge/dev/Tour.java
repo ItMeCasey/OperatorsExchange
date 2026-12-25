@@ -206,13 +206,14 @@ public final class Tour {
         });
         then(5, () -> onServer(player -> {
             BlockPos at = new BlockPos(2, g, 24);
-            Searches.putContainer(player.level(), "ammo_box", "", at, Direction.NORTH, false);
+            Searches.putContainer(player.level(), "jacket", "", at, Direction.NORTH, false);
             FindBlockEntity box = (FindBlockEntity) player.level().getBlockEntity(at);
+            int tries = 0;
             do {
                 player.closeContainer();
                 box.set("", 0);
                 player.level().getBlockState(at).useWithoutItem(player.level(), player, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
-            } while (box.cache().total() > 0);
+            } while (box.cache().total() > 0 && ++tries < 200);
         }));
         shot(10, "search_empty");
         then(2, () -> Minecraft.getInstance().player.closeContainer());

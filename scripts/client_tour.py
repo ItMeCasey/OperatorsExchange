@@ -49,7 +49,7 @@ try:
             result = 0
             time.sleep(8)
             break
-        if any(end in text for end in ("BUILD FAILED", "BUILD SUCCESSFUL", "Loading errors encountered", "Mod loading has failed", "Preparing crash report", "---- Minecraft Crash Report")):
+        if any(end in text for end in ("BUILD FAILED", "BUILD SUCCESSFUL", "Loading errors encountered", "Mod loading has failed", "Preparing crash report", "---- Minecraft Crash Report", "OE-TOUR could not delete")):
             break
 finally:
     launcher("-Kill")

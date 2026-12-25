@@ -51,12 +51,16 @@ public final class FindBlockEntity extends BlockEntity {
 
     void search(ServerPlayer player) {
         if (level instanceof ServerLevel server && !player.isSpectator()) {
+            // the tick may be missing: a saved map does not have it
+            refill();
             Searches.open(player, getBlockState().getBlock().getName(), cache, worldPosition, this::near, first -> {
                 show(true);
                 if (first && refillMinutes > 0) {
                     refillAt = server.getGameTime() + refillMinutes * 1200L;
-                    server.scheduleTick(worldPosition, getBlockState().getBlock(), refillMinutes * 1200);
                     setChanged();
+                }
+                if (refillAt > 0) {
+                    tickIn(server, refillAt - server.getGameTime());
                 }
             });
         }
@@ -67,17 +71,25 @@ public final class FindBlockEntity extends BlockEntity {
     }
 
     boolean near(Player player) {
-        return !isRemoved() && Container.stillValidBlockEntity(this, player);
+        return !isRemoved() && player.isAlive() && Container.stillValidBlockEntity(this, player);
     }
 
     void refill() {
-        if (level instanceof ServerLevel server && refillAt > 0 && server.getGameTime() >= refillAt) {
-            if (cache.searched()) {
-                server.scheduleTick(worldPosition, getBlockState().getBlock(), BUSY);
+        if (level instanceof ServerLevel server && refillAt > 0) {
+            if (server.getGameTime() < refillAt) {
+                // from before a map maker changed it, and in the way of the new one
+                tickIn(server, refillAt - server.getGameTime());
+            } else if (cache.searched()) {
+                tickIn(server, BUSY);
             } else {
                 set(cache.place(), refillMinutes);
             }
         }
+    }
+
+    /** There is only ever one of them; while one waits another is left out. */
+    private void tickIn(ServerLevel server, long ticks) {
+        server.scheduleTick(worldPosition, getBlockState().getBlock(), (int) Math.clamp(ticks, 1, MOST_MINUTES * 1200L));
     }
 
     private void show(boolean open) {

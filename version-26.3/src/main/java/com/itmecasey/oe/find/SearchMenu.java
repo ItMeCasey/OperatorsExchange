@@ -25,6 +25,7 @@ public final class SearchMenu extends AbstractContainerMenu {
     private final @Nullable ServerLevel level;
     private final BlockPos pos;
     private final Predicate<Player> near;
+    private final int round;
     private final DataSlot found;
     private final DataSlot total;
     private final DataSlot percent;
@@ -41,6 +42,7 @@ public final class SearchMenu extends AbstractContainerMenu {
         this.level = level;
         this.pos = pos;
         this.near = near;
+        this.round = cache == null ? 0 : cache.round();
         for (int i = 0; i < count; i++) {
             // few slots stand in the middle
             addSlot(new Slot(items, i, LEFT + (9 - Math.min(9, count)) * 9 + i % 9 * 18, TOP + i / 9 * 18) {
@@ -101,7 +103,7 @@ public final class SearchMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return near.test(player);
+        return near.test(player) && (cache == null || cache.round() == round);
     }
 
     @Override
