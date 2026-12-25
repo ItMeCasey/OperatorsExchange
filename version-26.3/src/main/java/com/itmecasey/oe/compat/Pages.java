@@ -9,6 +9,7 @@ import com.itmecasey.oe.Catalog;
 import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.RaidRules;
 import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -81,8 +82,10 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
         trade(market, out);
         sell(market, out);
         finds(server, market, out);
-        found(server, "chests", Component.translatable("recipe.oe.chests"), Catalog.CHESTS.stream().map(chest -> "extra/" + chest).toList(), out);
-        found(server, "illagers", Component.translatable("recipe.oe.illagers"), List.of("drops/illager"), out);
+        if (!RaidRules.in(server)) {
+            found(server, "chests", Component.translatable("recipe.oe.chests"), Catalog.CHESTS.stream().map(chest -> "extra/" + chest).toList(), out);
+            found(server, "illagers", Component.translatable("recipe.oe.illagers"), List.of("drops/illager"), out);
+        }
         return new Pages(out);
     }
 
@@ -136,6 +139,9 @@ public record Pages(List<Page> pages) implements CustomPacketPayload {
     private static void found(MinecraftServer server, String id, Component title, List<String> tables, List<Page> out) {
         List<ItemStack> items = new ArrayList<>();
         tables.forEach(table -> table(server, Ids.id(table), items, 0));
+        if (id.startsWith("kit/") && RaidRules.in(server)) {
+            items.removeIf(RaidRules::vanilla);
+        }
         for (int from = 0; from < items.size(); from += Kind.FINDS.outputs) {
             out.add(new Page(Ids.id(id + "/" + from / Kind.FINDS.outputs), Kind.FINDS, List.of(), items.subList(from, Math.min(items.size(), from + Kind.FINDS.outputs)).stream().toList(),
                 List.of(title)));

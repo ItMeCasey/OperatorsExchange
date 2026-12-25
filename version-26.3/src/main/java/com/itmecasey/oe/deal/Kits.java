@@ -3,6 +3,7 @@ package com.itmecasey.oe.deal;
 import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.RaidRules;
 import com.itmecasey.oe.find.Finds;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -39,7 +40,8 @@ public final class Kits {
     }
 
     public static boolean offered(MinecraftServer server, Identifier trader) {
-        return every() > 0 && (Finds.exists(server, table(trader, "kit/armory/")) || Finds.exists(server, table(trader, "kit/")));
+        // a Raid world gets nothing of vanilla's, which is all a plain kit has
+        return every() > 0 && (Finds.exists(server, table(trader, "kit/armory/")) || !RaidRules.in(server) && Finds.exists(server, table(trader, "kit/")));
     }
 
     static TradePayload.Good shown(Account account, long now) {
@@ -55,7 +57,8 @@ public final class Kits {
         Identifier armory = table(trader, "kit/armory/");
         List<ItemStack> out = new ArrayList<>();
         Finds.roll(player.level(), Finds.exists(server, armory) ? armory : table(trader, "kit/"), player.position(), player, out);
-        out.removeIf(ItemStack::isEmpty);
+        boolean raid = RaidRules.in(server);
+        out.removeIf(stack -> stack.isEmpty() || raid && RaidRules.vanilla(stack));
         Market market = MarketLoader.get(server);
         out.stream().filter(stack -> market.value(stack) != null).forEach(stack -> mark(stack, server.registryAccess()));
         return out;

@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
+import com.itmecasey.oe.RaidRules;
 import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.script.OeApi;
 import com.mojang.logging.LogUtils;
@@ -117,6 +118,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
         });
         Map<Identifier, Market.Value> values = new HashMap<>();
         files.values.values().forEach(file -> file.items().forEach((id, entry) -> values.put(id, new Market.Value(file.kind(), entry.value(), entry.rarity(), entry.full()))));
+        boolean raid = RaidRules.in(server);
         Market plain = new Market(values, List.of(), files.rules.entrySet().stream().sorted(java.util.Comparator.comparing(e -> !own.contains("market " + e.getKey()))).map(Map.Entry::getValue).findFirst().orElse(Market.EMPTY.rules()));
         List<Market.Trader> traders = new ArrayList<>();
         files.traders.entrySet().stream().sorted(Map.Entry.comparingByValue((a, b) -> Integer.compare(a.order(), b.order()))).forEach(entry -> {
@@ -126,7 +128,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             files.goods.entrySet().stream().filter(e -> e.getValue().trader().equals(id) && e.getValue().without().filter(BarelyCoreMods::isLoaded).isEmpty())
                 .flatMap(e -> e.getValue().goods().stream().filter(good -> !removed.contains(id + " " + good.id()) && (own.contains("goods " + e.getKey()) || !scripted.contains(id + " " + good.id())))).forEach(good -> {
                 ItemStack item = stack(good.item(), good.components(), good.count(), server);
-                if (item.isEmpty()) {
+                if (item.isEmpty() || raid && RaidRules.vanilla(item)) {
                     return;
                 }
                 double price = good.price().map(Integer::doubleValue).orElseGet(() -> Appraisal.value(plain, item, server.registryAccess()) * item.getCount());
@@ -143,7 +145,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
                 ItemStack item = stack(swap.item(), swap.components(), swap.count(), server);
                 Map<Item, Integer> give = new LinkedHashMap<>();
                 swap.give().forEach((what, count) -> BuiltInRegistries.ITEM.getOptional(what).ifPresent(found -> give.put(found, count)));
-                if (item.isEmpty() || give.size() < swap.give().size() || give.isEmpty()) {
+                if (item.isEmpty() || give.size() < swap.give().size() || give.isEmpty() || raid && (RaidRules.vanilla(item) || give.keySet().stream().anyMatch(what -> RaidRules.vanilla(new ItemStack(what))))) {
                     return;
                 }
                 if (!used.add(swap.id())) {

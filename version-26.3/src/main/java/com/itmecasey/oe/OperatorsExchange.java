@@ -7,6 +7,7 @@ import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.oe.compat.Pages;
 import com.itmecasey.oe.deal.DealPayload;
 import com.itmecasey.oe.deal.Orders;
+import com.itmecasey.oe.deal.RaidRadio;
 import com.itmecasey.oe.deal.TradePayload;
 import com.itmecasey.oe.deal.Trading;
 import com.itmecasey.oe.find.Searches;
@@ -45,6 +46,7 @@ public final class OperatorsExchange {
             Trading.tick(server);
         });
         BarelyCoreEvents.playerJoin(RadioRecipe::show);
+        BarelyCoreEvents.playerJoin(RaidRadio::give);
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
 

@@ -44,16 +44,20 @@ public final class Ledgers extends SavedData {
     }
 
     private static final Codec<Ledgers> CODEC = RecordCodecBuilder.create(i -> i.group(
-        Lenient.list(Entry.CODEC).fieldOf("players").forGetter(Ledgers::entries), Lenient.list(Shelf.CODEC).optionalFieldOf("shelves", List.of()).forGetter(all -> List.copyOf(all.shelves.values()))).apply(i, Ledgers::new));
+        Lenient.list(Entry.CODEC).fieldOf("players").forGetter(Ledgers::entries), Lenient.list(Shelf.CODEC).optionalFieldOf("shelves", List.of()).forGetter(all -> List.copyOf(all.shelves.values())),
+        UUIDUtil.CODEC.listOf().optionalFieldOf("radios", List.of()).forGetter(all -> List.copyOf(all.radios))).apply(i, Ledgers::new));
     public static final SavedDataType<Ledgers> TYPE = new SavedDataType<>(Ids.id("ledgers"), Ledgers::new, CODEC);
 
     private final Map<UUID, Map<Identifier, Account>> players = new HashMap<>();
     private final Map<GlobalPos, Shelf> shelves = new HashMap<>();
+    /** Who has been given a radio in a Raid world. */
+    private final Set<UUID> radios = new HashSet<>();
 
     private Ledgers() {
     }
 
-    private Ledgers(List<Entry> entries, List<Shelf> shelves) {
+    private Ledgers(List<Entry> entries, List<Shelf> shelves, List<UUID> radios) {
+        this.radios.addAll(radios);
         entries.forEach(entry -> players.put(entry.player, new HashMap<>(entry.accounts)));
         shelves.forEach(shelf -> this.shelves.put(shelf.pos, shelf));
     }
@@ -66,6 +70,15 @@ public final class Ledgers extends SavedData {
 
     public static Ledgers of(MinecraftServer server) {
         return server.getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    boolean hasRadio(UUID player) {
+        return radios.contains(player);
+    }
+
+    void gaveRadio(UUID player) {
+        radios.add(player);
+        setDirty();
     }
 
     /** Call {@link #setDirty()} after changing it. */
