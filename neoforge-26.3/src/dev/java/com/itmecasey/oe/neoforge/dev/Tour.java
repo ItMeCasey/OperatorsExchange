@@ -247,6 +247,37 @@ public final class Tour {
             Searches.put(player.level(), new ItemStack(OeContent.ITEMS.get("radio")), new Vec3(-.7, g, 25.6));
         }));
         shot(10, "loose_other");
+        then(2, () -> onServer(player -> {
+            player.level().setBlockAndUpdate(new BlockPos(-3, g, 25), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            Searches.putContainer(player.level(), "locker", "house", new BlockPos(-3, g, 25), Direction.NORTH, true);
+        }));
+        then(10, Tour::weaponUse);
+    }
+
+    /** With Operator's Armory: what the use button does with a weapon in the hand. */
+    private static void weaponUse() {
+        if (!com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("oa")) {
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        var real = minecraft.hitResult;
+        try {
+            var canUse = Class.forName("com.itmecasey.oa.client.GunHands").getDeclaredMethod("canUse", Minecraft.class);
+            canUse.setAccessible(true);
+            var loot = minecraft.level.getEntitiesOfClass(com.itmecasey.oe.find.FindEntity.class, minecraft.player.getBoundingBox().inflate(4)).getFirst();
+            BlockPos locker = new BlockPos(-3, g, 25);
+            minecraft.hitResult = new net.minecraft.world.phys.EntityHitResult(loot);
+            boolean takes = (boolean) canUse.invoke(null, minecraft);
+            minecraft.hitResult = new BlockHitResult(Vec3.atCenterOf(locker), Direction.NORTH, locker, false);
+            boolean searches = (boolean) canUse.invoke(null, minecraft);
+            minecraft.hitResult = new BlockHitResult(Vec3.atCenterOf(locker.below()), Direction.UP, locker.below(), false);
+            boolean floor = (boolean) canUse.invoke(null, minecraft);
+            System.out.println("OE-TOUR " + (takes && searches && !floor ? "good" : "FAILED") + ": with a weapon loot " + takes + ", furniture " + searches + ", floor " + floor);
+        } catch (ReflectiveOperationException e) {
+            System.out.println("OE-TOUR FAILED: " + e);
+        } finally {
+            minecraft.hitResult = real;
+        }
     }
 
     private static BlockPos findAt(List<String> kinds, int i) {

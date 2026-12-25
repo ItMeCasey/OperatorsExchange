@@ -908,6 +908,19 @@ public final class SelfTest {
         time(600);
         level.getBlockState(pos).tick(level, pos, level.getRandom());
         check("a tick from before the change does not end the refills", cache.filled() && pending(pos));
+        player.closeContainer();
+        find.set("office", 1);
+        check("a change takes the tick away", !pending(pos));
+        use(player, pos);
+        for (int i = 0; i < 20; i++) {
+            tick(player);
+        }
+        player.closeContainer();
+        boolean before = cache.found() > 0;
+        time(-100_000);
+        use(player, pos);
+        check("a time from an older world is due", before && cache.filled() && cache.found() == 0 && pending(pos));
+        time(600);
         time(600);
         player.closeContainer();
         use(player, pos);
@@ -1013,7 +1026,7 @@ public final class SelfTest {
         same("two things lie there", 2, lying.size());
         FindEntity duck = lying.stream().filter(find -> find.item().is(item("golden_duck"))).findFirst().orElseThrow();
         check("as large as they are", Math.abs(duck.getBbWidth() - .2411) < .001 && Math.abs(duck.getBbHeight() - .2491) < .001);
-        check("bullets do not stop at them", !duck.isPickable());
+        check("bullets and arrows do not stop at them", !duck.isPickable() && !duck.canBeHitByProjectile());
         check("nothing hurts them", !duck.hurtServer(level, level.damageSources().genericKill(), 1000) && duck.isAlive() && duck.getY() == 100);
         for (int slot = 0; slot < 36; slot++) {
             player.getInventory().setItem(slot, new ItemStack(Items.DIRT, 64));

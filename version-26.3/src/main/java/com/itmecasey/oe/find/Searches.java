@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Searching, and putting out what can be searched or lies around. */
@@ -46,6 +47,11 @@ public final class Searches {
         if (BarelyCoreMods.isLoaded("ot")) {
             TheaterLoot.init();
         }
+    }
+
+    /** Whether this block is furniture of a map that can be searched. Both sides know. */
+    public static boolean isFurniture(Level level, BlockPos pos) {
+        return SearchedEntity.at(level, pos) != null;
     }
 
     static Component title(String kind) {

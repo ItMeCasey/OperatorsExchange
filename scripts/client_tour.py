@@ -26,9 +26,10 @@ LOG = Path(os.environ["LOCALAPPDATA"]) / "launch-isolated" / f"{DESKTOP}.log"
 GRADLE = f'"C:\\Program Files\\Git\\usr\\bin\\bash.exe" "{(TOOLS / "gradle-slot.sh").as_posix()}" ./gradlew'
 jars = ""
 if "armory" in sys.argv:
+    armory = Path(os.environ.get("OE_ARMORY", ROOT.parent / "OperatorsArmory"))  # another checkout of it
     newest = lambda files: str(max(files, key=lambda p: p.stat().st_mtime))
     cache = Path.home() / ".gradle/caches/modules-2/files-2.1/com.itmecasey/arceffects"
-    jars = f' "-PdevJars={newest((ROOT.parent / "OperatorsArmory/neoforge-26.3/build/libs").glob("oa-*.jar"))};{newest(p for p in cache.rglob("arceffects-26.3-neoforge-*.jar") if "sources" not in p.name)}"'
+    jars = f' "-PdevJars={newest((armory / "neoforge-26.3/build/libs").glob("oa-*.jar"))};{newest(p for p in cache.rglob("arceffects-26.3-neoforge-*.jar") if "sources" not in p.name)}"'
 
 
 def launcher(*args):
@@ -54,7 +55,7 @@ try:
 finally:
     launcher("-Kill")
 for line in read().splitlines():
-    if any(key in line for key in ("OE-TOUR could", "Unable to load", "Unable to bake", "Missing model", "Missing block model", "FAILED", "error:", "Exception", "at com.itmecasey")) or "oe:" in line and "WARN" in line:
+    if any(key in line for key in ("OE-TOUR could", "OE-TOUR good", "Unable to load", "Unable to bake", "Missing model", "Missing block model", "FAILED", "error:", "Exception", "at com.itmecasey")) or "oe:" in line and "WARN" in line:
         print(line[:220])
 print("frames:", len(list((RUN / "screenshots").glob("oe_*.png"))), "exit", result)
 sys.exit(result)

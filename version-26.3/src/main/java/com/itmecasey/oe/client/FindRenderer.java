@@ -12,14 +12,16 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 /** A thing at its real size, the way it lies. */
 final class FindRenderer extends EntityRenderer<FindEntity, FindRenderer.State> {
     static final class State extends EntityRenderState {
         final ItemStackRenderState item = new ItemStackRenderState();
+        final Quaternionf turn = new Quaternionf();
+        final Quaternionf lie = new Quaternionf();
         Catalog.Rest rest;
-        float turn;
     }
 
     private final ItemModelResolver models;
@@ -39,16 +41,18 @@ final class FindRenderer extends EntityRenderer<FindEntity, FindRenderer.State> 
         super.extractRenderState(find, state, partialTicks);
         models.updateForNonLiving(state.item, find.item(), ItemDisplayContext.NONE, find);
         state.rest = FindEntity.rest(find.item());
-        state.turn = find.getYRot();
+        state.turn.rotationY((float) Math.toRadians(-find.getYRot()));
+        Vec3 lie = state.rest.rotation();
+        state.lie.rotationXYZ((float) Math.toRadians(lie.x), (float) Math.toRadians(lie.y), (float) Math.toRadians(lie.z));
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         Catalog.Rest rest = state.rest;
         pose.pushPose();
-        pose.rotate(new Quaternionf().rotationY((float) Math.toRadians(-state.turn)));
+        pose.rotate(state.turn);
         pose.translate(rest.offset().x, rest.offset().y, rest.offset().z);
-        pose.rotate(new Quaternionf().rotationXYZ((float) Math.toRadians(rest.rotation().x), (float) Math.toRadians(rest.rotation().y), (float) Math.toRadians(rest.rotation().z)));
+        pose.rotate(state.lie);
         pose.scale(rest.scale(), rest.scale(), rest.scale());
         state.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         pose.popPose();

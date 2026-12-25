@@ -1,6 +1,7 @@
 package com.itmecasey.oe.client;
 
 import com.itmecasey.barelycore.api.client.BarelyCoreClient;
+import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.oe.ModInfo;
 import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.OperatorsExchange;
@@ -20,5 +21,8 @@ public final class OeClient {
         BarelyCoreClient.screen(Searches.SEARCH::type, SearchScreen::new);
         BarelyCoreClient.screen(Searches.SETUP::type, SetupScreen::new);
         BarelyCoreClient.configScreen(ModInfo.ID);
+        if (BarelyCoreMods.isLoaded("oa")) {
+            WeaponUse.init();
+        }
     }
 }

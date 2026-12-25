@@ -9,6 +9,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -45,6 +46,9 @@ public final class FindBlockEntity extends BlockEntity {
     public void set(String place, int minutes) {
         refillMinutes = Math.clamp(minutes, 0, MOST_MINUTES);
         refillAt = 0;
+        if (level instanceof ServerLevel server) {
+            server.getBlockTicks().clearArea(new BoundingBox(worldPosition));
+        }
         cache.reset(Catalog.PLACES.contains(place) ? place : "");
         show(false);
     }
@@ -76,9 +80,10 @@ public final class FindBlockEntity extends BlockEntity {
 
     void refill() {
         if (level instanceof ServerLevel server && refillAt > 0) {
-            if (server.getGameTime() < refillAt) {
-                // from before a map maker changed it, and in the way of the new one
-                tickIn(server, refillAt - server.getGameTime());
+            long left = refillAt - server.getGameTime();
+            // more than it can ever be: it came with a map that was saved in an older world
+            if (left > 0 && left <= refillMinutes * 1200L) {
+                tickIn(server, left);
             } else if (cache.searched()) {
                 tickIn(server, BUSY);
             } else {

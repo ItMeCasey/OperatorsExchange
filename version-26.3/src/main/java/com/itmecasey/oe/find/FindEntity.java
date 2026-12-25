@@ -108,6 +108,12 @@ public final class FindEntity extends Entity {
         return level().isClientSide() && !isRemoved();
     }
 
+    /** Also not on the client, or its arrows would bounce off while the server's fly on. */
+    @Override
+    public boolean canBeHitByProjectile() {
+        return false;
+    }
+
     /** Small things would otherwise vanish a few steps away. */
     @Override
     public boolean shouldRenderAtSqrDistance(double distance) {
