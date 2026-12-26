@@ -249,7 +249,7 @@ final class TaskList extends CoreWidget implements HoverInfo {
     private static List<Component> words(Task task) {
         List<Component> out = new ArrayList<>();
         if (task.scrip() > 0) {
-            out.add(Component.translatable("gui.oe.task_scrip", TradeScreen.number(task.scrip())));
+            out.add(Component.translatable("gui.oe.task_scrip", Drak.amount(task.scrip())));
         }
         if (task.standing() > 0) {
             out.add(Component.translatable("gui.oe.task_standing", TradeScreen.number(task.standing())));

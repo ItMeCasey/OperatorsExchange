@@ -316,12 +316,12 @@ public final class TradeScreen extends CoreScreen {
             int count = take.getOrDefault(good.id(), 0);
             List<Component> more = new ArrayList<>();
             if (!swap) {
-                more.add(text("price", number(good.price())));
+                more.add(text("price", Drak.amount(good.price())));
             }
             more.add(locked ? text("level", good.level()) : good.left() > 0 ? text("left", good.left()) : text("sold_out"));
             String badge = locked ? TradeStyle.roman(good.level()) : (levelFilter == 0 && good.level() > 1 ? TradeStyle.roman(good.level()) : "");
             String stock = good.left() > 0 ? Integer.toString(good.left()) : "0";
-            out.add(new Cells.Cell("g:" + good.id(), swap ? Component.literal("\u2192") : Component.literal(TradeStyle.compact(good.price())),
+            out.add(new Cells.Cell("g:" + good.id(), swap ? Component.literal("\u2192") : Drak.compact(good.price()),
                 badge, stock, good.give(), good.item(), count, open, locked, more, by -> {
                 sellMode = false;
                 selectedGoodId = good.id();
@@ -342,9 +342,9 @@ public final class TradeScreen extends CoreScreen {
             if (offer.share() > 0) {
                 int count = sell.getOrDefault(slot.index(), 0);
                 long unit = Sale.price(slot.value(), offer.share(), sale.part(Appraisal.key(slot.stack())));
-                Component price = Component.literal(TradeStyle.compact(unit));
+                Component price = Drak.compact(unit);
                 out.add(new Cells.Cell("s:" + slot.index(), price, "", Integer.toString(slot.stack().getCount()), List.of(), slot.stack(),
-                    count, true, false, List.of(text("pays", number(unit))), by -> {
+                    count, true, false, List.of(text("pays", Drak.amount(unit))), by -> {
                     sellMode = true;
                     selectedSlot = slot.index();
                     selectedGoodId = "";
@@ -373,9 +373,9 @@ public final class TradeScreen extends CoreScreen {
         String eta = InsuranceQuote.formatMinutes(policy().returnMinutes());
         return policy().items().stream().map(one -> {
             List<Component> tooltip = !eta.isEmpty()
-                ? List.of(text("price", number(one.price())), text("insure_return", eta))
-                : List.of(text("price", number(one.price())));
-            return new Cells.Cell("c:" + one.slot(), Component.literal(TradeStyle.compact(one.price())), "", "", List.of(),
+                ? List.of(text("price", Drak.amount(one.price())), text("insure_return", eta))
+                : List.of(text("price", Drak.amount(one.price())));
+            return new Cells.Cell("c:" + one.slot(), Drak.compact(one.price()), "", "", List.of(),
                 one.stack(), cover.getOrDefault(one.slot(), 0), true, false, tooltip,
                 by -> add(cover, one.slot(), by, 1));
         }).toList();
@@ -593,8 +593,8 @@ public final class TradeScreen extends CoreScreen {
             int boxX = x + CENTER_X;
             int boxY = y + FLOOR_Y + 86;
             TradeStyle.box(canvas, boxX, boxY, CENTER_W, 54, TradeStyle.BG_DEEP, TradeStyle.BORDER_STEEL);
-            summaryRow(canvas, boxX + 6, boxY + 8, CENTER_W - 12, text("balance"), number(now.money()), TradeStyle.TEXT);
-            summaryRow(canvas, boxX + 6, boxY + 20, CENTER_W - 12, text("cost"), number(premium()), TradeStyle.AMBER);
+            summaryRow(canvas, boxX + 6, boxY + 8, CENTER_W - 12, text("balance"), Drak.amount(now.money()), TradeStyle.TEXT);
+            summaryRow(canvas, boxX + 6, boxY + 20, CENTER_W - 12, text("cost"), Drak.amount(premium()), TradeStyle.AMBER);
             if (!now.problem().isEmpty()) {
                 canvas.text(Component.translatable("problem.oe." + now.problem()), boxX + 6, boxY + 36, TradeStyle.RED);
             }
@@ -618,10 +618,10 @@ public final class TradeScreen extends CoreScreen {
         canvas.text(Component.literal(TradeStyle.fit(canvas, playerName.toUpperCase(Locale.ROOT), w - 12)), x + 6, y + 6, TradeStyle.TEXT_MUTED);
 
         // Balance readout
-        String bal = TradeStyle.compact(now.money());
-        canvas.text(Component.literal(bal), x + 6, y + 16, TradeStyle.AMBER);
-        int balW = canvas.font().width(bal);
-        canvas.text(Component.literal("SCRIP"), x + 10 + balW, y + 16, TradeStyle.TEXT_DIM);
+        Component bal = Drak.compact(now.money());
+        canvas.text(bal, x + 6, y + 16, TradeStyle.AMBER);
+        int balW = canvas.textWidth(bal);
+        canvas.text(Component.literal("DRAKS"), x + 10 + balW, y + 16, TradeStyle.TEXT_DIM);
 
         // Divider
         canvas.fill(x + 5, y + 27, x + w - 5, y + 28, TradeStyle.BORDER_DIM);
@@ -673,7 +673,7 @@ public final class TradeScreen extends CoreScreen {
                     }
                     return;
                 } else {
-                    canvas.text(number(good.price()).copy().append(" SCRIP"), x + 29, y + 17, TradeStyle.AMBER);
+                    canvas.text(Drak.amount(good.price()).append(" DRAKS"), x + 29, y + 17, TradeStyle.AMBER);
                 }
                 boolean locked = good.level() > trader.level();
                 Component status = locked ? text("level", good.level()) : (good.left() > 0 ? text("left", good.left()) : text("sold_out"));
@@ -697,7 +697,7 @@ public final class TradeScreen extends CoreScreen {
                 canvas.text(Component.literal(title), x + 29, y + 7, TradeStyle.TEXT);
                 if (offer != null && offer.share() > 0) {
                     long unit = Sale.price(slot.value(), offer.share(), sale().part(Appraisal.key(slot.stack())));
-                    canvas.text(text("pays", number(unit)), x + 29, y + 17, TradeStyle.GREEN);
+                    canvas.text(text("pays", Drak.amount(unit)), x + 29, y + 17, TradeStyle.GREEN);
                 }
                 canvas.text(Component.literal("OWN: " + slot.stack().getCount()), x + 6, y + 32, TradeStyle.TEXT_MUTED);
                 int pickedCount = sell.getOrDefault(slot.index(), 0);
@@ -717,11 +717,11 @@ public final class TradeScreen extends CoreScreen {
         boolean affordable = now.money() + net >= 0;
         boolean any = !sell.isEmpty() || !take.isEmpty();
 
-        summaryRow(canvas, x + 6, y + 7, w - 12, text("balance"), number(now.money()), TradeStyle.TEXT);
-        summaryRow(canvas, x + 6, y + 19, w - 12, text("earned"), earned > 0 ? Component.literal("+").append(number(earned)) : number(0), earned > 0 ? TradeStyle.GREEN : TradeStyle.TEXT_MUTED);
-        summaryRow(canvas, x + 6, y + 31, w - 12, text("cost"), cost > 0 ? Component.literal("-").append(number(cost)) : number(0), cost > 0 ? TradeStyle.AMBER_SOFT : TradeStyle.TEXT_MUTED);
+        summaryRow(canvas, x + 6, y + 7, w - 12, text("balance"), Drak.amount(now.money()), TradeStyle.TEXT);
+        summaryRow(canvas, x + 6, y + 19, w - 12, text("earned"), earned > 0 ? Drak.signed(earned) : Drak.amount(0), earned > 0 ? TradeStyle.GREEN : TradeStyle.TEXT_MUTED);
+        summaryRow(canvas, x + 6, y + 31, w - 12, text("cost"), cost > 0 ? Drak.signed(-cost) : Drak.amount(0), cost > 0 ? TradeStyle.AMBER_SOFT : TradeStyle.TEXT_MUTED);
         canvas.fill(x + 5, y + 43, x + w - 5, y + 44, TradeStyle.BORDER_DIM);
-        Component netLabel = Component.literal(net > 0 ? "+" : "").append(number(net));
+        Component netLabel = Drak.signed(net);
         summaryRow(canvas, x + 6, y + 48, w - 12, text("net"), netLabel, !affordable ? TradeStyle.RED : TradeStyle.AMBER);
 
         int buyItems = take.values().stream().mapToInt(Integer::intValue).sum();
@@ -735,7 +735,7 @@ public final class TradeScreen extends CoreScreen {
             canvas.text(Component.literal(p), x + 6, statusY, TradeStyle.RED);
         } else if (!affordable) {
             long deficit = -(now.money() + net);
-            canvas.text(text("short", TradeStyle.compact(deficit)), x + 6, statusY, TradeStyle.RED);
+            canvas.text(text("short", Drak.compact(deficit)), x + 6, statusY, TradeStyle.RED);
         } else if (any) {
             canvas.text(text("ready"), x + 6, statusY, TradeStyle.GREEN);
         } else {

@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "oe:font/drak.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\u0110"
+      ]
+    }
+  ]
+}

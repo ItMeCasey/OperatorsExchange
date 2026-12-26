@@ -4,12 +4,12 @@ Values come from `scripts/art/stats.py`. Chosen by Casey on 2026-12-24: money is
 
 ## Money
 
-Money is an item. It is found, carried, spent and lost like anything else. Its name is scrip.
+Money is an item. It is found, carried, spent and lost like anything else. Its name is Drak (plural Draks, symbol Đ).
 
 | Item | Worth | Stack | Weight |
 |---|---|---|---|
-| Scrip Coin | 1 | 64 | 0.005 kg |
-| Scrip Note | 10 | 64 | 0.001 kg |
+| Drak Coin | 1 | 64 | 0.005 kg |
+| Drak Note | 10 | 64 | 0.001 kg |
 | Banded Notes | 100 | 64 | 0.02 kg |
 | Bundle of Notes | 1000 | 16 | 0.2 kg |
 

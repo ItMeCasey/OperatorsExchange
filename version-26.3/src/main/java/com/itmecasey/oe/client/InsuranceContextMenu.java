@@ -108,8 +108,8 @@ final class InsuranceContextMenu {
                 Component traderName = TradeScreen.name(trader.id());
                 String eta = InsuranceQuote.formatMinutes(trader.returnMinutes());
                 Component label = !eta.isEmpty()
-                    ? Component.translatable("gui.oe.menu.insure", traderName, TradeScreen.number(price), eta)
-                    : Component.translatable("gui.oe.menu.insure_no_time", traderName, TradeScreen.number(price));
+                    ? Component.translatable("gui.oe.menu.insure", traderName, Drak.amount(price), eta)
+                    : Component.translatable("gui.oe.menu.insure_no_time", traderName, Drak.amount(price));
                 Identifier actionId = Ids.id("insure/" + trader.id().getNamespace() + "_" + trader.id().getPath());
                 String traderId = trader.id().toString();
                 Consumer<Object> onClick = ignored -> BarelyCorePayloads.sendToServer(new ContextInsurePayload(containerId, slotIndex, traderId));

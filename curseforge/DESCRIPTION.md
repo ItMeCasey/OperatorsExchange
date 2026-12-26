@@ -4,7 +4,7 @@
 
 **Loot to find, money to carry, and traders to sell to, swap with and buy gear from.**
 
-Find things worth carrying home, turn them into scrip, and get better stock from the traders the more you deal with them.
+Find things worth carrying home, turn them into Draks, and get better stock from the traders the more you deal with them.
 
 ![Loot](https://raw.githubusercontent.com/ItMeCasey/OperatorsExchange/main/branding/banners/h_loot.png)
 
@@ -27,7 +27,7 @@ Find things worth carrying home, turn them into scrip, and get better stock from
 
 ![Tasks](https://raw.githubusercontent.com/ItMeCasey/OperatorsExchange/main/branding/banners/h_tasks.png)
 
-- The traders give tasks of their own, including daily and weekly ones, with rewards in items, scrip, standing and experience.
+- The traders give tasks of their own, including daily and weekly ones, with rewards in items, Draks, standing and experience.
 - Tasks play with Operator's Armory and Operator's Theater.
 
 ![Compatibility](https://raw.githubusercontent.com/ItMeCasey/OperatorsExchange/main/branding/banners/h_compat.png)

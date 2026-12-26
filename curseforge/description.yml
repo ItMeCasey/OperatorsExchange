@@ -2,7 +2,7 @@ folder: OperatorsExchange
 name: Operator's Exchange
 wiki: https://itmecasey.com/wiki/oe/
 summary: Loot to find, money to carry, and traders to sell to, swap with and buy gear from.
-intro: Find things worth carrying home, turn them into scrip, and get better stock from the traders the more you deal with them.
+intro: Find things worth carrying home, turn them into Draks, and get better stock from the traders the more you deal with them.
 sections:
 - header: loot
   title: Loot
@@ -29,7 +29,7 @@ sections:
     - Orders arrive in a crate only you can open.'
 - header: tasks
   title: Tasks
-  text: '- The traders give tasks of their own, including daily and weekly ones, with rewards in items, scrip, standing and experience.
+  text: '- The traders give tasks of their own, including daily and weekly ones, with rewards in items, Draks, standing and experience.
 
     - Tasks play with Operator''s Armory and Operator''s Theater.'
 - header: compat

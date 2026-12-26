@@ -168,8 +168,8 @@ final class Cells extends CoreWidget implements HoverInfo {
             // Bottom price / indicator
             canvas.nextLayer();
             int textColor = cell.picked > 0 ? TradeStyle.AMBER : cell.active ? TradeStyle.TEXT : TradeStyle.TEXT_DIM;
-            String priceText = TradeStyle.fit(canvas, cell.text.getString(), cellW - 2);
-            canvas.text(Component.literal(priceText), x + (cellW - canvas.font().width(priceText)) / 2, bottom - 9, textColor);
+            int priceW = canvas.textWidth(cell.text);
+            canvas.text(cell.text, x + (cellW - priceW) / 2, bottom - 9, textColor);
 
             // Top-left picked count or loyalty badge
             if (cell.picked > 0) {

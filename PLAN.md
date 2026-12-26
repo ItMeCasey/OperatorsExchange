@@ -9,7 +9,7 @@ Loot to find, money to carry, and five traders to sell to, swap with and buy gea
 Loot, money and five traders to sell it to, swap it with and buy gear from.
 
 ## What it does
-Players find loot in the world, sell it for scrip, swap some of it for gear, and spend the scrip with five traders who get better the more they are dealt with. It is the economy of the extraction shooter pack beside Operator's Armory and Operator's Theater, and also works in a normal survival world.
+Players find loot in the world, sell it for Draks, swap some of it for gear, and spend the Draks with five traders who get better the more they are dealt with. It is the economy of the extraction shooter pack beside Operator's Armory and Operator's Theater, and also works in a normal survival world.
 
 The one thing it must do well: finding something always feels worth carrying home, and nothing can be made out of nothing.
 
@@ -17,7 +17,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 
 ## Content
 - **67 loot items** in five kinds: household, electronics, valuables, military and collection. Values, rarity, weight and places are in `LOOT.md`.
-- **Money, called scrip:** coin (1), note (10), band (100), bundle (1,000). Items that are found, carried and lost like anything else. Ten of one become one of the next by using them in the hand (a crafting grid has only nine places); one becomes ten in the grid, or in the hand while sneaking. Traders take any mix and give change.
+- **Money, called Draks (symbol Đ):** coin (1), note (10), band (100), bundle (1,000). Items that are found, carried and lost like anything else. Ten of one become one of the next by using them in the hand (a crafting grid has only nine places); one becomes ten in the grid, or in the hand while sneaking. Traders take any mix and give change.
 - **Trader Radio** block, on and off.
 - **Delivery Crate**, closed, open and empty. It comes with an order and cannot be crafted.
 - **Collector's Shelf**, 2 x 2 blocks, with a place for each of the eight collection pieces.
@@ -41,7 +41,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 
 **Selling**
 - Only from the inventory. Each trader pays a part of an item's value by kind. Every sale lowers that player's price for that item with that trader: 2% common, 4% uncommon, 8% rare, 12% epic, never below half, back up 5% every real hour.
-- Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine are paid for like rounds in a box. Casey kept these shares on 2026-12-25, knowing that gear made of mined iron brings scrip.
+- Gear brings 25% to 40% of its price, less if worn, and its price falls faster: 10% for every one sold, down to a tenth. Rounds in a gun or magazine are paid for like rounds in a box. Casey kept these shares on 2026-12-25, knowing that gear made of mined iron brings Draks.
 
 **Buying**
 - Traders always sell some goods of the game itself: food, light, tools, rails, records and rare finds, each trader their own kind at three levels. Without Operator's Armory they also sell weapons, armor and materials of the game. They never buy any of it.
@@ -52,14 +52,14 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - Each player has their own stock. It refills completely every 4 real hours.
 
 **Levels**
-- Standing with each trader grows by the scrip bought or sold there and by the value of loot swapped. Level 2 at 4,000, level 3 at 20,000. It never falls, also not on death.
+- Standing with each trader grows by the Draks bought or sold there and by the value of loot swapped. Level 2 at 4,000, level 3 at 20,000. It never falls, also not on death.
 - Each level opens more stock. Swaps with loot worth under 200 need level 1, under 600 level 2, the rest level 3.
 - The Collector answers once the player is level 2 with the Pawnbroker, or, when Theater's hideout is on, once the Signal Room is at tier 2.
 
 **Free kits**
 - Every trader who answers gives each player a free kit every 4 real hours (a setting; 0 turns kits off). It is the way back in for who lost everything. It comes in the crate like an order, and counts for no standing.
 - It is of the lowest tier and not always complete, drawn from a loot table that suits the trader. There is always a weapon in it, if only a knife. A gun in a kit is worn and has a few rounds in it. Without Operator's Armory it holds things of the game: a stone sword, bread, leather armor.
-- No trader buys or swaps what came in a kit, also not the parts of a gun that was taken apart. Melee weapons of Armory from a kit do not wear out, because mending two of them would make one without the mark. The gaps left bring a few scrip: loose rounds from a kit put into a bought magazine, and the little that an anvil adds when a kit weapon mends a bought one.
+- No trader buys or swaps what came in a kit, also not the parts of a gun that was taken apart. Melee weapons of Armory from a kit do not wear out, because mending two of them would make one without the mark. The gaps left bring a few Draks: loose rounds from a kit put into a bought magazine, and the little that an anvil adds when a kit weapon mends a bought one.
 
 **Finding loot in a normal world**
 - 1 to 3 pieces, or a little money, in the chests of villages, mineshafts, strongholds, ships, mansions, bastions, cities and so on; the better the building the rarer. Pillagers and other illagers sometimes drop some. No other monsters. A setting turns it off.
@@ -69,7 +69,7 @@ Mod id `oe`, repository `OperatorsExchange`, public, MIT. Loot is not a mod of i
 - In a Raid world of Operator's Theater nothing of vanilla's is sold or in a kit, and vanilla chests and illagers carry no loot. Until the Safehouse's telephone exists each player is given a radio once. Every other world is as without Theater.
 - A sixth trader, Lin Wen, is there only with Operator's Armory and sells the arms from east Asia (LM-95, DH-2, LM-92, their parts, magazines and rounds). Lin ran the freight office at the Varga rail depot for an import firm, stayed when the line closed, and sells what is still in bonded storage. The new ammunition also turns up in searched containers.
 - Operator's Theater's skills change prices (cheaper to buy, better paid), never so far that something bought sells for more than it cost, and its statistics are told of money earned and spent.
-- Traders have four levels. A level also takes a task (`level_needs` in the trader's data). Tasks are Exchange's own, in `scripts/tasks.json`: open ones are on the trade screen, where they are handed in; no quest mod is used. They need Armory and Theater. A task can give items, one of a choice, scrip, standing, XP and Theater skill experience, can come again after `repeat_hours`, and can ask for kills with particular weapons. Each trader also has a daily and a weekly pool (`rotation`): a player gets 2 and 1 of them, anew at the server's local midnight and each Monday. With a Theater that has insurance, the Peddler sells it for a tenth of an item's value and hands returned gear over. `/oe standing add` gives standing. In a raid what is found in containers and lying around carries Theater's found-in-raid mark.
+- Traders have four levels. A level also takes a task (`level_needs` in the trader's data). Tasks are Exchange's own, in `scripts/tasks.json`: open ones are on the trade screen, where they are handed in; no quest mod is used. They need Armory and Theater. A task can give items, one of a choice, Draks, standing, XP and Theater skill experience, can come again after `repeat_hours`, and can ask for kills with particular weapons. Each trader also has a daily and a weekly pool (`rotation`): a player gets 2 and 1 of them, anew at the server's local midnight and each Monday. With a Theater that has insurance, the Peddler sells it for a tenth of an item's value and hands returned gear over. `/oe standing add` gives standing. In a raid what is found in containers and lying around carries Theater's found-in-raid mark.
 - Used, a container opens at once, but what is in it is hidden and comes to light one after another, the rarer the slower. It goes on only while somebody has it open, more people are not faster, and what was found stays there for everybody. It can be heard. A setting scales the time, 0 is at once.
 - The contents fit the kind and the place, with Operator's Armory's gear by kind: gun parts and sometimes a worn gun in weapon crates, rounds and magazines in ammo cans, rigs and armor in supply crates. Medical cases hold military and household things until Operator's Infirmary exists. Only things come out; nothing goes in.
 - Loose loot lies on floors and tables as a model at its real size, does not move or vanish, and is taken by using it.
@@ -89,7 +89,7 @@ The full trading loop on NeoForge 26.3: all loot and money, radio, crate, tradin
 - The telephone and stock for the hideout, once Theater has it, and the stock of Operator's Infirmary (`oi`), once it exists.
 - The hideout's places for parts (workshop, garage, rail yard, construction, power station, clinic, farm) added to this mod's list of places.
 - Setting loot down in the world as 3D models, once Operator's Armory can do it. Sizes and positions for every item are ready.
-- Theater's van extract paid in scrip, and this mod's items in Theater's loot tables. Both are changes in Theater.
+- Theater's van extract paid in Draks, and this mod's items in Theater's loot tables. Both are changes in Theater.
 - Sounds, picked by Casey. 26.4 and other loaders together with Armory and Theater.
 
 ## Dependencies

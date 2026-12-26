@@ -1,11 +1,11 @@
-"""The numbers: money, what loot is worth, who pays what, how prices drift, what can be bartered and what the collection does. Values are in scrip, the money of the world: one coin is 1."""
+"""The numbers: money, what loot is worth, who pays what, how prices drift, what can be bartered and what the collection does. Values are in draks, the money of the world: one coin is 1."""
 import json
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parents[2]
 RARITY = {"common": 60, "uncommon": 26, "rare": 9, "epic": 2}  # how often each turns up beside the others
 # how rare a thing is follows from what it is worth, so that no cheap thing is rare without a reason
-MONEY = {"coin": dict(title="Scrip Coin", value=1, weight=.005, stack=64), "note": dict(title="Scrip Note", value=10, weight=.001, stack=64),
+MONEY = {"coin": dict(title="Drak Coin", value=1, weight=.005, stack=64), "note": dict(title="Drak Note", value=10, weight=.001, stack=64),
          "notes": dict(title="Banded Notes", value=100, weight=.02, stack=64), "bundle": dict(title="Bundle of Notes", value=1000, weight=.2, stack=16)}
 
 # id: title, group, rarity, value, kg, stack, where it is found
