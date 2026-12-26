@@ -2,7 +2,9 @@ package com.itmecasey.oe.client;
 
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
+import com.itmecasey.barelycore.api.layout.Dock;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.OeConfig;
@@ -302,7 +304,9 @@ public final class TradeScreen extends CoreScreen {
             () -> trader() == null ? List.of() : trader().tasks(), this::handIn));
         covers = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("insure"), this::coverCells));
         int right = x + WIDTH - LEFT - BUTTON;
-        insureView = addRenderableWidget(new TextButton(right - BUTTON - 3, y + 4, BUTTON, text(insurance ? "trade" : "insurance"), () -> {
+        // Stay left of CoreScreen's theme and close header buttons.
+        int headerRight = x + WIDTH - 3 - GlyphButton.SIZE - Dock.GAP - GlyphButton.SIZE - 4 - BUTTON;
+        insureView = addRenderableWidget(new TextButton(headerRight - BUTTON - 3, y + 4, BUTTON, text(insurance ? "trade" : "insurance"), () -> {
             insurance = !insurance;
             tasks = false;
             changed = true;
@@ -310,7 +314,7 @@ public final class TradeScreen extends CoreScreen {
         }));
         insure = addRenderableWidget(new TextButton(right, y + SUMS, BUTTON, text("insure"), () -> insure(List.copyOf(cover.keySet()))));
         collect = addRenderableWidget(new TextButton(right, y + SUMS + TextButton.HEIGHT + 3, BUTTON, text("collect"), () -> insure(List.of())));
-        view = addRenderableWidget(new TextButton(right, y + 4, BUTTON, text(tasks ? "trade" : "tasks"), () -> {
+        view = addRenderableWidget(new TextButton(headerRight, y + 4, BUTTON, text(tasks ? "trade" : "tasks"), () -> {
             tasks = !tasks;
             insurance = false;
             changed = true;
