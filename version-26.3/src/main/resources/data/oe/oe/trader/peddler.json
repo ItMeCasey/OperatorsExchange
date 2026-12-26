@@ -14,5 +14,6 @@
   "3": "peddler_8",
   "4": "peddler_12"
  },
- "insurance": 0.1
+ "insurance": 0.1,
+ "insurance_minutes": 120
 }

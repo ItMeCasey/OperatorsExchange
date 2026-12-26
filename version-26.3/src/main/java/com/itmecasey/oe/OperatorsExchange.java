@@ -5,7 +5,9 @@ import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.loot.BarelyCoreLoot;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.oe.compat.Pages;
+import com.itmecasey.oe.deal.ContextInsurePayload;
 import com.itmecasey.oe.deal.DealPayload;
+import com.itmecasey.oe.deal.InsuranceRatesPayload;
 import com.itmecasey.oe.deal.InsurePayload;
 import com.itmecasey.oe.deal.Insurance;
 import com.itmecasey.oe.deal.Orders;
@@ -58,13 +60,19 @@ public final class OperatorsExchange {
         Tasks.init();
         Insurance.init();
         BarelyCorePayloads.playToServer(InsurePayload.TYPE, InsurePayload.CODEC, (payload, player) -> Trading.insure(player, payload));
+        BarelyCorePayloads.playToServer(ContextInsurePayload.TYPE, ContextInsurePayload.CODEC, (payload, player) -> Trading.insureContext(player, payload));
+        BarelyCorePayloads.playToClient(InsuranceRatesPayload.TYPE, InsuranceRatesPayload.CODEC, (payload, player) -> InsuranceRatesPayload.receive(payload));
+        BarelyCoreEvents.playerJoin(player -> BarelyCorePayloads.sendToPlayer(player, InsuranceRatesPayload.build(player)));
         BarelyCorePayloads.playToServer(TaskPayload.TYPE, TaskPayload.CODEC, (payload, player) -> Trading.handIn(player, payload));
         BarelyCoreEvents.playerLeave(Trading::leave);
         BarelyCoreEvents.serverStopping(server -> Trading.clear());
 
         // recipe viewers: only the server knows what is traded and found
         BarelyCorePayloads.playToClient(Pages.TYPE, Pages.CODEC, (payload, player) -> Pages.receive(payload.pages()));
-        BarelyCoreEvents.datapackSync(player -> BarelyCorePayloads.sendToPlayer(player, Pages.build(player.level().getServer())));
+        BarelyCoreEvents.datapackSync(player -> {
+            BarelyCorePayloads.sendToPlayer(player, Pages.build(player.level().getServer()));
+            BarelyCorePayloads.sendToPlayer(player, InsuranceRatesPayload.build(player));
+        });
         // scripting, when ModJS or KubeJS is installed
         ModJsBridge.install();
         KubeJsBridge.install(BarelyCoreMods.gameDir());

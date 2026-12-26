@@ -23,6 +23,9 @@ public final class OeClient {
         BarelyCoreClient.configScreen(ModInfo.ID);
         if (BarelyCoreMods.isLoaded("oa")) {
             WeaponUse.init();
+            if (BarelyCoreMods.isLoaded("ot")) {
+                InsuranceContextMenu.init();
+            }
         }
     }
 }

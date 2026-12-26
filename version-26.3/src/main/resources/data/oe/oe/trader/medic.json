@@ -13,5 +13,7 @@
   "2": "medic_4",
   "3": "medic_8",
   "4": "medic_12"
- }
+ },
+ "insurance": 0.2,
+ "insurance_minutes": 35
 }

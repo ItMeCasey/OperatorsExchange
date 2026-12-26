@@ -44,7 +44,7 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     }
 
     /** {@code with} is a mod without which this trader is not there. */
-    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs, Optional<String> with, Map<String, String> levelNeeds, double insurance) {
+    record TraderFile(int order, String wants, Map<String, Double> pays, Optional<Needs> needs, Optional<String> with, Map<String, String> levelNeeds, double insurance, int insuranceMinutes) {
         static final Codec<TraderFile> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("order", 100).forGetter(TraderFile::order),
             Codec.STRING.optionalFieldOf("wants", "").forGetter(TraderFile::wants),
@@ -52,7 +52,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             Needs.CODEC.optionalFieldOf("needs").forGetter(TraderFile::needs),
             Codec.STRING.optionalFieldOf("with").forGetter(TraderFile::with),
             Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("level_needs", Map.of()).forGetter(TraderFile::levelNeeds),
-            Codec.doubleRange(0, 10).optionalFieldOf("insurance", 0.0).forGetter(TraderFile::insurance)).apply(i, TraderFile::new));
+            Codec.doubleRange(0, 10).optionalFieldOf("insurance", 0.0).forGetter(TraderFile::insurance),
+            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("insurance_minutes", 0).forGetter(TraderFile::insuranceMinutes)).apply(i, TraderFile::new));
     }
 
     /** {@code without} is a mod these goods are not for: with it there is something better. */
@@ -157,8 +158,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     }
 
     /** Goods and swaps have different ids within one trader, and are in the order of their level. {@code levelNeeds} is the task a level takes besides standing; {@code insurance}
-     * is the share of an item's value the trader takes to insure it, 0 for one who does not. */
-    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps, List<Task> tasks, double insurance) {
+     * is the share of an item's value the trader takes to insure it, 0 for one who does not; {@code insuranceMinutes} is the return delay in real minutes, 0 for Theater's default. */
+    public record Trader(Identifier id, String wants, Map<String, Double> pays, @Nullable Needs needs, Map<Integer, String> levelNeeds, List<Good> goods, List<Swap> swaps, List<Task> tasks, double insurance, int insuranceMinutes) {
         static final Comparator<Good> BY_LEVEL = Comparator.comparingInt(Good::level);
 
         public @Nullable Good good(String id) {

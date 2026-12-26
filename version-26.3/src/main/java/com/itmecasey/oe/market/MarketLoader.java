@@ -159,7 +159,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
             traders.add(new Market.Trader(id, entry.getValue().wants(), entry.getValue().pays(), entry.getValue().needs().orElse(null), levelNeeds(id, entry.getValue().levelNeeds()), goods, swaps,
                 files.tasks.values().stream().filter(file -> file.trader().equals(id) && file.with().stream().allMatch(BarelyCoreMods::isLoaded)).flatMap(file -> file.tasks().stream()).filter(task -> task.with().stream().allMatch(BarelyCoreMods::isLoaded)
                     // what asks for an item that is not there cannot be done
-                    && task.goals().stream().allMatch(goal -> goal.item().map(BuiltInRegistries.ITEM::containsKey).orElse(true))).toList(), entry.getValue().insurance()));
+                    && task.goals().stream().allMatch(goal -> goal.item().map(BuiltInRegistries.ITEM::containsKey).orElse(true))).toList(), entry.getValue().insurance(), entry.getValue().insuranceMinutes()));
         });
         return new Market(values, traders, plain.rules());
     }

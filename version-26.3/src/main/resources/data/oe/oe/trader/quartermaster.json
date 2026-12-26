@@ -13,5 +13,7 @@
   "2": "quartermaster_4",
   "3": "quartermaster_8",
   "4": "quartermaster_12"
- }
+ },
+ "insurance": 0.14,
+ "insurance_minutes": 75
 }

@@ -19,6 +19,7 @@ import com.itmecasey.oe.deal.TradePayload.Slot;
 import com.itmecasey.oe.deal.TradePayload.Trader;
 import com.itmecasey.oe.market.Appraisal;
 import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.InsuranceQuote;
 import com.itmecasey.oe.trade.Sale;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -267,8 +268,14 @@ public final class TradeScreen extends CoreScreen {
     }
 
     private List<Cells.Cell> coverCells() {
-        return policy().items().stream().map(one -> new Cells.Cell(number(one.price()), List.of(), one.stack(), cover.getOrDefault(one.slot(), 0), true, List.of(text("price", number(one.price()))),
-            by -> add(cover, one.slot(), by, 1))).toList();
+        String eta = InsuranceQuote.formatMinutes(policy().returnMinutes());
+        return policy().items().stream().map(one -> {
+            List<Component> tooltip = !eta.isEmpty()
+                ? List.of(text("price", number(one.price())), text("insure_return", eta))
+                : List.of(text("price", number(one.price())));
+            return new Cells.Cell(number(one.price()), List.of(), one.stack(), cover.getOrDefault(one.slot(), 0), true, tooltip,
+                by -> add(cover, one.slot(), by, 1));
+        }).toList();
     }
 
     private void insure(List<Integer> slots) {
@@ -359,6 +366,11 @@ public final class TradeScreen extends CoreScreen {
         }
         if (insurance) {
             canvas.text(text("insure"), x + GOODS + 1, y + TOP - 10, muted);
+            String formatted = InsuranceQuote.formatMinutes(policy().returnMinutes());
+            if (!formatted.isEmpty()) {
+                Component eta = text("insure_return", formatted);
+                canvas.text(eta, x + GOODS + GRID - canvas.textWidth(eta), y + TOP - 10, muted);
+            }
             line(canvas, "money", number(now.money()), x + GOODS, y + SUMS, canvas.color(Color.TEXT));
             line(canvas, "cost", number(premium()), x + GOODS, y + SUMS + LINE, canvas.color(Color.TEXT));
             if (!policy().returned().isEmpty()) {

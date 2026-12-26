@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.market.Appraisal;
 import com.itmecasey.oe.market.Market;
+import com.itmecasey.oe.trade.InsuranceQuote;
 import com.mojang.logging.LogUtils;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -20,10 +21,12 @@ public final class Insurance {
     private static final Logger LOG = LogUtils.getLogger();
     private static @Nullable Method insurable;
     private static @Nullable Method insure;
+    private static @Nullable Method insureTimed;
     private static @Nullable Method ready;
     private static @Nullable Method take;
     private static @Nullable Method worn;
     private static @Nullable Method insureWorn;
+    private static @Nullable Method insureWornTimed;
     /** A worn rig or backpack is no inventory slot: it is this much more than its place in Theater's list of them. */
     static final int WORN = 1000;
 
@@ -34,8 +37,9 @@ public final class Insurance {
         if (!BarelyCoreMods.isLoaded("ot")) {
             return;
         }
+        Class<?> theater;
         try {
-            Class<?> theater = Class.forName("com.itmecasey.ot.api.Insurance");
+            theater = Class.forName("com.itmecasey.ot.api.Insurance");
             insurable = theater.getMethod("insurable", ItemStack.class);
             insure = theater.getMethod("insure", ServerPlayer.class, ItemStack.class);
             ready = theater.getMethod("ready", ServerPlayer.class);
@@ -48,13 +52,59 @@ public final class Insurance {
             return;
         }
         try {
-            Class<?> theater = Class.forName("com.itmecasey.ot.api.Insurance");
+            insureTimed = theater.getMethod("insure", ServerPlayer.class, ItemStack.class, int.class);
+        } catch (ReflectiveOperationException e) {
+            insureTimed = null;
+        }
+        try {
             worn = theater.getMethod("worn", ServerPlayer.class);
             insureWorn = theater.getMethod("insureWorn", ServerPlayer.class, int.class);
         } catch (ReflectiveOperationException e) {
             worn = null;
             LOG.info("This version of Operator's Theater cannot insure a worn rig or backpack");
+            return;
         }
+        try {
+            insureWornTimed = theater.getMethod("insureWorn", ServerPlayer.class, int.class, int.class);
+        } catch (ReflectiveOperationException e) {
+            insureWornTimed = null;
+        }
+    }
+
+    public static boolean available() {
+        return insurable != null;
+    }
+
+    static boolean isInsurable(ItemStack stack) {
+        if (insurable == null || stack.isEmpty()) {
+            return false;
+        }
+        try {
+            return (boolean) insurable.invoke(null, stack);
+        } catch (ReflectiveOperationException e) {
+            LOG.error("Operator's Theater did not answer whether an item is insurable", e);
+            return false;
+        }
+    }
+
+    static List<ItemStack> worn(ServerPlayer player) {
+        if (worn == null) {
+            return List.of();
+        }
+        try {
+            return ((List<?>) worn.invoke(null, player)).stream().map(one -> ((ItemStack) one).copy()).toList();
+        } catch (ReflectiveOperationException e) {
+            LOG.error("Operator's Theater did not list worn gear", e);
+            return List.of();
+        }
+    }
+
+    static int quote(ServerPlayer player, Market market, Market.Trader trader, ItemStack stack) {
+        if (!OeConfig.insurance.get() || trader.insurance() <= 0 || stack.isEmpty() || Kits.marked(stack) || !isInsurable(stack)) {
+            return 0;
+        }
+        double value = Appraisal.value(market, stack, player.level().getServer().registryAccess()) * OeConfig.buyPrices();
+        return InsuranceQuote.price(value, trader.insurance(), OeConfig.insurancePriceFactor.get());
     }
 
     static TradePayload.Policy view(ServerPlayer player, Market market, Market.Trader trader) {
@@ -67,7 +117,7 @@ public final class Insurance {
             List<ItemStack> returned = ((List<?>) ready.invoke(null, player)).stream().map(one -> ((ItemStack) one).copy()).toList();
             // switched off, what has already come back is still handed over
             if (!OeConfig.insurance.get()) {
-                return new TradePayload.Policy(!returned.isEmpty(), List.of(), returned);
+                return new TradePayload.Policy(!returned.isEmpty(), trader.insuranceMinutes(), List.of(), returned);
             }
             for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
                 offer(items, player, market, trader, slot, inventory.getItem(slot));
@@ -78,7 +128,7 @@ public final class Insurance {
                     offer(items, player, market, trader, WORN + i, (ItemStack) pieces.get(i));
                 }
             }
-            return new TradePayload.Policy(true, items, returned);
+            return new TradePayload.Policy(true, trader.insuranceMinutes(), items, returned);
         } catch (ReflectiveOperationException e) {
             LOG.error("Operator's Theater did not answer about insurance", e);
             return TradePayload.Policy.NONE;
@@ -87,20 +137,47 @@ public final class Insurance {
 
     private static void offer(List<TradePayload.Cover> items, ServerPlayer player, Market market, Market.Trader trader, int slot, ItemStack stack) throws ReflectiveOperationException {
         double value = stack.isEmpty() || Kits.marked(stack) ? 0 : Appraisal.value(market, stack, player.level().getServer().registryAccess()) * OeConfig.buyPrices();
-        if (value > 0 && insurable != null && (boolean) insurable.invoke(null, stack)) {
-            items.add(new TradePayload.Cover(slot, stack.copy(), (int) Math.max(1, Math.round(value * trader.insurance() * OeConfig.insurancePriceFactor.get()))));
+        if (InsuranceQuote.canOffer(stack.isEmpty(), Kits.marked(stack), insurable != null && (boolean) insurable.invoke(null, stack), value, trader.insurance())) {
+            int price = InsuranceQuote.price(value, trader.insurance(), OeConfig.insurancePriceFactor.get());
+            if (price > 0) {
+                items.add(new TradePayload.Cover(slot, stack.copy(), price));
+            }
         }
     }
 
-    /** Insures what is in an inventory slot, or the worn piece at {@link #WORN} and on. */
+    /** Insures what is in an inventory slot, or the worn piece at {@link #WORN} and on, using Theater's default delay. */
     static boolean insure(ServerPlayer player, int slot) {
+        return insure(player, slot, 0);
+    }
+
+    /** Insures what is in an inventory slot, or the worn piece at {@link #WORN} and on, with a per-policy return delay when Theater supports it. */
+    static boolean insure(ServerPlayer player, int slot, int minutes) {
+        if (slot >= WORN) {
+            return insureWornPiece(player, slot - WORN, minutes);
+        }
+        return insureStack(player, player.getInventory().getItem(slot), minutes);
+    }
+
+    static boolean insureStack(ServerPlayer player, ItemStack stack, int minutes) {
         try {
-            if (slot >= WORN) {
-                return insureWorn != null && (boolean) insureWorn.invoke(null, player, slot - WORN);
+            if (minutes > 0 && insureTimed != null) {
+                return (boolean) insureTimed.invoke(null, player, stack, minutes);
             }
-            return insure != null && (boolean) insure.invoke(null, player, player.getInventory().getItem(slot));
+            return insure != null && (boolean) insure.invoke(null, player, stack);
         } catch (ReflectiveOperationException e) {
             LOG.error("Operator's Theater did not insure an item", e);
+            return false;
+        }
+    }
+
+    static boolean insureWornPiece(ServerPlayer player, int index, int minutes) {
+        try {
+            if (minutes > 0 && insureWornTimed != null) {
+                return (boolean) insureWornTimed.invoke(null, player, index, minutes);
+            }
+            return insureWorn != null && (boolean) insureWorn.invoke(null, player, index);
+        } catch (ReflectiveOperationException e) {
+            LOG.error("Operator's Theater did not insure a worn item", e);
             return false;
         }
     }

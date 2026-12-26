@@ -10,6 +10,7 @@ import com.itmecasey.oe.script.ScriptEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.itmecasey.oe.trade.Account;
 import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.InsuranceQuote;
 import com.itmecasey.oe.trade.Money;
 import com.itmecasey.oe.trade.Sale;
 import com.itmecasey.oe.trade.ShelfStep;
@@ -28,6 +29,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -40,6 +42,8 @@ public final class Trading {
     private static final int MOST_ANSWERS = 20;
     private static final double REACH = 8;
     private static final long HOUR = 3_600_000;
+    private static final String GEAR_OWN = "com.itmecasey.oa.bench.GearMenu$Own";
+    private static final int SECURE_PLACE = 2;
 
     /** {@code time} is the clock the prices on the screen were counted with; a deal is counted with the same. */
     private static final class Session {
@@ -310,6 +314,7 @@ public final class Trading {
         int reached = Levels.of(server, account, player.getUUID(), trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {
             ScriptEvents.fire("level_up", player.getGameProfile().name(), task.trader(), "", 0, reached);
+            BarelyCorePayloads.sendToPlayer(player, InsuranceRatesPayload.build(player));
         }
         send(player, session, TradePayload.State.UPDATE, problem);
     }
@@ -438,6 +443,7 @@ public final class Trading {
         int reached = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {
             ScriptEvents.fire("level_up", buyer, deal.trader(), "", 0, reached);
+            BarelyCorePayloads.sendToPlayer(player, InsuranceRatesPayload.build(player));
         }
         return "";
     }
@@ -499,7 +505,7 @@ public final class Trading {
                 } else {
                     long paid = 0;
                     for (int slot : wanted.slots().stream().distinct().toList()) {
-                        if (Insurance.insure(player, slot)) {
+                        if (Insurance.insure(player, slot, trader.insuranceMinutes())) {
                             paid += prices.get(slot);
                         }
                     }
@@ -509,6 +515,100 @@ public final class Trading {
             }
         }
         send(player, session, TradePayload.State.UPDATE, problem);
+    }
+
+    /** Insures one slot from Operator's Armory's GearMenu with a chosen trader, outside a raid. */
+    public static void insureContext(ServerPlayer player, ContextInsurePayload wanted) {
+        if (!Insurance.available() || !OeConfig.insurance.get() || !player.isAlive() || player.isSpectator()) {
+            return;
+        }
+        if (Zones.inRaid(player.getUUID())) {
+            player.sendSystemMessage(Component.translatable("message.oe.insure_in_raid"), true);
+            return;
+        }
+        if (player.containerMenu == null || player.containerMenu.containerId != wanted.containerId()) {
+            return;
+        }
+        if (wanted.slotIndex() < 0 || wanted.slotIndex() >= player.containerMenu.slots.size()) {
+            return;
+        }
+        MinecraftServer server = player.level().getServer();
+        Market market = MarketLoader.get(server);
+        Identifier name = Identifier.tryParse(wanted.trader());
+        Market.Trader trader = name == null ? null : market.trader(name);
+        if (trader == null || trader.insurance() <= 0 || !answers(Ledgers.of(server), market, player.getUUID(), trader)) {
+            return;
+        }
+        Slot slot = player.containerMenu.getSlot(wanted.slotIndex());
+        boolean gearOwn = slot.getClass().getName().equals(GEAR_OWN);
+        if (!(slot.container instanceof Inventory) && !gearOwn) {
+            return;
+        }
+        int carrying = gearOwn ? carrying(slot) : -1;
+        if (carrying == SECURE_PLACE) {
+            return;
+        }
+        Inventory inventory = player.getInventory();
+        Component traderName = Component.translatable("trader." + trader.id().getNamespace() + "." + trader.id().getPath());
+        if (carrying >= 0) {
+            List<ItemStack> worn = Insurance.worn(player);
+            if (carrying >= worn.size()) {
+                return;
+            }
+            ItemStack piece = worn.get(carrying);
+            int cost = Insurance.quote(player, market, trader, piece);
+            if (cost <= 0) {
+                return;
+            }
+            int[] purse = purse(inventory);
+            if (Money.total(purse) < cost) {
+                player.sendSystemMessage(Component.translatable("message.oe.insure_short", cost), true);
+                return;
+            }
+            if (Insurance.insureWornPiece(player, carrying, trader.insuranceMinutes())) {
+                settle(inventory, purse(inventory), -cost);
+                TheaterSkills.addStat(player.getUUID(), "money.spent", cost);
+                player.containerMenu.broadcastChanges();
+                sendInsuredMessage(player, traderName, cost, trader.insuranceMinutes());
+            }
+            return;
+        }
+        ItemStack stack = slot.getItem();
+        int cost = Insurance.quote(player, market, trader, stack);
+        if (cost <= 0) {
+            return;
+        }
+        int[] purse = purse(inventory);
+        if (Money.total(purse) < cost) {
+            player.sendSystemMessage(Component.translatable("message.oe.insure_short", cost), true);
+            return;
+        }
+        ItemStack marked = stack.copy();
+        if (Insurance.insureStack(player, marked, trader.insuranceMinutes())) {
+            slot.set(marked);
+            slot.setChanged();
+            settle(inventory, purse(inventory), -cost);
+            TheaterSkills.addStat(player.getUUID(), "money.spent", cost);
+            player.containerMenu.broadcastChanges();
+            sendInsuredMessage(player, traderName, cost, trader.insuranceMinutes());
+        }
+    }
+
+    private static void sendInsuredMessage(ServerPlayer player, Component traderName, int cost, int minutes) {
+        String eta = InsuranceQuote.formatMinutes(minutes);
+        if (!eta.isEmpty()) {
+            player.sendSystemMessage(Component.translatable("message.oe.insured", traderName, cost, eta), true);
+        } else {
+            player.sendSystemMessage(Component.translatable("message.oe.insured_no_time", traderName, cost), true);
+        }
+    }
+
+    private static int carrying(Slot slot) {
+        try {
+            return (int) slot.getClass().getMethod("carrying").invoke(slot);
+        } catch (ReflectiveOperationException e) {
+            return -1;
+        }
     }
 
     private static String id(ItemStack stack) {

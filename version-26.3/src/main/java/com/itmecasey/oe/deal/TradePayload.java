@@ -58,11 +58,11 @@ public record TradePayload(State state, int revision, String problem, long money
             ByteBufCodecs.VAR_INT, Cover::price, Cover::new);
     }
 
-    /** A trader's insurance: what can be insured, and insured gear that has come back and is waiting. */
-    public record Policy(boolean sold, List<Cover> items, List<ItemStack> returned) {
-        public static final Policy NONE = new Policy(false, List.of(), List.of());
-        static final StreamCodec<RegistryFriendlyByteBuf, Policy> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Policy::sold, Cover.CODEC.apply(ByteBufCodecs.list()), Policy::items,
-            ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Policy::returned, Policy::new);
+    /** A trader's insurance: return delay in minutes (0 = Theater default), what can be insured, and insured gear that has come back and is waiting. */
+    public record Policy(boolean sold, int returnMinutes, List<Cover> items, List<ItemStack> returned) {
+        public static final Policy NONE = new Policy(false, 0, List.of(), List.of());
+        static final StreamCodec<RegistryFriendlyByteBuf, Policy> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Policy::sold, ByteBufCodecs.VAR_INT, Policy::returnMinutes,
+            Cover.CODEC.apply(ByteBufCodecs.list()), Policy::items, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Policy::returned, Policy::new);
     }
 
     /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */
