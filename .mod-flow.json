@@ -1,5 +1,5 @@
 {
-  "stage": "curseforge",
+  "stage": "ci",
   "id": "oe",
   "name": "Operator's Exchange",
   "repo": "ItMeCasey/OperatorsExchange",
