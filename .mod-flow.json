@@ -1,5 +1,5 @@
 {
-  "stage": "tested",
+  "stage": "played",
   "id": "oe",
   "name": "Operator's Exchange",
   "repo": "ItMeCasey/OperatorsExchange",
@@ -8,5 +8,9 @@
   "module": "neoforge-26.3",
   "core": true,
   "tested_commit": "fcfd8b65a6c693b09ce47a370f5126e7b6f012ad",
-  "smoked_commit": "fcfd8b65a6c693b09ce47a370f5126e7b6f012ad"
+  "smoked_commit": "fcfd8b65a6c693b09ce47a370f5126e7b6f012ad",
+  "played": {
+    "date": "2026-12-26",
+    "quote": "I've already played them"
+  }
 }
