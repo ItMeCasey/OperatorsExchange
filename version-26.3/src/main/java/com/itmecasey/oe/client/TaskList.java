@@ -3,10 +3,8 @@ package com.itmecasey.oe.client;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.CoreWidget;
 import com.itmecasey.barelycore.api.client.MouseKey;
-import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Scroller;
-import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.TradePayload.Goal;
 import com.itmecasey.oe.deal.TradePayload.LockedTask;
 import com.itmecasey.oe.deal.TradePayload.Task;
@@ -143,30 +141,31 @@ final class TaskList extends CoreWidget implements HoverInfo {
 
     @Override
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
-        Panels.field(canvas, getX(), getY(), width, height);
+        TradeStyle.box(canvas, getX(), getY(), width, height, TradeStyle.BG_DEEP, TradeStyle.BORDER_STEEL);
         At hovered = at(mouseX, mouseY);
         List<Task> openList = tasks.get();
         List<LockedTask> lockedList = locked.get();
         canvas.enableScissor(getX() + 1, getY() + 1, barLeft(), getY() + height - 1);
         if (openList.isEmpty() && lockedList.isEmpty()) {
-            canvas.text(Component.translatable("gui.oe.no_tasks"), getX() + 5, getY() + 5, canvas.color(Color.TEXT_MUTED));
+            canvas.text(Component.translatable("gui.oe.no_tasks"), getX() + 6, getY() + 6, TradeStyle.TEXT_MUTED);
         }
         int top = getY() + 1 - scroller.value();
         for (Task task : openList) {
-            int x = getX() + 5;
-            canvas.text(task.rotation().isEmpty() ? Component.literal(task.title()) : Component.translatable("gui.oe.task." + task.rotation(), task.title()), x, top + 5, canvas.color(Color.ACCENT));
+            int x = getX() + 6;
+            canvas.text(task.rotation().isEmpty() ? Component.literal(task.title()) : Component.translatable("gui.oe.task." + task.rotation(), task.title()), x, top + 5, TradeStyle.AMBER);
             if (ready(task)) {
-                int left = barLeft() - BUTTON - 3;
-                Panels.button(canvas, left, top + 2, BUTTON, HEAD, true, hovered != null && hovered.task == task && onButton(hovered, mouseX, mouseY));
+                int left = barLeft() - BUTTON - 4;
+                boolean btnHover = hovered != null && hovered.task == task && onButton(hovered, mouseX, mouseY);
+                TradeStyle.box(canvas, left, top + 2, BUTTON, HEAD, btnHover ? TradeStyle.AMBER_SOFT : TradeStyle.AMBER_BG, TradeStyle.AMBER);
                 Component label = Component.translatable("gui.oe.hand_in");
-                canvas.text(label, left + (BUTTON - canvas.textWidth(label)) / 2, top + 5, canvas.color(Color.TEXT));
+                canvas.text(label, left + (BUTTON - canvas.textWidth(label)) / 2, top + 5, btnHover ? TradeStyle.BG_DEEP : TradeStyle.TEXT);
             }
             int y = top + HEAD + 3;
             for (Goal goal : task.goals()) {
                 boolean done = goal.have() >= goal.need();
                 Component count = Component.literal(goal.have() + "/" + goal.need());
-                canvas.text(goal.label(), x + 4, y, canvas.color(done ? Color.TEXT_MUTED : Color.TEXT));
-                canvas.text(count, barLeft() - 5 - canvas.textWidth(count), y, canvas.color(done ? Color.ACCENT : Color.TEXT_MUTED));
+                canvas.text(goal.label(), x + 4, y, done ? TradeStyle.TEXT_MUTED : TradeStyle.TEXT);
+                canvas.text(count, barLeft() - 5 - canvas.textWidth(count), y, done ? TradeStyle.GREEN : TradeStyle.TEXT_MUTED);
                 y += LINE;
             }
             if (!task.rewards().isEmpty()) {
@@ -179,11 +178,11 @@ final class TaskList extends CoreWidget implements HoverInfo {
                 y += REWARDS;
             }
             if (!task.choice().isEmpty()) {
-                canvas.text(Component.translatable("gui.oe.task_choose"), x + 4, y + 4, canvas.color(Color.TEXT_MUTED));
+                canvas.text(Component.translatable("gui.oe.task_choose"), x + 4, y + 4, TradeStyle.TEXT_MUTED);
                 for (int i = 0; i < task.choice().size(); i++) {
                     int itemX = x + 4 + CHOOSE + i * (ITEM + 4);
                     if (Integer.valueOf(i).equals(picked.get(task.id()))) {
-                        canvas.outline(itemX - 1, y - 1, ITEM + 2, ITEM + 2, canvas.color(Color.ACCENT));
+                        canvas.outline(itemX - 1, y - 1, ITEM + 2, ITEM + 2, TradeStyle.AMBER);
                     }
                     canvas.item(task.choice().get(i), itemX, y);
                     canvas.itemDecorations(task.choice().get(i), itemX, y);
@@ -192,24 +191,23 @@ final class TaskList extends CoreWidget implements HoverInfo {
             }
             int textX = x + 4;
             for (Component reward : words(task)) {
-                canvas.text(reward, textX, y, canvas.color(Color.TEXT_MUTED));
+                canvas.text(reward, textX, y, TradeStyle.TEXT_MUTED);
                 textX += canvas.textWidth(reward) + 10;
             }
             top += height(task);
-            canvas.fill(getX() + 4, top - 2, barLeft() - 4, top - 1, canvas.color(Color.TRACK));
+            canvas.fill(getX() + 4, top - 2, barLeft() - 4, top - 1, TradeStyle.BORDER_DIM);
         }
         if (!lockedList.isEmpty()) {
-            int x = getX() + 5;
-            canvas.text(Component.translatable("gui.oe.tasks_locked", lockedList.size()), x, top + 4, canvas.color(Color.TEXT_MUTED));
+            int x = getX() + 6;
+            canvas.text(Component.translatable("gui.oe.tasks_locked", lockedList.size()), x, top + 4, TradeStyle.TEXT_MUTED);
             top += LOCKED_HEAD;
             for (LockedTask task : lockedList) {
                 // Small lock marker in muted charcoal/amber matching the trading theme.
-                canvas.fill(x, top + 5, x + 5, top + 9, canvas.color(Color.TEXT_MUTED));
-                canvas.outline(x + 1, top + 2, 3, 4, canvas.color(Color.TEXT_MUTED));
-                canvas.text(Component.literal(task.title()), x + 9, top + 2, canvas.color(Color.TEXT_MUTED));
-                canvas.text(requirementLine(task), x + 9, top + 11, canvas.color(Color.ACCENT) & 0x00FFFFFF | 0xB0000000);
+                TradeStyle.lock(canvas, x, top + 4, TradeStyle.TEXT_MUTED);
+                canvas.text(Component.literal(task.title()), x + 10, top + 2, TradeStyle.TEXT_MUTED);
+                canvas.text(requirementLine(task), x + 10, top + 11, TradeStyle.AMBER_SOFT);
                 top += LOCKED_ROW;
-                canvas.fill(getX() + 4, top - 1, barLeft() - 4, top, canvas.color(Color.TRACK));
+                canvas.fill(getX() + 4, top - 1, barLeft() - 4, top, TradeStyle.BORDER_DIM);
             }
         }
         canvas.disableScissor();
