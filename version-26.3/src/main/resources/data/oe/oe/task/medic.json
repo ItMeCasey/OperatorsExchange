@@ -1,0 +1,460 @@
+{
+ "trader": "oe:medic",
+ "with": [
+  "oi"
+ ],
+ "tasks": [
+  {
+   "id": "medic_1",
+   "title": "Clean Dressings",
+   "text": "The clinic shelves are bare. Bring me toothpaste and paper towels so I can keep a room sanitary.",
+   "after": [],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:toothpaste",
+     "count": 3
+    },
+    {
+     "type": "hand",
+     "item": "oe:toilet_paper",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:bandage",
+     "count": 4
+    },
+    {
+     "item": "oi:water_bottle",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400,
+   "skills": {
+    "pharmacy": 40
+   },
+   "scrip": 300
+  },
+  {
+   "id": "medic_2",
+   "title": "Cold Chain",
+   "text": "My monitors eat batteries faster than I can salvage them. Bring a handful.",
+   "after": [
+    "medic_1"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:batteries",
+     "count": 6
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    },
+    {
+     "item": "oi:salve",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400,
+   "skills": {
+    "pharmacy": 40
+   },
+   "scrip": 350
+  },
+  {
+   "id": "medic_3",
+   "title": "Field Triage",
+   "text": "Old Town has an abandoned dressing station. Go in and come back alive.",
+   "after": [
+    "medic_1"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:splint",
+     "count": 2
+    },
+    {
+     "item": "oi:canned_stew",
+     "count": 2
+    }
+   ],
+   "xp": 40,
+   "standing": 400,
+   "skills": {
+    "endurance": 40
+   },
+   "scrip": 450,
+   "with": [
+    "ot"
+   ]
+  },
+  {
+   "id": "medic_4",
+   "title": "Clinic Regular",
+   "text": "Bring me sealed bandages and painkillers. I will open the locked cabinet for you.",
+   "after": [
+    "medic_2",
+    "medic_3"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:bandage",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:pressure_bandage",
+     "count": 3
+    },
+    {
+     "item": "oi:strong_painkillers",
+     "count": 2
+    }
+   ],
+   "choice": [
+    {
+     "item": "oi:splint_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:clotting_gauze",
+     "count": 2
+    }
+   ],
+   "xp": 50,
+   "standing": 800,
+   "skills": {
+    "pharmacy": 60
+   },
+   "scrip": 800
+  },
+  {
+   "id": "medic_5",
+   "title": "Old Notes",
+   "text": "My dosing charts were filmed before the evacuation. Check the caches for canisters.",
+   "after": [
+    "medic_4"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:film_canister",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:clotting_gauze",
+     "count": 3
+    },
+    {
+     "item": "oi:sports_drink",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500,
+   "skills": {
+    "pharmacy": 90
+   },
+   "scrip": 1400
+  },
+  {
+   "id": "medic_6",
+   "title": "Harbor Quarantine",
+   "text": "The wardens sealed off the clinic dock. Walk through and make sure I can still get crates out.",
+   "after": [
+    "medic_5"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "harbor",
+     "group": "wardens",
+     "kills": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:pressure_bandage",
+     "count": 4
+    },
+    {
+     "item": "oi:energy_drink",
+     "count": 3
+    }
+   ],
+   "xp": 100,
+   "standing": 1500,
+   "skills": {
+    "endurance": 90
+   },
+   "scrip": 1800,
+   "with": [
+    "ot"
+   ]
+  },
+  {
+   "id": "medic_7",
+   "title": "Diagnostic Drive",
+   "text": "I need an intact hard drive for my old blood-panel software. Do not drop it.",
+   "after": [
+    "medic_5"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:hard_drive",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:memory_module",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:splint_kit",
+     "count": 2
+    },
+    {
+     "item": "oi:field_ration",
+     "count": 2
+    }
+   ],
+   "xp": 100,
+   "standing": 1500,
+   "skills": {
+    "pharmacy": 90
+   },
+   "scrip": 2000
+  },
+  {
+   "id": "medic_8",
+   "title": "Surgical Clearance",
+   "text": "Show me you can keep a patient breathing long enough to reach the table. Then the surgery kits are yours.",
+   "after": [
+    "medic_6",
+    "medic_7"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:pressure_bandage",
+     "count": 4
+    },
+    {
+     "type": "hand",
+     "item": "oi:clotting_gauze",
+     "count": 3
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    }
+   ],
+   "choice": [
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:antidote_pen",
+     "count": 2
+    }
+   ],
+   "xp": 120,
+   "standing": 3500,
+   "skills": {
+    "pharmacy": 120
+   },
+   "scrip": 3500
+  },
+  {
+   "id": "medic_9",
+   "title": "Dam Clinic",
+   "text": "Varga kept my last batch of injectors in the dam infirmary. Recover my key cards.",
+   "after": [
+    "medic_8"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oe:key_card",
+     "count": 2
+    },
+    {
+     "type": "hand",
+     "item": "oe:encrypted_drive",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:morphine_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:focus_pen",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000,
+   "skills": {
+    "pharmacy": 180
+   },
+   "scrip": 4500
+  },
+  {
+   "id": "medic_10",
+   "title": "Night Shift",
+   "text": "The metro clinic is quietest after dark. Go in, walk out.",
+   "after": [
+    "medic_9"
+   ],
+   "goals": [
+    {
+     "type": "extract",
+     "count": 2,
+     "map": "metro",
+     "night": true
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "item": "oi:antidote_pen",
+     "count": 2
+    }
+   ],
+   "xp": 250,
+   "standing": 4000,
+   "skills": {
+    "endurance": 180
+   },
+   "scrip": 5500,
+   "with": [
+    "ot"
+   ]
+  },
+  {
+   "id": "medic_11",
+   "title": "Sterile Reserve",
+   "text": "A full surgical case and rations for a week. Help me stock the emergency shelf.",
+   "after": [
+    "medic_9"
+   ],
+   "goals": [
+    {
+     "type": "hand",
+     "item": "oi:surgery_kit",
+     "count": 1
+    },
+    {
+     "type": "hand",
+     "item": "oi:field_ration",
+     "count": 4
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 1
+    },
+    {
+     "item": "oi:clotting_pen",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "standing": 4000,
+   "skills": {
+    "pharmacy": 180
+   },
+   "scrip": 6000
+  },
+  {
+   "id": "medic_12",
+   "title": "Former Chief",
+   "text": "Varga owes me two lifetimes of supplies. Settle the ledger at the dam.",
+   "after": [
+    "medic_10",
+    "medic_11"
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "entity": "ot:varga",
+     "count": 1
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:adrenaline_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:clotting_pen",
+     "count": 2
+    },
+    {
+     "item": "oi:recovery_pen",
+     "count": 2
+    }
+   ],
+   "choice": [
+    {
+     "item": "oi:surgery_kit",
+     "count": 2
+    },
+    {
+     "item": "oi:recovery_pen",
+     "count": 3
+    }
+   ],
+   "xp": 250,
+   "standing": 8000,
+   "skills": {
+    "pharmacy": 240
+   },
+   "scrip": 10000,
+   "with": [
+    "ot"
+   ]
+  }
+ ]
+}

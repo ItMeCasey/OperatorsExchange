@@ -1,0 +1,490 @@
+{
+ "trader": "oe:medic",
+ "goods": [
+  {
+   "id": "bandage",
+   "item": "oi:bandage",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 50
+  },
+  {
+   "id": "salve",
+   "item": "oi:salve",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 60
+  },
+  {
+   "id": "painkillers",
+   "item": "oi:painkillers",
+   "level": 1,
+   "stock": 4,
+   "price": 75
+  },
+  {
+   "id": "splint",
+   "item": "oi:splint",
+   "level": 1,
+   "stock": 4,
+   "price": 90
+  },
+  {
+   "id": "crackers",
+   "item": "oi:crackers",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 24
+  },
+  {
+   "id": "bread_loaf",
+   "item": "oi:bread_loaf",
+   "level": 1,
+   "stock": 4,
+   "price": 28
+  },
+  {
+   "id": "canned_beans",
+   "item": "oi:canned_beans",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 36
+  },
+  {
+   "id": "canned_corn",
+   "item": "oi:canned_corn",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 34
+  },
+  {
+   "id": "cereal",
+   "item": "oi:cereal",
+   "level": 1,
+   "stock": 4,
+   "price": 32
+  },
+  {
+   "id": "granola_bar",
+   "item": "oi:granola_bar",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 30
+  },
+  {
+   "id": "potato_chips",
+   "item": "oi:potato_chips",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 26
+  },
+  {
+   "id": "cookies",
+   "item": "oi:cookies",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 28
+  },
+  {
+   "id": "gummy_candy",
+   "item": "oi:gummy_candy",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 24
+  },
+  {
+   "id": "chocolate",
+   "item": "oi:chocolate",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 30
+  },
+  {
+   "id": "water_bottle",
+   "item": "oi:water_bottle",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 28
+  },
+  {
+   "id": "water_pouch",
+   "item": "oi:water_pouch",
+   "count": 2,
+   "level": 1,
+   "stock": 6,
+   "price": 22
+  },
+  {
+   "id": "cola",
+   "item": "oi:cola",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 26
+  },
+  {
+   "id": "lemon_soda",
+   "item": "oi:lemon_soda",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 26
+  },
+  {
+   "id": "orange_soda",
+   "item": "oi:orange_soda",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 26
+  },
+  {
+   "id": "apple_juice",
+   "item": "oi:apple_juice",
+   "count": 2,
+   "level": 1,
+   "stock": 4,
+   "price": 30
+  },
+  {
+   "id": "milk_carton",
+   "item": "oi:milk_carton",
+   "level": 1,
+   "stock": 3,
+   "price": 32
+  },
+  {
+   "id": "pressure_bandage",
+   "item": "oi:pressure_bandage",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 140
+  },
+  {
+   "id": "clotting_gauze",
+   "item": "oi:clotting_gauze",
+   "count": 2,
+   "level": 2,
+   "stock": 3,
+   "price": 180
+  },
+  {
+   "id": "strong_painkillers",
+   "item": "oi:strong_painkillers",
+   "level": 2,
+   "stock": 3,
+   "price": 160
+  },
+  {
+   "id": "splint_kit",
+   "item": "oi:splint_kit",
+   "level": 2,
+   "stock": 3,
+   "price": 220
+  },
+  {
+   "id": "canned_stew",
+   "item": "oi:canned_stew",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 60
+  },
+  {
+   "id": "tomato_soup",
+   "item": "oi:tomato_soup",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 48
+  },
+  {
+   "id": "canned_peaches",
+   "item": "oi:canned_peaches",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 46
+  },
+  {
+   "id": "canned_pineapple",
+   "item": "oi:canned_pineapple",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 48
+  },
+  {
+   "id": "canned_fish",
+   "item": "oi:canned_fish",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 52
+  },
+  {
+   "id": "canned_tuna",
+   "item": "oi:canned_tuna",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 54
+  },
+  {
+   "id": "luncheon_meat",
+   "item": "oi:luncheon_meat",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 58
+  },
+  {
+   "id": "instant_noodles",
+   "item": "oi:instant_noodles",
+   "count": 2,
+   "level": 2,
+   "stock": 5,
+   "price": 40
+  },
+  {
+   "id": "peanut_butter",
+   "item": "oi:peanut_butter",
+   "level": 2,
+   "stock": 3,
+   "price": 52
+  },
+  {
+   "id": "strawberry_jam",
+   "item": "oi:strawberry_jam",
+   "level": 2,
+   "stock": 3,
+   "price": 46
+  },
+  {
+   "id": "pickles",
+   "item": "oi:pickles",
+   "level": 2,
+   "stock": 3,
+   "price": 38
+  },
+  {
+   "id": "cheese",
+   "item": "oi:cheese",
+   "level": 2,
+   "stock": 3,
+   "price": 50
+  },
+  {
+   "id": "salami",
+   "item": "oi:salami",
+   "level": 2,
+   "stock": 3,
+   "price": 62
+  },
+  {
+   "id": "beef_jerky",
+   "item": "oi:beef_jerky",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 64
+  },
+  {
+   "id": "trail_mix",
+   "item": "oi:trail_mix",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 56
+  },
+  {
+   "id": "protein_bar",
+   "item": "oi:protein_bar",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 60
+  },
+  {
+   "id": "water_jug",
+   "item": "oi:water_jug",
+   "level": 2,
+   "stock": 3,
+   "price": 75
+  },
+  {
+   "id": "canteen",
+   "item": "oi:canteen",
+   "level": 2,
+   "stock": 2,
+   "price": 140
+  },
+  {
+   "id": "juice_carton",
+   "item": "oi:juice_carton",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 42
+  },
+  {
+   "id": "iced_tea",
+   "item": "oi:iced_tea",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 40
+  },
+  {
+   "id": "iced_coffee",
+   "item": "oi:iced_coffee",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 48
+  },
+  {
+   "id": "hot_coffee",
+   "item": "oi:hot_coffee",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 52
+  },
+  {
+   "id": "sports_drink",
+   "item": "oi:sports_drink",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 64
+  },
+  {
+   "id": "coconut_water",
+   "item": "oi:coconut_water",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 58
+  },
+  {
+   "id": "energy_drink",
+   "item": "oi:energy_drink",
+   "count": 2,
+   "level": 2,
+   "stock": 4,
+   "price": 85
+  },
+  {
+   "id": "key_old_town_store",
+   "item": "ot:key_old_town_store",
+   "level": 2,
+   "stock": 1,
+   "price": 450
+  },
+  {
+   "id": "key_factory_store",
+   "item": "ot:key_factory_store",
+   "level": 2,
+   "stock": 1,
+   "price": 550
+  },
+  {
+   "id": "key_harbor_store",
+   "item": "ot:key_harbor_store",
+   "level": 2,
+   "stock": 1,
+   "price": 650
+  },
+  {
+   "id": "surgery_kit",
+   "item": "oi:surgery_kit",
+   "level": 3,
+   "stock": 2,
+   "price": 650
+  },
+  {
+   "id": "morphine_pen",
+   "item": "oi:morphine_pen",
+   "level": 3,
+   "stock": 3,
+   "price": 320
+  },
+  {
+   "id": "focus_pen",
+   "item": "oi:focus_pen",
+   "level": 3,
+   "stock": 3,
+   "price": 280
+  },
+  {
+   "id": "antidote_pen",
+   "item": "oi:antidote_pen",
+   "level": 3,
+   "stock": 3,
+   "price": 260
+  },
+  {
+   "id": "field_ration",
+   "item": "oi:field_ration",
+   "count": 2,
+   "level": 3,
+   "stock": 3,
+   "price": 160
+  },
+  {
+   "id": "key_quarry_store",
+   "item": "ot:key_quarry_store",
+   "level": 3,
+   "stock": 1,
+   "price": 800
+  },
+  {
+   "id": "key_dam_store",
+   "item": "ot:key_dam_store",
+   "level": 3,
+   "stock": 1,
+   "price": 950
+  },
+  {
+   "id": "key_metro_store",
+   "item": "ot:key_metro_store",
+   "level": 3,
+   "stock": 1,
+   "price": 1100
+  },
+  {
+   "id": "adrenaline_pen",
+   "item": "oi:adrenaline_pen",
+   "level": 4,
+   "stock": 2,
+   "price": 520
+  },
+  {
+   "id": "clotting_pen",
+   "item": "oi:clotting_pen",
+   "level": 4,
+   "stock": 2,
+   "price": 480
+  },
+  {
+   "id": "recovery_pen",
+   "item": "oi:recovery_pen",
+   "level": 4,
+   "stock": 2,
+   "price": 560
+  }
+ ]
+}

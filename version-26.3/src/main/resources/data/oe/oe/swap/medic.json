@@ -1,0 +1,71 @@
+{
+ "trader": "oe:medic",
+ "swaps": [
+  {
+   "id": "key_old_town_vault_swap",
+   "give": {
+    "oe:key_card": 1,
+    "oe:gold_chain": 1
+   },
+   "item": "ot:key_old_town_vault",
+   "count": 1,
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "key_factory_vault_swap",
+   "give": {
+    "oe:key_card": 1,
+    "oe:laptop": 1
+   },
+   "item": "ot:key_factory_vault",
+   "count": 1,
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "key_harbor_vault_swap",
+   "give": {
+    "oe:key_card": 1,
+    "oe:encrypted_drive": 1
+   },
+   "item": "ot:key_harbor_vault",
+   "count": 1,
+   "level": 3,
+   "stock": 1
+  },
+  {
+   "id": "key_quarry_vault_swap",
+   "give": {
+    "oe:key_card": 1,
+    "oe:graphics_card": 1
+   },
+   "item": "ot:key_quarry_vault",
+   "count": 1,
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "key_dam_vault_swap",
+   "give": {
+    "oe:sealed_case": 1,
+    "oe:key_card": 1
+   },
+   "item": "ot:key_dam_vault",
+   "count": 1,
+   "level": 4,
+   "stock": 1
+  },
+  {
+   "id": "key_metro_vault_swap",
+   "give": {
+    "oe:gold_bar": 1,
+    "oe:encrypted_drive": 1
+   },
+   "item": "ot:key_metro_vault",
+   "count": 1,
+   "level": 4,
+   "stock": 1
+  }
+ ]
+}

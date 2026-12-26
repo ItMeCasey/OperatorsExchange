@@ -144,8 +144,10 @@ def places():
 def known(name):
     """Whether another set of ours has this item."""
     space, i = name.split("*")[0].split(":")
-    if space == "medical":
-        return any((HOME / "Medical-Assets/out/assets").glob(f"*/items/{i}.json"))
+    if space == "oi":
+        return (HOME.parent / f"OperatorsInfirmary/neoforge-26.3/src/main/resources/assets/oi/items/{i}.json").exists()
+    if space == "ot":
+        return (HOME.parent / f"OperatorsTheater/version-26.3/src/main/resources/assets/ot/items/{i}.json").exists()
     return any((HOME / "OperatorsArmory/common/src/main/resources/data/oa").glob(f"*/{i}.json"))
 
 

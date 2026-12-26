@@ -1,0 +1,17 @@
+{
+ "order": 6,
+ "wants": "household",
+ "pays": {
+  "household": 0.75,
+  "electronics": 0.55,
+  "valuables": 0.7,
+  "military": 0.5,
+  "collection": 0.45,
+  "gear": 0.35
+ },
+ "level_needs": {
+  "2": "medic_4",
+  "3": "medic_8",
+  "4": "medic_12"
+ }
+}
