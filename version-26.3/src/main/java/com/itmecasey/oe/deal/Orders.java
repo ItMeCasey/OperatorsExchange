@@ -4,7 +4,6 @@ import com.itmecasey.oe.Ids;
 import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.block.CrateBlock;
 import com.itmecasey.oe.block.CrateBlockEntity;
-import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.market.Lenient;
 import com.itmecasey.oe.script.ScriptEvents;
 import com.mojang.serialization.Codec;
@@ -26,6 +25,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
@@ -123,7 +123,7 @@ public final class Orders extends SavedData {
     private static Order deliver(MinecraftServer server, Order order) {
         ServerLevel level = server.getLevel(order.radio.dimension());
         BlockPos radio = order.radio.pos();
-        if (level == null || !level.isLoaded(radio) || !level.getBlockState(radio).is(OeContent.RADIO) || Direction.Plane.HORIZONTAL.stream().anyMatch(side -> !level.isLoaded(radio.relative(side)))) {
+        if (level == null || !level.isLoaded(radio) || !Trading.isTerminal(level.getBlockState(radio)) || Direction.Plane.HORIZONTAL.stream().anyMatch(side -> !level.isLoaded(radio.relative(side)))) {
             return order;
         }
         CrateBlockEntity crate = crate(level, radio, order);
@@ -155,7 +155,7 @@ public final class Orders extends SavedData {
 
     /** The buyer's crate beside the radio, or a new one, if there is a place for it. */
     private static CrateBlockEntity crate(ServerLevel level, BlockPos radio, Order order) {
-        Direction front = level.getBlockState(radio).getValue(RadioBlock.FACING);
+        Direction front = level.getBlockState(radio).getValue(BlockStateProperties.HORIZONTAL_FACING);
         List<BlockPos> beside = List.of(radio.relative(front.getCounterClockWise()), radio.relative(front.getClockWise()), radio.relative(front.getOpposite()), radio.relative(front));
         for (BlockPos pos : beside) {
             if (level.getBlockEntity(pos) instanceof CrateBlockEntity crate && crate.belongsTo(order.buyer)) {

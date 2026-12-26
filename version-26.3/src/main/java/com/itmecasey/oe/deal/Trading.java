@@ -3,6 +3,7 @@ package com.itmecasey.oe.deal;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.block.TelephoneBlock;
 import com.itmecasey.oe.market.Appraisal;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /** Who is at a radio, what they are shown and what they get. The server counts everything itself; the screen only says what was picked. */
@@ -44,6 +46,7 @@ public final class Trading {
     private static final long HOUR = 3_600_000;
     private static final String GEAR_OWN = "com.itmecasey.oa.bench.GearMenu$Own";
     private static final int SECURE_PLACE = 2;
+    private static final Identifier SAFEHOUSE_DIM = Identifier.fromNamespaceAndPath("ot", "safehouse");
 
     /** {@code time} is the clock the prices on the screen were counted with; a deal is counted with the same. */
     private static final class Session {
@@ -88,21 +91,55 @@ public final class Trading {
         MinecraftServer server = player.level().getServer();
         Orders.of(server).moveTo(player.getUUID(), pos, Orders.now(server));
         SESSIONS.put(player.getUUID(), session);
+        setPhoneInUse(server, pos, true);
         send(player, session, TradePayload.State.OPEN, "");
+    }
+
+    /** True for a block that opens the trading screen: a Trader Radio or a Safehouse Wall Telephone. */
+    static boolean isTerminal(BlockState state) {
+        return state.is(OeContent.RADIO) || state.is(OeContent.TELEPHONE);
+    }
+
+    private static void setPhoneInUse(MinecraftServer server, GlobalPos pos, boolean inUse) {
+        var level = server.getLevel(pos.dimension());
+        if (level == null || !level.isLoaded(pos.pos())) {
+            return;
+        }
+        BlockState state = level.getBlockState(pos.pos());
+        if (state.is(OeContent.TELEPHONE) && state.getValue(TelephoneBlock.IN_USE) != inUse) {
+            level.setBlockAndUpdate(pos.pos(), state.setValue(TelephoneBlock.IN_USE, inUse));
+        }
+    }
+
+    private static boolean instantDelivery(MinecraftServer server, GlobalPos terminal) {
+        if (!SAFEHOUSE_DIM.equals(terminal.dimension().identifier())) {
+            return false;
+        }
+        var level = server.getLevel(terminal.dimension());
+        return level != null && level.isLoaded(terminal.pos()) && level.getBlockState(terminal.pos()).is(OeContent.TELEPHONE);
     }
 
     /** Asked before every deal and all the time while the screen is open. */
     private static boolean works(ServerPlayer player, Session session) {
         return OeConfig.radioWorks() && player.isAlive() && !player.isSpectator() && !Zones.closed(player) && player.level().dimension() == session.radio.dimension()
-            && player.position().distanceToSqr(Vec3.atCenterOf(session.radio.pos())) <= REACH * REACH && player.level().getBlockState(session.radio.pos()).is(OeContent.RADIO);
+            && player.position().distanceToSqr(Vec3.atCenterOf(session.radio.pos())) <= REACH * REACH && isTerminal(player.level().getBlockState(session.radio.pos()));
     }
 
     public static void leave(ServerPlayer player) {
-        SESSIONS.remove(player.getUUID());
+        Session session = SESSIONS.remove(player.getUUID());
+        if (session != null) {
+            releasePhone(player.level().getServer(), session.radio);
+        }
     }
 
     public static void clear() {
         SESSIONS.clear();
+    }
+
+    private static void releasePhone(MinecraftServer server, GlobalPos pos) {
+        if (SESSIONS.values().stream().noneMatch(other -> other.radio.equals(pos))) {
+            setPhoneInUse(server, pos, false);
+        }
     }
 
     public static boolean isOpen(ServerPlayer player) {
@@ -131,7 +168,10 @@ public final class Trading {
     }
 
     private static void shut(ServerPlayer player) {
-        SESSIONS.remove(player.getUUID());
+        Session session = SESSIONS.remove(player.getUUID());
+        if (session != null) {
+            releasePhone(player.level().getServer(), session.radio);
+        }
         BarelyCorePayloads.sendToPlayer(player, TradePayload.close());
     }
 
@@ -274,7 +314,7 @@ public final class Trading {
             return;
         }
         if (deal.trader().isEmpty()) {
-            SESSIONS.remove(player.getUUID());
+            leave(player);
         } else if (!works(player, session)) {
             shut(player);
         } else if (++session.answers > MOST_ANSWERS) {
@@ -438,7 +478,12 @@ public final class Trading {
         ledgers.setDirty();
         TheaterSkills.addStat(id, "money.earned", sale.earned());
         TheaterSkills.addStat(id, "money.spent", cost);
-        Orders.of(server).add(id, buyer, session.radio, Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L, order);
+        boolean instant = instantDelivery(server, session.radio);
+        long due = instant ? Orders.now(server) : Orders.now(server) + OeConfig.deliveryMinutes.get() * 1200L;
+        Orders.of(server).add(id, buyer, session.radio, due, order);
+        if (instant) {
+            Orders.of(server).deliver(server);
+        }
         told.forEach(Runnable::run);
         int reached = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {

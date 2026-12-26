@@ -6,9 +6,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
 
 /**
  * For other mods: a player's trader tasks, in types of the game and of Java, so that a mod can ask without compiling against this one. Names, arguments
@@ -44,6 +47,31 @@ public final class ExchangeTasks {
                 .forEach(task -> out.add(one(trader, name, task.id(), task.title(), task.text(), "done", List.of(), task.rotation())));
         }
         return out;
+    }
+
+    /** Records that {@code player} placed {@code item} at {@code spot} (empty if any) on {@code map} (null if unspecified). */
+    public static void placed(UUID player, Identifier item, String spot, @Nullable Identifier map) {
+        Tasks.placed(player, item, spot, map);
+    }
+
+    /** Records that {@code player} reached named {@code spot} on {@code map} (null if unspecified). */
+    public static void reached(UUID player, String spot, @Nullable Identifier map) {
+        Tasks.reached(player, spot, map);
+    }
+
+    /** Records that {@code player} killed a target of {@code group} (or {@code entity}) with a headshot using {@code weapon}. */
+    public static void headshot(UUID player, @Nullable String group, @Nullable Identifier entity, @Nullable Identifier weapon) {
+        Tasks.headshot(player, group, entity, weapon);
+    }
+
+    /** Records that {@code player} killed a target of {@code group} (or {@code entity}) using {@code weapon} from {@code meters} away. */
+    public static void range(UUID player, @Nullable String group, @Nullable Identifier entity, @Nullable Identifier weapon, double meters) {
+        Tasks.range(player, group, entity, weapon, meters);
+    }
+
+    /** Records that {@code player} extracted from {@code map} via the named {@code extract}. */
+    public static void exited(UUID player, Identifier map, String extract) {
+        Tasks.exited(player, map, extract);
     }
 
     private static Map<String, Object> one(Market.Trader trader, Component name, String id, String title, String text, String state, List<Map<String, Object>> goals, String rotation) {

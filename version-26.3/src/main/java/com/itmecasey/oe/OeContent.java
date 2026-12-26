@@ -6,6 +6,7 @@ import com.itmecasey.oe.block.CrateBlockEntity;
 import com.itmecasey.oe.block.RadioBlock;
 import com.itmecasey.oe.block.ShelfBlock;
 import com.itmecasey.oe.block.ShelfBlockEntity;
+import com.itmecasey.oe.block.TelephoneBlock;
 import com.itmecasey.oe.find.FindBlock;
 import com.itmecasey.oe.find.FindBlockEntity;
 import com.itmecasey.oe.find.FindEntity;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.material.PushReaction;
 /** Blocks and items. Loading this class makes them, which only works while the registries are open: see {@link Registration}. */
 public final class OeContent {
     public static final RadioBlock RADIO = new RadioBlock(block("radio").strength(2.5F, 6).sound(SoundType.METAL).noOcclusion().randomTicks().pushReaction(PushReaction.IMMOVEABLE));
+    public static final TelephoneBlock TELEPHONE = new TelephoneBlock(block("telephone").strength(2.5F, 6).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
     public static final ShelfBlock SHELF = new ShelfBlock(block("shelf").strength(2.5F, 3).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
         .lightLevel(state -> state.getValue(ShelfBlock.LIT) ? 10 : 0));
     public static final CrateBlock CRATE = new CrateBlock(block("crate").strength(-1, 3_600_000).sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));
@@ -65,6 +67,7 @@ public final class OeContent {
             FINDS.put(kind, new FindBlock(kind, kind.equals("jacket") ? properties.noCollision() : properties));
         }
         ITEMS.put("radio", new BlockItem(RADIO, item("radio").useBlockDescriptionPrefix()));
+        ITEMS.put("telephone", new BlockItem(TELEPHONE, item("telephone").useBlockDescriptionPrefix()));
         ITEMS.put("shelf", new BlockItem(SHELF, item("shelf").useBlockDescriptionPrefix()));
         FINDS.forEach((kind, block) -> ITEMS.put(kind, new BlockItem(block, item(kind).useBlockDescriptionPrefix())));
     }
@@ -83,13 +86,14 @@ public final class OeContent {
     static Block block(BlockName name) {
         return switch (name) {
             case RADIO -> RADIO;
+            case TELEPHONE -> TELEPHONE;
             case SHELF -> SHELF;
             case CRATE -> CRATE;
         };
     }
 
     enum BlockName {
-        RADIO, SHELF, CRATE
+        RADIO, TELEPHONE, SHELF, CRATE
     }
 
     public static BlockEntityType<ShelfBlockEntity> shelfType() {

@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
+import com.itmecasey.oe.trade.GoalMatch;
 import com.itmecasey.oe.trade.Money;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
@@ -179,6 +180,55 @@ public final class Tasks {
             && (kills == null ? 0 : kills.getOrDefault(goal.group(), 0)) >= goal.kills());
     }
 
+    private static List<String> weaponIds(Market.Goal goal) {
+        return goal.weapons().stream().map(Identifier::toString).toList();
+    }
+
+    private static String mapName(@Nullable Identifier map) {
+        return map == null ? "" : map.getPath();
+    }
+
+    static void placed(UUID player, Identifier item, String spot, @Nullable Identifier map) {
+        String itemId = item.toString();
+        String mapId = mapName(map);
+        count(player, goal -> goal.type().equals("place")
+            && GoalMatch.place(goal.item().map(Identifier::toString).orElse(""), goal.spot(), goal.map(), itemId, spot, mapId));
+    }
+
+    static void reached(UUID player, String spot, @Nullable Identifier map) {
+        String mapId = mapName(map);
+        count(player, goal -> goal.type().equals("reach") && GoalMatch.reach(goal.spot(), goal.map(), spot, mapId));
+    }
+
+    static void headshot(UUID player, @Nullable String group, @Nullable Identifier entity, @Nullable Identifier weapon) {
+        boolean night = night(raidNight, player);
+        String victimEntity = entity == null ? "" : entity.toString();
+        String victimGroup = group == null ? "" : group;
+        String weaponId = weapon == null ? "" : weapon.toString();
+        count(player, goal -> goal.type().equals("headshot")
+            && GoalMatch.headshot(goal.entity().map(Identifier::toString).orElse(""), goal.group(), weaponIds(goal), goal.night(), OeConfig.nightGoals.get(),
+                victimEntity, victimGroup, weaponId, night));
+    }
+
+    static void range(UUID player, @Nullable String group, @Nullable Identifier entity, @Nullable Identifier weapon, double meters) {
+        boolean night = night(raidNight, player);
+        String victimEntity = entity == null ? "" : entity.toString();
+        String victimGroup = group == null ? "" : group;
+        String weaponId = weapon == null ? "" : weapon.toString();
+        count(player, goal -> goal.type().equals("range")
+            && GoalMatch.range(goal.entity().map(Identifier::toString).orElse(""), goal.group(), weaponIds(goal), goal.distance(), goal.night(), OeConfig.nightGoals.get(),
+                victimEntity, victimGroup, weaponId, meters, night));
+    }
+
+    static void exited(UUID player, Identifier map, String extract) {
+        Map<String, Integer> kills = KILLS.get(player);
+        boolean night = night(extractedAtNight, player);
+        String mapId = mapName(map);
+        count(player, goal -> goal.type().equals("exit")
+            && GoalMatch.exit(goal.map(), goal.extract(), goal.kills(), goal.night(), OeConfig.nightGoals.get(),
+                mapId, extract, kills == null ? 0 : kills.getOrDefault(goal.group(), 0), night));
+    }
+
     private static boolean found(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data != null && data.copyTag().getBooleanOr("ot_found_in_raid", false);
@@ -229,20 +279,38 @@ public final class Tasks {
         return goal.night() && OeConfig.nightGoals.get() ? Component.translatable("gui.oe.goal.night", any) : any;
     }
 
+    private static Component target(Market.Goal goal) {
+        return goal.entity().map(id -> (Component) Component.translatable("entity." + id.getNamespace() + "." + id.getPath()))
+            .orElseGet(() -> Component.translatable("gui.oe.group." + goal.group()));
+    }
+
+    private static Component withWeapons(Market.Goal goal, Component action) {
+        MutableComponent weapons = Component.empty();
+        goal.weapons().forEach(id -> BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> weapons.append(weapons.getSiblings().isEmpty() ? "" : ", ").append(new ItemStack(item).getHoverName())));
+        return goal.weapons().isEmpty() ? action : Component.translatable("gui.oe.goal.with", action, weapons);
+    }
+
     private static Component anyTime(Market.Goal goal) {
         Component what = goal.item().flatMap(BuiltInRegistries.ITEM::getOptional).map(item -> new ItemStack(item).getHoverName()).orElse(Component.empty());
         return switch (goal.type()) {
             case "hand" -> Component.translatable(goal.found() && OeConfig.foundInRaidGoals.get() ? "gui.oe.goal.hand_found" : "gui.oe.goal.hand", what);
             case "have" -> Component.translatable("gui.oe.goal.have", what);
-            case "kill" -> {
-                Component whom = goal.entity().map(id -> (Component) Component.translatable("entity." + id.getNamespace() + "." + id.getPath())).orElseGet(() -> Component.translatable("gui.oe.group." + goal.group()));
-                Component killed = Component.translatable("gui.oe.goal.kill", whom);
-                MutableComponent weapons = Component.empty();
-                goal.weapons().forEach(id -> BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> weapons.append(weapons.getSiblings().isEmpty() ? "" : ", ").append(new ItemStack(item).getHoverName())));
-                yield goal.weapons().isEmpty() ? killed : Component.translatable("gui.oe.goal.with", killed, weapons);
+            case "place" -> goal.spot().isEmpty() ? Component.translatable("gui.oe.goal.place", what) : Component.translatable("gui.oe.goal.place_at", what, goal.spot());
+            case "reach" -> Component.translatable("gui.oe.goal.reach", goal.spot().isEmpty() ? Component.translatable("raid_map.ot." + goal.map()) : Component.literal(goal.spot()));
+            case "kill" -> withWeapons(goal, Component.translatable("gui.oe.goal.kill", target(goal)));
+            case "headshot" -> withWeapons(goal, Component.translatable("gui.oe.goal.headshot", target(goal)));
+            case "range" -> {
+                String meters = goal.distance() == Math.rint(goal.distance()) ? Long.toString(Math.round(goal.distance())) : Double.toString(goal.distance());
+                yield withWeapons(goal, Component.translatable("gui.oe.goal.range", target(goal), meters));
             }
             case "extract" -> {
                 Component out = goal.map().isEmpty() ? Component.translatable("gui.oe.goal.extract") : Component.translatable("gui.oe.goal.extract_from", Component.translatable("raid_map.ot." + goal.map()));
+                yield goal.kills() == 0 ? out : Component.translatable("gui.oe.goal.kills", out, goal.kills(), Component.translatable("gui.oe.group." + goal.group()));
+            }
+            case "exit" -> {
+                Component out = goal.map().isEmpty()
+                    ? Component.translatable("gui.oe.goal.exit", goal.extract())
+                    : Component.translatable("gui.oe.goal.exit_from", Component.translatable("raid_map.ot." + goal.map()), goal.extract());
                 yield goal.kills() == 0 ? out : Component.translatable("gui.oe.goal.kills", out, goal.kills(), Component.translatable("gui.oe.group." + goal.group()));
             }
             default -> Component.literal(goal.type());

@@ -32,7 +32,7 @@ final class Registration {
             .map(name -> new Entry<Block>(ModInfo.ID, name.name().toLowerCase(Locale.ROOT), key -> OeContent.block(name))).toList());
         BarelyCoreRegistrations.registerAll(Registries.BLOCK, Catalog.findBlocks().stream().map(kind -> new Entry<Block>(ModInfo.ID, kind, key -> OeContent.FINDS.get(kind))).toList());
         BarelyCoreRegistrations.registerAll(Registries.ENTITY_TYPE, List.of(new Entry<EntityType<?>>(ModInfo.ID, "find", key -> OeContent.FIND), new Entry<EntityType<?>>(ModInfo.ID, "searched", key -> OeContent.SEARCHED)));
-        BarelyCoreRegistrations.registerAll(Registries.ITEM, Stream.of(Catalog.MONEY.keySet().stream(), Catalog.LOOT.keySet().stream(), Stream.of("radio", "shelf"), Catalog.findBlocks().stream())
+        BarelyCoreRegistrations.registerAll(Registries.ITEM, Stream.of(Catalog.MONEY.keySet().stream(), Catalog.LOOT.keySet().stream(), Stream.of("radio", "telephone", "shelf"), Catalog.findBlocks().stream())
             .flatMap(names -> names).map(name -> new Entry<Item>(ModInfo.ID, name, key -> OeContent.ITEMS.get(name))).toList());
         BarelyCoreRegistrations.registerAll(Registries.BLOCK_ENTITY_TYPE, List.of(
             new Entry<BlockEntityType<?>>(ModInfo.ID, "shelf", key -> OeContent.shelfType()),
@@ -42,9 +42,10 @@ final class Registration {
         BarelyCoreRegistrations.registerAll(Registries.LOOT_CONDITION_TYPE, List.of(new Entry<MapCodec<? extends LootItemCondition>>(ModInfo.ID, "loot_enabled", key -> LootEnabled.CODEC)));
         BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup.oe"), () -> OeContent.ITEMS.get("radio"), output -> {
             output.accept(OeContent.ITEMS.get("radio"));
+            output.accept(OeContent.ITEMS.get("telephone"));
             output.accept(OeContent.ITEMS.get("shelf"));
             OeContent.ITEMS.forEach((name, item) -> {
-                if (!name.equals("radio") && !name.equals("shelf")) {
+                if (!name.equals("radio") && !name.equals("telephone") && !name.equals("shelf")) {
                     output.accept(item);
                 }
             });
