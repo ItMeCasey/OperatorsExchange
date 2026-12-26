@@ -25,12 +25,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "intel": 40
    },
-   "scrip": 1000
+   "scrip": 335
   },
   {
    "id": "collector_2",
@@ -52,12 +51,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "intel": 40
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "collector_3",
@@ -79,12 +77,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "intel": 40
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "collector_4",
@@ -119,7 +116,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "fire_discipline": 40
@@ -134,7 +130,7 @@
      "count": 2
     }
    ],
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "collector_5",
@@ -156,12 +152,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "intel": 90
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "collector_6",
@@ -183,12 +178,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "intel": 90
    },
-   "scrip": 3000
+   "scrip": 1000
   },
   {
    "id": "collector_7",
@@ -218,12 +212,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "collector_8",
@@ -253,7 +246,6 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "intel": 90
@@ -268,7 +260,7 @@
      "count": 2
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "collector_9",
@@ -290,12 +282,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "intel": 180
    },
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "collector_10",
@@ -322,12 +313,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "intel": 180
    },
-   "scrip": 8000
+   "scrip": 2665
   },
   {
    "id": "collector_11",
@@ -357,12 +347,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "collector_12",
@@ -389,7 +378,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "intel": 180
@@ -404,7 +392,7 @@
      "count": 3
     }
    ],
-   "scrip": 15000
+   "scrip": 5000
   },
   {
    "id": "collector_s1",
@@ -426,12 +414,11 @@
      "count": 4
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "intel": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "collector_s2",
@@ -453,12 +440,11 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "intel": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "collector_s3",
@@ -489,12 +475,11 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "sneaking": 60
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "collector_s4",
@@ -521,13 +506,12 @@
      "count": 1
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "fence": 45
    },
    "repeat_hours": 20.0,
-   "scrip": 200
+   "scrip": 500
   },
   {
    "id": "collector_s5",
@@ -549,12 +533,11 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "haggler": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "collector_s6",
@@ -575,12 +558,11 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "collector_s7",
@@ -607,7 +589,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "stillness": 135
@@ -622,7 +603,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "collector_s8",
@@ -648,12 +629,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "intel": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "collector_s9",
@@ -682,12 +662,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "collector_s10",
@@ -714,7 +693,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sniper": 270
@@ -729,7 +707,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "collector_s11",
@@ -760,13 +738,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 1450
   },
   {
    "id": "collector_s12",
@@ -793,7 +770,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
@@ -808,7 +784,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "collector_s13",
@@ -833,12 +809,11 @@
      "count": 3
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "quick_hands": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "collector_s14",
@@ -869,7 +844,6 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "toughness": 450
@@ -884,7 +858,7 @@
      "count": 2
     }
    ],
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "collector_s15",
@@ -910,13 +884,12 @@
      "count": 2
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "fence": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 415
   },
   {
    "id": "collector_s16",
@@ -952,7 +925,6 @@
      "count": 3
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "intel": 300
@@ -967,7 +939,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "collector_d1",
@@ -993,9 +965,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "intel": 20
    },
@@ -1025,9 +996,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "intel": 20
    },
@@ -1057,9 +1027,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "intel": 45
    },
@@ -1089,9 +1058,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "intel": 45
    },
@@ -1121,9 +1089,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "intel": 90
    },
@@ -1153,9 +1120,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "intel": 150
    },
@@ -1190,9 +1156,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "intel": 80
    },
@@ -1242,9 +1207,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "intel": 180
    },
@@ -1284,9 +1248,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "intel": 600
    },
@@ -1322,8 +1285,7 @@
      "count": 2
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1353,8 +1315,7 @@
      "count": 3
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1389,8 +1350,7 @@
      "count": 1
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180
@@ -1420,12 +1380,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "negotiator": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "importer_2",
@@ -1451,12 +1410,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "negotiator": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "importer_3",
@@ -1482,12 +1440,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "endurance": 40
    },
-   "scrip": 500
+   "scrip": 165
   },
   {
    "id": "importer_4",
@@ -1523,7 +1480,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "fire_discipline": 40
@@ -1538,7 +1494,7 @@
      "count": 2
     }
    ],
-   "scrip": 900
+   "scrip": 300
   },
   {
    "id": "importer_5",
@@ -1564,12 +1520,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "negotiator": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "importer_6",
@@ -1605,12 +1560,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 2000
+   "scrip": 665
   },
   {
    "id": "importer_7",
@@ -1641,12 +1595,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "negotiator": 90
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "importer_8",
@@ -1681,7 +1634,6 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -1696,7 +1648,7 @@
      "count": 3
     }
    ],
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "importer_9",
@@ -1722,12 +1674,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "negotiator": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "importer_10",
@@ -1762,12 +1713,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "importer_11",
@@ -1789,12 +1739,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "negotiator": 180
    },
-   "scrip": 7000
+   "scrip": 2335
   },
   {
    "id": "importer_12",
@@ -1834,7 +1783,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "fire_discipline": 180
@@ -1849,7 +1797,7 @@
      "count": 4
     }
    ],
-   "scrip": 12000
+   "scrip": 4000
   },
   {
    "id": "importer_s1",
@@ -1874,12 +1822,11 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "pistol": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "importer_s2",
@@ -1908,12 +1855,11 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "negotiator": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "importer_s3",
@@ -1938,7 +1884,6 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "pharmacy": 40
@@ -1953,7 +1898,7 @@
      "count": 3
     }
    ],
-   "scrip": 200,
+   "scrip": 65,
    "with": [
     "oi"
    ]
@@ -1994,12 +1939,11 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "rifle": 135
    },
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "importer_s5",
@@ -2027,13 +1971,12 @@
      "count": 3
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "endurance": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "importer_s6",
@@ -2064,12 +2007,11 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "intel": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "importer_s7",
@@ -2096,7 +2038,6 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "diplomat": 90
@@ -2111,7 +2052,7 @@
      "count": 4
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "importer_s8",
@@ -2144,12 +2085,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "rifle": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "importer_s9",
@@ -2182,12 +2122,11 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "fire_discipline": 270
    },
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "importer_s10",
@@ -2218,13 +2157,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "negotiator": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 205
   },
   {
    "id": "importer_s11",
@@ -2256,7 +2194,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -2271,7 +2208,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "importer_s12",
@@ -2297,12 +2234,11 @@
      "count": 4
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "diplomat": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "importer_s13",
@@ -2340,7 +2276,6 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "rifle": 450
@@ -2355,7 +2290,7 @@
      "count": 1
     }
    ],
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "importer_s14",
@@ -2387,13 +2322,12 @@
      "count": 1
     }
    ],
-   "xp": 262,
    "standing": 1250,
    "skills": {
     "endurance": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1875
+   "scrip": 625
   },
   {
    "id": "importer_s15",
@@ -2424,12 +2358,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "importer_s16",
@@ -2469,7 +2402,6 @@
      "count": 6
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "toughness": 300
@@ -2484,7 +2416,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "importer_d1",
@@ -2508,9 +2440,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "negotiator": 20
    },
@@ -2538,9 +2469,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "negotiator": 20
    },
@@ -2570,9 +2500,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "negotiator": 45
    },
@@ -2602,9 +2531,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "negotiator": 45
    },
@@ -2634,9 +2562,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "negotiator": 90
    },
@@ -2666,9 +2593,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "negotiator": 150
    },
@@ -2701,9 +2627,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "negotiator": 80
    },
@@ -2743,9 +2668,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "negotiator": 180
    },
@@ -2790,9 +2714,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "negotiator": 600
    },
@@ -2835,8 +2758,7 @@
      "count": 1
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -2871,8 +2793,7 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -2903,8 +2824,7 @@
      "count": 1
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180
@@ -2934,12 +2854,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "pawnbroker_2",
@@ -2965,12 +2884,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "pawnbroker_3",
@@ -2996,12 +2914,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 450
+   "scrip": 150
   },
   {
    "id": "pawnbroker_4",
@@ -3036,7 +2953,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "quick_hands": 40
@@ -3051,7 +2967,7 @@
      "count": 1
     }
    ],
-   "scrip": 900
+   "scrip": 300
   },
   {
    "id": "pawnbroker_5",
@@ -3090,12 +3006,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "pawnbroker_6",
@@ -3129,12 +3044,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "pawnbroker_7",
@@ -3165,12 +3079,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fence": 90
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "pawnbroker_8",
@@ -3202,7 +3115,6 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fence": 90
@@ -3217,7 +3129,7 @@
      "count": 1
     }
    ],
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "pawnbroker_9",
@@ -3243,12 +3155,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "pawnbroker_10",
@@ -3288,12 +3199,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 8000
+   "scrip": 2665
   },
   {
    "id": "pawnbroker_11",
@@ -3315,12 +3225,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "pawnbroker_12",
@@ -3357,7 +3266,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "fence": 180
@@ -3372,7 +3280,7 @@
      "count": 1
     }
    ],
-   "scrip": 12000
+   "scrip": 4000
   },
   {
    "id": "pawnbroker_s1",
@@ -3396,12 +3304,11 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "haggler": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s2",
@@ -3437,7 +3344,6 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "melee": 60
@@ -3456,7 +3362,7 @@
      "count": 1
     }
    ],
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "pawnbroker_s3",
@@ -3485,12 +3391,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "pistol": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s4",
@@ -3521,13 +3426,12 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "fence": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s5",
@@ -3554,7 +3458,6 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "pistol": 90
@@ -3569,7 +3472,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "pawnbroker_s6",
@@ -3604,7 +3507,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "shotgun": 135
@@ -3619,7 +3521,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "pawnbroker_s7",
@@ -3655,12 +3557,11 @@
      "count": 1
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "fence": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "pawnbroker_s8",
@@ -3691,12 +3592,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "haggler": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "pawnbroker_s9",
@@ -3729,7 +3629,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "quick_hands": 270
@@ -3744,7 +3643,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "pawnbroker_s10",
@@ -3775,13 +3674,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 1150
   },
   {
    "id": "pawnbroker_s11",
@@ -3823,7 +3721,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -3838,7 +3735,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "pawnbroker_s12",
@@ -3874,7 +3771,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "fence": 300
@@ -3889,7 +3785,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_s13",
@@ -3925,13 +3821,12 @@
      "count": 4
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "diplomat": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 415
   },
   {
    "id": "pawnbroker_s14",
@@ -3958,7 +3853,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "haggler": 300
@@ -3973,7 +3867,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_s15",
@@ -4009,12 +3903,11 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "pistol": 450
    },
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "pawnbroker_s16",
@@ -4045,7 +3938,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
@@ -4060,7 +3952,7 @@
      "count": 2
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_d1",
@@ -4084,9 +3976,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "fence": 20
    },
@@ -4114,9 +4005,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "fence": 20
    },
@@ -4146,9 +4036,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "fence": 45
    },
@@ -4178,9 +4067,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "fence": 45
    },
@@ -4210,9 +4098,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "fence": 90
    },
@@ -4242,9 +4129,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "fence": 150
    },
@@ -4272,9 +4158,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "fence": 80
    },
@@ -4319,9 +4204,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "fence": 180
    },
@@ -4377,9 +4261,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "fence": 600
    },
@@ -4422,8 +4305,7 @@
      "count": 2
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -4458,8 +4340,7 @@
      "count": 1
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -4494,8 +4375,7 @@
      "count": 4
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180
@@ -4530,12 +4410,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "peddler_2",
@@ -4561,12 +4440,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "peddler_3",
@@ -4597,12 +4475,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "peddler_4",
@@ -4642,7 +4519,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "fire_discipline": 40
@@ -4657,7 +4533,7 @@
      "count": 4
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "peddler_5",
@@ -4691,12 +4567,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "peddler_6",
@@ -4730,12 +4605,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "peddler_7",
@@ -4766,12 +4640,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "provisioning": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "peddler_8",
@@ -4811,7 +4684,6 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -4826,7 +4698,7 @@
      "count": 4
     }
    ],
-   "scrip": 3500
+   "scrip": 1165
   },
   {
    "id": "peddler_9",
@@ -4853,12 +4725,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "peddler_10",
@@ -4881,12 +4752,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_11",
@@ -4920,12 +4790,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_12",
@@ -4975,7 +4844,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "endurance": 180
@@ -4990,7 +4858,7 @@
      "count": 2
     }
    ],
-   "scrip": 10000
+   "scrip": 3335
   },
   {
    "id": "peddler_s1",
@@ -5014,12 +4882,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 200,
+   "scrip": 65,
    "with": [
     "oi"
    ]
@@ -5047,12 +4914,11 @@
      "count": 4
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s3",
@@ -5077,7 +4943,6 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "haggler": 40
@@ -5096,7 +4961,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s4",
@@ -5132,13 +4997,12 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "provisioning": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s5",
@@ -5174,12 +5038,11 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "handiwork": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "peddler_s6",
@@ -5205,12 +5068,11 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "provisioning": 90
    },
-   "scrip": 800,
+   "scrip": 265,
    "with": [
     "oi"
    ]
@@ -5244,7 +5106,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "sprinting": 135
@@ -5259,7 +5120,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "peddler_s8",
@@ -5290,12 +5151,11 @@
      "count": 2
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 2500,
+   "scrip": 835,
    "with": [
     "oi"
    ]
@@ -5334,13 +5194,12 @@
      "count": 1
     }
    ],
-   "xp": 150,
    "standing": 625,
    "skills": {
     "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 930
+   "scrip": 310
   },
   {
    "id": "peddler_s10",
@@ -5369,12 +5228,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "strength": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "peddler_s11",
@@ -5415,7 +5273,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -5430,7 +5287,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "peddler_s12",
@@ -5466,13 +5323,12 @@
      "count": 1
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "provisioning": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 1250,
+   "scrip": 415,
    "with": [
     "oi"
    ]
@@ -5526,7 +5382,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "endurance": 300
@@ -5541,7 +5396,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_s14",
@@ -5568,12 +5423,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_s15",
@@ -5602,13 +5456,12 @@
      "count": 6
     }
    ],
-   "xp": 262,
    "standing": 1250,
    "skills": {
     "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1875
+   "scrip": 625
   },
   {
    "id": "peddler_s16",
@@ -5644,7 +5497,6 @@
      "count": 1
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
@@ -5659,7 +5511,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000,
+   "scrip": 1665,
    "with": [
     "oi"
    ]
@@ -5686,9 +5538,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "provisioning": 20
    },
@@ -5716,9 +5567,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "provisioning": 20
    },
@@ -5748,9 +5598,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "provisioning": 45
    },
@@ -5779,9 +5628,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "provisioning": 45
    },
@@ -5811,9 +5659,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "provisioning": 90
    },
@@ -5845,9 +5692,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "provisioning": 150
    },
@@ -5880,9 +5726,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "provisioning": 80
    },
@@ -5924,9 +5769,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "provisioning": 180
    },
@@ -5971,9 +5815,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "provisioning": 600
    },
@@ -6016,8 +5859,7 @@
      "count": 1
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -6052,8 +5894,7 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -6088,8 +5929,7 @@
      "count": 2
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180
@@ -6123,12 +5963,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "gunsmithing": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "quartermaster_2",
@@ -6158,12 +5997,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fire_discipline": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "quartermaster_3",
@@ -6194,12 +6032,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "gunsmithing": 40
    },
-   "scrip": 450
+   "scrip": 150
   },
   {
    "id": "quartermaster_4",
@@ -6235,7 +6072,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "endurance": 40
@@ -6250,7 +6086,7 @@
      "count": 1
     }
    ],
-   "scrip": 900
+   "scrip": 300
   },
   {
    "id": "quartermaster_5",
@@ -6284,12 +6120,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 2000
+   "scrip": 665
   },
   {
    "id": "quartermaster_6",
@@ -6320,12 +6155,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "quartermaster_7",
@@ -6352,12 +6186,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "quartermaster_8",
@@ -6397,7 +6230,6 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -6412,7 +6244,7 @@
      "count": 1
     }
    ],
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "quartermaster_9",
@@ -6446,12 +6278,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "quartermaster_10",
@@ -6482,12 +6313,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "gunsmithing": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "quartermaster_11",
@@ -6521,12 +6351,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 9000
+   "scrip": 3000
   },
   {
    "id": "quartermaster_12",
@@ -6566,7 +6395,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "fire_discipline": 180
@@ -6581,7 +6409,7 @@
      "count": 1
     }
    ],
-   "scrip": 14000
+   "scrip": 4665
   },
   {
    "id": "quartermaster_s1",
@@ -6605,12 +6433,11 @@
      "count": 1
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "first_aid": 40
    },
-   "scrip": 200,
+   "scrip": 65,
    "with": [
     "oi"
    ]
@@ -6644,7 +6471,6 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "rifle": 40
@@ -6663,7 +6489,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "quartermaster_s3",
@@ -6696,12 +6522,11 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "shotgun": 60
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "quartermaster_s4",
@@ -6734,13 +6559,12 @@
      "count": 1
     }
    ],
-   "xp": 60,
    "standing": 250,
    "skills": {
     "endurance": 68
    },
    "repeat_hours": 6.0,
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "quartermaster_s5",
@@ -6771,12 +6595,11 @@
      "count": 1
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "first_aid": 90
    },
-   "scrip": 800,
+   "scrip": 265,
    "with": [
     "oi"
    ]
@@ -6809,7 +6632,6 @@
      "count": 1
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "fire_discipline": 90
@@ -6824,7 +6646,7 @@
      "count": 3
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "quartermaster_s7",
@@ -6857,12 +6679,11 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "quartermaster_s8",
@@ -6892,12 +6713,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "machine_gun": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "quartermaster_s9",
@@ -6923,13 +6743,12 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "toughness": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 205
   },
   {
    "id": "quartermaster_s10",
@@ -6962,7 +6781,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "recovery": 270
@@ -6977,7 +6795,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "quartermaster_s11",
@@ -7003,12 +6821,11 @@
      "count": 2
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "blast_footing": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "quartermaster_s12",
@@ -7039,12 +6856,11 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "toughness": 450
    },
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "quartermaster_s13",
@@ -7070,7 +6886,6 @@
      "count": 4
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "rifle": 150
@@ -7086,7 +6901,7 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 415
   },
   {
    "id": "quartermaster_s14",
@@ -7121,12 +6936,11 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "shotgun": 450
    },
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "quartermaster_s15",
@@ -7159,12 +6973,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "quartermaster_s16",
@@ -7210,12 +7023,11 @@
      "count": 1
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "vitality": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "quartermaster_d1",
@@ -7239,9 +7051,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "gunsmithing": 20
    },
@@ -7269,9 +7080,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "gunsmithing": 20
    },
@@ -7301,9 +7111,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "gunsmithing": 45
    },
@@ -7333,9 +7142,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "gunsmithing": 45
    },
@@ -7365,9 +7173,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "gunsmithing": 90
    },
@@ -7397,9 +7204,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "gunsmithing": 150
    },
@@ -7427,9 +7233,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "gunsmithing": 80
    },
@@ -7469,9 +7274,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "gunsmithing": 180
    },
@@ -7516,9 +7320,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "gunsmithing": 600
    },
@@ -7561,8 +7364,7 @@
      "count": 1
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -7597,8 +7399,7 @@
      "count": 3
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -7638,8 +7439,7 @@
      "count": 2
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180
@@ -7674,12 +7474,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_2",
@@ -7705,12 +7504,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_3",
@@ -7736,12 +7534,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "technician_4",
@@ -7771,7 +7568,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "endurance": 40
@@ -7786,7 +7582,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_5",
@@ -7825,12 +7621,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "stillness": 90
    },
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "technician_6",
@@ -7866,12 +7661,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "technician_7",
@@ -7902,12 +7696,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "handiwork": 90
    },
-   "scrip": 2000
+   "scrip": 665
   },
   {
    "id": "technician_8",
@@ -7939,7 +7732,6 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "handiwork": 90
@@ -7954,7 +7746,7 @@
      "count": 1
     }
    ],
-   "scrip": 3500
+   "scrip": 1165
   },
   {
    "id": "technician_9",
@@ -7993,12 +7785,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "stillness": 180
    },
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "technician_10",
@@ -8028,12 +7819,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "technician_11",
@@ -8064,12 +7854,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "handiwork": 180
    },
-   "scrip": 7000
+   "scrip": 2335
   },
   {
    "id": "technician_12",
@@ -8109,7 +7898,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "stillness": 180
@@ -8124,7 +7912,7 @@
      "count": 1
     }
    ],
-   "scrip": 9000
+   "scrip": 3000
   },
   {
    "id": "technician_s1",
@@ -8148,12 +7936,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s2",
@@ -8178,7 +7965,6 @@
      "count": 1
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "intel": 40
@@ -8193,7 +7979,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s3",
@@ -8227,12 +8013,11 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "pistol": 60
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_s4",
@@ -8263,13 +8048,12 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "handiwork": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s5",
@@ -8302,7 +8086,6 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "rifle": 90
@@ -8317,7 +8100,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_s6",
@@ -8348,12 +8131,11 @@
      "count": 4
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "intel": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_s7",
@@ -8388,7 +8170,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "smg": 135
@@ -8403,7 +8184,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "technician_s8",
@@ -8432,7 +8213,6 @@
      "count": 2
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "marksman": 180
@@ -8447,7 +8227,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "technician_s9",
@@ -8479,12 +8259,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "intel": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "technician_s10",
@@ -8515,13 +8294,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 205
   },
   {
    "id": "technician_s11",
@@ -8555,7 +8333,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sniper": 270
@@ -8570,7 +8347,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "technician_s12",
@@ -8601,12 +8378,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "intel": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_s13",
@@ -8633,7 +8409,6 @@
      "count": 1
     }
    ],
-   "xp": 262,
    "standing": 1250,
    "skills": {
     "stillness": 225
@@ -8649,7 +8424,7 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 1875
+   "scrip": 625
   },
   {
    "id": "technician_s14",
@@ -8683,7 +8458,6 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "marksman": 450
@@ -8698,7 +8472,7 @@
      "count": 1
     }
    ],
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "technician_s15",
@@ -8728,12 +8502,11 @@
      "count": 3
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "machine_gun": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_s16",
@@ -8769,7 +8542,6 @@
      "count": 1
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "handiwork": 300
@@ -8784,7 +8556,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_d1",
@@ -8808,9 +8580,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "handiwork": 20
    },
@@ -8838,9 +8609,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "handiwork": 20
    },
@@ -8870,9 +8640,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "handiwork": 45
    },
@@ -8902,9 +8671,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "handiwork": 45
    },
@@ -8934,9 +8702,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "handiwork": 90
    },
@@ -8966,9 +8733,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "handiwork": 150
    },
@@ -9001,9 +8767,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "handiwork": 80
    },
@@ -9048,9 +8813,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "handiwork": 180
    },
@@ -9095,9 +8859,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "handiwork": 600
    },
@@ -9140,8 +8903,7 @@
      "count": 2
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -9176,8 +8938,7 @@
      "count": 3
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -9212,8 +8973,7 @@
      "count": 1
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180

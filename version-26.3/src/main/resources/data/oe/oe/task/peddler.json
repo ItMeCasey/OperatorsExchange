@@ -32,12 +32,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "peddler_2",
@@ -63,12 +62,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "peddler_3",
@@ -99,12 +97,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "peddler_4",
@@ -144,7 +141,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "fire_discipline": 40
@@ -159,7 +155,7 @@
      "count": 4
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "peddler_5",
@@ -193,12 +189,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "peddler_6",
@@ -232,12 +227,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "peddler_7",
@@ -268,12 +262,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "provisioning": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "peddler_8",
@@ -313,7 +306,6 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -328,7 +320,7 @@
      "count": 4
     }
    ],
-   "scrip": 3500
+   "scrip": 1165
   },
   {
    "id": "peddler_9",
@@ -355,12 +347,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "peddler_10",
@@ -383,12 +374,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_11",
@@ -422,12 +412,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_12",
@@ -477,7 +466,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "endurance": 180
@@ -492,7 +480,7 @@
      "count": 2
     }
    ],
-   "scrip": 10000
+   "scrip": 3335
   },
   {
    "id": "peddler_s1",
@@ -516,12 +504,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 200,
+   "scrip": 65,
    "with": [
     "oi"
    ]
@@ -549,12 +536,11 @@
      "count": 4
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "provisioning": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s3",
@@ -579,7 +565,6 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "haggler": 40
@@ -598,7 +583,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s4",
@@ -634,13 +619,12 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "provisioning": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "peddler_s5",
@@ -676,12 +660,11 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "handiwork": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "peddler_s6",
@@ -707,12 +690,11 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "provisioning": 90
    },
-   "scrip": 800,
+   "scrip": 265,
    "with": [
     "oi"
    ]
@@ -746,7 +728,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "sprinting": 135
@@ -761,7 +742,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "peddler_s8",
@@ -792,12 +773,11 @@
      "count": 2
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "provisioning": 180
    },
-   "scrip": 2500,
+   "scrip": 835,
    "with": [
     "oi"
    ]
@@ -836,13 +816,12 @@
      "count": 1
     }
    ],
-   "xp": 150,
    "standing": 625,
    "skills": {
     "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 930
+   "scrip": 310
   },
   {
    "id": "peddler_s10",
@@ -871,12 +850,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "strength": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "peddler_s11",
@@ -917,7 +895,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -932,7 +909,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "peddler_s12",
@@ -968,13 +945,12 @@
      "count": 1
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "provisioning": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 1250,
+   "scrip": 415,
    "with": [
     "oi"
    ]
@@ -1028,7 +1004,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "endurance": 300
@@ -1043,7 +1018,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_s14",
@@ -1070,12 +1045,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "peddler_s15",
@@ -1104,13 +1078,12 @@
      "count": 6
     }
    ],
-   "xp": 262,
    "standing": 1250,
    "skills": {
     "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 1875
+   "scrip": 625
   },
   {
    "id": "peddler_s16",
@@ -1146,7 +1119,6 @@
      "count": 1
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
@@ -1161,7 +1133,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000,
+   "scrip": 1665,
    "with": [
     "oi"
    ]
@@ -1188,9 +1160,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "provisioning": 20
    },
@@ -1218,9 +1189,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "provisioning": 20
    },
@@ -1250,9 +1220,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "provisioning": 45
    },
@@ -1281,9 +1250,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "provisioning": 45
    },
@@ -1313,9 +1281,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "provisioning": 90
    },
@@ -1347,9 +1314,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "provisioning": 150
    },
@@ -1382,9 +1348,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "provisioning": 80
    },
@@ -1426,9 +1391,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "provisioning": 180
    },
@@ -1473,9 +1437,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "provisioning": 600
    },
@@ -1518,8 +1481,7 @@
      "count": 1
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1554,8 +1516,7 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1590,8 +1551,7 @@
      "count": 2
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180

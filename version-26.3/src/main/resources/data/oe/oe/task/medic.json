@@ -31,12 +31,11 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "pharmacy": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "medic_2",
@@ -62,12 +61,11 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "pharmacy": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "medic_3",
@@ -93,12 +91,11 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "endurance": 40
    },
-   "scrip": 450,
+   "scrip": 150,
    "with": [
     "ot"
    ]
@@ -143,12 +140,11 @@
      "count": 2
     }
    ],
-   "xp": 50,
    "standing": 800,
    "skills": {
     "pharmacy": 60
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "medic_5",
@@ -174,12 +170,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "pharmacy": 90
    },
-   "scrip": 1400
+   "scrip": 465
   },
   {
    "id": "medic_6",
@@ -207,12 +202,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 1800,
+   "scrip": 600,
    "with": [
     "ot"
    ]
@@ -246,12 +240,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "pharmacy": 90
    },
-   "scrip": 2000
+   "scrip": 665
   },
   {
    "id": "medic_8",
@@ -293,12 +286,11 @@
      "count": 2
     }
    ],
-   "xp": 120,
    "standing": 3500,
    "skills": {
     "pharmacy": 120
    },
-   "scrip": 3500
+   "scrip": 1165
   },
   {
    "id": "medic_9",
@@ -329,12 +321,11 @@
      "count": 2
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "pharmacy": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "medic_10",
@@ -361,12 +352,11 @@
      "count": 2
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
    },
-   "scrip": 5500,
+   "scrip": 1835,
    "with": [
     "ot"
    ]
@@ -400,12 +390,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "pharmacy": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "medic_12",
@@ -446,12 +435,11 @@
      "count": 3
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "pharmacy": 240
    },
-   "scrip": 10000,
+   "scrip": 3335,
    "with": [
     "ot"
    ]

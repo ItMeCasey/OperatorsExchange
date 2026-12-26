@@ -6,7 +6,7 @@ from stats import ITEMS, RARITY
 #            slots own     place   money  sound
 KINDS = {
     "toolbox": (9, (1, 3), (0, 1), .1, "metal"), "supply_crate": (18, (2, 4), (0, 2), .05, "wood"), "weapon_crate": (18, (1, 2), (0, 1), 0, "wood"), "ammo_box": (9, (0, 1), (0, 0), 0, "metal"),
-    "medical_case": (9, (1, 3), (0, 1), .05, "metal"), "safe": (9, (1, 2), (0, 1), 1, "metal"), "duffel_bag": (18, (1, 3), (1, 2), .25, "cloth"), "suitcase": (18, (2, 4), (0, 1), .2, "cloth"),
+    "medical_case": (9, (1, 3), (0, 1), .05, "metal"), "safe": (9, (2, 3), (0, 1), 1, "metal"), "duffel_bag": (18, (1, 3), (1, 2), .25, "cloth"), "suitcase": (18, (2, 4), (0, 1), .2, "cloth"),
     "briefcase": (9, (1, 3), (0, 1), .4, "cloth"), "cash_register": (9, (0, 1), (0, 0), 1, "metal"), "jacket": (4, (0, 2), (0, 0), .45, "cloth"), "stash": (18, (1, 3), (1, 3), .4, "wood"),
     "filing_cabinet": (9, (0, 2), (0, 1), .05, "metal"), "locker": (9, (1, 2), (0, 1), .2, "metal"), "drawers": (9, (0, 2), (0, 2), .15, "wood"), "wardrobe": (18, (1, 3), (0, 1), .1, "wood"),
     "fridge": (9, (0, 2), (0, 0), .02, "metal"), "electrical_cabinet": (9, (1, 2), (0, 0), 0, "metal"), "trash": (9, (0, 2), (0, 1), .1, "metal"), "trunk": (18, (1, 3), (0, 2), .2, "metal")}
@@ -49,13 +49,13 @@ GUNS = "gun:m9c gun:r6 gun:zk47 gun:iw4_irons gun:m9k gun:g12 gun:iw10 gun:ap30 
 ROUNDS, BOXES = (" ".join(f"{w}:{n[4:]}" for n in gear.PRICE if n.startswith("box_")) for w in ("round", "box"))
 ARMORY = {
     "toolbox": ((0, 2), [(5, SMALL), (2, KITS), (1, LIGHTS)]), "supply_crate": ((1, 3), [(4, RIGS), (4, ARMOR), (3, CLOTHES), (1, KITS)]), "weapon_crate": ((2, 4), [(4, LARGE), (3, SMALL), (3, MAGAZINES), (2, OPTICS), (1, LIGHTS), (.7, GUNS)]),
-    "ammo_box": ((2, 5), [(6, ROUNDS), (2, BOXES), (3, MAGAZINES), (1, GRENADES)]), "medical_case": ((0, 0), []), "safe": ((0, 1), [(3, OPTICS), (1, "gun:m9c gun:r6"), (2, BOXES)]),
+    "ammo_box": ((2, 4), [(6, ROUNDS), (2, BOXES), (3, MAGAZINES), (1, GRENADES)]), "medical_case": ((0, 0), []), "safe": ((1, 2), [(3, OPTICS), (1, "gun:m9c gun:r6"), (2, BOXES)]),
     "duffel_bag": ((0, 2), [(4, CLOTHES), (2, MELEE), (2, ROUNDS), (1, MAGAZINES), (1, RIGS)]), "suitcase": ((0, 1), [(1, CLOTHES)]), "briefcase": ((0, 0), []), "cash_register": ((0, 0), []),
     "jacket": ((0, 1), [(3, ROUNDS), (1, "knife_push"), (1, "m9c_magazine tactical_gloves")]), "stash": ((1, 3), [(4, ROUNDS), (2, BOXES), (2, GRENADES), (2, MELEE), (2, MAGAZINES), (1, OPTICS), (1, GUNS)]),
     "filing_cabinet": ((0, 0), []), "locker": ((0, 2), [(5, CLOTHES), (2, ARMOR), (2, RIGS), (1, MELEE), (2, ROUNDS)]), "drawers": ((0, 1), [(3, ROUNDS), (1, "gun:m9c gun:r6"), (2, LIGHTS), (2, "m9c_magazine")]), "wardrobe": ((0, 2), [(6, CLOTHES), (1, RIGS), (1, "soft_vest")]),
     "fridge": ((0, 0), []), "electrical_cabinet": ((0, 1), [(1, LIGHTS)]), "trash": ((0, 0), []), "trunk": ((0, 2), [(3, MELEE), (2, KITS), (2, ROUNDS), (1, GUNS), (2, RIGS)])}
 WEAR = (.35, .55, .75)
-MONEY = {"safe": [("note", 3, 12, 3), ("notes", 1, 3, 2)], "cash_register": [("coin", 8, 40, 3), ("note", 1, 8, 3)]}  # the rest has what the place has
+MONEY = {"safe": [("note", 5, 16, 2), ("notes", 2, 6, 3)], "cash_register": [("coin", 8, 40, 3), ("note", 1, 8, 3)]}  # the rest has what the place has
 assert set(KINDS) == set(OWN) == set(ARMORY) and all(i in ITEMS for names in OWN.values() for i in names.split())
 
 

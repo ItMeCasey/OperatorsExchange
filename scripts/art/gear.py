@@ -72,7 +72,12 @@ STOCK = {
         4: [(2, " ".join(f"box_{c}_{k}" for c in ("45", "46", "9x39", "338", "127") for k in ("fmj", "jhp", "subsonic", "tracer", "ap"))), (2, "sr338_magazine ap50_magazine vs9_magazine k46_magazine m45_magazine hmg12_box"),
             (1, "gun:sr338 gun:ap50 gun:vs9 gun:iw7 gun:k46 gun:m45 gun:hmg12 sr338_action sr338_chassis ap50_action ap50_chassis vs9_receiver vs9_barrel iw7_lower k46_receiver m45_frame hmg12_receiver"),
             (1, "plate_level5_light side_plates_level5 assault_helmet juggernaut_vest juggernaut_trousers smuggler_rig")]},
-    "collector": {},
+    "collector": {
+        1: [(1, "knife_karambit ballistic_glasses flare_gun")],
+        2: [(1, "ap30_chassis_walnut suppressor_compact rangefinder nvg_monocular")],
+        3: [(1, "iw4_drum zk47_drum sg8_drum mg51_box_large thermal_poncho night_clip")],
+        4: [(1, "nvg_quad thermal_scope fused_goggles envg_goggles juggernaut_vest assault_helmet gun:sr338 gun:ap50")],
+    },
     # the arms from east Asia, with what they need: the DH-2 takes 5.56 and the IW-4's magazines
     "importer": {
         1: [(4, "box_58x21_fmj box_58_fmj box_556_fmj"), (3, "lm92_magazine lm95_magazine iw4_magazine"), (1, "gun:lm92 lm92_frame lm92_slide lm92_barrel lm95_carry_handle lm95_handguard_poly dh2_rear_sight dh2_handguard_poly")],

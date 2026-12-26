@@ -153,7 +153,7 @@ public final class Tour {
     /** Where the pointer would be, through the screen's own handlers. The real one is never touched. */
     private static void click(int x, int y, int button) {
         Screen screen = Minecraft.getInstance().gui.screen();
-        int left = (screen.width - 426) / 2;
+        int left = (screen.width - 450) / 2;
         int top = (screen.height - 238) / 2;
         MouseButtonEvent event = new MouseButtonEvent(left + x, top + y, new MouseButtonInfo(button == 0 ? InputConstants.MOUSE_BUTTON_LEFT : InputConstants.MOUSE_BUTTON_RIGHT, 0));
         screen.mouseClicked(event, false);
@@ -444,7 +444,7 @@ public final class Tour {
         then(2, () -> click(60, 40 + 3 * 38, 0));
         then(2, () -> {
             Screen screen = Minecraft.getInstance().gui.screen();
-            screen.mouseScrolled((screen.width - 426) / 2 + 150, (screen.height - 238) / 2 + 100, 0, -8);
+            screen.mouseScrolled((screen.width - 450) / 2 + 150, (screen.height - 238) / 2 + 100, 0, -8);
         });
         shot(5, "trade_scrolled");
         then(2, () -> {

@@ -32,12 +32,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_2",
@@ -63,12 +62,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_3",
@@ -94,12 +92,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "technician_4",
@@ -129,7 +126,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "endurance": 40
@@ -144,7 +140,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_5",
@@ -183,12 +179,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "stillness": 90
    },
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "technician_6",
@@ -224,12 +219,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
    },
-   "scrip": 1800
+   "scrip": 600
   },
   {
    "id": "technician_7",
@@ -260,12 +254,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "handiwork": 90
    },
-   "scrip": 2000
+   "scrip": 665
   },
   {
    "id": "technician_8",
@@ -297,7 +290,6 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "handiwork": 90
@@ -312,7 +304,7 @@
      "count": 1
     }
    ],
-   "scrip": 3500
+   "scrip": 1165
   },
   {
    "id": "technician_9",
@@ -351,12 +343,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "stillness": 180
    },
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "technician_10",
@@ -386,12 +377,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "technician_11",
@@ -422,12 +412,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "handiwork": 180
    },
-   "scrip": 7000
+   "scrip": 2335
   },
   {
    "id": "technician_12",
@@ -467,7 +456,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "stillness": 180
@@ -482,7 +470,7 @@
      "count": 1
     }
    ],
-   "scrip": 9000
+   "scrip": 3000
   },
   {
    "id": "technician_s1",
@@ -506,12 +494,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "handiwork": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s2",
@@ -536,7 +523,6 @@
      "count": 1
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "intel": 40
@@ -551,7 +537,7 @@
      "count": 1
     }
    ],
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s3",
@@ -585,12 +571,11 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "pistol": 60
    },
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "technician_s4",
@@ -621,13 +606,12 @@
      "count": 2
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "handiwork": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "technician_s5",
@@ -660,7 +644,6 @@
      "count": 2
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "rifle": 90
@@ -675,7 +658,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_s6",
@@ -706,12 +689,11 @@
      "count": 4
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "intel": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "technician_s7",
@@ -746,7 +728,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "smg": 135
@@ -761,7 +742,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "technician_s8",
@@ -790,7 +771,6 @@
      "count": 2
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "marksman": 180
@@ -805,7 +785,7 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "technician_s9",
@@ -837,12 +817,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "intel": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "technician_s10",
@@ -873,13 +852,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 205
   },
   {
    "id": "technician_s11",
@@ -913,7 +891,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sniper": 270
@@ -928,7 +905,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "technician_s12",
@@ -959,12 +936,11 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "intel": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_s13",
@@ -991,7 +967,6 @@
      "count": 1
     }
    ],
-   "xp": 262,
    "standing": 1250,
    "skills": {
     "stillness": 225
@@ -1007,7 +982,7 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 1875
+   "scrip": 625
   },
   {
    "id": "technician_s14",
@@ -1041,7 +1016,6 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "marksman": 450
@@ -1056,7 +1030,7 @@
      "count": 1
     }
    ],
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "technician_s15",
@@ -1086,12 +1060,11 @@
      "count": 3
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "machine_gun": 300
    },
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_s16",
@@ -1127,7 +1100,6 @@
      "count": 1
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "handiwork": 300
@@ -1142,7 +1114,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "technician_d1",
@@ -1166,9 +1138,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "handiwork": 20
    },
@@ -1196,9 +1167,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "handiwork": 20
    },
@@ -1228,9 +1198,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "handiwork": 45
    },
@@ -1260,9 +1229,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "handiwork": 45
    },
@@ -1292,9 +1260,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "handiwork": 90
    },
@@ -1324,9 +1291,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "handiwork": 150
    },
@@ -1359,9 +1325,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "handiwork": 80
    },
@@ -1406,9 +1371,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "handiwork": 180
    },
@@ -1453,9 +1417,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "handiwork": 600
    },
@@ -1498,8 +1461,7 @@
      "count": 2
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1534,8 +1496,7 @@
      "count": 3
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1570,8 +1531,7 @@
      "count": 1
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180

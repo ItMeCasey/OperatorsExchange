@@ -11,7 +11,7 @@
    "rolls": {
     "type": "minecraft:uniform",
     "min": 2,
-    "max": 5
+    "max": 4
    },
    "entries": [
     {
@@ -22,8 +22,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -35,8 +35,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -48,8 +48,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -61,8 +61,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -74,8 +74,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -87,8 +87,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -100,8 +100,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -113,8 +113,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -126,8 +126,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -139,8 +139,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -152,8 +152,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -165,8 +165,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -178,8 +178,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -191,8 +191,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -204,8 +204,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -217,8 +217,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -230,8 +230,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -243,8 +243,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -256,8 +256,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -269,8 +269,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -282,8 +282,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -295,8 +295,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -308,8 +308,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -321,8 +321,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -334,8 +334,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -347,8 +347,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -360,8 +360,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -373,8 +373,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -386,8 +386,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -399,8 +399,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -412,8 +412,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -425,8 +425,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -438,8 +438,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -451,8 +451,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -464,8 +464,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -477,8 +477,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -490,8 +490,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -503,8 +503,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -516,8 +516,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -529,8 +529,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -542,8 +542,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -555,8 +555,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -568,8 +568,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -581,8 +581,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -594,8 +594,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -607,8 +607,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -620,8 +620,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -633,8 +633,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -646,8 +646,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -659,8 +659,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -672,8 +672,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -685,8 +685,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -698,8 +698,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -711,8 +711,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -724,8 +724,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -737,8 +737,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -750,8 +750,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -763,8 +763,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -776,8 +776,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -789,8 +789,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -802,8 +802,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -815,8 +815,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -828,8 +828,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -841,8 +841,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -854,8 +854,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -867,8 +867,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -880,8 +880,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -893,8 +893,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -906,8 +906,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },
@@ -919,8 +919,8 @@
       "type": "minecraft:set_count",
       "count": {
        "type": "minecraft:uniform",
-       "min": 8,
-       "max": 30
+       "min": 4,
+       "max": 15
       }
      }
     },

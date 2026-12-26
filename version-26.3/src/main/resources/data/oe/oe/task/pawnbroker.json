@@ -27,12 +27,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 350
+   "scrip": 115
   },
   {
    "id": "pawnbroker_2",
@@ -58,12 +57,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 400
+   "scrip": 135
   },
   {
    "id": "pawnbroker_3",
@@ -89,12 +87,11 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
    },
-   "scrip": 450
+   "scrip": 150
   },
   {
    "id": "pawnbroker_4",
@@ -129,7 +126,6 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 800,
    "skills": {
     "quick_hands": 40
@@ -144,7 +140,7 @@
      "count": 1
     }
    ],
-   "scrip": 900
+   "scrip": 300
   },
   {
    "id": "pawnbroker_5",
@@ -183,12 +179,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "pawnbroker_6",
@@ -222,12 +217,11 @@
      "count": 2
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 1500
+   "scrip": 500
   },
   {
    "id": "pawnbroker_7",
@@ -258,12 +252,11 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 1500,
    "skills": {
     "fence": 90
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "pawnbroker_8",
@@ -295,7 +288,6 @@
      "count": 3
     }
    ],
-   "xp": 100,
    "standing": 3500,
    "skills": {
     "fence": 90
@@ -310,7 +302,7 @@
      "count": 1
     }
    ],
-   "scrip": 4000
+   "scrip": 1335
   },
   {
    "id": "pawnbroker_9",
@@ -336,12 +328,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
    },
-   "scrip": 4500
+   "scrip": 1500
   },
   {
    "id": "pawnbroker_10",
@@ -381,12 +372,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 8000
+   "scrip": 2665
   },
   {
    "id": "pawnbroker_11",
@@ -408,12 +398,11 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
    },
-   "scrip": 6000
+   "scrip": 2000
   },
   {
    "id": "pawnbroker_12",
@@ -450,7 +439,6 @@
      "count": 1
     }
    ],
-   "xp": 250,
    "standing": 8000,
    "skills": {
     "fence": 180
@@ -465,7 +453,7 @@
      "count": 1
     }
    ],
-   "scrip": 12000
+   "scrip": 4000
   },
   {
    "id": "pawnbroker_s1",
@@ -489,12 +477,11 @@
      "count": 3
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "haggler": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s2",
@@ -530,7 +517,6 @@
      "count": 1
     }
    ],
-   "xp": 45,
    "standing": 125,
    "skills": {
     "melee": 60
@@ -549,7 +535,7 @@
      "count": 1
     }
    ],
-   "scrip": 300
+   "scrip": 100
   },
   {
    "id": "pawnbroker_s3",
@@ -578,12 +564,11 @@
      "count": 2
     }
    ],
-   "xp": 30,
    "standing": 100,
    "skills": {
     "pistol": 40
    },
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s4",
@@ -614,13 +599,12 @@
      "count": 4
     }
    ],
-   "xp": 40,
    "standing": 200,
    "skills": {
     "fence": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 200
+   "scrip": 65
   },
   {
    "id": "pawnbroker_s5",
@@ -647,7 +631,6 @@
      "count": 3
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "pistol": 90
@@ -662,7 +645,7 @@
      "count": 1
     }
    ],
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "pawnbroker_s6",
@@ -697,7 +680,6 @@
      "count": 1
     }
    ],
-   "xp": 120,
    "standing": 500,
    "skills": {
     "shotgun": 135
@@ -712,7 +694,7 @@
      "count": 1
     }
    ],
-   "scrip": 1200
+   "scrip": 400
   },
   {
    "id": "pawnbroker_s7",
@@ -748,12 +730,11 @@
      "count": 1
     }
    ],
-   "xp": 80,
    "standing": 400,
    "skills": {
     "fence": 90
    },
-   "scrip": 800
+   "scrip": 265
   },
   {
    "id": "pawnbroker_s8",
@@ -784,12 +765,11 @@
      "count": 1
     }
    ],
-   "xp": 200,
    "standing": 1000,
    "skills": {
     "haggler": 180
    },
-   "scrip": 2500
+   "scrip": 835
   },
   {
    "id": "pawnbroker_s9",
@@ -822,7 +802,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "quick_hands": 270
@@ -837,7 +816,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "pawnbroker_s10",
@@ -868,13 +847,12 @@
      "count": 1
     }
    ],
-   "xp": 100,
    "standing": 500,
    "skills": {
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 620
+   "scrip": 1150
   },
   {
    "id": "pawnbroker_s11",
@@ -916,7 +894,6 @@
      "count": 1
     }
    ],
-   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -931,7 +908,7 @@
      "count": 1
     }
    ],
-   "scrip": 3750
+   "scrip": 1250
   },
   {
    "id": "pawnbroker_s12",
@@ -967,7 +944,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "fence": 300
@@ -982,7 +958,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_s13",
@@ -1018,13 +994,12 @@
      "count": 4
     }
    ],
-   "xp": 175,
    "standing": 1000,
    "skills": {
     "diplomat": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 1250
+   "scrip": 415
   },
   {
    "id": "pawnbroker_s14",
@@ -1051,7 +1026,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "haggler": 300
@@ -1066,7 +1040,7 @@
      "count": 1
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_s15",
@@ -1102,12 +1076,11 @@
      "count": 1
     }
    ],
-   "xp": 525,
    "standing": 2500,
    "skills": {
     "pistol": 450
    },
-   "scrip": 7500
+   "scrip": 2500
   },
   {
    "id": "pawnbroker_s16",
@@ -1138,7 +1111,6 @@
      "count": 2
     }
    ],
-   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
@@ -1153,7 +1125,7 @@
      "count": 2
     }
    ],
-   "scrip": 5000
+   "scrip": 1665
   },
   {
    "id": "pawnbroker_d1",
@@ -1177,9 +1149,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "fence": 20
    },
@@ -1207,9 +1178,8 @@
      "count": 2
     }
    ],
-   "scrip": 150,
-   "xp": 15,
-   "standing": 100,
+   "scrip": 50,
+   "standing": 40,
    "skills": {
     "fence": 20
    },
@@ -1239,9 +1209,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "fence": 45
    },
@@ -1271,9 +1240,8 @@
      "count": 2
     }
    ],
-   "scrip": 400,
-   "xp": 40,
-   "standing": 200,
+   "scrip": 135,
+   "standing": 75,
    "skills": {
     "fence": 45
    },
@@ -1303,9 +1271,8 @@
      "count": 2
     }
    ],
-   "scrip": 1000,
-   "xp": 90,
-   "standing": 400,
+   "scrip": 335,
+   "standing": 150,
    "skills": {
     "fence": 90
    },
@@ -1335,9 +1302,8 @@
      "count": 2
     }
    ],
-   "scrip": 2000,
-   "xp": 150,
-   "standing": 800,
+   "scrip": 670,
+   "standing": 300,
    "skills": {
     "fence": 150
    },
@@ -1365,9 +1331,8 @@
      "count": 2
     }
    ],
-   "scrip": 800,
-   "xp": 80,
-   "standing": 400,
+   "scrip": 270,
+   "standing": 150,
    "skills": {
     "fence": 80
    },
@@ -1412,9 +1377,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500,
-   "xp": 200,
-   "standing": 900,
+   "scrip": 830,
+   "standing": 350,
    "skills": {
     "fence": 180
    },
@@ -1470,9 +1434,8 @@
      "count": 2
     }
    ],
-   "scrip": 12000,
-   "xp": 900,
-   "standing": 4000,
+   "scrip": 4000,
+   "standing": 1500,
    "skills": {
     "fence": 600
    },
@@ -1515,8 +1478,7 @@
      "count": 2
     }
    ],
-   "scrip": 300,
-   "xp": 40,
+   "scrip": 100,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1551,8 +1513,7 @@
      "count": 1
     }
    ],
-   "scrip": 1000,
-   "xp": 100,
+   "scrip": 335,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1587,8 +1548,7 @@
      "count": 4
     }
    ],
-   "scrip": 3000,
-   "xp": 250,
+   "scrip": 1000,
    "standing": 1500,
    "skills": {
     "handiwork": 180

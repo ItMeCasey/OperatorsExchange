@@ -180,7 +180,7 @@ def searches():
         rolls, entries = finds.ARMORY[kind][0], []
         for name, weight in finds.armory(kind, gun).items():
             what, _, rest = name.rpartition(":"); one = {"type": "minecraft:item", "name": f"oa:{rest}", "weight": weight}
-            if what == "round": entries.append(one | {"name": f"oa:round_{rest}", "modifier": some(8, 30)})
+            if what == "round": entries.append(one | {"name": f"oa:round_{rest}", "modifier": some(4, 15)})
             elif what == "box": entries.append(one | {"name": f"oa:box_{rest}"})
             elif what == "gun": entries += [{"type": "minecraft:item", "name": gun(rest)["part"], "weight": max(1, round(weight / len(finds.WEAR))), "modifier": {"type": "minecraft:set_components", "components": {"oa:parts": gun(rest)["parts"], "oa:state": {"wear": v}}}} for v in finds.WEAR]
             else: entries.append(one)

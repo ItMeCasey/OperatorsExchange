@@ -434,7 +434,7 @@ public final class Trading {
             account.takeKit(session.time);
         }
         account.sold(sale, session.time, back);
-        account.earn(Math.round((sale.earned() + cost + swapped) * OeConfig.tradeStandingFactor.get()));
+        account.earn(Math.round((sale.earned() + swapped) * OeConfig.tradeStandingFactor.get()));
         ledgers.setDirty();
         TheaterSkills.addStat(id, "money.earned", sale.earned());
         TheaterSkills.addStat(id, "money.spent", cost);
