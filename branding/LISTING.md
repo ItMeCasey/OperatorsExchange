@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1905885 |
 | Name | Operator's Exchange |
 | Slug | operators-exchange |
 | Summary | Loot to find, money to carry, and traders to sell to, swap with and buy gear from. |
