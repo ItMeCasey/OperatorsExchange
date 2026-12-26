@@ -96,6 +96,7 @@ public final class SelfTest {
     private static final Identifier PAWNBROKER = Ids.id("pawnbroker");
     private static final Identifier QUARTERMASTER = Ids.id("quartermaster");
     private static final Identifier COLLECTOR = Ids.id("collector");
+    private static final Identifier MEDIC = Ids.id("medic");
     private static final BlockPos RADIO = new BlockPos(8, 100, 8);
     private static final Map<UUID, TradePayload> TOLD = new HashMap<>();
     /** Everything that was dropped. Entities cannot be looked up while the server only starts. */
@@ -222,7 +223,7 @@ public final class SelfTest {
         check("and says what something is worth", api.value("minecraft:melon") != null && api.value("minecraft:melon").get("value").equals(3.0));
         api.addGood("oe:peddler", "bread", "minecraft:bread", 1, 7, 1, 1);
         check("and replaces one", api.goods("oe:peddler").stream().filter(good -> good.get("id").equals("bread")).map(good -> good.get("price")).toList().equals(List.of(7.0)));
-        check("five traders for scripts, six with Armory", api.traders().size() == (BarelyCoreMods.isLoaded("oa") ? 6 : 5));
+        check("six traders for scripts, seven with Armory", api.traders().size() == (BarelyCoreMods.isLoaded("oa") ? 7 : 6));
 
         BlockPos radio = RADIO;
         check("looking at a radio does not fail", LookAt.of(level, radio, level.getBlockEntity(radio)) != null);
@@ -305,7 +306,7 @@ public final class SelfTest {
 
     private static void market() {
         Market market = MarketLoader.get(server);
-        same("the traders in order", BarelyCoreMods.isLoaded("oa") ? List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR, Ids.id("importer")) : List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR), market.traders().stream().map(Market.Trader::id).toList());
+        same("the traders in order", BarelyCoreMods.isLoaded("oa") ? List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR, Ids.id("importer"), MEDIC) : List.of(PEDDLER, TECHNICIAN, PAWNBROKER, QUARTERMASTER, COLLECTOR, MEDIC), market.traders().stream().map(Market.Trader::id).toList());
         check("all loot has a value and a trader who pays all of it", Catalog.LOOT.keySet().stream().allMatch(id -> {
             Market.Value value = market.value(new ItemStack(item(id)));
             return value != null && value.value() > 0 && market.traders().stream().anyMatch(trader -> trader.pays().getOrDefault(value.kind(), 0.0) == 1);
@@ -314,6 +315,10 @@ public final class SelfTest {
         same("the peddler has what the test pack adds, without the unknown thing", List.of("apple", "sword"), market.trader(PEDDLER).goods().stream().map(Market.Good::id).filter(id -> id.equals("apple") || id.equals("sword") || id.equals("unknown")).toList());
         boolean armory = BarelyCoreMods.isLoaded("oa");
         for (Market.Trader trader : market.traders()) {
+            // medic intentionally sells only Operators' Infirmary and Operators' Territories items
+            if (trader.id().equals(MEDIC)) {
+                continue;
+            }
             check(trader.id() + " sells things of the game at once and at every level", IntStream.rangeClosed(1, 3).allMatch(at -> trader.goods().stream().anyMatch(good -> good.level() == at && isPlain(good.item()))));
         }
         same("materials and weapons of the game only without Armory", !armory, market.trader(QUARTERMASTER).good("bow") != null && market.trader(TECHNICIAN).good("iron_ingot") != null);
@@ -482,7 +487,7 @@ public final class SelfTest {
     private static void selling() {
         ServerPlayer player = join("Seller");
         TradePayload shown = open(player);
-        check("the radio opens", shown != null && shown.state() == TradePayload.State.OPEN && shown.traders().size() == 5);
+        check("the radio opens", shown != null && shown.state() == TradePayload.State.OPEN && shown.traders().size() == 6);
         check("the collector does not answer yet", !trader(shown, COLLECTOR).answers() && trader(shown, COLLECTOR).goods().isEmpty());
         give(player, 0, "mug", 8);
         give(player, 1, "golden_duck", 1);

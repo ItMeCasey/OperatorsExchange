@@ -25,7 +25,7 @@ public final class Lenient {
                 return Codec.PASSTHROUGH.listOf().decode(ops, input).map(read -> read.mapFirst(all -> {
                     List<A> out = new ArrayList<>();
                     for (Dynamic<?> one : all) {
-                        codec.parse(one).resultOrPartial(problem -> LOG.error("Left out: {}", problem)).ifPresent(out::add);
+                        codec.parse(one).resultOrPartial(problem -> LOG.warn("Left out: {}", problem)).ifPresent(out::add);
                     }
                     return out;
                 }));
