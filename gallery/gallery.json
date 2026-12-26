@@ -1,0 +1,36 @@
+{
+  "curseforgeProject": null,
+  "mediaPage": null,
+  "images": [
+    {
+      "file": "valuables.png",
+      "title": "Valuables",
+      "description": "Loot to carry home and sell.",
+      "uploaded": null
+    },
+    {
+      "file": "loot.png",
+      "title": "Household and electronics",
+      "description": "Sixty-seven kinds of loot, each worth something to one of the traders.",
+      "uploaded": null
+    },
+    {
+      "file": "money.png",
+      "title": "Scrip",
+      "description": "Coins, notes and bundles that can be found, carried and lost.",
+      "uploaded": null
+    },
+    {
+      "file": "containers.png",
+      "title": "Loot containers",
+      "description": "Searched containers reveal what is in them one thing at a time.",
+      "uploaded": null
+    },
+    {
+      "file": "trading.png",
+      "title": "Radio, crate and shelf",
+      "description": "Order by radio, collect from your crate and show off collection pieces.",
+      "uploaded": null
+    }
+  ]
+}

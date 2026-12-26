@@ -1,0 +1,56 @@
+folder: OperatorsExchange
+name: Operator's Exchange
+wiki: https://itmecasey.com/wiki/oe/
+summary: Loot to find, money to carry, and traders to sell to, swap with and buy gear from.
+intro: Find things worth carrying home, turn them into scrip, and get better stock from the traders the more you deal with them.
+sections:
+- header: loot
+  title: Loot
+  text: '- Household goods, electronics, valuables, military finds and collection pieces.
+
+    - Found in the game''s chests, on illagers and in searchable containers that reveal their contents one thing at a time.
+
+    - **Collector''s Shelf:** show the collection pieces for better prices.'
+- header: traders
+  title: Traders
+  text: '- Each pays best for their own kind of thing.
+
+    - Prices drop as you sell more of one item, then recover.
+
+    - Four trader levels, with stock that refills.
+
+    - Free kits for whoever has lost everything.
+
+    - Gear insurance.'
+- header: orders
+  title: Radio and crate
+  text: '- Trade through the Trader Radio or a wall telephone.
+
+    - Orders arrive in a crate only you can open.'
+- header: tasks
+  title: Tasks
+  text: '- The traders give tasks of their own, including daily and weekly ones, with rewards in items, scrip, standing and experience.
+
+    - Tasks play with Operator''s Armory and Operator''s Theater.'
+- header: compat
+  title: Compatibility
+  text: '- Requires [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core)
+
+    - Operator''s Armory: its guns and gear at the traders
+
+    - Operator''s Theater: raid containers, loot and tasks
+
+    - Operator''s Infirmary: a medic trader
+
+    - BEI, JEI and REI
+
+    - Show Me What This Is and Jade
+
+    - ModJS and KubeJS scripting, and data packs'
+faq:
+- - Does it work without the other Operator's mods?
+  - Yes, as a survival economy.
+- - Can bought things be sold at a profit?
+  - No.
+- - Can prices be changed?
+  - Yes, prices, stock, levels, tasks and loot are all configurable.
