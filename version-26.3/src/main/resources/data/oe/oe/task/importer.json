@@ -176,7 +176,8 @@
    "skills": {
     "negotiator": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "importer_6",
@@ -217,7 +218,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "importer_7",
@@ -253,7 +255,8 @@
    "skills": {
     "negotiator": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "importer_8",
@@ -303,7 +306,8 @@
      "count": 3
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "importer_9",
@@ -334,7 +338,8 @@
    "skills": {
     "negotiator": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "importer_10",
@@ -374,7 +379,8 @@
    "skills": {
     "endurance": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "importer_11",
@@ -401,7 +407,8 @@
    "skills": {
     "negotiator": 180
    },
-   "scrip": 2335
+   "scrip": 2335,
+   "level": 3
   },
   {
    "id": "importer_12",
@@ -456,13 +463,16 @@
      "count": 4
     }
    ],
-   "scrip": 4000
+   "scrip": 4000,
+   "level": 3
   },
   {
    "id": "importer_s1",
    "title": "Spare Rounds",
    "text": "My pistol goes through ammunition. Try it on the locals.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -492,7 +502,9 @@
    "id": "importer_s2",
    "title": "Crate Stamps",
    "text": "Patches from the men who stood on my crates.",
-   "after": [],
+   "after": [
+    "importer_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -526,7 +538,9 @@
    "id": "importer_s3",
    "title": "Medical Manifest",
    "text": "Customs took my aid cases. Replace a little.",
-   "after": [],
+   "after": [
+    "importer_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -606,7 +620,8 @@
    "skills": {
     "rifle": 135
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "importer_s5",
@@ -640,7 +655,8 @@
     "endurance": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "importer_s6",
@@ -676,7 +692,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "importer_s7",
@@ -718,7 +735,8 @@
      "count": 4
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "importer_s8",
@@ -756,7 +774,8 @@
    "skills": {
     "rifle": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "importer_s9",
@@ -794,7 +813,8 @@
    "skills": {
     "fire_discipline": 270
    },
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "importer_s10",
@@ -831,7 +851,8 @@
     "negotiator": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "importer_s11",
@@ -878,7 +899,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "importer_s12",
@@ -909,7 +931,8 @@
    "skills": {
     "diplomat": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_s13",
@@ -962,7 +985,8 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "importer_s14",
@@ -1000,7 +1024,8 @@
     "endurance": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "importer_s15",
@@ -1036,7 +1061,8 @@
    "skills": {
     "negotiator": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_s16",
@@ -1091,13 +1117,16 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_d1",
    "title": "Patch Intake",
    "text": "Patches.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1127,7 +1156,9 @@
    "id": "importer_d2",
    "title": "Dock Walk",
    "text": "A quiet look at the harbor.",
-   "after": [],
+   "after": [
+    "importer_2"
+   ],
    "goals": [
     {
      "type": "extract",
@@ -1183,7 +1214,8 @@
    "skills": {
     "negotiator": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "importer_d4",
@@ -1215,7 +1247,8 @@
    "skills": {
     "negotiator": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "importer_d5",
@@ -1247,7 +1280,8 @@
    "skills": {
     "negotiator": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "importer_d6",
@@ -1279,13 +1313,16 @@
    "skills": {
     "negotiator": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "importer_w1",
    "title": "Week's Manifest",
    "text": "Cards and patches.",
-   "after": [],
+   "after": [
+    "importer_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1366,7 +1403,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "importer_w3",
@@ -1413,13 +1451,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "importer_p1",
    "title": "Sealing",
    "text": "Gaskets and hose. Cargo leaks.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1483,7 +1524,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "importer_p3",
@@ -1515,7 +1557,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   },
   {
    "id": "importer_p4",
@@ -1548,7 +1591,8 @@
    "standing": 500,
    "skills": {
     "negotiator": 90
-   }
+   },
+   "level": 2
   }
  ]
 }

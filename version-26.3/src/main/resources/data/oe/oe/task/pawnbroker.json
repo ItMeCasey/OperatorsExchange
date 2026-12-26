@@ -188,7 +188,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "pawnbroker_6",
@@ -227,7 +228,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "pawnbroker_7",
@@ -263,7 +265,8 @@
    "skills": {
     "fence": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "pawnbroker_8",
@@ -310,7 +313,8 @@
      "count": 1
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "pawnbroker_9",
@@ -341,7 +345,8 @@
    "skills": {
     "fence": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "pawnbroker_10",
@@ -386,7 +391,8 @@
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 2665
+   "scrip": 2665,
+   "level": 3
   },
   {
    "id": "pawnbroker_11",
@@ -413,7 +419,8 @@
    "skills": {
     "fence": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "pawnbroker_12",
@@ -465,13 +472,16 @@
      "count": 1
     }
    ],
-   "scrip": 4000
+   "scrip": 4000,
+   "level": 3
   },
   {
    "id": "pawnbroker_s1",
    "title": "Pocket Change",
    "text": "Coins again. I never have enough of the old ones.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -500,7 +510,9 @@
    "id": "pawnbroker_s2",
    "title": "Close Work",
    "text": "Blade only. It is quieter for business. After sundown. Business hours.",
-   "after": [],
+   "after": [
+    "pawnbroker_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -555,7 +567,9 @@
    "id": "pawnbroker_s3",
    "title": "Debt Collector",
    "text": "One pistol, one visit, several debtors.",
-   "after": [],
+   "after": [
+    "pawnbroker_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -620,7 +634,8 @@
     "fence": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "pawnbroker_s5",
@@ -662,7 +677,8 @@
      "count": 1
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "pawnbroker_s6",
@@ -712,7 +728,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "pawnbroker_s7",
@@ -753,7 +770,8 @@
    "skills": {
     "fence": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "pawnbroker_s8",
@@ -789,7 +807,8 @@
    "skills": {
     "haggler": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "pawnbroker_s9",
@@ -837,7 +856,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "pawnbroker_s10",
@@ -874,7 +894,8 @@
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 1150
+   "scrip": 1150,
+   "level": 3
   },
   {
    "id": "pawnbroker_s11",
@@ -931,7 +952,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "pawnbroker_s12",
@@ -982,7 +1004,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_s13",
@@ -1024,7 +1047,8 @@
     "diplomat": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "pawnbroker_s14",
@@ -1066,7 +1090,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_s15",
@@ -1107,7 +1132,8 @@
    "skills": {
     "pistol": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "pawnbroker_s16",
@@ -1153,13 +1179,16 @@
      "count": 2
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_d1",
    "title": "Coin Day",
    "text": "Old coin.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1189,7 +1218,9 @@
    "id": "pawnbroker_d2",
    "title": "Spoons",
    "text": "Silver, whatever shape.",
-   "after": [],
+   "after": [
+    "pawnbroker_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1245,7 +1276,8 @@
    "skills": {
     "fence": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "pawnbroker_d4",
@@ -1277,7 +1309,8 @@
    "skills": {
     "fence": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "pawnbroker_d5",
@@ -1309,7 +1342,8 @@
    "skills": {
     "fence": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "pawnbroker_d6",
@@ -1341,13 +1375,16 @@
    "skills": {
     "fence": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "pawnbroker_w1",
    "title": "Week's Takings",
    "text": "A bag of small valuables.",
-   "after": [],
+   "after": [
+    "pawnbroker_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1428,7 +1465,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "pawnbroker_w3",
@@ -1486,13 +1524,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "pawnbroker_p1",
    "title": "Tool Pledge",
    "text": "Hand tools hold their price.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1556,7 +1597,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "pawnbroker_p3",
@@ -1592,7 +1634,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ]
 }

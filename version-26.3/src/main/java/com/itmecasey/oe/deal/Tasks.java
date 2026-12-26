@@ -6,6 +6,7 @@ import com.itmecasey.oe.OeConfig;
 import com.itmecasey.oe.OeContent;
 import com.itmecasey.oe.trade.GoalMatch;
 import com.itmecasey.oe.trade.Money;
+import com.itmecasey.oe.trade.TaskGate;
 import com.itmecasey.oe.market.Market;
 import com.itmecasey.oe.market.MarketLoader;
 import com.mojang.logging.LogUtils;
@@ -98,16 +99,32 @@ public final class Tasks {
         }
     }
 
+    private static TaskGate.Spec spec(Market.Trader trader, Market.Task task) {
+        return new TaskGate.Spec(trader.id().toString(), task.id(), task.after(), task.level(), task.rotation());
+    }
+
+    private static int traderLevel(MinecraftServer running, UUID player, Market.Trader trader) {
+        Market market = MarketLoader.get(running);
+        return Levels.of(running, Ledgers.of(running).account(player, trader.id()), player, trader, OeConfig.levels(market.rules().levels()));
+    }
+
+    private static Set<String> nonRotatingIds(Market market) {
+        return market.traders().stream().flatMap(one -> one.tasks().stream()).filter(task -> task.rotation().isEmpty())
+            .map(Market.Task::id).collect(Collectors.toSet());
+    }
+
     /** The tasks of a trader that a player can work on. */
     static List<Market.Task> open(MinecraftServer running, UUID player, Market.Trader trader) {
         if (!OeConfig.tasks.get()) {
             return List.of();
         }
         TaskProgress progress = TaskProgress.of(running);
+        Market market = MarketLoader.get(running);
+        int level = traderLevel(running, player, trader);
         // a daily or weekly task is no prerequisite
-        Set<String> there = MarketLoader.get(running).traders().stream().flatMap(one -> one.tasks().stream()).filter(task -> task.rotation().isEmpty())
-            .map(Market.Task::id).collect(Collectors.toSet());
-        Predicate<Market.Task> reached = task -> task.after().stream().allMatch(before -> progress.done(player, before) || !there.contains(before));
+        Set<String> there = nonRotatingIds(market);
+        Predicate<Market.Task> reached = task -> TaskGate.isUnlocked(spec(trader, task), level,
+            task.after().stream().filter(before -> progress.done(player, before)).collect(Collectors.toSet()), there);
         LocalDate today = LocalDate.now();
         Set<String> picked = new HashSet<>();
         picked.addAll(pick(progress, player, trader, "daily", today, OeConfig.dailyTasks.get(), reached));
@@ -336,6 +353,42 @@ public final class Tasks {
         return out;
     }
 
+    /** Non-rotating tasks of a trader that are not yet done and not yet unlocked, with their missing level and prerequisite titles. */
+    static List<TradePayload.LockedTask> lockedView(ServerPlayer player, Market.Trader trader) {
+        if (!OeConfig.tasks.get()) {
+            return List.of();
+        }
+        MinecraftServer running = player.level().getServer();
+        TaskProgress progress = TaskProgress.of(running);
+        Market market = MarketLoader.get(running);
+        int level = traderLevel(running, player.getUUID(), trader);
+        Map<String, String> titles = new HashMap<>();
+        Set<String> there = new HashSet<>();
+        for (Market.Trader one : market.traders()) {
+            for (Market.Task task : one.tasks()) {
+                titles.put(task.id(), task.title());
+                if (task.rotation().isEmpty()) {
+                    there.add(task.id());
+                }
+            }
+        }
+        Set<String> done = there.stream().filter(id -> progress.done(player.getUUID(), id)).collect(Collectors.toSet());
+        List<TradePayload.LockedTask> out = new ArrayList<>();
+        for (Market.Task task : trader.tasks()) {
+            if (!task.rotation().isEmpty() || progress.done(player.getUUID(), task.id())) {
+                continue;
+            }
+            TaskGate.Spec spec = spec(trader, task);
+            if (!TaskGate.isUnlocked(spec, level, done, there)) {
+                int needsLevel = TaskGate.missingLevel(spec, level);
+                List<String> afterTitles = TaskGate.missingPrereqs(spec, done, there).stream()
+                    .map(id -> titles.getOrDefault(id, id)).toList();
+                out.add(new TradePayload.LockedTask(task.id(), task.title(), needsLevel, afterTitles));
+            }
+        }
+        return out;
+    }
+
     private static int scrip(Market.Task task) {
         return OeConfig.scaled(task.scrip(), OeConfig.rewardScripFactor.get());
     }
@@ -375,7 +428,11 @@ public final class Tasks {
         MinecraftServer running = player.level().getServer();
         TaskProgress progress = TaskProgress.of(running);
         Market.Task task = open(running, player.getUUID(), trader).stream().filter(one -> one.id().equals(id)).findFirst().orElse(null);
-        if (task == null || !ready(player, progress, task)) {
+        if (task == null) {
+            boolean isLocked = trader.tasks().stream().anyMatch(one -> one.id().equals(id) && !progress.done(player.getUUID(), one.id()));
+            return isLocked ? "locked" : "goods";
+        }
+        if (!ready(player, progress, task)) {
             return "goods";
         }
         List<ItemStack> choices = stacks(running, task.choice());

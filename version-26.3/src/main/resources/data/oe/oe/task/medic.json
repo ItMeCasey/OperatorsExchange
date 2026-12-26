@@ -179,7 +179,8 @@
    "skills": {
     "pharmacy": 90
    },
-   "scrip": 465
+   "scrip": 465,
+   "level": 2
   },
   {
    "id": "medic_6",
@@ -215,7 +216,8 @@
    "scrip": 600,
    "with": [
     "ot"
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "medic_7",
@@ -251,7 +253,8 @@
    "skills": {
     "pharmacy": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "medic_8",
@@ -298,7 +301,8 @@
    "skills": {
     "pharmacy": 120
    },
-   "scrip": 1165
+   "scrip": 1165,
+   "level": 2
   },
   {
    "id": "medic_9",
@@ -334,7 +338,8 @@
    "skills": {
     "pharmacy": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "medic_10",
@@ -369,7 +374,8 @@
    "scrip": 1835,
    "with": [
     "ot"
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "medic_11",
@@ -405,7 +411,8 @@
    "skills": {
     "pharmacy": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "medic_12",
@@ -454,13 +461,16 @@
    "scrip": 3335,
    "with": [
     "ot"
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "medic_p1",
    "title": "Field Cache",
    "text": "Set a field bandage near the Old Town sewer entrance. One of my runners is pinned there.",
-   "after": [],
+   "after": [
+    "medic_3"
+   ],
    "goals": [
     {
      "type": "place",

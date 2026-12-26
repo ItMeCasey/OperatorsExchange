@@ -65,11 +65,19 @@ public record TradePayload(State state, int revision, String problem, long money
             Cover.CODEC.apply(ByteBufCodecs.list()), Policy::items, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Policy::returned, Policy::new);
     }
 
+    /** A task that is not yet unlocked. {@code after} holds the titles of uncompleted prerequisite tasks. */
+    public record LockedTask(String id, String title, int needsLevel, List<String> after) {
+        static final StreamCodec<RegistryFriendlyByteBuf, LockedTask> CODEC = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, LockedTask::id, ByteBufCodecs.STRING_UTF8, LockedTask::title,
+            ByteBufCodecs.VAR_INT, LockedTask::needsLevel, ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), LockedTask::after, LockedTask::new);
+    }
+
     /** {@code next} is the standing the next level takes, or 0 at the last one. {@code needs} is empty for a trader who answers. {@code refill} is in seconds. */
-    public record Trader(Identifier id, int level, long standing, int next, String needs, int needsLevel, int refill, List<Offer> offers, List<Good> goods, List<Task> tasks, Policy policy) {
+    public record Trader(Identifier id, int level, long standing, int next, String needs, int needsLevel, int refill, List<Offer> offers, List<Good> goods, List<Task> tasks, Policy policy, List<LockedTask> locked) {
         static final StreamCodec<RegistryFriendlyByteBuf, Trader> CODEC = StreamCodec.composite(Identifier.STREAM_CODEC, Trader::id, ByteBufCodecs.VAR_INT, Trader::level,
             ByteBufCodecs.VAR_LONG, Trader::standing, ByteBufCodecs.VAR_INT, Trader::next, ByteBufCodecs.STRING_UTF8, Trader::needs, ByteBufCodecs.VAR_INT, Trader::needsLevel,
-            ByteBufCodecs.VAR_INT, Trader::refill, Offer.CODEC.apply(ByteBufCodecs.list()), Trader::offers, Good.CODEC.apply(ByteBufCodecs.list()), Trader::goods, Task.CODEC.apply(ByteBufCodecs.list()), Trader::tasks, Policy.CODEC, Trader::policy, Trader::new);
+            ByteBufCodecs.VAR_INT, Trader::refill, Offer.CODEC.apply(ByteBufCodecs.list()), Trader::offers, Good.CODEC.apply(ByteBufCodecs.list()), Trader::goods, Task.CODEC.apply(ByteBufCodecs.list()), Trader::tasks, Policy.CODEC, Trader::policy,
+            LockedTask.CODEC.apply(ByteBufCodecs.list()), Trader::locked, Trader::new);
 
         public boolean answers() {
             return needs.isEmpty();

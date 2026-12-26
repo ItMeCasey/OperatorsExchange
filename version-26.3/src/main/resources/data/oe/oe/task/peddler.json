@@ -198,7 +198,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "peddler_6",
@@ -237,7 +238,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "peddler_7",
@@ -273,7 +275,8 @@
    "skills": {
     "provisioning": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "peddler_8",
@@ -328,7 +331,8 @@
      "count": 4
     }
    ],
-   "scrip": 1165
+   "scrip": 1165,
+   "level": 2
   },
   {
    "id": "peddler_9",
@@ -360,7 +364,8 @@
    "skills": {
     "provisioning": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "peddler_10",
@@ -388,7 +393,8 @@
    "skills": {
     "provisioning": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "peddler_11",
@@ -427,7 +433,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "peddler_12",
@@ -492,13 +499,16 @@
      "count": 2
     }
    ],
-   "scrip": 3335
+   "scrip": 3335,
+   "level": 3
   },
   {
    "id": "peddler_s1",
    "title": "Tin Supper",
    "text": "Tins. Anything with a lid still on.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -530,7 +540,9 @@
    "id": "peddler_s2",
    "title": "Clean Hands",
    "text": "Paste and paper. The stairwell stinks.",
-   "after": [],
+   "after": [
+    "peddler_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -560,7 +572,9 @@
    "id": "peddler_s3",
    "title": "Deck of Fifty-One",
    "text": "Cards for the long nights. Mugs to go with them.",
-   "after": [],
+   "after": [
+    "peddler_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -640,7 +654,8 @@
     "provisioning": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "peddler_s5",
@@ -681,7 +696,8 @@
    "skills": {
     "handiwork": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "peddler_s6",
@@ -715,7 +731,8 @@
    "scrip": 265,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "peddler_s7",
@@ -761,7 +778,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "peddler_s8",
@@ -800,7 +818,8 @@
    "scrip": 835,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "peddler_s9",
@@ -842,7 +861,8 @@
     "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 310
+   "scrip": 310,
+   "level": 3
   },
   {
    "id": "peddler_s10",
@@ -876,7 +896,8 @@
    "skills": {
     "strength": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "peddler_s11",
@@ -932,7 +953,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "peddler_s12",
@@ -977,7 +999,8 @@
    "scrip": 415,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_s13",
@@ -1043,7 +1066,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "peddler_s14",
@@ -1075,7 +1099,8 @@
    "skills": {
     "strength": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "peddler_s15",
@@ -1110,7 +1135,8 @@
     "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "peddler_s16",
@@ -1164,13 +1190,16 @@
    "scrip": 1665,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_d1",
    "title": "Today's Smokes",
    "text": "Smokes, today.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1200,7 +1229,9 @@
    "id": "peddler_d2",
    "title": "Today's Matches",
    "text": "Matches, today.",
-   "after": [],
+   "after": [
+    "peddler_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1256,7 +1287,8 @@
    "skills": {
     "provisioning": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "peddler_d4",
@@ -1287,7 +1319,8 @@
    "skills": {
     "provisioning": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "peddler_d5",
@@ -1319,7 +1352,8 @@
    "skills": {
     "provisioning": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "peddler_d6",
@@ -1353,13 +1387,16 @@
    "skills": {
     "provisioning": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "peddler_w1",
    "title": "Week's Groceries",
    "text": "A week of tins.",
-   "after": [],
+   "after": [
+    "peddler_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1442,7 +1479,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "peddler_w3",
@@ -1489,13 +1527,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_p1",
    "title": "Warm Beds",
    "text": "Blankets and soap. People sleep on floors.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1559,7 +1600,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "peddler_p3",
@@ -1595,13 +1637,16 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   },
   {
    "id": "peddler_p4",
    "title": "Dead Drop",
    "text": "Leave a pack of batteries by the factory van. Somebody picks it up after dark.",
-   "after": [],
+   "after": [
+    "peddler_4"
+   ],
    "goals": [
     {
      "type": "place",
@@ -1626,7 +1671,8 @@
    "standing": 200,
    "skills": {
     "provisioning": 40
-   }
+   },
+   "level": 2
   }
  ]
 }

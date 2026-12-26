@@ -166,7 +166,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "collector_6",
@@ -193,7 +194,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 1000
+   "scrip": 1000,
+   "level": 2
   },
   {
    "id": "collector_7",
@@ -228,7 +230,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 2
   },
   {
    "id": "collector_8",
@@ -273,7 +276,8 @@
      "count": 2
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 2
   },
   {
    "id": "collector_9",
@@ -300,7 +304,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "collector_10",
@@ -332,7 +337,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 2665
+   "scrip": 2665,
+   "level": 3
   },
   {
    "id": "collector_11",
@@ -367,7 +373,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "collector_12",
@@ -409,7 +416,8 @@
      "count": 3
     }
    ],
-   "scrip": 5000
+   "scrip": 5000,
+   "level": 3
   },
   {
    "id": "collector_s1",
@@ -532,7 +540,8 @@
     "fence": 45
    },
    "repeat_hours": 20.0,
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "collector_s5",
@@ -559,7 +568,8 @@
    "skills": {
     "haggler": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "collector_s6",
@@ -585,7 +595,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "collector_s7",
@@ -627,7 +638,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "collector_s8",
@@ -658,7 +670,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "collector_s9",
@@ -692,7 +705,8 @@
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "collector_s10",
@@ -734,7 +748,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "collector_s11",
@@ -771,7 +786,8 @@
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 1450
+   "scrip": 1450,
+   "level": 3
   },
   {
    "id": "collector_s12",
@@ -813,7 +829,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_s13",
@@ -843,7 +860,8 @@
    "skills": {
     "quick_hands": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_s14",
@@ -889,7 +907,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "collector_s15",
@@ -921,7 +940,8 @@
     "fence": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "collector_s16",
@@ -972,7 +992,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_d1",
@@ -1068,7 +1089,8 @@
    "skills": {
     "intel": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "collector_d4",
@@ -1100,7 +1122,8 @@
    "skills": {
     "intel": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "collector_d5",
@@ -1132,7 +1155,8 @@
    "skills": {
     "intel": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "collector_d6",
@@ -1164,7 +1188,8 @@
    "skills": {
     "intel": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "collector_w1",
@@ -1263,7 +1288,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "collector_w3",
@@ -1305,7 +1331,8 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "collector_p1",
@@ -1363,7 +1390,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "collector_p3",
@@ -1399,7 +1427,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ]
 }

@@ -7,6 +7,7 @@ import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.oe.RaidRules;
 import com.itmecasey.oe.deal.Kits;
 import com.itmecasey.oe.script.OeApi;
+import com.itmecasey.oe.trade.TaskGate;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -161,7 +162,20 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
                     // what asks for an item that is not there cannot be done
                     && task.goals().stream().allMatch(goal -> goal.item().map(BuiltInRegistries.ITEM::containsKey).orElse(true))).toList(), entry.getValue().insurance(), entry.getValue().insuranceMinutes()));
         });
+        validateTasks(traders);
         return new Market(values, traders, plain.rules());
+    }
+
+    private static void validateTasks(List<Market.Trader> traders) {
+        List<TaskGate.Spec> specs = new ArrayList<>();
+        Map<String, Integer> levelNeeds = new HashMap<>();
+        for (Market.Trader trader : traders) {
+            trader.tasks().forEach(task -> specs.add(new TaskGate.Spec(trader.id().toString(), task.id(), task.after(), task.level(), task.rotation())));
+            trader.levelNeeds().forEach((level, taskId) -> levelNeeds.put(taskId, level));
+        }
+        // Optional mods can omit tasks at runtime, so dangling refs are skipped here while cycles/duplicates/deadlocks are logged.
+        List<String> problems = TaskGate.validate(specs, levelNeeds, false);
+        problems.forEach(problem -> LOG.error("Task graph problem: {}", problem));
     }
 
     private static Map<Integer, String> levelNeeds(Identifier trader, Map<String, String> written) {

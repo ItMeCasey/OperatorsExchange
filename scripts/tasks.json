@@ -161,7 +161,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "collector_6",
@@ -188,7 +189,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 1000
+   "scrip": 1000,
+   "level": 2
   },
   {
    "id": "collector_7",
@@ -223,7 +225,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 2
   },
   {
    "id": "collector_8",
@@ -268,7 +271,8 @@
      "count": 2
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 2
   },
   {
    "id": "collector_9",
@@ -295,7 +299,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "collector_10",
@@ -327,7 +332,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 2665
+   "scrip": 2665,
+   "level": 3
   },
   {
    "id": "collector_11",
@@ -362,7 +368,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "collector_12",
@@ -404,7 +411,8 @@
      "count": 3
     }
    ],
-   "scrip": 5000
+   "scrip": 5000,
+   "level": 3
   },
   {
    "id": "collector_s1",
@@ -527,7 +535,8 @@
     "fence": 45
    },
    "repeat_hours": 20.0,
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "collector_s5",
@@ -554,7 +563,8 @@
    "skills": {
     "haggler": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "collector_s6",
@@ -580,7 +590,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "collector_s7",
@@ -622,7 +633,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "collector_s8",
@@ -653,7 +665,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "collector_s9",
@@ -687,7 +700,8 @@
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "collector_s10",
@@ -729,7 +743,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "collector_s11",
@@ -766,7 +781,8 @@
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 1450
+   "scrip": 1450,
+   "level": 3
   },
   {
    "id": "collector_s12",
@@ -808,7 +824,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_s13",
@@ -838,7 +855,8 @@
    "skills": {
     "quick_hands": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_s14",
@@ -884,7 +902,8 @@
      "count": 2
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "collector_s15",
@@ -916,7 +935,8 @@
     "fence": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "collector_s16",
@@ -967,7 +987,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "collector_d1",
@@ -1063,7 +1084,8 @@
    "skills": {
     "intel": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "collector_d4",
@@ -1095,7 +1117,8 @@
    "skills": {
     "intel": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "collector_d5",
@@ -1127,7 +1150,8 @@
    "skills": {
     "intel": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "collector_d6",
@@ -1159,7 +1183,8 @@
    "skills": {
     "intel": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "collector_w1",
@@ -1258,7 +1283,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "collector_w3",
@@ -1300,7 +1326,8 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "collector_p1",
@@ -1358,7 +1385,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "collector_p3",
@@ -1394,7 +1422,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ],
  "importer": [
@@ -1569,7 +1598,8 @@
    "skills": {
     "negotiator": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "importer_6",
@@ -1610,7 +1640,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "importer_7",
@@ -1646,7 +1677,8 @@
    "skills": {
     "negotiator": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "importer_8",
@@ -1696,7 +1728,8 @@
      "count": 3
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "importer_9",
@@ -1727,7 +1760,8 @@
    "skills": {
     "negotiator": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "importer_10",
@@ -1767,7 +1801,8 @@
    "skills": {
     "endurance": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "importer_11",
@@ -1794,7 +1829,8 @@
    "skills": {
     "negotiator": 180
    },
-   "scrip": 2335
+   "scrip": 2335,
+   "level": 3
   },
   {
    "id": "importer_12",
@@ -1849,13 +1885,16 @@
      "count": 4
     }
    ],
-   "scrip": 4000
+   "scrip": 4000,
+   "level": 3
   },
   {
    "id": "importer_s1",
    "title": "Spare Rounds",
    "text": "My pistol goes through ammunition. Try it on the locals.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -1885,7 +1924,9 @@
    "id": "importer_s2",
    "title": "Crate Stamps",
    "text": "Patches from the men who stood on my crates.",
-   "after": [],
+   "after": [
+    "importer_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1919,7 +1960,9 @@
    "id": "importer_s3",
    "title": "Medical Manifest",
    "text": "Customs took my aid cases. Replace a little.",
-   "after": [],
+   "after": [
+    "importer_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1999,7 +2042,8 @@
    "skills": {
     "rifle": 135
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "importer_s5",
@@ -2033,7 +2077,8 @@
     "endurance": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "importer_s6",
@@ -2069,7 +2114,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "importer_s7",
@@ -2111,7 +2157,8 @@
      "count": 4
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "importer_s8",
@@ -2149,7 +2196,8 @@
    "skills": {
     "rifle": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "importer_s9",
@@ -2187,7 +2235,8 @@
    "skills": {
     "fire_discipline": 270
    },
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "importer_s10",
@@ -2224,7 +2273,8 @@
     "negotiator": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "importer_s11",
@@ -2271,7 +2321,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "importer_s12",
@@ -2302,7 +2353,8 @@
    "skills": {
     "diplomat": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_s13",
@@ -2355,7 +2407,8 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "importer_s14",
@@ -2393,7 +2446,8 @@
     "endurance": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "importer_s15",
@@ -2429,7 +2483,8 @@
    "skills": {
     "negotiator": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_s16",
@@ -2484,13 +2539,16 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "importer_d1",
    "title": "Patch Intake",
    "text": "Patches.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -2520,7 +2578,9 @@
    "id": "importer_d2",
    "title": "Dock Walk",
    "text": "A quiet look at the harbor.",
-   "after": [],
+   "after": [
+    "importer_2"
+   ],
    "goals": [
     {
      "type": "extract",
@@ -2576,7 +2636,8 @@
    "skills": {
     "negotiator": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "importer_d4",
@@ -2608,7 +2669,8 @@
    "skills": {
     "negotiator": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "importer_d5",
@@ -2640,7 +2702,8 @@
    "skills": {
     "negotiator": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "importer_d6",
@@ -2672,13 +2735,16 @@
    "skills": {
     "negotiator": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "importer_w1",
    "title": "Week's Manifest",
    "text": "Cards and patches.",
-   "after": [],
+   "after": [
+    "importer_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -2759,7 +2825,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "importer_w3",
@@ -2806,13 +2873,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "importer_p1",
    "title": "Sealing",
    "text": "Gaskets and hose. Cargo leaks.",
-   "after": [],
+   "after": [
+    "importer_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -2876,7 +2946,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "importer_p3",
@@ -2908,7 +2979,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ],
  "pawnbroker": [
@@ -3095,7 +3167,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "pawnbroker_6",
@@ -3134,7 +3207,8 @@
    "skills": {
     "quick_hands": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "pawnbroker_7",
@@ -3170,7 +3244,8 @@
    "skills": {
     "fence": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "pawnbroker_8",
@@ -3217,7 +3292,8 @@
      "count": 1
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "pawnbroker_9",
@@ -3248,7 +3324,8 @@
    "skills": {
     "fence": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "pawnbroker_10",
@@ -3293,7 +3370,8 @@
    "skills": {
     "quick_hands": 180
    },
-   "scrip": 2665
+   "scrip": 2665,
+   "level": 3
   },
   {
    "id": "pawnbroker_11",
@@ -3320,7 +3398,8 @@
    "skills": {
     "fence": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "pawnbroker_12",
@@ -3372,13 +3451,16 @@
      "count": 1
     }
    ],
-   "scrip": 4000
+   "scrip": 4000,
+   "level": 3
   },
   {
    "id": "pawnbroker_s1",
    "title": "Pocket Change",
    "text": "Coins again. I never have enough of the old ones.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -3407,7 +3489,9 @@
    "id": "pawnbroker_s2",
    "title": "Close Work",
    "text": "Blade only. It is quieter for business. After sundown. Business hours.",
-   "after": [],
+   "after": [
+    "pawnbroker_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -3462,7 +3546,9 @@
    "id": "pawnbroker_s3",
    "title": "Debt Collector",
    "text": "One pistol, one visit, several debtors.",
-   "after": [],
+   "after": [
+    "pawnbroker_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -3527,7 +3613,8 @@
     "fence": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "pawnbroker_s5",
@@ -3569,7 +3656,8 @@
      "count": 1
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "pawnbroker_s6",
@@ -3619,7 +3707,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "pawnbroker_s7",
@@ -3660,7 +3749,8 @@
    "skills": {
     "fence": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "pawnbroker_s8",
@@ -3696,7 +3786,8 @@
    "skills": {
     "haggler": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "pawnbroker_s9",
@@ -3744,7 +3835,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "pawnbroker_s10",
@@ -3781,7 +3873,8 @@
     "fence": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 1150
+   "scrip": 1150,
+   "level": 3
   },
   {
    "id": "pawnbroker_s11",
@@ -3838,7 +3931,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "pawnbroker_s12",
@@ -3889,7 +3983,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_s13",
@@ -3931,7 +4026,8 @@
     "diplomat": 150
    },
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "pawnbroker_s14",
@@ -3973,7 +4069,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_s15",
@@ -4014,7 +4111,8 @@
    "skills": {
     "pistol": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "pawnbroker_s16",
@@ -4060,13 +4158,16 @@
      "count": 2
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "pawnbroker_d1",
    "title": "Coin Day",
    "text": "Old coin.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -4096,7 +4197,9 @@
    "id": "pawnbroker_d2",
    "title": "Spoons",
    "text": "Silver, whatever shape.",
-   "after": [],
+   "after": [
+    "pawnbroker_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -4152,7 +4255,8 @@
    "skills": {
     "fence": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "pawnbroker_d4",
@@ -4184,7 +4288,8 @@
    "skills": {
     "fence": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "pawnbroker_d5",
@@ -4216,7 +4321,8 @@
    "skills": {
     "fence": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "pawnbroker_d6",
@@ -4248,13 +4354,16 @@
    "skills": {
     "fence": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "pawnbroker_w1",
    "title": "Week's Takings",
    "text": "A bag of small valuables.",
-   "after": [],
+   "after": [
+    "pawnbroker_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -4335,7 +4444,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "pawnbroker_w3",
@@ -4393,13 +4503,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "pawnbroker_p1",
    "title": "Tool Pledge",
    "text": "Hand tools hold their price.",
-   "after": [],
+   "after": [
+    "pawnbroker_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -4463,7 +4576,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "pawnbroker_p3",
@@ -4499,7 +4613,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ],
  "peddler": [
@@ -4696,7 +4811,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "peddler_6",
@@ -4735,7 +4851,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 500
+   "scrip": 500,
+   "level": 2
   },
   {
    "id": "peddler_7",
@@ -4771,7 +4888,8 @@
    "skills": {
     "provisioning": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "peddler_8",
@@ -4826,7 +4944,8 @@
      "count": 4
     }
    ],
-   "scrip": 1165
+   "scrip": 1165,
+   "level": 2
   },
   {
    "id": "peddler_9",
@@ -4858,7 +4977,8 @@
    "skills": {
     "provisioning": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "peddler_10",
@@ -4886,7 +5006,8 @@
    "skills": {
     "provisioning": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "peddler_11",
@@ -4925,7 +5046,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "peddler_12",
@@ -4990,13 +5112,16 @@
      "count": 2
     }
    ],
-   "scrip": 3335
+   "scrip": 3335,
+   "level": 3
   },
   {
    "id": "peddler_s1",
    "title": "Tin Supper",
    "text": "Tins. Anything with a lid still on.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5028,7 +5153,9 @@
    "id": "peddler_s2",
    "title": "Clean Hands",
    "text": "Paste and paper. The stairwell stinks.",
-   "after": [],
+   "after": [
+    "peddler_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5058,7 +5185,9 @@
    "id": "peddler_s3",
    "title": "Deck of Fifty-One",
    "text": "Cards for the long nights. Mugs to go with them.",
-   "after": [],
+   "after": [
+    "peddler_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5138,7 +5267,8 @@
     "provisioning": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "peddler_s5",
@@ -5179,7 +5309,8 @@
    "skills": {
     "handiwork": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "peddler_s6",
@@ -5213,7 +5344,8 @@
    "scrip": 265,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "peddler_s7",
@@ -5259,7 +5391,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "peddler_s8",
@@ -5298,7 +5431,8 @@
    "scrip": 835,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "peddler_s9",
@@ -5340,7 +5474,8 @@
     "endurance": 135
    },
    "repeat_hours": 20.0,
-   "scrip": 310
+   "scrip": 310,
+   "level": 3
   },
   {
    "id": "peddler_s10",
@@ -5374,7 +5509,8 @@
    "skills": {
     "strength": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "peddler_s11",
@@ -5430,7 +5566,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "peddler_s12",
@@ -5475,7 +5612,8 @@
    "scrip": 415,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_s13",
@@ -5541,7 +5679,8 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "peddler_s14",
@@ -5573,7 +5712,8 @@
    "skills": {
     "strength": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "peddler_s15",
@@ -5608,7 +5748,8 @@
     "quick_exit": 225
    },
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "peddler_s16",
@@ -5662,13 +5803,16 @@
    "scrip": 1665,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_d1",
    "title": "Today's Smokes",
    "text": "Smokes, today.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5698,7 +5842,9 @@
    "id": "peddler_d2",
    "title": "Today's Matches",
    "text": "Matches, today.",
-   "after": [],
+   "after": [
+    "peddler_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5754,7 +5900,8 @@
    "skills": {
     "provisioning": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "peddler_d4",
@@ -5785,7 +5932,8 @@
    "skills": {
     "provisioning": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "peddler_d5",
@@ -5817,7 +5965,8 @@
    "skills": {
     "provisioning": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "peddler_d6",
@@ -5851,13 +6000,16 @@
    "skills": {
     "provisioning": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "peddler_w1",
    "title": "Week's Groceries",
    "text": "A week of tins.",
-   "after": [],
+   "after": [
+    "peddler_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -5940,7 +6092,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "peddler_w3",
@@ -5987,13 +6140,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "peddler_p1",
    "title": "Warm Beds",
    "text": "Blankets and soap. People sleep on floors.",
-   "after": [],
+   "after": [
+    "peddler_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -6057,7 +6213,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "peddler_p3",
@@ -6093,7 +6250,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ],
  "quartermaster": [
@@ -6289,7 +6447,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "quartermaster_6",
@@ -6325,7 +6484,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "quartermaster_7",
@@ -6357,7 +6517,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "quartermaster_8",
@@ -6412,7 +6573,8 @@
      "count": 1
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "quartermaster_9",
@@ -6451,7 +6613,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "quartermaster_10",
@@ -6487,7 +6650,8 @@
    "skills": {
     "gunsmithing": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "quartermaster_11",
@@ -6526,7 +6690,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 3000
+   "scrip": 3000,
+   "level": 3
   },
   {
    "id": "quartermaster_12",
@@ -6581,13 +6746,16 @@
      "count": 1
     }
    ],
-   "scrip": 4665
+   "scrip": 4665,
+   "level": 3
   },
   {
    "id": "quartermaster_s1",
    "title": "Field Dressing",
    "text": "A soldier without a bandage is a casualty waiting.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -6619,7 +6787,9 @@
    "id": "quartermaster_s2",
    "title": "Rifle Qualification",
    "text": "Rifle. Locals. Count them.",
-   "after": [],
+   "after": [
+    "quartermaster_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -6669,7 +6839,9 @@
    "id": "quartermaster_s3",
    "title": "Door Kicker",
    "text": "Shotgun in, shotgun out. Night drill. Stay close to your muzzle.",
-   "after": [],
+   "after": [
+    "quartermaster_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -6740,7 +6912,8 @@
     "endurance": 68
    },
    "repeat_hours": 6.0,
-   "scrip": 100
+   "scrip": 100,
+   "level": 2
   },
   {
    "id": "quartermaster_s5",
@@ -6779,7 +6952,8 @@
    "scrip": 265,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "quartermaster_s6",
@@ -6824,7 +6998,8 @@
      "count": 3
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "quartermaster_s7",
@@ -6862,7 +7037,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "quartermaster_s8",
@@ -6897,7 +7073,8 @@
    "skills": {
     "machine_gun": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "quartermaster_s9",
@@ -6929,7 +7106,8 @@
     "toughness": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "quartermaster_s10",
@@ -6977,7 +7155,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "quartermaster_s11",
@@ -7008,7 +7187,8 @@
    "skills": {
     "blast_footing": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "quartermaster_s12",
@@ -7044,7 +7224,8 @@
    "skills": {
     "toughness": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "quartermaster_s13",
@@ -7086,7 +7267,8 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "quartermaster_s14",
@@ -7126,7 +7308,8 @@
    "skills": {
     "shotgun": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "quartermaster_s15",
@@ -7164,7 +7347,8 @@
    "skills": {
     "strength": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "quartermaster_s16",
@@ -7215,13 +7399,16 @@
    "skills": {
     "vitality": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "quartermaster_d1",
    "title": "Daily Tags",
    "text": "Tags.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -7251,7 +7438,9 @@
    "id": "quartermaster_d2",
    "title": "Daily Patrol",
    "text": "Thin the locals.",
-   "after": [],
+   "after": [
+    "quartermaster_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -7307,7 +7496,8 @@
    "skills": {
     "gunsmithing": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "quartermaster_d4",
@@ -7339,7 +7529,8 @@
    "skills": {
     "gunsmithing": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "quartermaster_d5",
@@ -7371,7 +7562,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "quartermaster_d6",
@@ -7403,13 +7595,16 @@
    "skills": {
     "gunsmithing": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "quartermaster_w1",
    "title": "Week's Muster",
    "text": "Tags by the handful.",
-   "after": [],
+   "after": [
+    "quartermaster_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -7485,7 +7680,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "quartermaster_w3",
@@ -7532,13 +7728,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "quartermaster_p1",
    "title": "Fortify",
    "text": "Nails and timber for the barricades.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -7602,7 +7801,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "quartermaster_p3",
@@ -7643,7 +7843,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ],
  "technician": [
@@ -7830,7 +8031,8 @@
    "skills": {
     "stillness": 90
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "technician_6",
@@ -7871,7 +8073,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "technician_7",
@@ -7907,7 +8110,8 @@
    "skills": {
     "handiwork": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "technician_8",
@@ -7954,7 +8158,8 @@
      "count": 1
     }
    ],
-   "scrip": 1165
+   "scrip": 1165,
+   "level": 2
   },
   {
    "id": "technician_9",
@@ -7998,7 +8203,8 @@
    "skills": {
     "stillness": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "technician_10",
@@ -8033,7 +8239,8 @@
    "skills": {
     "endurance": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "technician_11",
@@ -8069,7 +8276,8 @@
    "skills": {
     "handiwork": 180
    },
-   "scrip": 2335
+   "scrip": 2335,
+   "level": 3
   },
   {
    "id": "technician_12",
@@ -8124,13 +8332,16 @@
      "count": 1
     }
    ],
-   "scrip": 3000
+   "scrip": 3000,
+   "level": 3
   },
   {
    "id": "technician_s1",
    "title": "Loose Wire",
    "text": "Earphones. I need the copper, not the music.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -8159,7 +8370,9 @@
    "id": "technician_s2",
    "title": "Play Once",
    "text": "A tape machine. Heads intact.",
-   "after": [],
+   "after": [
+    "technician_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -8199,7 +8412,9 @@
    "id": "technician_s3",
    "title": "Aim Small",
    "text": "Take a pistol in and show me the light works. At night. I want to see it light up.",
-   "after": [],
+   "after": [
+    "technician_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -8269,7 +8484,8 @@
     "handiwork": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "technician_s5",
@@ -8317,7 +8533,8 @@
      "count": 1
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "technician_s6",
@@ -8353,7 +8570,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "technician_s7",
@@ -8403,7 +8621,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "technician_s8",
@@ -8447,7 +8666,8 @@
      "count": 1
     }
    ],
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "technician_s9",
@@ -8484,7 +8704,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "technician_s10",
@@ -8521,7 +8742,8 @@
     "handiwork": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "technician_s11",
@@ -8570,7 +8792,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "technician_s12",
@@ -8606,7 +8829,8 @@
    "skills": {
     "intel": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_s13",
@@ -8649,7 +8873,8 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "technician_s14",
@@ -8698,7 +8923,8 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "technician_s15",
@@ -8733,7 +8959,8 @@
    "skills": {
     "machine_gun": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_s16",
@@ -8784,13 +9011,16 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_d1",
    "title": "Daily Scrap",
    "text": "Any sound gear will do.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -8820,7 +9050,9 @@
    "id": "technician_d2",
    "title": "Figures",
    "text": "Calculators again.",
-   "after": [],
+   "after": [
+    "technician_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -8876,7 +9108,8 @@
    "skills": {
     "handiwork": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "technician_d4",
@@ -8908,7 +9141,8 @@
    "skills": {
     "handiwork": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "technician_d5",
@@ -8940,7 +9174,8 @@
    "skills": {
     "handiwork": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "technician_d6",
@@ -8972,13 +9207,16 @@
    "skills": {
     "handiwork": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "technician_w1",
    "title": "Week's Salvage",
    "text": "A crate of small electronics.",
-   "after": [],
+   "after": [
+    "technician_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -9064,7 +9302,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "technician_w3",
@@ -9111,13 +9350,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "technician_p1",
    "title": "Spare Fuses",
    "text": "Fuses and bulbs. My bench is dark.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -9181,7 +9423,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "technician_p3",
@@ -9217,7 +9460,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   }
  ]
 }

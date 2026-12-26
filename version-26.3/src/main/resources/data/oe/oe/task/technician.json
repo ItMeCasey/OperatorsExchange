@@ -188,7 +188,8 @@
    "skills": {
     "stillness": 90
    },
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "technician_6",
@@ -229,7 +230,8 @@
    "skills": {
     "endurance": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "technician_7",
@@ -265,7 +267,8 @@
    "skills": {
     "handiwork": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "technician_8",
@@ -312,7 +315,8 @@
      "count": 1
     }
    ],
-   "scrip": 1165
+   "scrip": 1165,
+   "level": 2
   },
   {
    "id": "technician_9",
@@ -356,7 +360,8 @@
    "skills": {
     "stillness": 180
    },
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 3
   },
   {
    "id": "technician_10",
@@ -391,7 +396,8 @@
    "skills": {
     "endurance": 180
    },
-   "scrip": 1500
+   "scrip": 1500,
+   "level": 3
   },
   {
    "id": "technician_11",
@@ -427,7 +433,8 @@
    "skills": {
     "handiwork": 180
    },
-   "scrip": 2335
+   "scrip": 2335,
+   "level": 3
   },
   {
    "id": "technician_12",
@@ -482,13 +489,16 @@
      "count": 1
     }
    ],
-   "scrip": 3000
+   "scrip": 3000,
+   "level": 3
   },
   {
    "id": "technician_s1",
    "title": "Loose Wire",
    "text": "Earphones. I need the copper, not the music.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -517,7 +527,9 @@
    "id": "technician_s2",
    "title": "Play Once",
    "text": "A tape machine. Heads intact.",
-   "after": [],
+   "after": [
+    "technician_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -557,7 +569,9 @@
    "id": "technician_s3",
    "title": "Aim Small",
    "text": "Take a pistol in and show me the light works. At night. I want to see it light up.",
-   "after": [],
+   "after": [
+    "technician_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -627,7 +641,8 @@
     "handiwork": 45
    },
    "repeat_hours": 6.0,
-   "scrip": 65
+   "scrip": 65,
+   "level": 2
   },
   {
    "id": "technician_s5",
@@ -675,7 +690,8 @@
      "count": 1
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "technician_s6",
@@ -711,7 +727,8 @@
    "skills": {
     "intel": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "technician_s7",
@@ -761,7 +778,8 @@
      "count": 1
     }
    ],
-   "scrip": 400
+   "scrip": 400,
+   "level": 2
   },
   {
    "id": "technician_s8",
@@ -805,7 +823,8 @@
      "count": 1
     }
    ],
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "technician_s9",
@@ -842,7 +861,8 @@
    "skills": {
     "intel": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "technician_s10",
@@ -879,7 +899,8 @@
     "handiwork": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "technician_s11",
@@ -928,7 +949,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "technician_s12",
@@ -964,7 +986,8 @@
    "skills": {
     "intel": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_s13",
@@ -1007,7 +1030,8 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 625
+   "scrip": 625,
+   "level": 4
   },
   {
    "id": "technician_s14",
@@ -1056,7 +1080,8 @@
      "count": 1
     }
    ],
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "technician_s15",
@@ -1091,7 +1116,8 @@
    "skills": {
     "machine_gun": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_s16",
@@ -1142,13 +1168,16 @@
      "count": 1
     }
    ],
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "technician_d1",
    "title": "Daily Scrap",
    "text": "Any sound gear will do.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1178,7 +1207,9 @@
    "id": "technician_d2",
    "title": "Figures",
    "text": "Calculators again.",
-   "after": [],
+   "after": [
+    "technician_2"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1234,7 +1265,8 @@
    "skills": {
     "handiwork": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "technician_d4",
@@ -1266,7 +1298,8 @@
    "skills": {
     "handiwork": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "technician_d5",
@@ -1298,7 +1331,8 @@
    "skills": {
     "handiwork": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "technician_d6",
@@ -1330,13 +1364,16 @@
    "skills": {
     "handiwork": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "technician_w1",
    "title": "Week's Salvage",
    "text": "A crate of small electronics.",
-   "after": [],
+   "after": [
+    "technician_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1422,7 +1459,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "technician_w3",
@@ -1469,13 +1507,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "technician_p1",
    "title": "Spare Fuses",
    "text": "Fuses and bulbs. My bench is dark.",
-   "after": [],
+   "after": [
+    "technician_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1539,7 +1580,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "technician_p3",
@@ -1575,13 +1617,16 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   },
   {
    "id": "technician_p4",
    "title": "Relay Point",
    "text": "Plant a relay at the metro depot gate so my line reaches the tunnels.",
-   "after": [],
+   "after": [
+    "technician_8"
+   ],
    "goals": [
     {
      "type": "place",
@@ -1606,7 +1651,8 @@
    "standing": 200,
    "skills": {
     "handiwork": 40
-   }
+   },
+   "level": 3
   },
   {
    "id": "technician_p5",
@@ -1639,7 +1685,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   }
  ]
 }

@@ -8,6 +8,7 @@ import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Scroller;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.oe.deal.TradePayload.Goal;
+import com.itmecasey.oe.deal.TradePayload.LockedTask;
 import com.itmecasey.oe.deal.TradePayload.Task;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,7 +21,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** A trader's open tasks: the title, what is asked and how far it is, the rewards, and a button once it can be handed in. */
+/** A trader's open tasks and, below them, locked tasks showing what is still required to unlock them. */
 final class TaskList extends CoreWidget implements HoverInfo {
     private static final int HEAD = 14;
     private static final int LINE = 10;
@@ -28,8 +29,11 @@ final class TaskList extends CoreWidget implements HoverInfo {
     private static final int CHOOSE = 40;
     private static final int BUTTON = 48;
     private static final int ITEM = 16;
+    private static final int LOCKED_HEAD = 14;
+    private static final int LOCKED_ROW = 22;
 
     private final Supplier<List<Task>> tasks;
+    private final Supplier<List<LockedTask>> locked;
     private final ObjIntConsumer<String> handIn;
     /** What was picked from each task's choice. */
     private final Map<String, Integer> picked = new HashMap<>();
@@ -37,9 +41,10 @@ final class TaskList extends CoreWidget implements HoverInfo {
     private int total;
     private boolean dragging;
 
-    TaskList(int x, int y, int width, int height, Component name, Supplier<List<Task>> tasks, ObjIntConsumer<String> handIn) {
+    TaskList(int x, int y, int width, int height, Component name, Supplier<List<Task>> tasks, Supplier<List<LockedTask>> locked, ObjIntConsumer<String> handIn) {
         super(x, y, width, height, name);
         this.tasks = tasks;
+        this.locked = locked;
         this.handIn = handIn;
         this.scroller = new Scroller(() -> total, height - 2, LINE * 2);
         layout();
@@ -71,7 +76,10 @@ final class TaskList extends CoreWidget implements HoverInfo {
     }
 
     void layout() {
-        total = tasks.get().stream().mapToInt(TaskList::height).sum();
+        List<LockedTask> lockedList = locked.get();
+        int openHeight = tasks.get().stream().mapToInt(TaskList::height).sum();
+        int lockedHeight = lockedList.isEmpty() ? 0 : LOCKED_HEAD + lockedList.size() * LOCKED_ROW + 2;
+        total = openHeight + lockedHeight;
     }
 
     void toTop() {
@@ -104,16 +112,47 @@ final class TaskList extends CoreWidget implements HoverInfo {
         return ready(at.task) && x >= barLeft() - BUTTON - 3 && x < barLeft() - 3 && y >= at.top + 2 && y < at.top + 2 + HEAD;
     }
 
+    private LockedTask lockedAt(double x, double y) {
+        if (x < getX() + 1 || x >= barLeft() || y < getY() + 1 || y >= getY() + height - 1) {
+            return null;
+        }
+        List<LockedTask> lockedList = locked.get();
+        if (lockedList.isEmpty()) {
+            return null;
+        }
+        int top = getY() + 1 - scroller.value() + tasks.get().stream().mapToInt(TaskList::height).sum() + LOCKED_HEAD;
+        for (LockedTask one : lockedList) {
+            if (y >= top && y < top + LOCKED_ROW) {
+                return one;
+            }
+            top += LOCKED_ROW;
+        }
+        return null;
+    }
+
+    private static Component requirementLine(LockedTask task) {
+        String prereqs = String.join(", ", task.after());
+        if (task.needsLevel() > 0 && !prereqs.isEmpty()) {
+            return Component.translatable("gui.oe.task_locked_both", task.needsLevel(), prereqs);
+        }
+        if (task.needsLevel() > 0) {
+            return Component.translatable("gui.oe.task_locked_level", task.needsLevel());
+        }
+        return Component.translatable("gui.oe.task_locked_after", prereqs);
+    }
+
     @Override
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         Panels.field(canvas, getX(), getY(), width, height);
         At hovered = at(mouseX, mouseY);
+        List<Task> openList = tasks.get();
+        List<LockedTask> lockedList = locked.get();
         canvas.enableScissor(getX() + 1, getY() + 1, barLeft(), getY() + height - 1);
-        if (tasks.get().isEmpty()) {
+        if (openList.isEmpty() && lockedList.isEmpty()) {
             canvas.text(Component.translatable("gui.oe.no_tasks"), getX() + 5, getY() + 5, canvas.color(Color.TEXT_MUTED));
         }
         int top = getY() + 1 - scroller.value();
-        for (Task task : tasks.get()) {
+        for (Task task : openList) {
             int x = getX() + 5;
             canvas.text(task.rotation().isEmpty() ? Component.literal(task.title()) : Component.translatable("gui.oe.task." + task.rotation(), task.title()), x, top + 5, canvas.color(Color.ACCENT));
             if (ready(task)) {
@@ -159,6 +198,20 @@ final class TaskList extends CoreWidget implements HoverInfo {
             top += height(task);
             canvas.fill(getX() + 4, top - 2, barLeft() - 4, top - 1, canvas.color(Color.TRACK));
         }
+        if (!lockedList.isEmpty()) {
+            int x = getX() + 5;
+            canvas.text(Component.translatable("gui.oe.tasks_locked", lockedList.size()), x, top + 4, canvas.color(Color.TEXT_MUTED));
+            top += LOCKED_HEAD;
+            for (LockedTask task : lockedList) {
+                // Small lock marker in muted charcoal/amber matching the trading theme.
+                canvas.fill(x, top + 5, x + 5, top + 9, canvas.color(Color.TEXT_MUTED));
+                canvas.outline(x + 1, top + 2, 3, 4, canvas.color(Color.TEXT_MUTED));
+                canvas.text(Component.literal(task.title()), x + 9, top + 2, canvas.color(Color.TEXT_MUTED));
+                canvas.text(requirementLine(task), x + 9, top + 11, canvas.color(Color.ACCENT) & 0x00FFFFFF | 0xB0000000);
+                top += LOCKED_ROW;
+                canvas.fill(getX() + 4, top - 1, barLeft() - 4, top, canvas.color(Color.TRACK));
+            }
+        }
         canvas.disableScissor();
         scroller.draw(canvas, barLeft(), getY() + 1, height - 2);
     }
@@ -168,7 +221,19 @@ final class TaskList extends CoreWidget implements HoverInfo {
     public List<Component> tooltip(int mouseX, int mouseY) {
         At at = at(mouseX, mouseY);
         if (at == null) {
-            return List.of();
+            LockedTask lockedTask = lockedAt(mouseX, mouseY);
+            if (lockedTask == null) {
+                return List.of();
+            }
+            List<Component> tip = new ArrayList<>();
+            tip.add(Component.literal(lockedTask.title()));
+            if (lockedTask.needsLevel() > 0) {
+                tip.add(Component.translatable("gui.oe.task_requires_level", lockedTask.needsLevel()));
+            }
+            if (!lockedTask.after().isEmpty()) {
+                tip.add(Component.translatable("gui.oe.task_requires_task", String.join(", ", lockedTask.after())));
+            }
+            return tip;
         }
         int choice = choiceAt(at, mouseX, mouseY);
         if (choice >= 0) {

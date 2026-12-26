@@ -301,7 +301,8 @@ public final class TradeScreen extends CoreScreen {
         goods = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("buy"), this::goodCells));
         own = addRenderableWidget(new Cells(x + OWN, y + TOP, GRID, BOTTOM - TOP, text("own"), this::ownCells));
         list = addRenderableWidget(new TaskList(x + GOODS, y + TOP, WIDTH - GOODS - LEFT, HEIGHT - TOP - LEFT, text("tasks"),
-            () -> trader() == null ? List.of() : trader().tasks(), this::handIn));
+            () -> trader() == null ? List.of() : trader().tasks(),
+            () -> trader() == null ? List.of() : trader().locked(), this::handIn));
         covers = addRenderableWidget(new Cells(x + GOODS, y + TOP, GRID, BOTTOM - TOP, text("insure"), this::coverCells));
         int right = x + WIDTH - LEFT - BUTTON;
         // Stay left of CoreScreen's theme and close header buttons.

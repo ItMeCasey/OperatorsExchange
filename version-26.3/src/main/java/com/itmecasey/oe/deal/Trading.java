@@ -301,7 +301,8 @@ public final class Trading {
             }
             int next = level <= OeConfig.levels(market.rules().levels()).size() ? OeConfig.levels(market.rules().levels()).get(level - 1) : 0;
             traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
-                (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of(), answers ? Insurance.view(player, market, trader) : TradePayload.Policy.NONE));
+                (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of(), answers ? Insurance.view(player, market, trader) : TradePayload.Policy.NONE,
+                answers ? Tasks.lockedView(player, trader) : List.of()));
         }
         List<Orders.Order> orders = Orders.of(server).of(id);
         long soonest = orders.stream().mapToLong(Orders.Order::due).min().orElse(0) - Orders.now(server);

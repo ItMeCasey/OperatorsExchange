@@ -197,7 +197,8 @@
    "skills": {
     "fire_discipline": 90
    },
-   "scrip": 665
+   "scrip": 665,
+   "level": 2
   },
   {
    "id": "quartermaster_6",
@@ -233,7 +234,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 600
+   "scrip": 600,
+   "level": 2
   },
   {
    "id": "quartermaster_7",
@@ -265,7 +267,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 2
   },
   {
    "id": "quartermaster_8",
@@ -320,7 +323,8 @@
      "count": 1
     }
    ],
-   "scrip": 1335
+   "scrip": 1335,
+   "level": 2
   },
   {
    "id": "quartermaster_9",
@@ -359,7 +363,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 3
   },
   {
    "id": "quartermaster_10",
@@ -395,7 +400,8 @@
    "skills": {
     "gunsmithing": 180
    },
-   "scrip": 2000
+   "scrip": 2000,
+   "level": 3
   },
   {
    "id": "quartermaster_11",
@@ -434,7 +440,8 @@
    "skills": {
     "fire_discipline": 180
    },
-   "scrip": 3000
+   "scrip": 3000,
+   "level": 3
   },
   {
    "id": "quartermaster_12",
@@ -489,13 +496,16 @@
      "count": 1
     }
    ],
-   "scrip": 4665
+   "scrip": 4665,
+   "level": 3
   },
   {
    "id": "quartermaster_s1",
    "title": "Field Dressing",
    "text": "A soldier without a bandage is a casualty waiting.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -527,7 +537,9 @@
    "id": "quartermaster_s2",
    "title": "Rifle Qualification",
    "text": "Rifle. Locals. Count them.",
-   "after": [],
+   "after": [
+    "quartermaster_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -577,7 +589,9 @@
    "id": "quartermaster_s3",
    "title": "Door Kicker",
    "text": "Shotgun in, shotgun out. Night drill. Stay close to your muzzle.",
-   "after": [],
+   "after": [
+    "quartermaster_3"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -648,7 +662,8 @@
     "endurance": 68
    },
    "repeat_hours": 6.0,
-   "scrip": 100
+   "scrip": 100,
+   "level": 2
   },
   {
    "id": "quartermaster_s5",
@@ -687,7 +702,8 @@
    "scrip": 265,
    "with": [
     "oi"
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "quartermaster_s6",
@@ -732,7 +748,8 @@
      "count": 3
     }
    ],
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "quartermaster_s7",
@@ -770,7 +787,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "scrip": 265
+   "scrip": 265,
+   "level": 2
   },
   {
    "id": "quartermaster_s8",
@@ -805,7 +823,8 @@
    "skills": {
     "machine_gun": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "quartermaster_s9",
@@ -837,7 +856,8 @@
     "toughness": 90
    },
    "repeat_hours": 20.0,
-   "scrip": 205
+   "scrip": 205,
+   "level": 3
   },
   {
    "id": "quartermaster_s10",
@@ -885,7 +905,8 @@
      "count": 1
     }
    ],
-   "scrip": 1250
+   "scrip": 1250,
+   "level": 3
   },
   {
    "id": "quartermaster_s11",
@@ -916,7 +937,8 @@
    "skills": {
     "blast_footing": 180
    },
-   "scrip": 835
+   "scrip": 835,
+   "level": 3
   },
   {
    "id": "quartermaster_s12",
@@ -952,7 +974,8 @@
    "skills": {
     "toughness": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "quartermaster_s13",
@@ -994,7 +1017,8 @@
     }
    ],
    "repeat_hours": 20.0,
-   "scrip": 415
+   "scrip": 415,
+   "level": 4
   },
   {
    "id": "quartermaster_s14",
@@ -1034,7 +1058,8 @@
    "skills": {
     "shotgun": 450
    },
-   "scrip": 2500
+   "scrip": 2500,
+   "level": 4
   },
   {
    "id": "quartermaster_s15",
@@ -1072,7 +1097,8 @@
    "skills": {
     "strength": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "quartermaster_s16",
@@ -1123,13 +1149,16 @@
    "skills": {
     "vitality": 300
    },
-   "scrip": 1665
+   "scrip": 1665,
+   "level": 4
   },
   {
    "id": "quartermaster_d1",
    "title": "Daily Tags",
    "text": "Tags.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1159,7 +1188,9 @@
    "id": "quartermaster_d2",
    "title": "Daily Patrol",
    "text": "Thin the locals.",
-   "after": [],
+   "after": [
+    "quartermaster_2"
+   ],
    "goals": [
     {
      "type": "kill",
@@ -1215,7 +1246,8 @@
    "skills": {
     "gunsmithing": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "quartermaster_d4",
@@ -1247,7 +1279,8 @@
    "skills": {
     "gunsmithing": 45
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 2
   },
   {
    "id": "quartermaster_d5",
@@ -1279,7 +1312,8 @@
    "skills": {
     "gunsmithing": 90
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 3
   },
   {
    "id": "quartermaster_d6",
@@ -1311,13 +1345,16 @@
    "skills": {
     "gunsmithing": 150
    },
-   "rotation": "daily"
+   "rotation": "daily",
+   "level": 4
   },
   {
    "id": "quartermaster_w1",
    "title": "Week's Muster",
    "text": "Tags by the handful.",
-   "after": [],
+   "after": [
+    "quartermaster_3"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1393,7 +1430,8 @@
      "item": "oi:morphine_pen",
      "count": 2
     }
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "quartermaster_w3",
@@ -1440,13 +1478,16 @@
      "item": "oi:surgery_kit",
      "count": 1
     }
-   ]
+   ],
+   "level": 4
   },
   {
    "id": "quartermaster_p1",
    "title": "Fortify",
    "text": "Nails and timber for the barricades.",
-   "after": [],
+   "after": [
+    "quartermaster_1"
+   ],
    "goals": [
     {
      "type": "hand",
@@ -1510,7 +1551,8 @@
    "standing": 500,
    "skills": {
     "handiwork": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "quartermaster_p3",
@@ -1551,7 +1593,8 @@
    "standing": 1500,
    "skills": {
     "handiwork": 180
-   }
+   },
+   "level": 3
   },
   {
    "id": "quartermaster_p4",
@@ -1584,7 +1627,8 @@
    "standing": 500,
    "skills": {
     "fire_discipline": 90
-   }
+   },
+   "level": 2
   },
   {
    "id": "quartermaster_p5",
@@ -1617,7 +1661,8 @@
    "standing": 1500,
    "skills": {
     "fire_discipline": 180
-   }
+   },
+   "level": 3
   }
  ]
 }
