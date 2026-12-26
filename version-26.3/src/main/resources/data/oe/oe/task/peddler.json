@@ -1596,6 +1596,37 @@
    "skills": {
     "handiwork": 180
    }
+  },
+  {
+   "id": "peddler_p4",
+   "title": "Dead Drop",
+   "text": "Leave a pack of batteries by the factory van. Somebody picks it up after dark.",
+   "after": [],
+   "goals": [
+    {
+     "type": "place",
+     "item": "oe:batteries",
+     "count": 1,
+     "spot": "van",
+     "map": "factory"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:headlamp",
+     "count": 1
+    },
+    {
+     "item": "oi:bandage",
+     "count": 4
+    }
+   ],
+   "scrip": 120,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "provisioning": 40
+   }
   }
  ]
 }

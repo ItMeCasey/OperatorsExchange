@@ -1552,6 +1552,72 @@
    "skills": {
     "handiwork": 180
    }
+  },
+  {
+   "id": "quartermaster_p4",
+   "title": "Range Marker",
+   "text": "Drop a road flare by the dam ridge trail to mark the mortar lane.",
+   "after": [
+    "quartermaster_4"
+   ],
+   "goals": [
+    {
+     "type": "place",
+     "item": "oa:grenade_road_flare",
+     "count": 1,
+     "spot": "ridge_trail",
+     "map": "dam"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:pressure_bandage",
+     "count": 2
+    }
+   ],
+   "scrip": 335,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "fire_discipline": 90
+   }
+  },
+  {
+   "id": "quartermaster_p5",
+   "title": "Quarry Drop",
+   "text": "Stash an infrared flare inside the quarry old adit before the extraction team rolls.",
+   "after": [
+    "quartermaster_8"
+   ],
+   "goals": [
+    {
+     "type": "place",
+     "item": "oa:grenade_ir_flare",
+     "count": 1,
+     "spot": "old_adit",
+     "map": "quarry"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_556_ap",
+     "count": 2
+    },
+    {
+     "item": "oi:morphine_pen",
+     "count": 1
+    }
+   ],
+   "scrip": 1000,
+   "xp": 250,
+   "standing": 1500,
+   "skills": {
+    "fire_discipline": 180
+   }
   }
  ]
 }

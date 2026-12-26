@@ -455,6 +455,40 @@
    "with": [
     "ot"
    ]
+  },
+  {
+   "id": "medic_p1",
+   "title": "Field Cache",
+   "text": "Set a field bandage near the Old Town sewer entrance. One of my runners is pinned there.",
+   "after": [],
+   "goals": [
+    {
+     "type": "place",
+     "item": "oi:bandage",
+     "count": 1,
+     "spot": "sewer",
+     "map": "old_town"
+    }
+   ],
+   "items": [
+    {
+     "item": "oi:pressure_bandage",
+     "count": 2
+    },
+    {
+     "item": "oi:painkillers",
+     "count": 2
+    }
+   ],
+   "scrip": 120,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "pharmacy": 40
+   },
+   "with": [
+    "ot"
+   ]
   }
  ]
 }

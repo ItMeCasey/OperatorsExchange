@@ -1576,6 +1576,70 @@
    "skills": {
     "handiwork": 180
    }
+  },
+  {
+   "id": "technician_p4",
+   "title": "Relay Point",
+   "text": "Plant a relay at the metro depot gate so my line reaches the tunnels.",
+   "after": [],
+   "goals": [
+    {
+     "type": "place",
+     "item": "ot:relay",
+     "count": 1,
+     "spot": "depot_gate",
+     "map": "metro"
+    }
+   ],
+   "items": [
+    {
+     "item": "ot:copper_wire",
+     "count": 3
+    },
+    {
+     "item": "oa:box_9_fmj",
+     "count": 1
+    }
+   ],
+   "scrip": 135,
+   "xp": 40,
+   "standing": 200,
+   "skills": {
+    "handiwork": 40
+   }
+  },
+  {
+   "id": "technician_p5",
+   "title": "High Mast",
+   "text": "Set a field antenna at the harbor container gate. I need the shipping channel clear.",
+   "after": [
+    "technician_4"
+   ],
+   "goals": [
+    {
+     "type": "place",
+     "item": "ot:antenna",
+     "count": 1,
+     "spot": "container_gate",
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:micro_dot",
+     "count": 1
+    },
+    {
+     "item": "ot:duct_tape",
+     "count": 2
+    }
+   ],
+   "scrip": 350,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "handiwork": 90
+   }
   }
  ]
 }

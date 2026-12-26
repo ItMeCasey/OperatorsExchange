@@ -1516,6 +1516,39 @@
    "skills": {
     "handiwork": 180
    }
+  },
+  {
+   "id": "importer_p4",
+   "title": "Pier Signal",
+   "text": "Leave a fuel can at the harbor lighthouse for the night boat.",
+   "after": [
+    "importer_4"
+   ],
+   "goals": [
+    {
+     "type": "place",
+     "item": "ot:fuel_can",
+     "count": 1,
+     "spot": "lighthouse",
+     "map": "harbor"
+    }
+   ],
+   "items": [
+    {
+     "item": "oa:box_58_fmj",
+     "count": 2
+    },
+    {
+     "item": "oi:splint",
+     "count": 2
+    }
+   ],
+   "scrip": 335,
+   "xp": 100,
+   "standing": 500,
+   "skills": {
+    "negotiator": 90
+   }
   }
  ]
 }
