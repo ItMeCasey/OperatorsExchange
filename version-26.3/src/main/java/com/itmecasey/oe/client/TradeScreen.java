@@ -35,11 +35,11 @@ import net.minecraft.world.item.ItemStack;
 
 /** Pick what to sell and what to take, then deal. The server decides everything; this shows what it last said and adds up with the same rules. */
 public final class TradeScreen extends CoreScreen {
-    private static final int WIDTH = 426;
+    private static final int WIDTH = 450;
     private static final int HEIGHT = 238;
     private static final int LEFT = 8;
     private static final int LIST_TOP = 20;
-    private static final int LIST_WIDTH = 112;
+    private static final int LIST_WIDTH = 136;
     private static final int TOP = 32;
     private static final int GOODS = LEFT + LIST_WIDTH + 5;
     private static final int BOTTOM = 188;
