@@ -137,7 +137,7 @@ public final class MarketLoader extends SimplePreparableReloadListener<MarketLoa
                     LOG.error("{} of {} has {}", good.id(), id, price <= 0 ? "no price" : "the same id as something else");
                     return;
                 }
-                goods.add(new Market.Good(good.id(), item, price, good.level(), good.stock()));
+                goods.add(new Market.Good(good.id(), item, price, good.level(), good.stock(), good.faction()));
             });
             goods.sort(Market.Trader.BY_LEVEL);
             List<Market.Swap> swaps = new ArrayList<>();

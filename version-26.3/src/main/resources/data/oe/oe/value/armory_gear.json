@@ -1578,6 +1578,246 @@
    "value": 1500,
    "rarity": "gear",
    "full": 128
+  },
+  "oa:longstone_shirt_field_tan": {
+   "value": 143,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_field_khaki": {
+   "value": 156,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_field_coyote": {
+   "value": 195,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_field_tan": {
+   "value": 156,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_field_khaki": {
+   "value": 169,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_field_coyote": {
+   "value": 195,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_tac_sand": {
+   "value": 312,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_tac_slate": {
+   "value": 338,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_tac_coyote": {
+   "value": 403,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_tac_sand": {
+   "value": 325,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_tac_slate": {
+   "value": 351,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_tac_coyote": {
+   "value": 416,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_op_arid": {
+   "value": 598,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_op_desert": {
+   "value": 682,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_op_multicam": {
+   "value": 812,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_op_arid": {
+   "value": 624,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_op_desert": {
+   "value": 715,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_op_multicam": {
+   "value": 845,
+   "rarity": "gear"
+  },
+  "oa:longstone_shirt_elite_command": {
+   "value": 1560,
+   "rarity": "gear"
+  },
+  "oa:longstone_pants_elite_command": {
+   "value": 1690,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_field_olive": {
+   "value": 117,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_field_moss": {
+   "value": 136,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_field_pine": {
+   "value": 182,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_field_olive": {
+   "value": 130,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_field_moss": {
+   "value": 150,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_field_pine": {
+   "value": 188,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_tac_forest": {
+   "value": 286,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_tac_charcoal": {
+   "value": 312,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_tac_olive": {
+   "value": 377,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_tac_forest": {
+   "value": 299,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_tac_charcoal": {
+   "value": 325,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_tac_olive": {
+   "value": 390,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_op_flora": {
+   "value": 572,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_op_woodland": {
+   "value": 650,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_op_taiga": {
+   "value": 780,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_op_flora": {
+   "value": 598,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_op_woodland": {
+   "value": 682,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_op_taiga": {
+   "value": 812,
+   "rarity": "gear"
+  },
+  "oa:rubezh_shirt_elite_spetsnaz": {
+   "value": 1495,
+   "rarity": "gear"
+  },
+  "oa:rubezh_pants_elite_spetsnaz": {
+   "value": 1625,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_field_navy": {
+   "value": 143,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_field_slate": {
+   "value": 156,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_field_storm": {
+   "value": 195,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_field_navy": {
+   "value": 156,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_field_slate": {
+   "value": 169,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_field_storm": {
+   "value": 195,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_tac_midnight": {
+   "value": 312,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_tac_steel": {
+   "value": 338,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_tac_cobalt": {
+   "value": 403,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_tac_midnight": {
+   "value": 325,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_tac_steel": {
+   "value": 351,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_tac_cobalt": {
+   "value": 416,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_op_urban": {
+   "value": 598,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_op_maritime": {
+   "value": 682,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_op_digital": {
+   "value": 812,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_op_urban": {
+   "value": 624,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_op_maritime": {
+   "value": 715,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_op_digital": {
+   "value": 845,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_shirt_elite_abyss": {
+   "value": 1625,
+   "rarity": "gear"
+  },
+  "oa:kuroshio_pants_elite_abyss": {
+   "value": 1755,
+   "rarity": "gear"
   }
  }
 }

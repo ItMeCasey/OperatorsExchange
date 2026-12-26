@@ -59,7 +59,7 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
     /** {@code without} is a mod these goods are not for: with it there is something better. */
     record GoodsFile(Identifier trader, Optional<String> without, List<Entry> goods) {
         /** {@code components} is read when the item is made, because reading some of them takes the registries of a running server. */
-        record Entry(String id, Identifier item, Optional<JsonElement> components, int count, int level, int stock, Optional<Integer> price) {
+        record Entry(String id, Identifier item, Optional<JsonElement> components, int count, int level, int stock, Optional<Integer> price, String faction) {
             static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Entry::id),
                 Identifier.CODEC.fieldOf("item").forGetter(Entry::item),
@@ -67,7 +67,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
                 Codec.intRange(1, 1024).optionalFieldOf("count", 1).forGetter(Entry::count),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(Entry::level),
                 Codec.intRange(1, 1024).optionalFieldOf("stock", 1).forGetter(Entry::stock),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("price").forGetter(Entry::price)).apply(i, Entry::new));
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("price").forGetter(Entry::price),
+                Codec.STRING.optionalFieldOf("faction", "").forGetter(Entry::faction)).apply(i, Entry::new));
         }
 
         static final Codec<GoodsFile> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -157,8 +158,8 @@ public record Market(Map<Identifier, Value> values, List<Trader> traders, Rules 
             STEP.listOf().optionalFieldOf("shelf", List.of()).forGetter(Rules::shelf)).apply(i, Rules::new));
     }
 
-    /** Something for sale. {@code price} is for the whole stack and without the server's price factor. */
-    public record Good(String id, ItemStack item, double price, int level, int stock) {
+    /** Something for sale. {@code price} is for the whole stack and without the server's price factor. {@code faction} restricts visibility when non-empty. */
+    public record Good(String id, ItemStack item, double price, int level, int stock, String faction) {
     }
 
     /** {@code worth} is what the things to give are worth together. */

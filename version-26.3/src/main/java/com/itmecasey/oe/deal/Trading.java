@@ -11,6 +11,7 @@ import com.itmecasey.oe.script.ScriptEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.itmecasey.oe.trade.Account;
 import com.itmecasey.oe.trade.Drift;
+import com.itmecasey.oe.trade.FactionGate;
 import com.itmecasey.oe.trade.InsuranceQuote;
 import com.itmecasey.oe.trade.Money;
 import com.itmecasey.oe.trade.Sale;
@@ -278,6 +279,7 @@ public final class Trading {
         }
         seen.add(at(player.getInventory(), Inventory.INVENTORY_SIZE).copy());
         session.seen = seen;
+        String faction = TheaterFactions.of(server, id);
         List<TradePayload.Trader> traders = new ArrayList<>();
         for (Market.Trader trader : market.traders()) {
             boolean answers = answers(ledgers, market, id, trader);
@@ -293,7 +295,8 @@ public final class Trading {
                 if (Kits.offered(server, trader.id())) {
                     goods.add(Kits.shown(account, session.time));
                 }
-                trader.goods().forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(server, good, session.terms), good.level(), account.left(good.id(), OeConfig.scaled(good.stock(), OeConfig.stockFactor.get())), 0)));
+                trader.goods().stream().filter(good -> FactionGate.allows(good.faction(), faction))
+                    .forEach(good -> goods.add(new TradePayload.Good(good.id(), List.of(), good.item(), price(server, good, session.terms), good.level(), account.left(good.id(), OeConfig.scaled(good.stock(), OeConfig.stockFactor.get())), 0)));
                 if (OeConfig.swaps.get()) {
                     trader.swaps().forEach(swap -> goods.add(new TradePayload.Good(swap.id(), swap.give().entrySet().stream().map(e -> new ItemStack(e.getKey(), e.getValue())).toList(), swap.item(), 0,
                     swap.level(), account.left(swap.id(), OeConfig.scaled(swap.stock(), OeConfig.stockFactor.get())), 0)));
@@ -396,6 +399,7 @@ public final class Trading {
         }
 
         int level = Levels.of(server, account, id, trader, OeConfig.levels(market.rules().levels()));
+        String faction = TheaterFactions.of(server, id);
         long cost = 0;
         double swapped = 0;
         Map<Item, Integer> give = new LinkedHashMap<>();
@@ -412,7 +416,7 @@ public final class Trading {
                 kit = true;
                 continue;
             }
-            if (good == null && swap == null || count < 1) {
+            if (good == null && swap == null || count < 1 || (good != null && !FactionGate.allows(good.faction(), faction))) {
                 return "goods";
             }
             if ((good != null ? good.level() : swap.level()) > level) {

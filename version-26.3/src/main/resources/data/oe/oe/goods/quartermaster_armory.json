@@ -1748,6 +1748,486 @@
    "item": "oa:smuggler_rig",
    "level": 4,
    "stock": 1
+  },
+  {
+   "id": "longstone_shirt_field_tan",
+   "item": "oa:longstone_shirt_field_tan",
+   "level": 1,
+   "stock": 1,
+   "price": 220,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_field_khaki",
+   "item": "oa:longstone_shirt_field_khaki",
+   "level": 1,
+   "stock": 1,
+   "price": 240,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_field_coyote",
+   "item": "oa:longstone_shirt_field_coyote",
+   "level": 1,
+   "stock": 1,
+   "price": 300,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_field_tan",
+   "item": "oa:longstone_pants_field_tan",
+   "level": 1,
+   "stock": 1,
+   "price": 240,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_field_khaki",
+   "item": "oa:longstone_pants_field_khaki",
+   "level": 1,
+   "stock": 1,
+   "price": 260,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_field_coyote",
+   "item": "oa:longstone_pants_field_coyote",
+   "level": 1,
+   "stock": 1,
+   "price": 300,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_tac_sand",
+   "item": "oa:longstone_shirt_tac_sand",
+   "level": 2,
+   "stock": 1,
+   "price": 480,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_tac_slate",
+   "item": "oa:longstone_shirt_tac_slate",
+   "level": 2,
+   "stock": 1,
+   "price": 520,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_tac_coyote",
+   "item": "oa:longstone_shirt_tac_coyote",
+   "level": 2,
+   "stock": 1,
+   "price": 620,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_tac_sand",
+   "item": "oa:longstone_pants_tac_sand",
+   "level": 2,
+   "stock": 1,
+   "price": 500,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_tac_slate",
+   "item": "oa:longstone_pants_tac_slate",
+   "level": 2,
+   "stock": 1,
+   "price": 540,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_tac_coyote",
+   "item": "oa:longstone_pants_tac_coyote",
+   "level": 2,
+   "stock": 1,
+   "price": 640,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_op_arid",
+   "item": "oa:longstone_shirt_op_arid",
+   "level": 3,
+   "stock": 1,
+   "price": 920,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_op_desert",
+   "item": "oa:longstone_shirt_op_desert",
+   "level": 3,
+   "stock": 1,
+   "price": 1050,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_op_multicam",
+   "item": "oa:longstone_shirt_op_multicam",
+   "level": 3,
+   "stock": 1,
+   "price": 1250,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_op_arid",
+   "item": "oa:longstone_pants_op_arid",
+   "level": 3,
+   "stock": 1,
+   "price": 960,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_op_desert",
+   "item": "oa:longstone_pants_op_desert",
+   "level": 3,
+   "stock": 1,
+   "price": 1100,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_op_multicam",
+   "item": "oa:longstone_pants_op_multicam",
+   "level": 3,
+   "stock": 1,
+   "price": 1300,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_shirt_elite_command",
+   "item": "oa:longstone_shirt_elite_command",
+   "level": 4,
+   "stock": 1,
+   "price": 2400,
+   "faction": "longstone"
+  },
+  {
+   "id": "longstone_pants_elite_command",
+   "item": "oa:longstone_pants_elite_command",
+   "level": 4,
+   "stock": 1,
+   "price": 2600,
+   "faction": "longstone"
+  },
+  {
+   "id": "rubezh_shirt_field_olive",
+   "item": "oa:rubezh_shirt_field_olive",
+   "level": 1,
+   "stock": 1,
+   "price": 180,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_field_moss",
+   "item": "oa:rubezh_shirt_field_moss",
+   "level": 1,
+   "stock": 1,
+   "price": 210,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_field_pine",
+   "item": "oa:rubezh_shirt_field_pine",
+   "level": 1,
+   "stock": 1,
+   "price": 280,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_field_olive",
+   "item": "oa:rubezh_pants_field_olive",
+   "level": 1,
+   "stock": 1,
+   "price": 200,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_field_moss",
+   "item": "oa:rubezh_pants_field_moss",
+   "level": 1,
+   "stock": 1,
+   "price": 230,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_field_pine",
+   "item": "oa:rubezh_pants_field_pine",
+   "level": 1,
+   "stock": 1,
+   "price": 290,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_tac_forest",
+   "item": "oa:rubezh_shirt_tac_forest",
+   "level": 2,
+   "stock": 1,
+   "price": 440,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_tac_charcoal",
+   "item": "oa:rubezh_shirt_tac_charcoal",
+   "level": 2,
+   "stock": 1,
+   "price": 480,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_tac_olive",
+   "item": "oa:rubezh_shirt_tac_olive",
+   "level": 2,
+   "stock": 1,
+   "price": 580,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_tac_forest",
+   "item": "oa:rubezh_pants_tac_forest",
+   "level": 2,
+   "stock": 1,
+   "price": 460,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_tac_charcoal",
+   "item": "oa:rubezh_pants_tac_charcoal",
+   "level": 2,
+   "stock": 1,
+   "price": 500,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_tac_olive",
+   "item": "oa:rubezh_pants_tac_olive",
+   "level": 2,
+   "stock": 1,
+   "price": 600,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_op_flora",
+   "item": "oa:rubezh_shirt_op_flora",
+   "level": 3,
+   "stock": 1,
+   "price": 880,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_op_woodland",
+   "item": "oa:rubezh_shirt_op_woodland",
+   "level": 3,
+   "stock": 1,
+   "price": 1000,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_op_taiga",
+   "item": "oa:rubezh_shirt_op_taiga",
+   "level": 3,
+   "stock": 1,
+   "price": 1200,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_op_flora",
+   "item": "oa:rubezh_pants_op_flora",
+   "level": 3,
+   "stock": 1,
+   "price": 920,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_op_woodland",
+   "item": "oa:rubezh_pants_op_woodland",
+   "level": 3,
+   "stock": 1,
+   "price": 1050,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_op_taiga",
+   "item": "oa:rubezh_pants_op_taiga",
+   "level": 3,
+   "stock": 1,
+   "price": 1250,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_shirt_elite_spetsnaz",
+   "item": "oa:rubezh_shirt_elite_spetsnaz",
+   "level": 4,
+   "stock": 1,
+   "price": 2300,
+   "faction": "rubezh"
+  },
+  {
+   "id": "rubezh_pants_elite_spetsnaz",
+   "item": "oa:rubezh_pants_elite_spetsnaz",
+   "level": 4,
+   "stock": 1,
+   "price": 2500,
+   "faction": "rubezh"
+  },
+  {
+   "id": "kuroshio_shirt_field_navy",
+   "item": "oa:kuroshio_shirt_field_navy",
+   "level": 1,
+   "stock": 1,
+   "price": 220,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_field_slate",
+   "item": "oa:kuroshio_shirt_field_slate",
+   "level": 1,
+   "stock": 1,
+   "price": 240,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_field_storm",
+   "item": "oa:kuroshio_shirt_field_storm",
+   "level": 1,
+   "stock": 1,
+   "price": 300,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_field_navy",
+   "item": "oa:kuroshio_pants_field_navy",
+   "level": 1,
+   "stock": 1,
+   "price": 240,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_field_slate",
+   "item": "oa:kuroshio_pants_field_slate",
+   "level": 1,
+   "stock": 1,
+   "price": 260,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_field_storm",
+   "item": "oa:kuroshio_pants_field_storm",
+   "level": 1,
+   "stock": 1,
+   "price": 300,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_tac_midnight",
+   "item": "oa:kuroshio_shirt_tac_midnight",
+   "level": 2,
+   "stock": 1,
+   "price": 480,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_tac_steel",
+   "item": "oa:kuroshio_shirt_tac_steel",
+   "level": 2,
+   "stock": 1,
+   "price": 520,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_tac_cobalt",
+   "item": "oa:kuroshio_shirt_tac_cobalt",
+   "level": 2,
+   "stock": 1,
+   "price": 620,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_tac_midnight",
+   "item": "oa:kuroshio_pants_tac_midnight",
+   "level": 2,
+   "stock": 1,
+   "price": 500,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_tac_steel",
+   "item": "oa:kuroshio_pants_tac_steel",
+   "level": 2,
+   "stock": 1,
+   "price": 540,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_tac_cobalt",
+   "item": "oa:kuroshio_pants_tac_cobalt",
+   "level": 2,
+   "stock": 1,
+   "price": 640,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_op_urban",
+   "item": "oa:kuroshio_shirt_op_urban",
+   "level": 3,
+   "stock": 1,
+   "price": 920,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_op_maritime",
+   "item": "oa:kuroshio_shirt_op_maritime",
+   "level": 3,
+   "stock": 1,
+   "price": 1050,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_op_digital",
+   "item": "oa:kuroshio_shirt_op_digital",
+   "level": 3,
+   "stock": 1,
+   "price": 1250,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_op_urban",
+   "item": "oa:kuroshio_pants_op_urban",
+   "level": 3,
+   "stock": 1,
+   "price": 960,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_op_maritime",
+   "item": "oa:kuroshio_pants_op_maritime",
+   "level": 3,
+   "stock": 1,
+   "price": 1100,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_op_digital",
+   "item": "oa:kuroshio_pants_op_digital",
+   "level": 3,
+   "stock": 1,
+   "price": 1300,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_shirt_elite_abyss",
+   "item": "oa:kuroshio_shirt_elite_abyss",
+   "level": 4,
+   "stock": 1,
+   "price": 2500,
+   "faction": "kuroshio"
+  },
+  {
+   "id": "kuroshio_pants_elite_abyss",
+   "item": "oa:kuroshio_pants_elite_abyss",
+   "level": 4,
+   "stock": 1,
+   "price": 2700,
+   "faction": "kuroshio"
   }
  ]
 }
