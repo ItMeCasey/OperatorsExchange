@@ -27,6 +27,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "negotiator": 40
@@ -57,6 +58,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "negotiator": 40
@@ -87,6 +89,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "endurance": 40
@@ -127,6 +130,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 800,
    "skills": {
     "fire_discipline": 40
@@ -167,6 +171,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "negotiator": 90
@@ -207,6 +212,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
@@ -242,6 +248,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "negotiator": 90
@@ -281,6 +288,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -321,6 +329,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "negotiator": 180
@@ -360,6 +369,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
@@ -386,6 +396,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "negotiator": 180
@@ -430,6 +441,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 8000,
    "skills": {
     "fire_discipline": 180
@@ -469,6 +481,7 @@
      "count": 3
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "pistol": 40
@@ -502,6 +515,7 @@
      "count": 3
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "negotiator": 40
@@ -531,6 +545,7 @@
      "count": 2
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "pharmacy": 40
@@ -586,6 +601,7 @@
      "count": 1
     }
    ],
+   "xp": 120,
    "standing": 500,
    "skills": {
     "rifle": 135
@@ -618,6 +634,7 @@
      "count": 3
     }
    ],
+   "xp": 40,
    "standing": 200,
    "skills": {
     "endurance": 45
@@ -654,6 +671,7 @@
      "count": 2
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "intel": 90
@@ -685,6 +703,7 @@
      "count": 3
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "diplomat": 90
@@ -732,6 +751,7 @@
      "count": 1
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "rifle": 180
@@ -769,6 +789,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "fire_discipline": 270
@@ -804,6 +825,7 @@
      "count": 1
     }
    ],
+   "xp": 100,
    "standing": 500,
    "skills": {
     "negotiator": 90
@@ -841,6 +863,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -881,6 +904,7 @@
      "count": 4
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "diplomat": 300
@@ -923,6 +947,7 @@
      "count": 1
     }
    ],
+   "xp": 525,
    "standing": 2500,
    "skills": {
     "rifle": 450
@@ -969,6 +994,7 @@
      "count": 1
     }
    ],
+   "xp": 262,
    "standing": 1250,
    "skills": {
     "endurance": 225
@@ -1005,6 +1031,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
@@ -1049,6 +1076,7 @@
      "count": 6
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "toughness": 300
@@ -1088,6 +1116,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "negotiator": 20
@@ -1117,6 +1146,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "negotiator": 20
@@ -1148,6 +1178,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "negotiator": 45
@@ -1179,6 +1210,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "negotiator": 45
@@ -1210,6 +1242,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 90,
    "standing": 150,
    "skills": {
     "negotiator": 90
@@ -1241,6 +1274,7 @@
     }
    ],
    "scrip": 670,
+   "xp": 150,
    "standing": 300,
    "skills": {
     "negotiator": 150
@@ -1275,6 +1309,7 @@
     }
    ],
    "scrip": 270,
+   "xp": 80,
    "standing": 150,
    "skills": {
     "negotiator": 80
@@ -1316,6 +1351,7 @@
     }
    ],
    "scrip": 830,
+   "xp": 200,
    "standing": 350,
    "skills": {
     "negotiator": 180
@@ -1362,6 +1398,7 @@
     }
    ],
    "scrip": 4000,
+   "xp": 900,
    "standing": 1500,
    "skills": {
     "negotiator": 600
@@ -1406,6 +1443,7 @@
     }
    ],
    "scrip": 100,
+   "xp": 40,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1441,6 +1479,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1472,6 +1511,7 @@
     }
    ],
    "scrip": 1000,
+   "xp": 250,
    "standing": 1500,
    "skills": {
     "handiwork": 180

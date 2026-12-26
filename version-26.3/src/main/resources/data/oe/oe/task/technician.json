@@ -32,6 +32,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
@@ -62,6 +63,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
@@ -92,6 +94,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "handiwork": 40
@@ -126,6 +129,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 800,
    "skills": {
     "endurance": 40
@@ -179,6 +183,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "stillness": 90
@@ -219,6 +224,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "endurance": 90
@@ -254,6 +260,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "handiwork": 90
@@ -290,6 +297,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 3500,
    "skills": {
     "handiwork": 90
@@ -343,6 +351,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "stillness": 180
@@ -377,6 +386,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "endurance": 180
@@ -412,6 +422,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "handiwork": 180
@@ -456,6 +467,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 8000,
    "skills": {
     "stillness": 180
@@ -494,6 +506,7 @@
      "count": 2
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "handiwork": 40
@@ -523,6 +536,7 @@
      "count": 1
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "intel": 40
@@ -571,6 +585,7 @@
      "count": 1
     }
    ],
+   "xp": 45,
    "standing": 125,
    "skills": {
     "pistol": 60
@@ -606,6 +621,7 @@
      "count": 2
     }
    ],
+   "xp": 40,
    "standing": 200,
    "skills": {
     "handiwork": 45
@@ -644,6 +660,7 @@
      "count": 2
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "rifle": 90
@@ -689,6 +706,7 @@
      "count": 4
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "intel": 90
@@ -728,6 +746,7 @@
      "count": 1
     }
    ],
+   "xp": 120,
    "standing": 500,
    "skills": {
     "smg": 135
@@ -771,6 +790,7 @@
      "count": 2
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "marksman": 180
@@ -817,6 +837,7 @@
      "count": 1
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "intel": 180
@@ -852,6 +873,7 @@
      "count": 1
     }
    ],
+   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -891,6 +913,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "sniper": 270
@@ -936,6 +959,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "intel": 300
@@ -967,6 +991,7 @@
      "count": 1
     }
    ],
+   "xp": 262,
    "standing": 1250,
    "skills": {
     "stillness": 225
@@ -1016,6 +1041,7 @@
      "count": 1
     }
    ],
+   "xp": 525,
    "standing": 2500,
    "skills": {
     "marksman": 450
@@ -1060,6 +1086,7 @@
      "count": 3
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "machine_gun": 300
@@ -1100,6 +1127,7 @@
      "count": 1
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "handiwork": 300
@@ -1139,6 +1167,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "handiwork": 20
@@ -1168,6 +1197,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "handiwork": 20
@@ -1199,6 +1229,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "handiwork": 45
@@ -1230,6 +1261,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "handiwork": 45
@@ -1261,6 +1293,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 90,
    "standing": 150,
    "skills": {
     "handiwork": 90
@@ -1292,6 +1325,7 @@
     }
    ],
    "scrip": 670,
+   "xp": 150,
    "standing": 300,
    "skills": {
     "handiwork": 150
@@ -1326,6 +1360,7 @@
     }
    ],
    "scrip": 270,
+   "xp": 80,
    "standing": 150,
    "skills": {
     "handiwork": 80
@@ -1372,6 +1407,7 @@
     }
    ],
    "scrip": 830,
+   "xp": 200,
    "standing": 350,
    "skills": {
     "handiwork": 180
@@ -1418,6 +1454,7 @@
     }
    ],
    "scrip": 4000,
+   "xp": 900,
    "standing": 1500,
    "skills": {
     "handiwork": 600
@@ -1462,6 +1499,7 @@
     }
    ],
    "scrip": 100,
+   "xp": 40,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1497,6 +1535,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1532,6 +1571,7 @@
     }
    ],
    "scrip": 1000,
+   "xp": 250,
    "standing": 1500,
    "skills": {
     "handiwork": 180

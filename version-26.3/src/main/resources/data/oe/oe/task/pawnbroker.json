@@ -27,6 +27,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
@@ -57,6 +58,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
@@ -87,6 +89,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "fence": 40
@@ -126,6 +129,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 800,
    "skills": {
     "quick_hands": 40
@@ -179,6 +183,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
@@ -217,6 +222,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "quick_hands": 90
@@ -252,6 +258,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "fence": 90
@@ -288,6 +295,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 3500,
    "skills": {
     "fence": 90
@@ -328,6 +336,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
@@ -372,6 +381,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "quick_hands": 180
@@ -398,6 +408,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "fence": 180
@@ -439,6 +450,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 8000,
    "skills": {
     "fence": 180
@@ -477,6 +489,7 @@
      "count": 3
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "haggler": 40
@@ -517,6 +530,7 @@
      "count": 1
     }
    ],
+   "xp": 45,
    "standing": 125,
    "skills": {
     "melee": 60
@@ -564,6 +578,7 @@
      "count": 2
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "pistol": 40
@@ -599,6 +614,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 200,
    "skills": {
     "fence": 45
@@ -631,6 +647,7 @@
      "count": 3
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "pistol": 90
@@ -680,6 +697,7 @@
      "count": 1
     }
    ],
+   "xp": 120,
    "standing": 500,
    "skills": {
     "shotgun": 135
@@ -730,6 +748,7 @@
      "count": 1
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "fence": 90
@@ -765,6 +784,7 @@
      "count": 1
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "haggler": 180
@@ -802,6 +822,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "quick_hands": 270
@@ -847,6 +868,7 @@
      "count": 1
     }
    ],
+   "xp": 100,
    "standing": 500,
    "skills": {
     "fence": 90
@@ -894,6 +916,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "sneaking": 270
@@ -944,6 +967,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "fence": 300
@@ -994,6 +1018,7 @@
      "count": 4
     }
    ],
+   "xp": 175,
    "standing": 1000,
    "skills": {
     "diplomat": 150
@@ -1026,6 +1051,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "haggler": 300
@@ -1076,6 +1102,7 @@
      "count": 1
     }
    ],
+   "xp": 525,
    "standing": 2500,
    "skills": {
     "pistol": 450
@@ -1111,6 +1138,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "negotiator": 300
@@ -1150,6 +1178,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "fence": 20
@@ -1179,6 +1208,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "fence": 20
@@ -1210,6 +1240,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "fence": 45
@@ -1241,6 +1272,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "fence": 45
@@ -1272,6 +1304,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 90,
    "standing": 150,
    "skills": {
     "fence": 90
@@ -1303,6 +1336,7 @@
     }
    ],
    "scrip": 670,
+   "xp": 150,
    "standing": 300,
    "skills": {
     "fence": 150
@@ -1332,6 +1366,7 @@
     }
    ],
    "scrip": 270,
+   "xp": 80,
    "standing": 150,
    "skills": {
     "fence": 80
@@ -1378,6 +1413,7 @@
     }
    ],
    "scrip": 830,
+   "xp": 200,
    "standing": 350,
    "skills": {
     "fence": 180
@@ -1435,6 +1471,7 @@
     }
    ],
    "scrip": 4000,
+   "xp": 900,
    "standing": 1500,
    "skills": {
     "fence": 600
@@ -1479,6 +1516,7 @@
     }
    ],
    "scrip": 100,
+   "xp": 40,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1514,6 +1552,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1549,6 +1588,7 @@
     }
    ],
    "scrip": 1000,
+   "xp": 250,
    "standing": 1500,
    "skills": {
     "handiwork": 180

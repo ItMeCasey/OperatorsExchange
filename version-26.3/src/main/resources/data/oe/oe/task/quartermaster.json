@@ -31,6 +31,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "gunsmithing": 40
@@ -65,6 +66,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "fire_discipline": 40
@@ -100,6 +102,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 400,
    "skills": {
     "gunsmithing": 40
@@ -140,6 +143,7 @@
      "count": 4
     }
    ],
+   "xp": 40,
    "standing": 800,
    "skills": {
     "endurance": 40
@@ -188,6 +192,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "fire_discipline": 90
@@ -223,6 +228,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "gunsmithing": 90
@@ -254,6 +260,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 1500,
    "skills": {
     "gunsmithing": 90
@@ -298,6 +305,7 @@
      "count": 2
     }
    ],
+   "xp": 100,
    "standing": 3500,
    "skills": {
     "fire_discipline": 90
@@ -346,6 +354,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
@@ -381,6 +390,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "gunsmithing": 180
@@ -419,6 +429,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 4000,
    "skills": {
     "fire_discipline": 180
@@ -463,6 +474,7 @@
      "count": 1
     }
    ],
+   "xp": 250,
    "standing": 8000,
    "skills": {
     "fire_discipline": 180
@@ -501,6 +513,7 @@
      "count": 1
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "first_aid": 40
@@ -539,6 +552,7 @@
      "count": 3
     }
    ],
+   "xp": 30,
    "standing": 100,
    "skills": {
     "rifle": 40
@@ -590,6 +604,7 @@
      "count": 1
     }
    ],
+   "xp": 45,
    "standing": 125,
    "skills": {
     "shotgun": 60
@@ -627,6 +642,7 @@
      "count": 1
     }
    ],
+   "xp": 60,
    "standing": 250,
    "skills": {
     "endurance": 68
@@ -663,6 +679,7 @@
      "count": 1
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "first_aid": 90
@@ -700,6 +717,7 @@
      "count": 1
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "fire_discipline": 90
@@ -747,6 +765,7 @@
      "count": 2
     }
    ],
+   "xp": 80,
    "standing": 400,
    "skills": {
     "gunsmithing": 90
@@ -781,6 +800,7 @@
      "count": 1
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "machine_gun": 180
@@ -811,6 +831,7 @@
      "count": 3
     }
    ],
+   "xp": 100,
    "standing": 500,
    "skills": {
     "toughness": 90
@@ -849,6 +870,7 @@
      "count": 1
     }
    ],
+   "xp": 300,
    "standing": 1250,
    "skills": {
     "recovery": 270
@@ -889,6 +911,7 @@
      "count": 2
     }
    ],
+   "xp": 200,
    "standing": 1000,
    "skills": {
     "blast_footing": 180
@@ -924,6 +947,7 @@
      "count": 1
     }
    ],
+   "xp": 525,
    "standing": 2500,
    "skills": {
     "toughness": 450
@@ -954,6 +978,7 @@
      "count": 4
     }
    ],
+   "xp": 175,
    "standing": 1000,
    "skills": {
     "rifle": 150
@@ -1004,6 +1029,7 @@
      "count": 1
     }
    ],
+   "xp": 525,
    "standing": 2500,
    "skills": {
     "shotgun": 450
@@ -1041,6 +1067,7 @@
      "count": 2
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "strength": 300
@@ -1091,6 +1118,7 @@
      "count": 1
     }
    ],
+   "xp": 350,
    "standing": 2000,
    "skills": {
     "vitality": 300
@@ -1120,6 +1148,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "gunsmithing": 20
@@ -1149,6 +1178,7 @@
     }
    ],
    "scrip": 50,
+   "xp": 15,
    "standing": 40,
    "skills": {
     "gunsmithing": 20
@@ -1180,6 +1210,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "gunsmithing": 45
@@ -1211,6 +1242,7 @@
     }
    ],
    "scrip": 135,
+   "xp": 40,
    "standing": 75,
    "skills": {
     "gunsmithing": 45
@@ -1242,6 +1274,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 90,
    "standing": 150,
    "skills": {
     "gunsmithing": 90
@@ -1273,6 +1306,7 @@
     }
    ],
    "scrip": 670,
+   "xp": 150,
    "standing": 300,
    "skills": {
     "gunsmithing": 150
@@ -1302,6 +1336,7 @@
     }
    ],
    "scrip": 270,
+   "xp": 80,
    "standing": 150,
    "skills": {
     "gunsmithing": 80
@@ -1343,6 +1378,7 @@
     }
    ],
    "scrip": 830,
+   "xp": 200,
    "standing": 350,
    "skills": {
     "gunsmithing": 180
@@ -1389,6 +1425,7 @@
     }
    ],
    "scrip": 4000,
+   "xp": 900,
    "standing": 1500,
    "skills": {
     "gunsmithing": 600
@@ -1433,6 +1470,7 @@
     }
    ],
    "scrip": 100,
+   "xp": 40,
    "standing": 150,
    "skills": {
     "handiwork": 40
@@ -1468,6 +1506,7 @@
     }
    ],
    "scrip": 335,
+   "xp": 100,
    "standing": 500,
    "skills": {
     "handiwork": 90
@@ -1508,6 +1547,7 @@
     }
    ],
    "scrip": 1000,
+   "xp": 250,
    "standing": 1500,
    "skills": {
     "handiwork": 180
