@@ -3,6 +3,12 @@
   "mediaPage": "https://authors.curseforge.com/#/projects/1905885/media",
   "images": [
     {
+      "file": "exchange_desk.png",
+      "title": "Trading Desk",
+      "description": "Order gear over the trader radio, ring up scrip at the register and collect deliveries from your crate.",
+      "uploaded": null
+    },
+    {
       "file": "valuables.png",
       "title": "Valuables",
       "description": "Loot to carry home and sell.",
