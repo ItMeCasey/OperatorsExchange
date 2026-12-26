@@ -56,7 +56,7 @@ public final class OeContent {
             MONEY.add(item);
             ITEMS.put(id, item);
         });
-        Catalog.LOOT.forEach((id, loot) -> ITEMS.put(id, new Item(item(id).stacksTo(loot.stack()).rarity(Rarity.valueOf(loot.rarity().toUpperCase(Locale.ROOT))))));
+        Catalog.LOOT.forEach((id, loot) -> ITEMS.put(id, new Item(item(id).stacksTo(1).rarity(Rarity.valueOf(loot.rarity().toUpperCase(Locale.ROOT))))));
         for (String kind : Catalog.findBlocks()) {
             SoundType sound = switch (Catalog.FINDS.get(kind).sound()) {
                 case "metal" -> SoundType.METAL;
@@ -66,10 +66,10 @@ public final class OeContent {
             BlockBehaviour.Properties properties = block(kind).strength(-1, 3_600_000).sound(sound).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE);
             FINDS.put(kind, new FindBlock(kind, kind.equals("jacket") ? properties.noCollision() : properties));
         }
-        ITEMS.put("radio", new BlockItem(RADIO, item("radio").useBlockDescriptionPrefix()));
-        ITEMS.put("telephone", new BlockItem(TELEPHONE, item("telephone").useBlockDescriptionPrefix()));
-        ITEMS.put("shelf", new BlockItem(SHELF, item("shelf").useBlockDescriptionPrefix()));
-        FINDS.forEach((kind, block) -> ITEMS.put(kind, new BlockItem(block, item(kind).useBlockDescriptionPrefix())));
+        ITEMS.put("radio", new BlockItem(RADIO, item("radio").useBlockDescriptionPrefix().stacksTo(1)));
+        ITEMS.put("telephone", new BlockItem(TELEPHONE, item("telephone").useBlockDescriptionPrefix().stacksTo(1)));
+        ITEMS.put("shelf", new BlockItem(SHELF, item("shelf").useBlockDescriptionPrefix().stacksTo(1)));
+        FINDS.forEach((kind, block) -> ITEMS.put(kind, new BlockItem(block, item(kind).useBlockDescriptionPrefix().stacksTo(1))));
     }
 
     private OeContent() {
