@@ -409,9 +409,15 @@ public final class TradeScreen extends CoreScreen {
         }
     }
 
+    private void acceptTask(String task) {
+        if (trader() != null) {
+            BarelyCorePayloads.sendToServer(TaskPayload.accept(now.revision(), trader().id(), task));
+        }
+    }
+
     private void handIn(String task, int choice) {
         if (trader() != null) {
-            BarelyCorePayloads.sendToServer(TaskPayload.with(now.revision(), trader().id(), task, choice));
+            BarelyCorePayloads.sendToServer(TaskPayload.handIn(now.revision(), trader().id(), task, choice));
         }
     }
 
@@ -493,8 +499,7 @@ public final class TradeScreen extends CoreScreen {
 
         // TASKS tab: full width under the trader strip
         list = addRenderableWidget(new TaskList(x + PAD, y + FLOOR_Y, WIDTH - PAD * 2, FLOOR_H, text("tasks"),
-            () -> trader() == null ? List.of() : trader().tasks(),
-            () -> trader() == null ? List.of() : trader().locked(), this::handIn));
+            () -> trader() == null ? List.of() : trader().tasks(), this::acceptTask, this::handIn));
 
         // INSURANCE tab
         covers = addRenderableWidget(new Cells(x + STOCK_X, y + GRID_Y, STOCK_W, GRID_H, text("insure"), this::coverCells));

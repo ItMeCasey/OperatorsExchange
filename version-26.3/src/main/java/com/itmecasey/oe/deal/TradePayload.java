@@ -43,13 +43,38 @@ public record TradePayload(State state, int revision, String problem, long money
             ByteBufCodecs.VAR_INT, Goal::need, Goal::new);
     }
 
-    /** An open task. {@code ready} means it can be handed in; {@code rotation} is daily, weekly or empty. */
-    public record Task(String id, String title, String text, List<Goal> goals, List<ItemStack> rewards, List<ItemStack> choice, int scrip, int standing, int xp, List<Component> skills, boolean ready, String rotation) {
-        static final StreamCodec<RegistryFriendlyByteBuf, Task> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Task::id, ByteBufCodecs.STRING_UTF8, Task::title,
-            ByteBufCodecs.STRING_UTF8, Task::text, Goal.CODEC.apply(ByteBufCodecs.list()), Task::goals, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::rewards,
-            ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::choice, ByteBufCodecs.VAR_INT, Task::scrip, ByteBufCodecs.VAR_INT, Task::standing, ByteBufCodecs.VAR_INT, Task::xp,
-            ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()), Task::skills, ByteBufCodecs.BOOL, Task::ready,
-            ByteBufCodecs.STRING_UTF8, Task::rotation, Task::new);
+    /** An available or accepted task. {@code accepted} means the player took it on; {@code ready} means it can be handed in; {@code rotation} is daily, weekly or empty. */
+    public record Task(String id, String title, String text, List<Goal> goals, List<ItemStack> rewards, List<ItemStack> choice, int scrip, int standing, int xp, List<Component> skills, boolean accepted, boolean ready, String rotation) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Task> CODEC = StreamCodec.of(
+            (buf, task) -> {
+                ByteBufCodecs.STRING_UTF8.encode(buf, task.id);
+                ByteBufCodecs.STRING_UTF8.encode(buf, task.title);
+                ByteBufCodecs.STRING_UTF8.encode(buf, task.text);
+                Goal.CODEC.apply(ByteBufCodecs.list()).encode(buf, task.goals);
+                ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buf, task.rewards);
+                ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buf, task.choice);
+                ByteBufCodecs.VAR_INT.encode(buf, task.scrip);
+                ByteBufCodecs.VAR_INT.encode(buf, task.standing);
+                ByteBufCodecs.VAR_INT.encode(buf, task.xp);
+                ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buf, task.skills);
+                ByteBufCodecs.BOOL.encode(buf, task.accepted);
+                ByteBufCodecs.BOOL.encode(buf, task.ready);
+                ByteBufCodecs.STRING_UTF8.encode(buf, task.rotation);
+            },
+            buf -> new Task(
+                ByteBufCodecs.STRING_UTF8.decode(buf),
+                ByteBufCodecs.STRING_UTF8.decode(buf),
+                ByteBufCodecs.STRING_UTF8.decode(buf),
+                Goal.CODEC.apply(ByteBufCodecs.list()).decode(buf),
+                ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buf),
+                ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf),
+                ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buf),
+                ByteBufCodecs.BOOL.decode(buf),
+                ByteBufCodecs.BOOL.decode(buf),
+                ByteBufCodecs.STRING_UTF8.decode(buf)));
     }
 
     /** An item that can be insured, where it is in the inventory and what that costs. */

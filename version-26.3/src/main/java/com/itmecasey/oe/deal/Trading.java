@@ -305,7 +305,7 @@ public final class Trading {
             int next = level <= OeConfig.levels(market.rules().levels()).size() ? OeConfig.levels(market.rules().levels()).get(level - 1) : 0;
             traders.add(new TradePayload.Trader(trader.id(), level, account.standing(), next, answers ? "" : trader.needs().trader().toString(), answers ? 0 : trader.needs().level(),
                 (int) (account.untilRefill(session.time, refillEvery()) / 1000), offers, goods, answers ? Tasks.view(player, trader) : List.of(), answers ? Insurance.view(player, market, trader) : TradePayload.Policy.NONE,
-                answers ? Tasks.lockedView(player, trader) : List.of()));
+                List.of()));
         }
         List<Orders.Order> orders = Orders.of(server).of(id);
         long soonest = orders.stream().mapToLong(Orders.Order::due).min().orElse(0) - Orders.now(server);
@@ -354,7 +354,10 @@ public final class Trading {
         }
         Account account = ledgers.account(player.getUUID(), trader.id());
         int level = Levels.of(server, account, player.getUUID(), trader, OeConfig.levels(market.rules().levels()));
-        String problem = task.revision() != session.revision ? "" : Tasks.handIn(player, trader, task.task(), task.choice());
+        String problem = task.revision() != session.revision ? "" : switch (task.action()) {
+            case ACCEPT -> Tasks.accept(player, trader, task.task());
+            case HAND_IN -> Tasks.handIn(player, trader, task.task(), task.choice());
+        };
         int reached = Levels.of(server, account, player.getUUID(), trader, OeConfig.levels(market.rules().levels()));
         if (reached > level) {
             ScriptEvents.fire("level_up", player.getGameProfile().name(), task.trader(), "", 0, reached);

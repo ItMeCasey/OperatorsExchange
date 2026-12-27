@@ -42,8 +42,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * The traders' tasks. A task is open to a player as soon as the ones before it are done; kills and ways out of raids count from then on, and what is
- * to be handed over is looked for in the inventory when the player hands the task in.
+ * The traders' tasks. A task becomes available once its prerequisites and trader level are met; the player must accept it before kills,
+ * extractions, and other goals count towards it or it can be handed in.
  */
 public final class Tasks {
     private static final Logger LOG = LogUtils.getLogger();
@@ -140,7 +140,7 @@ public final class Tasks {
             pool.stream().filter(reached).map(Market.Task::id).toList(), most);
     }
 
-    /** Counts towards every open goal that {@code counts} takes. */
+    /** Counts towards every accepted open goal that {@code counts} takes. */
     private static void count(UUID player, Predicate<Market.Goal> counts) {
         if (server == null) {
             return;
@@ -153,6 +153,9 @@ public final class Tasks {
                 continue;
             }
             for (Market.Task task : open(server, player, trader)) {
+                if (!progress.accepted(player, task.id())) {
+                    continue;
+                }
                 for (int i = 0; i < task.goals().size(); i++) {
                     if (counts.test(task.goals().get(i))) {
                         progress.add(player, task.id(), i, need(task.goals().get(i)));
@@ -339,54 +342,24 @@ public final class Tasks {
         TaskProgress progress = TaskProgress.of(running);
         List<TradePayload.Task> out = new ArrayList<>();
         for (Market.Task task : open(running, player.getUUID(), trader)) {
+            boolean accepted = progress.accepted(player.getUUID(), task.id());
             List<TradePayload.Goal> goals = new ArrayList<>();
             for (int i = 0; i < task.goals().size(); i++) {
-                goals.add(new TradePayload.Goal(label(task.goals().get(i)), have(player, progress, task, i), need(task.goals().get(i))));
+                goals.add(new TradePayload.Goal(label(task.goals().get(i)), accepted ? have(player, progress, task, i) : 0, need(task.goals().get(i))));
             }
             List<Component> skills = new ArrayList<>();
             if (TheaterSkills.trains()) {
                 skills(task).forEach((skill, xp) -> skills.add(Component.translatable("gui.oe.task_skill", xp, Component.translatable("skill.ot." + skill))));
             }
             out.add(new TradePayload.Task(task.id(), task.title(), task.text(), goals, stacks(running, task.items()), stacks(running, task.choice()), scrip(task), standing(task),
-                xp(task), skills, ready(player, progress, task), task.rotation()));
+                xp(task), skills, accepted, accepted && ready(player, progress, task), task.rotation()));
         }
         return out;
     }
 
-    /** Non-rotating tasks of a trader that are not yet done and not yet unlocked, with their missing level and prerequisite titles. */
+    /** Unavailable tasks are never sent to clients. */
     static List<TradePayload.LockedTask> lockedView(ServerPlayer player, Market.Trader trader) {
-        if (!OeConfig.tasks.get()) {
-            return List.of();
-        }
-        MinecraftServer running = player.level().getServer();
-        TaskProgress progress = TaskProgress.of(running);
-        Market market = MarketLoader.get(running);
-        int level = traderLevel(running, player.getUUID(), trader);
-        Map<String, String> titles = new HashMap<>();
-        Set<String> there = new HashSet<>();
-        for (Market.Trader one : market.traders()) {
-            for (Market.Task task : one.tasks()) {
-                titles.put(task.id(), task.title());
-                if (task.rotation().isEmpty()) {
-                    there.add(task.id());
-                }
-            }
-        }
-        Set<String> done = there.stream().filter(id -> progress.done(player.getUUID(), id)).collect(Collectors.toSet());
-        List<TradePayload.LockedTask> out = new ArrayList<>();
-        for (Market.Task task : trader.tasks()) {
-            if (!task.rotation().isEmpty() || progress.done(player.getUUID(), task.id())) {
-                continue;
-            }
-            TaskGate.Spec spec = spec(trader, task);
-            if (!TaskGate.isUnlocked(spec, level, done, there)) {
-                int needsLevel = TaskGate.missingLevel(spec, level);
-                List<String> afterTitles = TaskGate.missingPrereqs(spec, done, there).stream()
-                    .map(id -> titles.getOrDefault(id, id)).toList();
-                out.add(new TradePayload.LockedTask(task.id(), task.title(), needsLevel, afterTitles));
-            }
-        }
-        return out;
+        return List.of();
     }
 
     private static int scrip(Market.Task task) {
@@ -423,6 +396,19 @@ public final class Tasks {
         }
     }
 
+    /** Accepts an available task so it begins tracking progress and can be handed in. Returns a problem key, or empty. */
+    static String accept(ServerPlayer player, Market.Trader trader, String id) {
+        MinecraftServer running = player.level().getServer();
+        TaskProgress progress = TaskProgress.of(running);
+        Market.Task task = open(running, player.getUUID(), trader).stream().filter(one -> one.id().equals(id)).findFirst().orElse(null);
+        if (task == null) {
+            boolean isLocked = trader.tasks().stream().anyMatch(one -> one.id().equals(id) && !progress.done(player.getUUID(), one.id()));
+            return isLocked ? "locked" : "goods";
+        }
+        progress.accept(player.getUUID(), task.id());
+        return "";
+    }
+
     /** Takes what is to be handed over and pays. Returns why it did not happen, or an empty text. */
     static String handIn(ServerPlayer player, Market.Trader trader, String id, int choice) {
         MinecraftServer running = player.level().getServer();
@@ -431,6 +417,9 @@ public final class Tasks {
         if (task == null) {
             boolean isLocked = trader.tasks().stream().anyMatch(one -> one.id().equals(id) && !progress.done(player.getUUID(), one.id()));
             return isLocked ? "locked" : "goods";
+        }
+        if (!progress.accepted(player.getUUID(), task.id())) {
+            return "not_accepted";
         }
         if (!ready(player, progress, task)) {
             return "goods";

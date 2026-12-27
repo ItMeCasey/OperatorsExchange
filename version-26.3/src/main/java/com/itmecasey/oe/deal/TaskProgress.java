@@ -25,12 +25,13 @@ public final class TaskProgress extends SavedData {
             Codec.LONG.fieldOf("since").forGetter(Picked::since), Codec.STRING.listOf().fieldOf("tasks").forGetter(Picked::tasks)).apply(i, Picked::new));
     }
 
-    private record Entry(UUID player, List<String> done, Map<String, Integer> counts, Map<String, Long> at, Map<String, Picked> picked) {
+    private record Entry(UUID player, List<String> done, Map<String, Integer> counts, Map<String, Long> at, Map<String, Picked> picked, List<String> accepted) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
             UUIDUtil.CODEC.fieldOf("player").forGetter(Entry::player), Codec.STRING.listOf().fieldOf("done").forGetter(Entry::done),
             Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("counts").forGetter(Entry::counts),
             Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("at", Map.of()).forGetter(Entry::at),
-            Codec.unboundedMap(Codec.STRING, Picked.CODEC).optionalFieldOf("picked", Map.of()).forGetter(Entry::picked)).apply(i, Entry::new));
+            Codec.unboundedMap(Codec.STRING, Picked.CODEC).optionalFieldOf("picked", Map.of()).forGetter(Entry::picked),
+            Codec.STRING.listOf().optionalFieldOf("accepted", List.of()).forGetter(Entry::accepted)).apply(i, Entry::new));
     }
 
     private static final Codec<TaskProgress> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -38,6 +39,7 @@ public final class TaskProgress extends SavedData {
     public static final SavedDataType<TaskProgress> TYPE = new SavedDataType<>(Ids.id("tasks"), TaskProgress::new, CODEC);
 
     private final Map<UUID, Set<String>> done = new HashMap<>();
+    private final Map<UUID, Set<String>> accepted = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> counts = new HashMap<>();
 
     /** When each was last done, for those that come again. */
@@ -52,6 +54,7 @@ public final class TaskProgress extends SavedData {
     private TaskProgress(List<Entry> entries) {
         entries.forEach(entry -> {
             done.put(entry.player, new HashSet<>(entry.done));
+            accepted.put(entry.player, new HashSet<>(entry.accepted));
             counts.put(entry.player, new HashMap<>(entry.counts));
             at.put(entry.player, new HashMap<>(entry.at));
             picked.put(entry.player, new HashMap<>(entry.picked));
@@ -60,10 +63,11 @@ public final class TaskProgress extends SavedData {
 
     private List<Entry> entries() {
         Set<UUID> players = new HashSet<>(done.keySet());
+        players.addAll(accepted.keySet());
         players.addAll(counts.keySet());
         players.addAll(picked.keySet());
         List<Entry> out = new ArrayList<>();
-        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()), at.getOrDefault(player, Map.of()), picked.getOrDefault(player, Map.of()))));
+        players.forEach(player -> out.add(new Entry(player, List.copyOf(done.getOrDefault(player, Set.of())), counts.getOrDefault(player, Map.of()), at.getOrDefault(player, Map.of()), picked.getOrDefault(player, Map.of()), List.copyOf(accepted.getOrDefault(player, Set.of())))));
         return out;
     }
 
@@ -75,7 +79,18 @@ public final class TaskProgress extends SavedData {
         return done.getOrDefault(player, Set.of()).contains(task);
     }
 
+    public boolean accepted(UUID player, String task) {
+        return accepted.getOrDefault(player, Set.of()).contains(task);
+    }
+
+    public void accept(UUID player, String task) {
+        if (accepted.computeIfAbsent(player, id -> new HashSet<>()).add(task)) {
+            setDirty();
+        }
+    }
+
     public void finish(UUID player, String task) {
+        accepted.getOrDefault(player, new HashSet<>()).remove(task);
         done.computeIfAbsent(player, id -> new HashSet<>()).add(task);
         at.computeIfAbsent(player, id -> new HashMap<>()).put(task, System.currentTimeMillis());
         counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(key -> key.startsWith(task + "#"));
@@ -95,6 +110,7 @@ public final class TaskProgress extends SavedData {
         Map<String, Picked> mine = picked.computeIfAbsent(player, id -> new HashMap<>());
         Picked now = mine.get(key);
         if (now == null || now.since != since) {
+            accepted.getOrDefault(player, new HashSet<>()).removeIf(pool::contains);
             done.getOrDefault(player, new HashSet<>()).removeIf(pool::contains);
             at.getOrDefault(player, new HashMap<>()).keySet().removeIf(pool::contains);
             counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(count -> pool.contains(count.substring(0, count.lastIndexOf('#'))));

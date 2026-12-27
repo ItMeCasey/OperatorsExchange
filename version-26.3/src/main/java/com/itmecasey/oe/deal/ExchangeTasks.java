@@ -39,6 +39,9 @@ public final class ExchangeTasks {
             }
             Component name = Component.translatable("trader." + trader.id().getNamespace() + "." + trader.id().getPath());
             for (TradePayload.Task task : Tasks.view(player, trader)) {
+                if (!task.accepted()) {
+                    continue;
+                }
                 List<Map<String, Object>> goals = task.goals().stream().map(goal -> Map.<String, Object>of("text", goal.label(), "have", goal.have(), "need", goal.need())).toList();
                 out.add(one(trader, name, task.id(), task.title(), task.text(), task.ready() ? "ready" : "open", goals, task.rotation()));
             }
