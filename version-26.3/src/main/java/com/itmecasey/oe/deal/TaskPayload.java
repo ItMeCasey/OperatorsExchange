@@ -20,7 +20,13 @@ public record TaskPayload(int revision, String trader, String task, int choice, 
         ByteBufCodecs.stringUtf8(256), TaskPayload::trader,
         ByteBufCodecs.stringUtf8(256), TaskPayload::task,
         ByteBufCodecs.VAR_INT, TaskPayload::choice,
-        ByteBufCodecs.idMapper(i -> Action.values()[Math.floorMod(i, Action.values().length)], Action::ordinal), TaskPayload::action,
+        ByteBufCodecs.idMapper(i -> {
+            Action[] values = Action.values();
+            if (i < 0 || i >= values.length) {
+                throw new IllegalArgumentException("Invalid TaskPayload action ordinal: " + i);
+            }
+            return values[i];
+        }, Action::ordinal), TaskPayload::action,
         TaskPayload::new);
 
     /** Accepts an available task from a trader so it begins tracking progress. */

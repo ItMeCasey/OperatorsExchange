@@ -90,10 +90,16 @@ public final class TaskProgress extends SavedData {
     }
 
     public void finish(UUID player, String task) {
-        accepted.getOrDefault(player, new HashSet<>()).remove(task);
+        Set<String> acc = accepted.get(player);
+        if (acc != null) {
+            acc.remove(task);
+        }
         done.computeIfAbsent(player, id -> new HashSet<>()).add(task);
         at.computeIfAbsent(player, id -> new HashMap<>()).put(task, System.currentTimeMillis());
-        counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(key -> key.startsWith(task + "#"));
+        Map<String, Integer> c = counts.get(player);
+        if (c != null) {
+            c.keySet().removeIf(key -> key.startsWith(task + "#"));
+        }
         setDirty();
     }
 
@@ -110,10 +116,22 @@ public final class TaskProgress extends SavedData {
         Map<String, Picked> mine = picked.computeIfAbsent(player, id -> new HashMap<>());
         Picked now = mine.get(key);
         if (now == null || now.since != since) {
-            accepted.getOrDefault(player, new HashSet<>()).removeIf(pool::contains);
-            done.getOrDefault(player, new HashSet<>()).removeIf(pool::contains);
-            at.getOrDefault(player, new HashMap<>()).keySet().removeIf(pool::contains);
-            counts.getOrDefault(player, new HashMap<>()).keySet().removeIf(count -> pool.contains(count.substring(0, count.lastIndexOf('#'))));
+            Set<String> acc = accepted.get(player);
+            if (acc != null) {
+                acc.removeIf(pool::contains);
+            }
+            Set<String> d = done.get(player);
+            if (d != null) {
+                d.removeIf(pool::contains);
+            }
+            Map<String, Long> a = at.get(player);
+            if (a != null) {
+                a.keySet().removeIf(pool::contains);
+            }
+            Map<String, Integer> c = counts.get(player);
+            if (c != null) {
+                c.keySet().removeIf(count -> pool.contains(count.substring(0, count.lastIndexOf('#'))));
+            }
             now = new Picked(since, List.of());
             mine.put(key, now);
             setDirty();
